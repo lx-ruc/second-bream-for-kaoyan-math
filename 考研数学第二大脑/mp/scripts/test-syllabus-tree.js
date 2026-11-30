@@ -1,11 +1,13 @@
 /**
  * 大纲四层考点树回归：node scripts/test-syllabus-tree.js
  *
- * 覆盖：原子考点 241、三卷章数 22/11/19、buildTree 三卷不崩、未映射考点 qCount=0 且 empty=true、
- * 映射考点能挂出真题和 fams、fam 缺卷不崩、visibleAtomIds 搜索不改变顺序、
- * kpAtoms 反查正确（泰勒公式→H2-9）、mapKpIds 的 `@卷` 语法只在该卷生效；
+ * 覆盖：原子考点 241、三卷章数 22/11/19、buildTree 三卷不崩、未映射考点 qCount=0 且 empty=true
+ * （H4 整章 + 零散留空样本）、映射考点能挂出真题和 fams、二轮补挂（H1-17 / H2-11 / L3-S1-1~3）
+ * 的卷别与题数、fam 缺卷不崩、visibleAtomIds 搜索不改变顺序、
+ * kpAtoms 反查正确（泰勒公式→H2-9；方程根→H1-17+H2-11；4 个仍未映射考点反查为空）、
+ * mapKpIds 的 `@卷` 语法只在该卷生效；
  * 再对页面 JS 做冒烟：URL 参数 ?vol=&atom= 自动切卷并展开、搜索只隐藏不重排、
- * 折叠用路径 setData、has=false 不跳转、goExam 带对参数。
+ * 折叠用路径 setData、has=false 不跳转、goExam 带对参数、无映射考点 toast 不跳。
  *
  * harness 参照 test-progress.js：global.wx 先设，再 require 页面模块。
  */
@@ -101,6 +103,19 @@ console.log('\n--- 3. 未映射考点：qCount=0、empty=true、不编造 ---');
   ok('atomDetail 未映射考点：qCount=0、empty=true', d && d.qCount === 0 && d.empty === true);
   ok('atomDetail 考点不适用该卷返回 null（H4-1 数二不考）', ST.atomDetail('H4-1', '2') === null);
   ok('atomDetail 非法 id / 卷返回 null', ST.atomDetail('ZZZ-9', '1') === null && ST.atomDetail('H2-9', '9') === null);
+
+  // 整章之外的零散留空（二轮复核后仍留空，原因见映射表文件头）：同样 qCount=0 / empty=true，且搜索照样能命中其原文
+  const scattered = ['H2-8', 'H5-S1-4', 'H8-S1-1', 'L2-6', 'P5-6'];
+  ok('零散留空考点（一阶微分形式不变性 / 空间曲线切线法平面 / 伯努利方程 / 矩阵转置 / 列维-林德伯格）全部 qCount=0',
+    scattered.every((id) => { const x = ST.atomDetail(id, '1'); return x && x.qCount === 0 && x.empty === true && x.kpIds.length === 0; }),
+    scattered.map((id) => id + '=' + ST.atomDetail(id, '1').qCount).join(' '));
+  ok('留空考点搜索时仍按原文命中、不隐藏（搜「伯努利」命中 H8-S1-1）',
+    ST.visibleAtomIds(t, '伯努利').indexOf('H8-S1-1') >= 0 && ST.visibleAtomIds(t, '伯努利').indexOf('P5-3') >= 0);
+  // 三卷留空总数：241 - 188 = 53（映射表 key 数 188）
+  const MAP0 = require(path.join(ROOT, 'data', 'syllabus-kp-map.js'));
+  const mappedAtoms = Object.keys(MAP0).filter((k) => MAP0[k] && MAP0[k].length).length;
+  ok('映射覆盖 188/241 原子考点（二轮 +4：H1-17、L3-S1-1/2/3；H2-11 原已映射）',
+    mappedAtoms === 188 && ST.atoms().length === 241 && mappedAtoms + 53 === 241, 'mapped=' + mappedAtoms);
 }
 
 console.log('\n--- 4. 映射考点：挂出真题 + fams，且 has 口径正确 ---');
@@ -130,6 +145,29 @@ console.log('\n--- 4. 映射考点：挂出真题 + fams，且 has 口径正确 
   ok('泰勒公式 K167393e9 只挂 H2-9 一条', under('K167393e9').join(',') === 'H2-9');
   ok('H2-9 同时挂两个真题考点（微分中值定理 + 泰勒公式）',
     ST.atomDetail('H2-9', '1').kpIds.join(',') === 'K4586eb88,K167393e9');
+
+  // 二轮补挂（逐题读题干后的人工判断）：方程根 / 不等式证明 → 单调性；零点定理 → 闭区间连续函数性质
+  const h211 = ST.atomDetail('H2-11', '1');
+  ok('H2-11 数一同时挂 单调性极值最值 + 方程根 + 不等式证明',
+    h211.kpIds.join(',') === 'Kdd1ee30c,K0318406f,K68217a44', h211.kpIds.join(','));
+  ok('H2-11 数一 qCount = 6 + 2 + 1 = 9', h211.qCount === 9 && h211.empty === false, 'q=' + h211.qCount);
+  ok('H2-11 数三不含数一/数二专属的不等式证明（K68217a44 scope 12）',
+    ST.atomDetail('H2-11', '3').kpIds.join(',') === 'Kdd1ee30c,K0318406f' && ST.atomDetail('H2-11', '3').qCount === 9);
+  const h117 = ST.atomDetail('H1-17', '1');
+  ok('H1-17 数一只挂 方程根的存在性与个数（2 题：2011-17 / 2017-18）',
+    h117.kpIds.join(',') === 'K0318406f' && h117.qCount === 2 &&
+    h117.kps[0].qs.map((q) => q.k).join(',') === '2017-18,2011-17', h117.kpIds.join(',') + ' q=' + h117.qCount);
+
+  // 数一专属向量空间三条：同一真题考点 K03ab3791 挂 L3-8/9 + L3-S1-1/2/3 五条
+  const l3Under = ST.buildTree('1').subjects[1].chapters.filter((c) => c.code === 'L3')[0]
+    .atoms.filter((a) => a.kpIds.indexOf('K03ab3791') >= 0).map((a) => a.id);
+  ok('K03ab3791 → 内积 / 施密特 / 向量空间 / 基变换坐标变换 / 过渡矩阵 5 条',
+    l3Under.join(',') === 'L3-8,L3-9,L3-S1-1,L3-S1-2,L3-S1-3', l3Under.join(','));
+  ok('L3-S1-3 数一 qCount=6（2009-5…2023-15）',
+    ST.atomDetail('L3-S1-3', '1').qCount === 6 && ST.atomDetail('L3-S1-4', '1').qCount === 0 &&
+    ST.atomDetail('L3-S1-5', '1').qCount === 0, 'q=' + ST.atomDetail('L3-S1-3', '1').qCount);
+  ok('L3-S1-* 为数一专属：数二/数三 atomDetail 返回 null',
+    ST.atomDetail('L3-S1-1', '2') === null && ST.atomDetail('L3-S1-3', '3') === null);
 
   // 真题考点 scope 不含该卷 → 不挂（K8d94766f 只在数三）
   const h17 = ST.atomDetail('H1-7', '1');
@@ -201,6 +239,21 @@ console.log('\n--- 7. 反查 kpAtoms / kpChapterCodes ---');
   ok('K8d94766f 只挂 H1-7 且只在数三', b.length === 1 && b[0].id === 'H1-7' && b[0].vols.join(',') === '3',
     JSON.stringify(b));
   ok('反查未知考点返回空数组', ST.kpAtoms('Knonexist').length === 0);
+  // 二轮补挂的反查：方程根 → 闭区间连续函数性质 + 单调性（三卷）；不等式证明 → 单调性（数一/数二）
+  const r1 = ST.kpAtoms('K0318406f');
+  ok('方程根的存在性与个数 → H1-17 + H2-11，三卷都适用',
+    r1.map((x) => x.id).join(',') === 'H1-17,H2-11' && r1.every((x) => x.vols.join(',') === '1,2,3'),
+    JSON.stringify(r1.map((x) => x.id + ':' + x.vols.join(''))));
+  const r2 = ST.kpAtoms('K68217a44');
+  ok('不等式的证明 → 只挂 H2-11，数一/数二',
+    r2.length === 1 && r2[0].id === 'H2-11' && r2[0].vols.join(',') === '1,2', JSON.stringify(r2));
+  const r3 = ST.kpAtoms('K03ab3791');
+  ok('向量内积与向量正交 → L3-8/L3-9/L3-S1-1/2/3，只数一',
+    r3.map((x) => x.id).join(',') === 'L3-8,L3-9,L3-S1-1,L3-S1-2,L3-S1-3' && r3.every((x) => x.vols.join(',') === '1'),
+    JSON.stringify(r3.map((x) => x.id + ':' + x.vols.join(''))));
+  // 仍留空的 4 个真题考点（判断依据见映射表文件头）：反查必须为空
+  ok('Kbd198003 / Kd2336ba3 / K5af66b78 / K8dc630ef 仍未映射，反查为空',
+    ['Kbd198003', 'Kd2336ba3', 'K5af66b78', 'K8dc630ef'].every((k) => ST.kpAtoms(k).length === 0));
   ok('反查结果 id 唯一', (() => {
     const all = ST.kpAtoms('K4586eb88');
     return new Set(all.map((x) => x.id)).size === all.length;
@@ -405,19 +458,28 @@ console.log('\n--- 11. 入口：syllabus 页 / map 页，navigateTo，不加 tab
     navs.length === 1 && new RegExp('&atom=H1-7$').test(navs[0]) && /vol=[123]/.test(navs[0]),
     navs[0] + ' vols=' + vols.join(','));
 
-  // map 页：无映射考点 → toast，不跳
+  // map 页：无映射考点 → toast，不跳。
+  // 二轮后数一所有真题考点都已映射，样本改从任意卷取一个仍未映射的考点，并把页面切到它适用的卷
+  // （Kbd198003 数三 / Kd2336ba3 数二 / K5af66b78 数二 / K8dc630ef 数三，见映射表文件头）。
   navs.length = 0; toasts.length = 0;
   const MAP = require(path.join(ROOT, 'data', 'syllabus-kp-map.js'));
   const mappedKp = new Set(Object.keys(MAP).flatMap((k) => MAP[k]).map((x) => String(x).split('@')[0]));
-  const unmapped = KP.nodes.filter((n) => !mappedKp.has(n.id) && String(n.scope || '').indexOf('1') >= 0)[0];
+  const unmapped = KP.nodes.filter((n) => !mappedKp.has(n.id))[0];
   if (unmapped) {
+    const uv = String(unmapped.scope || '')[0] || '1';
+    storage['ekb.vol'] = uv;
+    mp.onShow();
+    ok('无映射样本考点属于当前卷（' + unmapped.id + ' 数' + uv + '）', mp.data.vol === uv);
     mp.openKp(unmapped.id);
     ok('无映射考点 sylCount=0', mp.data.detail.sylCount === 0 && mp.data.detail.sylAtoms.length === 0);
     noThrow('无映射考点 goSylTree 不崩', () => mp.goSylTree());
     ok('无映射 → 不跳转，toast「该考点尚未映射到大纲考点」',
       navs.length === 0 && toasts[toasts.length - 1] === '该考点尚未映射到大纲考点');
+    ok('92 个真题考点里仍有未映射的（本用例样本不被映射表填满而失效）',
+      KP.nodes.some((n) => !mappedKp.has(n.id)) && mappedKp.size === 88 && KP.nodes.length === 92,
+      'mapped=' + mappedKp.size + '/' + KP.nodes.length);
   } else {
-    ok('（本卷所有真题考点都已映射，跳过无映射分支）', true);
+    ok('（所有真题考点都已映射，跳过无映射分支）', true);
   }
 
   // app.json
