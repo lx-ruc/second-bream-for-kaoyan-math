@@ -1,4 +1,5 @@
 const E = require('../../utils/engine.js');
+const ST = require('../../utils/syllabus-tree.js');
 
 const VOLS = [
   { k: '1', n: '数学一' },
@@ -77,6 +78,8 @@ Page({
         return { k: q[1] + '-' + q[2], y: q[1], no: q[2], t: q[3], sc: q[4], has: q[5] === 1 };
       });
     const fams = (node.fam[vol] || []).map(function (f) { return { n: f.n, t: f.t }; });
+    // 反查大纲考点（人工映射表）：有则给「在大纲中的位置」入口，没有就如实说尚未映射
+    const sylAtoms = ST.kpAtoms(id);
     this.setData({
       open: id,
       detail: {
@@ -91,7 +94,33 @@ Page({
         qs: qs,
         fams: fams,
         hasStem: qs.filter(function (q) { return q.has; }).length,
+        sylAtoms: sylAtoms,
+        sylCount: sylAtoms.length,
+        sylText: sylAtoms.map(function (a) { return a.chapterTitle.replace(/^[一二三四五六七八九十]+、/, '') + ' · ' + a.text; }).join('\n'),
       },
+    });
+  },
+
+  /**
+   * 「在大纲中的位置」→ 大纲考点树页，带上当前卷与命中的原子考点自动展开。
+   * 优先跳当前卷也适用的考点；当前卷没有（只在别的卷挂了）就跳该考点适用的第一卷。
+   * 没有任何映射：toast 如实提示，不进。
+   */
+  goSylTree() {
+    const d = this.data.detail;
+    if (!d || !d.sylAtoms || !d.sylAtoms.length) {
+      wx.showToast({ title: '该考点尚未映射到大纲考点', icon: 'none' });
+      return;
+    }
+    const vol = this.data.vol;
+    let hit = d.sylAtoms.filter(function (a) { return a.vols.indexOf(vol) >= 0; })[0];
+    let to = vol;
+    if (!hit) {
+      hit = d.sylAtoms[0];
+      to = hit.vols[0] || vol;
+    }
+    wx.navigateTo({
+      url: '/pages/syllabus-tree/syllabus-tree?vol=' + to + '&atom=' + hit.id,
     });
   },
 

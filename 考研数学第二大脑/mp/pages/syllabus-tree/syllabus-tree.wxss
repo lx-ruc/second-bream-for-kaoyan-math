@@ -1,0 +1,349 @@
+/* 大纲四层考点树：沿用全局米色纸感，树形用缩进 + 左侧细线表达，不用 emoji。 */
+
+.in {
+  width: 100%;
+  font-size: 27rpx;
+  color: #211f1c;
+  padding: 8rpx 0;
+}
+
+.card.tight {
+  position: relative;
+}
+
+.in-clear {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 22rpx;
+  color: #9c9587;
+  padding: 6rpx 10rpx;
+}
+
+/* ---------- 汇总 ---------- */
+.sum {
+  padding: 24rpx 20rpx 18rpx;
+}
+
+.sum-row {
+  display: flex;
+}
+
+.sum-cell {
+  flex: 1;
+  text-align: center;
+}
+
+.sum-cell .num {
+  display: block;
+  font-size: 40rpx;
+  color: #a6342a;
+}
+
+.sum-l {
+  display: block;
+  font-size: 21rpx;
+  color: #9c9587;
+  margin-top: 4rpx;
+}
+
+.sum-note {
+  display: block;
+  font-size: 20rpx;
+  color: #9c9587;
+  margin-top: 14rpx;
+  line-height: 1.6;
+}
+
+/* ---------- 科目 ---------- */
+.subj {
+  display: block;
+}
+
+.grp {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 2rpx;
+  color: #9c9587;
+  margin: 28rpx 0 6rpx;
+}
+
+/* ---------- 章 ---------- */
+.chap {
+  border-bottom: 1rpx solid #eae4d7;
+}
+
+.chap-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 22rpx 8rpx;
+}
+
+.chap-code {
+  flex: none;
+  width: 84rpx;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27rpx;
+  color: #a6342a;
+  line-height: 1.5;
+}
+
+.chap-mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.chap-title {
+  display: block;
+  font-size: 28rpx;
+  color: #211f1c;
+  line-height: 1.5;
+}
+
+.chap-sub {
+  display: block;
+  font-size: 20rpx;
+  color: #9c9587;
+  margin-top: 4rpx;
+}
+
+.chap-arrow {
+  flex: none;
+  font-size: 21rpx;
+  color: #9c9587;
+  line-height: 1.6;
+  padding-top: 6rpx;
+}
+
+.chap-notes {
+  padding: 0 12rpx 12rpx 92rpx;
+}
+
+/* ---------- 原子考点（缩进 + 左侧细线） ---------- */
+.atoms {
+  margin: 0 8rpx 20rpx 32rpx;
+  padding-left: 20rpx;
+  border-left: 2rpx solid #e6dfd1;
+}
+
+.atom {
+  border-bottom: 1rpx solid #f1ece1;
+}
+
+.atom:last-child {
+  border-bottom: none;
+}
+
+.atom-head {
+  display: flex;
+  align-items: flex-start;
+  padding: 18rpx 0;
+}
+
+.atom-idx {
+  flex: none;
+  width: 48rpx;
+  font-family: Georgia, serif;
+  font-size: 22rpx;
+  color: #b3ab9c;
+  line-height: 1.7;
+}
+
+.atom-mid {
+  flex: 1;
+  min-width: 0;
+}
+
+.atom-text {
+  display: block;
+  font-size: 26rpx;
+  color: #211f1c;
+  line-height: 1.6;
+}
+
+.atom-tag {
+  margin-top: 6rpx;
+  margin-right: 0;
+}
+
+.atom-q {
+  flex: none;
+  width: 92rpx;
+  text-align: right;
+  font-size: 21rpx;
+  color: #9c9587;
+  line-height: 1.7;
+}
+
+.atom-q.has {
+  color: #a6342a;
+  font-family: Georgia, serif;
+}
+
+.atom-q.has:after {
+  content: "";
+  display: inline-block;
+  width: 10rpx;
+  height: 10rpx;
+  margin-left: 8rpx;
+  border-right: 2rpx solid #b3ab9c;
+  border-bottom: 2rpx solid #b3ab9c;
+  transform: rotate(45deg) translateY(-4rpx);
+}
+
+/* ---------- 考点展开体 ---------- */
+.atom-body {
+  padding: 4rpx 8rpx 28rpx 48rpx;
+  border-left: 2rpx solid #e6dfd1;
+  margin-left: 22rpx;
+}
+
+.kp {
+  padding: 12rpx 0 6rpx;
+  border-bottom: 1rpx dashed #e6dfd1;
+}
+
+.kp:last-child {
+  border-bottom: none;
+}
+
+.kp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.kp-name {
+  font-size: 24rpx;
+  color: #211f1c;
+  font-weight: 600;
+}
+
+.kp-meta {
+  flex: none;
+  font-size: 20rpx;
+  color: #9c9587;
+  margin-left: 12rpx;
+}
+
+.d-sec {
+  display: block;
+  font-size: 21rpx;
+  letter-spacing: 1rpx;
+  color: #9c9587;
+  margin: 16rpx 0 8rpx;
+}
+
+.fams {
+  display: block;
+}
+
+.fam {
+  display: flex;
+  align-items: flex-start;
+  padding: 10rpx 0;
+  border-bottom: 1rpx solid #f1ece1;
+}
+
+.fam:last-child {
+  border-bottom: none;
+}
+
+.fam-n {
+  flex: none;
+  width: 40rpx;
+  font-family: Georgia, serif;
+  font-size: 22rpx;
+  color: #a6342a;
+  line-height: 1.7;
+}
+
+.fam-t {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 1.65;
+  color: #211f1c;
+}
+
+.qs {
+  border-top: 1rpx solid #f1ece1;
+}
+
+.q {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f1ece1;
+  font-size: 22rpx;
+  color: #4a453c;
+}
+
+.q-y {
+  width: 84rpx;
+  font-family: Georgia, serif;
+  color: #211f1c;
+}
+
+.q-no {
+  width: 100rpx;
+}
+
+.q-t {
+  width: 64rpx;
+  color: #9c9587;
+}
+
+.q-s {
+  width: 84rpx;
+  color: #9c9587;
+  font-family: Georgia, serif;
+}
+
+.q .chip {
+  margin-right: 0;
+}
+
+.q.q-go {
+  color: #211f1c;
+}
+
+.q.q-go:active {
+  background: #f6f1e7;
+}
+
+.empty-text {
+  display: block;
+  font-size: 23rpx;
+  color: #9c9587;
+  padding: 14rpx 0 6rpx;
+  line-height: 1.7;
+}
+
+.note {
+  display: block;
+  font-size: 22rpx;
+  color: #6b6558;
+  line-height: 1.7;
+  margin: 6rpx 0;
+}
+
+/* ---------- 页脚口径 ---------- */
+.foot {
+  padding-top: 4rpx;
+}
+
+.foot-h {
+  display: block;
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: #9c9587;
+  margin-bottom: 8rpx;
+}
+
+.foot-line {
+  display: block;
+  font-size: 22rpx;
+  color: #6b6558;
+  line-height: 1.75;
+}

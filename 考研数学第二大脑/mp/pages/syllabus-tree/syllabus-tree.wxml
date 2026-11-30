@@ -1,0 +1,117 @@
+<view class="page">
+  <view class="head">
+    <text class="kicker">大纲考点树 · 科目 → 章 → 考点 → 思路 / 真题</text>
+    <text class="h1">大纲四层考点树</text>
+    <text class="lede">以 2027 版官方大纲为主轴，逐条考点下挂真题树里对应的「标准思路」与出场题目。没有映射的如实显示「暂无」，不猜不补。</text>
+  </view>
+
+  <view class="seg">
+    <view wx:for="{{vols}}" wx:key="k" class="item {{vol === item.k ? 'on' : ''}}"
+          data-v="{{item.k}}" bindtap="onVol">{{item.n}}</view>
+  </view>
+
+  <view class="card tight">
+    <input class="in" placeholder="搜考点原文 / 真题考点名 / 题干：泰勒 / 中值定理" value="{{kw}}" bindinput="onKwInput" />
+    <view wx:if="{{kw}}" class="in-clear" bindtap="onClearKw">清除</view>
+  </view>
+
+  <view wx:if="{{summary}}" class="card sum">
+    <view class="sum-row">
+      <view class="sum-cell"><text class="num">{{summary.chapterCount}}</text><text class="sum-l">章</text></view>
+      <view class="sum-cell"><text class="num">{{summary.atomCount}}</text><text class="sum-l">考点</text></view>
+      <view class="sum-cell"><text class="num">{{summary.mappedCount}}</text><text class="sum-l">有题考点</text></view>
+      <view class="sum-cell"><text class="num">{{summary.uniqueQ}}</text><text class="sum-l">去重题数</text></view>
+    </view>
+    <text class="sum-note">{{exam}} · 列出 {{summary.listed}} 条出处，按题去重后 {{summary.uniqueQ}} 道；本页不做热度判断。</text>
+  </view>
+
+  <text class="sec">{{exam}}{{searching ? ' · 命中 ' + hitCount + ' 个考点（只隐藏不重排）' : ' · 共 ' + summary.atomCount + ' 个考点'}}</text>
+
+  <!-- 科目分组 -->
+  <view wx:for="{{subjects}}" wx:key="key" wx:for-item="subj" class="subj">
+    <text class="grp">{{subj.name}} · {{subj.chapterCount}} 章</text>
+
+    <!-- 章 -->
+    <view wx:for="{{subj.chapters}}" wx:key="code" wx:for-item="chap" class="chap">
+      <view class="chap-head" data-code="{{chap.code}}" bindtap="toggleChapter">
+        <text class="chap-code">{{chap.code}}</text>
+        <view class="chap-mid">
+          <text class="chap-title">{{chap.title}}</text>
+          <text class="chap-sub">{{chap.atomCount}} 考点 · {{chap.mappedCount}} 有题 · 列出 {{chap.qCount}}</text>
+        </view>
+        <text class="chap-arrow">{{openChapter[chap.code] || searching ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{chap.notes && (openChapter[chap.code] || searching)}}" class="chap-notes">
+        <text class="note">{{chap.notes}}</text>
+      </view>
+
+      <!-- 原子考点 -->
+      <view wx:if="{{openChapter[chap.code] || searching}}" class="atoms">
+        <block wx:for="{{chap.atoms}}" wx:key="id" wx:for-item="atom">
+          <view wx:if="{{!searching || hitIds[atom.id]}}" class="atom">
+            <view class="atom-head" data-id="{{atom.id}}" bindtap="toggleAtom">
+              <text class="atom-idx">{{atom.idx}}.</text>
+              <view class="atom-mid">
+                <text class="atom-text">{{atom.text}}</text>
+                <text wx:if="{{atom.kind === 'exam'}}" class="chip dim atom-tag">{{exam}}专属</text>
+              </view>
+              <text class="atom-q {{atom.qCount ? 'has' : ''}}">{{atom.qCount ? atom.qCount + ' 题' : '暂无'}}</text>
+            </view>
+
+            <!-- 展开：标准思路 + 对应真题 -->
+            <view wx:if="{{openAtom[atom.id]}}" class="atom-body">
+              <block wx:if="{{atom.kps.length}}">
+                <block wx:for="{{atom.kps}}" wx:key="id" wx:for-item="kp">
+                  <view class="kp">
+                    <view class="kp-head">
+                      <text class="kp-name">{{kp.name}}</text>
+                      <text class="kp-meta">{{kp.famCount}} 条思路 · {{kp.qCount}} 题</text>
+                    </view>
+
+                    <block wx:if="{{kp.fams.length}}">
+                      <text class="d-sec">标准思路</text>
+                      <view class="fams">
+                        <view wx:for="{{kp.fams}}" wx:key="n" wx:for-item="fam" class="fam">
+                          <text class="fam-n">{{fam.n}}.</text>
+                          <text class="fam-t">{{fam.t}}</text>
+                        </view>
+                      </view>
+                    </block>
+                    <text wx:else class="note">该考点在本卷暂无标准思路。</text>
+
+                    <text class="d-sec">对应真题</text>
+                    <view wx:if="{{kp.qs.length}}" class="qs">
+                      <view wx:for="{{kp.qs}}" wx:key="k" wx:for-item="q" class="q {{q.has ? 'q-go' : ''}}"
+                            data-y="{{q.y}}" data-o="{{q.o}}" data-has="{{q.has}}" data-kp="{{kp.name}}"
+                            bindtap="goExam">
+                        <text class="q-y">{{q.y}}</text>
+                        <text class="q-no">第{{q.o}}题</text>
+                        <text class="q-t">{{q.t}}</text>
+                        <text class="q-s">{{q.sc}} 分</text>
+                        <text wx:if="{{q.has}}" class="chip ok">题干+解析</text>
+                        <text wx:else class="chip dim">暂无题干</text>
+                      </view>
+                    </view>
+                    <text wx:else class="note">本卷暂无出场题目。</text>
+                  </view>
+                </block>
+              </block>
+              <text wx:else class="empty-text">{{atom.emptyText}}</text>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{searching && !hitCount}}" class="empty">
+    <text>没有命中的考点，换个关键词试试。</text>
+  </view>
+
+  <view class="divider"></view>
+
+  <view class="foot">
+    <text class="foot-h">口径</text>
+    <text wx:for="{{notes}}" wx:key="*this" class="foot-line">{{item}}</text>
+  </view>
+</view>

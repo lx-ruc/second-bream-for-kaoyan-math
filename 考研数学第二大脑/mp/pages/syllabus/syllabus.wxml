@@ -15,6 +15,12 @@
           data-m="{{item.k}}" bindtap="setMode">{{item.n}}</view>
   </view>
 
+  <view class="card tight tree-entry">
+    <text class="sec">大纲考点树 · 章 → 考点 → 标准思路 / 真题</text>
+    <view class="btn ghost" bindtap="goTree">按大纲考点树浏览</view>
+    <text class="note">把本页每条大纲考点挂上真题树里对应的思路与题目；没有映射的如实显示「暂无」。两棵树并列，不互校。</text>
+  </view>
+
   <view wx:if="{{mode === 'code'}}" class="card tight">
     <input class="in" placeholder="输入编码：H2 / L5 / P7 / H9" value="{{codeKw}}" bindinput="onCodeInput" />
   </view>

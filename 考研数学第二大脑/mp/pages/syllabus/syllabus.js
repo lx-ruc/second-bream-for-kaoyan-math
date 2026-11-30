@@ -83,6 +83,16 @@ Page({
   },
 
   /**
+   * 进大纲四层考点树。把本页当前卷带过去，省得用户再切一次；
+   * 只读 `ekb.syl.vol`，不写——考点树页有自己的卷别 key。
+   */
+  goTree() {
+    wx.navigateTo({
+      url: '/pages/syllabus-tree/syllabus-tree?vol=' + this.data.vol,
+    });
+  },
+
+  /**
    * 单次 setData：用「本次要改的值」算出新行，再和 patch 一起一次提交。
    * input 每次敲键只触发一次 setData，不做整包重传（列表最多 25 行）。
    */

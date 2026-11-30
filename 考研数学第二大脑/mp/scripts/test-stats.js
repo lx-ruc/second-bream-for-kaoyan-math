@@ -233,10 +233,12 @@ console.log('\n--- 6. 四页真实 JS 冒烟 ---');
     navs.indexOf('/pages/plan/plan') >= 0 && navs.indexOf('/pages/format/format') >= 0 &&
     navs.indexOf('/pages/calibrate/calibrate') >= 0);
   const app = JSON.parse(fs.readFileSync(path.join(ROOT, 'app.json'), 'utf8'));
-  // 新增 pages/progress/progress 后页面数 11 → 12；tabBar 仍保持 5 项不变。
-  ok('app.json pages 12 / tabBar 仍 5 项',
-    app.pages.length === 12 && app.tabBar.list.length === 5 &&
-    app.pages.indexOf('pages/progress/progress') >= 0);
+  // 新增 pages/progress/progress 后 11 → 12；再加 pages/syllabus-tree/syllabus-tree 后 12 → 13。
+  // tabBar 已满 5 项，这两个页面都从二级入口 navigateTo 进入，不占 tab。
+  ok('app.json pages 13 / tabBar 仍 5 项 / progress 与 syllabus-tree 页都在',
+    app.pages.length === 13 && app.tabBar.list.length === 5 &&
+    app.pages.indexOf('pages/progress/progress') >= 0 &&
+    app.pages.indexOf('pages/syllabus-tree/syllabus-tree') >= 0);
 }
 
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');

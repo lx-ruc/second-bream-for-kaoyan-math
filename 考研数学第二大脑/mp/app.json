@@ -11,7 +11,8 @@
     "pages/format/format",
     "pages/plan/plan",
     "pages/calibrate/calibrate",
-    "pages/progress/progress"
+    "pages/progress/progress",
+    "pages/syllabus-tree/syllabus-tree"
   ],
   "subPackages": [
     {

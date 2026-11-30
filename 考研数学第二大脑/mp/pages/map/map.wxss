@@ -206,3 +206,13 @@
 .btn.ghost {
   margin-top: 32rpx;
 }
+
+/* 「在大纲中的位置」命中条目预览：只列章名 + 考点原文，不加判断 */
+.syl-preview {
+  display: block;
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: #9c9587;
+  margin-top: 10rpx;
+  white-space: pre-line;
+}

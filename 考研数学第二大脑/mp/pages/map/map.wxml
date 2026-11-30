@@ -70,6 +70,10 @@
         </block>
 
         <view class="btn ghost" bindtap="copyUrl">{{detail.hasJJ ? '复制精讲原文链接' : '暂无精讲原文'}}</view>
+
+        <!-- 反查官方大纲：人工映射表有就跳考点树并展开，没有就如实提示尚未映射 -->
+        <view class="btn ghost" bindtap="goSylTree">{{detail.sylCount ? '在大纲中的位置 · ' + detail.sylCount + ' 条' : '在大纲中的位置 · 尚未映射'}}</view>
+        <text wx:if="{{detail.sylText}}" class="syl-preview">{{detail.sylText}}</text>
       </block>
     </view>
   </view>

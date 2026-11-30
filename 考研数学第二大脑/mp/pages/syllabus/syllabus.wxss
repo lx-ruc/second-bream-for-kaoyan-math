@@ -4,6 +4,23 @@
   margin: -8rpx 0 24rpx;
 }
 
+/* 进大纲考点树的入口卡：对齐诊断页「更多工具」卡的写法 */
+.tree-entry {
+  margin-bottom: 24rpx;
+}
+
+.tree-entry .sec {
+  margin: 0 0 14rpx;
+}
+
+.tree-entry .note {
+  display: block;
+  font-size: 21rpx;
+  line-height: 1.7;
+  color: #9c9587;
+  margin-top: 12rpx;
+}
+
 .in {
   width: 100%;
   font-size: 27rpx;
