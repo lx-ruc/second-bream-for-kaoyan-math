@@ -109,11 +109,10 @@ function mapError(err) {
 /* ---------------- 主流程 ---------------- */
 
 /**
+ * 单次识别。recognize() 的重试内核。
  * @param {string} filePath 图片路径
- * @returns {Promise<{stem:string,subject:string,kind:string,confidence:number,note:string,model:string}>}
  */
-async function recognize(filePath) {
-  guardQuota();
+async function recognizeOnce(filePath) {
   // 云客户端拿不到就直接抛，带 cloud_init，页面会提示「识别服务没连上」
   const cloud = CLOUD.getCloud();
   // 没有会话就不发请求：网关会 401，而且白白发一张图上去。
@@ -153,7 +152,6 @@ async function recognize(filePath) {
     const d = chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
     if (d && d.content) raw += d.content;
   }
-  bumpQuota();
 
   const p = TXT.parsePayload(raw);
   return {
@@ -165,6 +163,36 @@ async function recognize(filePath) {
     note: p.note || '',
     model: model.name,
   };
+}
+
+/** 这些错重试也没用：图太大 / 没模型 / 今日额度尽，直接抛给用户换图或明再来 */
+function notRetryable(err) {
+  const code = String((err && err.error && err.error.code) || (err && err.code) || '');
+  return code === 'image_too_large' || code === 'no_model' || code === 'local_daily_limit';
+}
+
+/**
+ * 带退避重试的识别。2026-12-09 实测：login-wechat 偶发 400
+ * (auth_invalid_wechat_code，workbuddy 应用的微信授权绑定与当前 appid 不一致)，
+ * SDK 内部会 fallback 换路登录，但要到下一次调用才生效——退避后重试一次即通。
+ * @param {string} filePath 图片路径
+ * @returns {Promise<{stem:string,subject:string,kind:string,confidence:number,note:string,model:string}>}
+ */
+async function recognize(filePath) {
+  guardQuota();
+  let lastErr = null;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const r = await recognizeOnce(filePath);
+      bumpQuota();
+      return r;
+    } catch (err) {
+      lastErr = err;
+      if (notRetryable(err) || attempt === 2) throw err;
+      await new Promise(function (resolve) { setTimeout(resolve, 1000 + attempt * 1200); });
+    }
+  }
+  throw lastErr;
 }
 
 module.exports = {
