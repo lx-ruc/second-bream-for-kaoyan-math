@@ -123,6 +123,8 @@ const IDX = {"meta": {"source": "data/external", "built": "2026-11-30", "note": 
 const PAPERS = ['数学一','数学二','数学三'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const escNum = v => esc(Number.isFinite(Number(v)) ? Number(v) : '');
+const clampStars = v => Math.max(0, Math.min(5, Math.trunc(Number(v)) || 0));
 let cur = '数学一';
 
 const CJK = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
@@ -226,7 +228,7 @@ function groupBlock(name, g){
     for(const m of g.methods){
       const qs = m.qs || [];
       const qline = qs.length
-        ? `<span class="mq">对应真题 ${qs.map(q=>`<b>${q.y}</b>·${q.no}`).join('、')}</span>`
+        ? `<span class="mq">对应真题 ${qs.map(q=>`<b>${escNum(q.y)}</b>·${escNum(q.no)}`).join('、')}</span>`
         : `<span class="mq none">该考法在精讲中未逐条标注真题</span>`;
       h += `<li><span class="t">${rt(m.title)}</span><span class="x">${rt(m.text)}</span>${qline}</li>`;
     }
@@ -342,7 +344,8 @@ function tree(){
                 const exb=q.extra?`<span class="exb" title="题干关键词命中，源标签未挂此考点">兼</span>`:'';
                 const via=q.via?`<span class="via">↳ ${esc(q.via.replace('placeholder:','').replace('兼考:','兼考·'))}</span>`:'';
                 const sh=q.shared?`<span class="shared" title="多卷共用题">共</span>`:'';
-                d.innerHTML=`<span class="meta">${exb}<span class="yr">${q.year}</span>第 ${q.no} 题<span class="ty">${esc(q.type)}</span><span class="d${q.diff}">${'★'.repeat(q.diff)}</span>${sh}${via}</span><span>${renderTex(q.stem)}</span>`;
+                const stars=clampStars(q.diff);
+                d.innerHTML=`<span class="meta">${exb}<span class="yr">${escNum(q.year)}</span>第 ${escNum(q.no)} 题<span class="ty">${esc(q.type)}</span><span class="d${stars}">${'★'.repeat(stars)}</span>${sh}${via}</span><span>${renderTex(q.stem)}</span>`;
                 bodyEl.appendChild(d);
               }
             } else {

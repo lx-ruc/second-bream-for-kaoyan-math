@@ -29,18 +29,33 @@ const DENSITY = 144;
 const MAX_WIDTH = 1200;
 const FOREGROUND = '#211f1c';
 
+const SAFE_ID_RE = /^f_[a-f0-9]{10}$/;
+function safeId(id) {
+  if (!SAFE_ID_RE.test(id)) {
+    fail(`非法公式 id: ${JSON.stringify(id)}（应为 f_ + 10 位十六进制）`);
+  }
+  const resolved = path.resolve(IMAGE_DIR, `${id}.png`);
+  if (!resolved.startsWith(path.resolve(IMAGE_DIR) + path.sep)) {
+    fail(`公式 id 越界: ${id}`);
+  }
+  return id;
+}
+
 function fail(message) {
   console.error(`✗ ${message}`);
   process.exit(1);
 }
 
 function buildData(data) {
+  const seen = new Set();
   const chapters = data.chapters.map((ch) => ({
     part: ch.part,
     chapter: ch.chapter,
     papers: ch.papers,
     entries: ch.entries.map((e) => {
-      const id = e.id || stableId(ch.part, ch.chapter, e.title);
+      const id = safeId(e.id || stableId(ch.part, ch.chapter, e.title));
+      if (seen.has(id)) fail(`公式 id 重复: ${id}`);
+      seen.add(id);
       return {
         id,
         title: latexText(e.title),
@@ -97,7 +112,7 @@ async function buildImages(data) {
 
   for (const ch of data.chapters) {
     for (const e of ch.entries) {
-      const id = e.id || stableId(ch.part, ch.chapter, e.title);
+      const id = safeId(e.id || stableId(ch.part, ch.chapter, e.title));
       let markup;
       try {
         markup = adaptor.innerHTML(doc.convert(e.latex, { display: true }));
