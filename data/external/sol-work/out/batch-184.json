@@ -1,0 +1,61 @@
+{
+ "batch": "184",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 896,
+   "a": "20",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。依据题干已知：直线 $l_1$ 过 $(0,0)$ 与交点 $(2,4)$，故其斜率为 $2$，从而 $f(0)=0,\\ f'(0)=2$；直线 $l_2$ 过 $(3,2)$ 与交点 $(2,4)$，故其斜率为 $\\dfrac{2-4}{3-2}=-2$，从而 $f(3)=2,\\ f'(3)=-2$。又 $(3,2)$ 为拐点且 $f$ 具有三阶连续导数，故 $f''(3)=0$。设 $I=\\int_0^3 (x^2+x)f'''(x)\\,\\mathrm dx$。分部积分得 $I=[(x^2+x)f''(x)]_0^3-\\int_0^3(2x+1)f''(x)\\,\\mathrm dx$。边界项中，$x=3$ 时系数为 $12$ 且 $f''(3)=0$，$x=0$ 时系数为 $0$，故边界项为 $0$，即 $I=-\\int_0^3(2x+1)f''(x)\\,\\mathrm dx$。再次分部积分并用牛顿-莱布尼茨公式：$\\int_0^3(2x+1)f''(x)\\,\\mathrm dx=[(2x+1)f'(x)]_0^3-\\int_0^3 2f'(x)\\,\\mathrm dx=[7f'(3)-f'(0)]-2[f(3)-f(0)]=7(-2)-2-2(2-0)=-20$。因此 $I=20$。最终结果为 $20$。"
+  },
+  {
+   "i": 897,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。(1) 令 $F(x)=f(x)+x-1$，则 $F(x)$ 在 $[0,1]$ 上连续，且 $F(0)=f(0)-1=-1<0$，$F(1)=f(1)+1-1=1>0$。由连续函数的介值定理（零点存在定理），存在 $\\xi\\in(0,1)$ 使 $F(\\xi)=0$，即 $f(\\xi)=1-\\xi$。(2) 由(1)，$\\xi\\in(0,1)$。在 $[0,\\xi]$ 上对 $f$ 应用拉格朗日中值定理，存在 $\\eta\\in(0,\\xi)$，使 $f'(\\eta)=\\dfrac{f(\\xi)-f(0)}{\\xi-0}=\\dfrac{1-\\xi}{\\xi}$；在 $[\\xi,1]$ 上对 $f$ 应用拉格朗日中值定理，存在 $\\zeta\\in(\\xi,1)$，使 $f'(\\zeta)=\\dfrac{f(1)-f(\\xi)}{1-\\xi}=\\dfrac{1-(1-\\xi)}{1-\\xi}=\\dfrac{\\xi}{1-\\xi}$。因为 $\\eta<\\xi<\\zeta$，故 $\\eta,\\zeta$ 是两个不同的点，且 $f'(\\eta)f'(\\zeta)=\\dfrac{1-\\xi}{\\xi}\\cdot\\dfrac{\\xi}{1-\\xi}=1$。证毕。"
+  },
+  {
+   "i": 898,
+   "a": "\\varphi(y)=-y^2",
+   "atoms": [
+    "H6-5",
+    "H6-4",
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】平面曲线积分与路径无关的条件；格林公式；两类曲线积分的概念、性质及计算。记 $D=2x^2+y^4$，$P=\\dfrac{\\varphi(y)}{D}$，$Q=\\dfrac{2xy}{D}$，它们在除去原点的区域内具有连续偏导数。(1) 先证在右半平面 $x>0$ 内处处有 $\\dfrac{\\partial Q}{\\partial x}=\\dfrac{\\partial P}{\\partial y}$。若不然，设在某点 $M(x_0,y_0)$（$x_0>0$）处该差不为零，则可取以 $M$ 为中心且完全位于右半平面内的小圆 $\\gamma$，使该差在圆盘内不变号。由格林公式，沿 $\\gamma$ 的正向积分不为零。另一方面，可取一条正向围绕原点的大简单闭曲线，在 $\\gamma$ 附近沿窄通道分别从两侧绕过，得到两条均正向围绕原点的简单闭曲线 $L_1,L_2$，它们积分之差正好等于 $\\oint_\\gamma$；但题设所有围绕原点的闭曲线积分恒为同一常数，故 $\\oint_{L_1}=\\oint_{L_2}$，从而 $\\oint_\\gamma=0$，矛盾。因此在右半平面内 $\\dfrac{\\partial Q}{\\partial x}=\\dfrac{\\partial P}{\\partial y}$ 恒成立。对右半平面内任意分段光滑简单闭曲线 $C$，其内部完全位于右半平面，由格林公式 $\\oint_C P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint_{D_C}\\left(\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}\\right)\\mathrm dx\\mathrm dy=0$，即所证。(2) 由(1)，在右半平面内曲线积分与路径无关，故 $\\dfrac{\\partial Q}{\\partial x}=\\dfrac{\\partial P}{\\partial y}$。计算得 $\\dfrac{\\partial Q}{\\partial x}=\\dfrac{2yD-2xy\\cdot4x}{D^2}=\\dfrac{2y^5-4x^2y}{D^2}$，$\\dfrac{\\partial P}{\\partial y}=\\dfrac{\\varphi'(y)D-4y^3\\varphi(y)}{D^2}$。于是 $2y^5-4x^2y=\\varphi'(y)(2x^2+y^4)-4y^3\\varphi(y)$。比较 $x^2$ 的系数得 $-4y=2\\varphi'(y)$，即 $\\varphi'(y)=-2y$。代回并比较不含 $x^2$ 的项得 $2y^5=-2y^5-4y^3\\varphi(y)$，故对 $y\\ne0$ 有 $\\varphi(y)=-y^2$；又 $\\varphi(y)$ 具有连续导数，由连续性知 $y=0$ 时也成立。因此 $\\varphi(y)=-y^2$。"
+  },
+  {
+   "i": 899,
+   "a": "$a=0$；标准形为 $2y_1^2+2y_3^2$，可取 $\\boldsymbol Q=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\\\frac1{\\sqrt2}&-\\frac1{\\sqrt2}&0\\\\0&0&1\\end{pmatrix}$；解为 $(k,-k,0)^{\\mathrm T}$，$k\\in\\mathbb R$",
+   "atoms": [
+    "L6-3",
+    "L6-6",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】二次型的秩；用正交变换和配方法化二次型为标准形；二次型及其矩阵表示。\n二次型 $f$ 的矩阵为\n$$A=\\begin{pmatrix}1-a&1+a&0\\\\1+a&1-a&0\\\\0&0&2\\end{pmatrix}=B\\oplus(2),\\quad B=\\begin{pmatrix}1-a&1+a\\\\1+a&1-a\\end{pmatrix}.$$\n故 $r(A)=r(B)+1$。因 $r(A)=2$，所以 $r(B)=1$。而\n$$\\det B=(1-a)^2-(1+a)^2=-4a.$$\n由 $r(B)=1$ 知 $\\det B=0$，从而 $a=0$。此时\n$$B=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix},\\quad r(B)=1,$$\n确有 $r(A)=2$，故 $a=0$。\n\n当 $a=0$ 时，\n$$f=x_1^2+x_2^2+2x_3^2+2x_1x_2=(x_1+x_2)^2+2x_3^2,$$\n且\n$$A=\\begin{pmatrix}1&1&0\\\\1&1&0\\\\0&0&2\\end{pmatrix}.$$\n前二阶块的特征值为 $2,0$，第三维对应特征值为 $2$，所以 $A$ 的特征值为 $2,0,2$。对应的一组两两正交的单位特征向量可取\n$$\\boldsymbol q_1=\\frac1{\\sqrt2}(1,1,0)^{\\mathrm T},\\quad\n\\boldsymbol q_2=\\frac1{\\sqrt2}(1,-1,0)^{\\mathrm T},\\quad\n\\boldsymbol q_3=(0,0,1)^{\\mathrm T}.$$\n令\n$$Q=(\\boldsymbol q_1,\\boldsymbol q_2,\\boldsymbol q_3)=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt2}&0\\\\\\frac1{\\sqrt2}&-\\frac1{\\sqrt2}&0\\\\0&0&1\\end{pmatrix},$$\n则 $Q^{\\mathrm T}Q=E$，且\n$$Q^{\\mathrm T}AQ=\\operatorname{diag}(2,0,2).$$\n作正交变换 $\\boldsymbol x=Q\\boldsymbol y$，即\n$$x_1=\\frac{y_1+y_2}{\\sqrt2},\\quad x_2=\\frac{y_1-y_2}{\\sqrt2},\\quad x_3=y_3,$$\n便把二次型化为标准形\n$$f=2y_1^2+2y_3^2.$$\n\n最后求方程 $f(x_1,x_2,x_3)=0$ 的实数解。由标准形得\n$$2y_1^2+2y_3^2=0,$$\n故 $y_1=0,\\ y_3=0$，而 $y_2$ 任意。回代得\n$$x_1=\\frac{y_2}{\\sqrt2},\\quad x_2=-\\frac{y_2}{\\sqrt2},\\quad x_3=0.$$\n令 $k=\\frac{y_2}{\\sqrt2}\\in\\mathbb R$，得全部解为\n$$(x_1,x_2,x_3)=(k,-k,0),\\quad k\\in\\mathbb R,$$\n等价于 $x_1+x_2=0,\\ x_3=0$。"
+  },
+  {
+   "i": 900,
+   "a": "若 $k\\ne9$，通解为 $x=C_1(1,2,0)^T+C_2(0,0,1)^T$；若 $k=9$，则 $a+2b+3c=0$，且 $r(A)=2$ 时通解为 $x=C(1,2,3)^T$，$r(A)=1$ 时通解为 $x=C_1(1,2,3)^T+C_2(3b-2c,c-3a,2a-b)^T$（$C,C_1,C_2$ 任意）。",
+   "atoms": [
+    "L4-5",
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；线性方程组解的性质和解的结构。由 $AB=O$ 知 $B$ 的每一列都是 $Ax=0$ 的解。记 $u=(1,2,3)^T$，$B$ 的前两列成比例，第三列为 $(3,6,k)^T$。$A$ 的第一行 $r=(a,b,c)\\ne0$ 满足 $rB=0$，于是\n$a+2b+3c=0,\\qquad 3a+6b+kc=0,$\n两式结合得 $(k-9)c=0$。\n（1）若 $k\\ne9$，则 $c=0,\\ a=-2b$，且 $b\\ne0$，故 $r=(-2b,b,0)$。此时 $r(B)=2$，$B$ 的左零空间维数为 $3-2=1$；而 $A$ 的每一行都属于该左零空间，且第一行非零，所以 $r(A)=1$，$A$ 的各行均为 $r$ 的倍数。因此 $Ax=0$ 等价于 $-2x_1+x_2=0$，即 $x_2=2x_1$，$x_3$ 任意。基础解系可取 $(1,2,0)^T,\\ (0,0,1)^T$，通解为 $x=C_1(1,2,0)^T+C_2(0,0,1)^T$。\n（2）若 $k=9$，则 $B$ 的三列均与 $u=(1,2,3)^T$ 成比例，$r(B)=1$，且 $a+2b+3c=0$。由 $AB=O$ 知 $A$ 的每一行均与 $u$ 正交，故行空间 $R(A)\\subset u^\\perp$；又第一行非零，故 $1\\le r(A)\\le2$，题设不能进一步区分这两个秩。若 $r(A)=2$，则 $R(A)=u^\\perp$，解空间 $N(A)=R(A)^\\perp=\\mathrm{span}\\{u\\}$，通解为 $x=C(1,2,3)^T$。若 $r(A)=1$，则 $R(A)=\\mathrm{span}\\{r\\}$，方程等价于 $ax_1+bx_2+cx_3=0$；因 $r\\cdot u=0$ 且 $r$ 不可能与 $u$ 平行（否则 $r\\cdot u=0$ 会推出 $r=0$，与 $r\\ne0$ 矛盾），取 $v=r\\times u=(3b-2c,c-3a,2a-b)^T$，则 $r\\cdot v=0$ 且 $v$ 与 $u$ 线性无关，故通解为 $x=C_1(1,2,3)^T+C_2(3b-2c,c-3a,2a-b)^T$。综上得到上述分段通解。"
+  },
+  {
+   "i": 901,
+   "a": "$f_X(x)=\\begin{cases}2x,&0<x<1,\\\\0,&\\text{其他},\\end{cases}$ $f_Y(y)=\\begin{cases}1-\\frac y2,&0<y<2,\\\\0,&\\text{其他},\\end{cases}$ $f_Z(z)=\\begin{cases}1-\\frac z2,&0<z<2,\\\\0,&\\text{其他},\\end{cases}$ $P\\left\\{Y\\leqslant\\frac12\\mid X\\leqslant\\frac12\\right\\}=\\frac34$",
+   "atoms": [
+    "P3-3",
+    "P3-6"
+   ],
+   "sol": "【大纲知识点】二维连续型随机变量的概率密度、边缘概率密度和条件密度；两个及两个以上随机变量简单函数的分布\n\n由联合概率密度可知，$(X,Y)$ 的取值区域为\n$D=\\{(x,y):0<x<1,\\ 0<y<2x\\}$，且在 $D$ 上 $f(x,y)=1$。\n\n(1) 当 $0<x<1$ 时，\n$$\nf_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,dy=\\int_0^{2x}1\\,dy=2x;\n$$\n其他情况下 $f_X(x)=0$，故\n$$\nf_X(x)=\\begin{cases}2x,&0<x<1,\\\\0,&\\text{其他}.\\end{cases}\n$$\n由 $0<y<2x$ 且 $0<x<1$，得 $0<y<2$。当 $0<y<2$ 时，$x$ 的范围为 $\\frac y2<x<1$，于是\n$$\nf_Y(y)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,dx=\\int_{y/2}^{1}1\\,dx=1-\\frac y2;\n$$\n其他情况下 $f_Y(y)=0$，故\n$$\nf_Y(y)=\\begin{cases}1-\\dfrac y2,&0<y<2,\\\\0,&\\text{其他}.\\end{cases}\n$$\n\n(2) 令 $Z=2X-Y$，则 $y=2x-z$。由雅可比行列式的绝对值为 $1$，有\n$$\nf_Z(z)=\\int_{-\\infty}^{+\\infty}f(x,2x-z)\\,dx.\n$$\n非零条件为 $0<x<1$ 且 $0<2x-z<2x$。其中 $2x-z>0$ 等价于 $x>\\frac z2$，而 $2x-z<2x$ 等价于 $z>0$。因此仅当 $0<z<2$ 时，$\\frac z2<x<1$，从而\n$$\nf_Z(z)=\\int_{z/2}^{1}1\\,dx=1-\\frac z2.\n$$\n故\n$$\nf_Z(z)=\\begin{cases}1-\\dfrac z2,&0<z<2,\\\\0,&\\text{其他}.\\end{cases}\n$$\n\n(3) 先求\n$$\nP\\left\\{X\\leqslant\\frac12\\right\\}=\\int_0^{1/2}2x\\,dx=\\frac14.\n$$\n再求\n$$\nP\\left\\{Y\\leqslant\\frac12,\\ X\\leqslant\\frac12\\right\\}\n=\\iint_{\\substack{0<x\\leqslant1/2,\\\\0<y\\leqslant1/2,\\\\y<2x}}1\\,dx\\,dy.\n$$\n按 $x$ 分段：当 $0<x\\leqslant\\frac14$ 时，$y$ 的上限为 $2x$；当 $\\frac14<x\\leqslant\\frac12$ 时，$y$ 的上限为 $\\frac12$。于是\n$$\nP\\left\\{Y\\leqslant\\frac12,\\ X\\leqslant\\frac12\\right\\}\n=\\int_0^{1/4}2x\\,dx+\\int_{1/4}^{1/2}\\frac12\\,dx\n=\\frac1{16}+\\frac18=\\frac3{16}.\n$$\n由条件概率定义，\n$$\nP\\left\\{Y\\leqslant\\frac12\\mid X\\leqslant\\frac12\\right\\}\n=\\frac{P\\left\\{Y\\leqslant\\frac12,\\ X\\leqslant\\frac12\\right\\}}{P\\left\\{X\\leqslant\\frac12\\right\\}}\n=\\frac{3/16}{1/4}=\\frac34.\n$$\n最终结果为：$f_X(x)=\\begin{cases}2x,&0<x<1,\\\\0,&\\text{其他},\\end{cases}$ $f_Y(y)=\\begin{cases}1-\\frac y2,&0<y<2,\\\\0,&\\text{其他},\\end{cases}$ $f_Z(z)=\\begin{cases}1-\\frac z2,&0<z<2,\\\\0,&\\text{其他},\\end{cases}$ $P\\left\\{Y\\leqslant\\frac12\\mid X\\leqslant\\frac12\\right\\}=\\frac34$。"
+  }
+ ]
+}

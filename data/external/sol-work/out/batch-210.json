@@ -1,0 +1,61 @@
+{
+ "batch": "210",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 774,
+   "a": "\\frac{\\sqrt{2}}{2}(\\ln 2-1)",
+   "atoms": [
+    "H5-5",
+    "H5-6"
+   ],
+   "sol": "【大纲知识点】[数学二] 多元函数的偏导数和全微分；[数学二] 多元复合函数、隐函数的求导法。对 $z=\\left(\\dfrac yx\\right)^{\\frac xy}$ 取对数，得 $\\ln z=\\dfrac{x}{y}(\\ln y-\\ln x)$。将 $y$ 视为常数，对 $x$ 求偏导：$\\dfrac1z\\dfrac{\\partial z}{\\partial x}=\\dfrac1y(\\ln y-\\ln x)+\\dfrac{x}{y}\\left(-\\dfrac1x\\right)=\\dfrac1y\\left(\\ln\\dfrac yx-1\\right)$，故 $\\dfrac{\\partial z}{\\partial x}=z\\cdot\\dfrac1y\\left(\\ln\\dfrac yx-1\\right)$。在 $(1,2)$ 处，$z=2^{1/2}=\\sqrt2$，于是 $\\left.\\dfrac{\\partial z}{\\partial x}\\right|_{(1,2)}=\\sqrt2\\cdot\\dfrac12(\\ln2-1)=\\dfrac{\\sqrt2}{2}(\\ln2-1)$。"
+  },
+  {
+   "i": 791,
+   "a": "-1",
+   "atoms": [
+    "L1-1"
+   ],
+   "sol": "【大纲知识点】[数学二] 行列式的概念和基本性质。三阶矩阵 $\\boldsymbol A$ 的特征值为 $2,3,\\lambda$，由特征值与行列式的关系，$|\\boldsymbol A|=2\\cdot3\\cdot\\lambda=6\\lambda$。又对于三阶矩阵，$|2\\boldsymbol A|=2^3|\\boldsymbol A|=8|\\boldsymbol A|$，故 $|2\\boldsymbol A|=8\\cdot6\\lambda=48\\lambda$。由 $48\\lambda=-48$，得 $\\lambda=-1$。"
+  },
+  {
+   "i": 775,
+   "a": "e^x(x+1)",
+   "atoms": [
+    "H2-S2-3",
+    "H2-7",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】[数学二] 参数方程所确定的函数的微分法；[数学二] 高阶导数；[数学二] 复合函数、反函数、隐函数的微分法。先解初值问题：$\\dfrac{dx}{dt}=2te^{-x}$，分离变量得 $e^x\\,dx=2t\\,dt$，积分得 $e^x=t^2+C$。由 $x(0)=0$ 得 $C=1$，故 $e^x=1+t^2$，$x=\\ln(1+t^2)$，且 $\\dfrac{dx}{dt}=\\dfrac{2t}{1+t^2}$。又 $y(t)=\\int_0^{t^2}\\ln(1+u)\\,du$，由变上限积分求导得 $\\dfrac{dy}{dt}=2t\\ln(1+t^2)$。因此 $\\dfrac{dy}{dx}=\\dfrac{dy/dt}{dx/dt}=(1+t^2)\\ln(1+t^2)=e^x x$。再由参数方程二阶求导公式，$\\dfrac{d^2y}{dx^2}=\\dfrac{d}{dt}\\left(\\dfrac{dy}{dx}\\right)\\Big/\\dfrac{dx}{dt}$；而 $\\dfrac{d}{dt}\\big[(1+t^2)\\ln(1+t^2)\\big]=2t[\\ln(1+t^2)+1]$，故 $\\dfrac{d^2y}{dx^2}=\\dfrac{2t[\\ln(1+t^2)+1]}{2t/(1+t^2)}=(1+t^2)[\\ln(1+t^2)+1]=e^x(x+1)$。"
+  },
+  {
+   "i": 776,
+   "a": "\\frac{\\pi^2+4}{16}",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】[数学二] 不定积分和定积分的换元积分法与分部积分法；[数学二] 有理函数、三角函数有理式和简单无理函数的积分；[数学二] 牛顿-莱布尼茨公式。令 $x=\\sin\\theta$，$\\theta\\in[0,\\pi/2]$，则 $dx=\\cos\\theta\\,d\\theta$，$\\sqrt{1-x^2}=\\cos\\theta$，原积分化为 $\\int_0^{\\pi/2}\\theta\\sin^2\\theta\\,d\\theta$。利用 $\\sin^2\\theta=\\dfrac{1-\\cos2\\theta}{2}$，得 $I=\\dfrac12\\int_0^{\\pi/2}\\theta\\,d\\theta-\\dfrac12\\int_0^{\\pi/2}\\theta\\cos2\\theta\\,d\\theta$。其中 $\\dfrac12\\int_0^{\\pi/2}\\theta\\,d\\theta=\\dfrac{\\pi^2}{16}$；分部积分得 $J=\\int_0^{\\pi/2}\\theta\\cos2\\theta\\,d\\theta=\\left[\\dfrac{\\theta}{2}\\sin2\\theta\\right]_0^{\\pi/2}-\\dfrac12\\int_0^{\\pi/2}\\sin2\\theta\\,d\\theta=0-\\dfrac12\\cdot1=-\\dfrac12$。故 $I=\\dfrac{\\pi^2}{16}-\\dfrac12\\left(-\\dfrac12\\right)=\\dfrac{\\pi^2}{16}+\\dfrac14=\\dfrac{\\pi^2+4}{16}$。"
+  },
+  {
+   "i": 777,
+   "a": "\\frac{19}{4}+\\ln 2",
+   "atoms": [
+    "H5-S2-1",
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】[数学二] 二重积分的概念、基本性质和计算（直角坐标、极坐标）；[数学三] 二重积分的概念、基本性质和计算（直角坐标、极坐标）。在 $D=[0,2]\\times[0,2]$ 上，被积函数 $\\max\\{xy,1\\}$ 在 $xy\\le1$ 时为 $1$，在 $xy>1$ 时为 $xy$。因此 $I=\\iint_D1\\,dxdy+\\iint_{xy>1}(xy-1)\\,dxdy=4+\\iint_{xy>1}(xy-1)\\,dxdy$。在正方形内 $xy>1$ 等价于 $\\dfrac12<x\\le2$，$\\dfrac1x<y\\le2$。于是额外部分为 $\\int_{1/2}^2dx\\int_{1/x}^2(xy-1)\\,dy$。先对 $y$ 积分：$\\int_{1/x}^2(xy-1)\\,dy=\\left[\\dfrac x2y^2-y\\right]_{1/x}^2=2x-2+\\dfrac1{2x}$。再积分得 $\\int_{1/2}^2\\left(2x-2+\\dfrac1{2x}\\right)dx=\\left[x^2-2x+\\dfrac12\\ln x\\right]_{1/2}^2=\\dfrac12\\ln2-\\left(-\\dfrac34-\\dfrac12\\ln2\\right)=\\dfrac34+\\ln2$。故 $I=4+\\dfrac34+\\ln2=\\dfrac{19}{4}+\\ln2$。"
+  },
+  {
+   "i": 792,
+   "a": "f(x)=\\frac{e^x+e^{-x}}{2}",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】[数学二] 几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；[数学二] 定积分的应用。设区间 $[0,t]$ 上对应旋转体。其体积为 $V(t)=\\pi\\int_0^t f^2(x)\\,dx$，绕 $x$ 轴旋转所得侧面面积为 $S(t)=2\\pi\\int_0^t f(x)\\sqrt{1+[f'(x)]^2}\\,dx$。由题意 $S(t)=2V(t)$，即 $2\\pi\\int_0^t f\\sqrt{1+(f')^2}\\,dx=2\\pi\\int_0^t f^2\\,dx$，故 $\\int_0^t f\\sqrt{1+(f')^2}\\,dx=\\int_0^t f^2\\,dx$。对任意 $t\\ge0$ 成立，两边求导得 $f(t)\\sqrt{1+[f'(t)]^2}=f^2(t)$。因 $f$ 单调增加且 $f(0)=1$，故 $f(t)\\ge1>0$，可约去 $f(t)$，得 $\\sqrt{1+[f'(t)]^2}=f(t)$。又由单调增加知 $f'(t)\\ge0$，于是 $f'(t)=\\sqrt{f^2(t)-1}$。分离变量得 $\\dfrac{df}{\\sqrt{f^2-1}}=dx$，积分得 $\\ln\\bigl(f+\\sqrt{f^2-1}\\bigr)=x+C$。由 $f(0)=1$ 得 $C=0$，故 $f+\\sqrt{f^2-1}=e^x$，解得 $f(x)=\\dfrac{e^x+e^{-x}}{2}=\\cosh x$。该函数在 $[0,+\\infty)$ 上连续可导、单调增加且 $f(0)=1$，满足题意。"
+  }
+ ]
+}

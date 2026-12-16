@@ -241,5 +241,128 @@ console.log('\n--- 6. 四页真实 JS 冒烟 ---');
     app.pages.indexOf('pages/syllabus-tree/syllabus-tree') >= 0);
 }
 
+console.log('\n--- 7. 考点页双口径统计：近6年 + 09-26 全区间 ---');
+{
+  reset();
+  const E = require(path.join(ROOT, 'utils', 'engine.js'));
+  const nodes = E.listByVol('1');
+
+  ok('默认仍按近六年降序（原口径不变）',
+    nodes.every((x, i) => i === 0 || nodes[i - 1].n6 >= x.n6));
+  ok('每条都带 09-26 总量 / 09-20 段 / 考过年数 / 年份跨度',
+    nodes.every((n) => typeof n.total === 'number' && typeof n.old === 'number' &&
+      typeof n.years === 'number' && typeof n.span === 'string' &&
+      // 只有 87-08 出场、09 年后没再考的考点（空间解析几何等）没有 09-26 跨度，span 为空是如实
+      (n.total > 0 ? n.span.length > 0 : n.span === '')));
+  ok('09-26 = 近六年 + 09-20，两段不重叠不遗漏',
+    nodes.every((n) => n.total === n.n6 + n.old));
+  ok('考过年数 ≤ 18 且 ≤ 总出场次数',
+    nodes.every((n) => n.years <= 18 && n.years <= n.total));
+  ok('数据里确实存在「近六年停考但 09-26 考过」的考点，正是需要 09-26 口径的原因',
+    nodes.some((n) => n.n6 === 0 && n.total > 0));
+  ok('也存在「近六年在考、09-20 也考过」的考点',
+    nodes.some((n) => n.n6 > 0 && n.old > 0));
+
+  const map = loadPage('map/map.js');
+  map.onShow();
+  ok('页面头部计数齐备：总数 / 近六年高频 / 近六年停考 / 09-26 考过',
+    map.data.totalCount > 0 && map.data.hotCount >= 0 &&
+    typeof map.data.goneCount === 'number' && map.data.coveredCount > 0,
+    [map.data.totalCount, map.data.hotCount, map.data.goneCount, map.data.coveredCount].join('/'));
+  ok('近六年停考数 ≤ 总数，09-26 考过数 ≤ 总数',
+    map.data.goneCount <= map.data.totalCount && map.data.coveredCount <= map.data.totalCount);
+
+  const firstByN6 = map.data.list[0];
+  map.setSort({ currentTarget: { dataset: { s: 'all' } } });
+  const byAll = map.data.list;
+  ok('切到 09-26 后按累计出场降序', byAll.every((x, i) => i === 0 || byAll[i - 1].total >= x.total));
+  ok('两个口径排序结果不同（09-26 口径真起作用，不是摆设）',
+    byAll[0].id !== firstByN6.id || byAll[0].total > firstByN6.n6,
+    'n6头=' + firstByN6.n6 + ' all头total=' + byAll[0].total);
+  map.setSort({ currentTarget: { dataset: { s: 'n6' } } });
+  ok('切回近六年恢复原标题', map.data.list[0].id === firstByN6.id);
+
+  const target = nodes.filter((n) => n.n6 > 0 && n.old > 0)[0];
+  map.openKp(target.id);
+  const d = map.data.detail;
+  ok('详情四格自洽：09-26 = 近六年 + 09-20', d.total === d.n6 + d.old && d.total === target.total);
+  ok('详情给出考过年数与年份跨度', d.years === target.years && /^\d{4}(-\d{4})?$/.test(d.span), d.span);
+  ok('详情 09-26 次数不少于近六年次数', d.total >= d.n6 && d.old > 0);
+}
+
+console.log('\n--- 8. 87-26 第三口径：1987-2008 段接入 ---');
+{
+  reset();
+  const E = require(path.join(ROOT, 'utils', 'engine.js'));
+  const A = require(path.join(ROOT, 'data', 'kp-archive.js'));
+  const nodes = E.listByVol('1');
+
+  ok('每条都带 87-08 段与 87-26 合计',
+    nodes.every((n) => typeof n.arc === 'number' && typeof n.all === 'number'));
+  ok('87-26 = 87-08 + 09-26，三段不重叠不遗漏',
+    nodes.every((n) => n.all === n.arc + n.total));
+  ok('87-26 合计不少于 09-26（archive 段只增不减）',
+    nodes.every((n) => n.all >= n.total));
+  // 两个方向都该有，各自是好消息：
+  //   - 只在 87-08 考过：三轮补的考点（空间解析几何、散度、函数性质、数三历史概率等），
+  //     2009+ 真题库没有对应题，正是补 archive 段才能看见的「停考考点」。
+  //   - 只在 09-26 考过：有些题型 2009 年后才固定下来。
+  ok('存在「只在 1987-2008 考过」的考点（三轮补项后）',
+    nodes.some((n) => n.arc > 0 && n.total === 0),
+    nodes.filter((n) => n.arc > 0 && n.total === 0).map((n) => n.name).join('、'));
+  ok('也存在「09-26 考过、1987-2008 一次没考」的考点',
+    nodes.some((n) => n.arc === 0 && n.total > 0),
+    nodes.filter((n) => n.arc === 0 && n.total > 0).map((n) => n.name).join('、'));
+  ok('同时存在四十年一直在考的考点（arc>0 且 n6>0）',
+    nodes.some((n) => n.arc > 0 && n.n6 > 0));
+
+  // 跨语料对数：kp-archive 的题次必须等于 decade 的 archive 题次减去未判与部分覆盖
+  const meta = E.ARCH_META;
+  ok('archive 题次 = 全库 - 未判 - 部分覆盖',
+    meta.seats + meta.unlabeledSeats + meta.partialSeats === meta.allSeats,
+    meta.seats + '+' + meta.unlabeledSeats + '+' + meta.partialSeats + ' vs ' + meta.allSeats);
+  ok('kp-archive 只含 kp.js 里存在的考点 id',
+    Object.keys(A.kps).every((id) => !!E.KP_BY_ID[id]));
+  ok('未判题一律带原因标签，没有静默丢题',
+    meta.unlabeled === 0
+      ? Object.keys(meta.byReason || {}).length === 0
+      : meta.unlabeled === Object.values(meta.byReason || {}).reduce((s, n) => s + n, 0),
+    'unlabeled=' + meta.unlabeled + ' reasons=' + JSON.stringify(meta.byReason));
+
+  const bars = E.yearBars40(nodes[0].id === undefined ? nodes[0] : E.KP_BY_ID[nodes[0].id], '1');
+  ok('柱状图是 40 根（1987-2026），不是 18 根', bars.length === 40 &&
+    bars[0].y === 1987 && bars[39].y === 2026, bars.length + ' 根');
+  ok('柱子按来源分段标注：arc / mid / recent',
+    bars.filter((b) => b.era === 'arc').length === 22 &&
+    bars.filter((b) => b.era === 'mid').length === 12 &&
+    bars.filter((b) => b.era === 'recent').length === 6,
+    bars.map((b) => b.era).join('').slice(0, 30));
+
+  const map = loadPage('map/map.js');
+  map.onShow();
+  ok('排序多出 87-26 一档', map.data.sorts.map((s) => s.k).join('/') === 'n6/all/y40');
+  const firstByN6 = map.data.list[0];
+  map.setSort({ currentTarget: { dataset: { s: 'y40' } } });
+  const byY40 = map.data.list;
+  ok('切到 87-26 后按四十年累计降序',
+    byY40.every((x, i) => i === 0 || byY40[i - 1].all >= x.all));
+  ok('87-26 排序结果与近六年排序不同（口径真起作用）',
+    byY40[0].id !== firstByN6.id || byY40[0].all > firstByN6.n6);
+  ok('头部「四十年一次没考」用 40 年口径算，不是 18 年',
+    map.data.arcCovered >= map.data.coveredCount &&
+    map.data.arcCovered <= map.data.totalCount);
+  map.setSort({ currentTarget: { dataset: { s: 'n6' } } });
+
+  const withArc = nodes.filter((n) => n.arc > 0).sort((a, b) => b.arc - a.arc)[0];
+  map.openKp(withArc.id);
+  const d = map.data.detail;
+  ok('详情六格自洽：87-26 = 87-08 + 09-26，且 09-26 = 09-20 + 近六年',
+    d.all === d.arc + d.total && d.total === d.old + d.n6);
+  ok('详情 span 只描述 09-26，span40 才是四十年',
+    /^\d{4}(-\d{4})?$/.test(d.span) && /^\d{4}(-\d{4})?$/.test(withArc.span40),
+    d.span + ' / ' + withArc.span40);
+  ok('详情柱状图 40 根且带 era', d.bars.length === 40 && d.bars.every((b) => ['arc', 'mid', 'recent'].indexOf(b.era) >= 0));
+}
+
 console.log('\n结果: ' + pass + ' 通过, ' + fail + ' 失败');
 process.exit(fail ? 1 : 0);

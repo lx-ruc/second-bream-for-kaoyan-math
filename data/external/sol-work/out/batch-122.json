@@ -1,0 +1,58 @@
+{
+ "batch": "122",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1894,
+   "a": "A",
+   "atoms": [
+    "P2-2",
+    "P2-1"
+   ],
+   "sol": "【大纲知识点】随机变量分布函数的概念及其性质；随机变量。分布函数 $F(x)$ 必须满足：单调不减、右连续、$F(-\\infty)=0$、$F(+\\infty)=1$。由于 $F_1,F_2$ 都是分布函数，要使 $F(x)=aF_1(x)-bF_2(x)$ 仍为分布函数，需要系数 $a\\ge 0$、$-b\\ge 0$ 且 $F(+\\infty)=a-b=1$（此时 $F$ 是 $F_1$ 与 $F_2$ 的凸组合，保持单调不减、右连续及端点极限）。逐项检验：A 中 $a-b=\\frac{3}{5}-(-\\frac{2}{5})=1$ 且 $a>0,-b>0$；B 中 $\\frac{2}{3}-\\frac{2}{3}=0$；C 中 $-\\frac{1}{2}-\\frac{3}{2}=-2$；D 中 $\\frac{1}{2}-(-\\frac{3}{2})=2$。仅 A 满足。故选 A。"
+  },
+  {
+   "i": 1895,
+   "a": "\\(\\mathrm{d}z=\\mathrm{e}^{-\\arctan\\frac{y}{x}}[(2x+y)\\mathrm{d}x+(2y-x)\\mathrm{d}y],\\quad \\frac{\\partial^2 z}{\\partial x\\partial y}=\\mathrm{e}^{-\\arctan\\frac{y}{x}}\\frac{y^2-xy-x^2}{x^2+y^2}\\)",
+   "atoms": [
+    "H5-5",
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分；多元复合函数、隐函数的求导法；二阶偏导数。令 $u=x^2+y^2$，$v=\\arctan\\frac{y}{x}$，则 $z=u\\mathrm{e}^{-v}$。有 $u_x=2x,u_y=2y$，且 $v_x=-\\frac{y}{x^2+y^2}$，$v_y=\\frac{x}{x^2+y^2}$。于是 $z_x=2x\\mathrm{e}^{-v}-u\\mathrm{e}^{-v}v_x=\\mathrm{e}^{-v}(2x+y)$，$z_y=2y\\mathrm{e}^{-v}-u\\mathrm{e}^{-v}v_y=\\mathrm{e}^{-v}(2y-x)$。故 $\\mathrm{d}z=z_x\\mathrm{d}x+z_y\\mathrm{d}y=\\mathrm{e}^{-\\arctan\\frac{y}{x}}[(2x+y)\\mathrm{d}x+(2y-x)\\mathrm{d}y]$。再求混合偏导：$\\frac{\\partial^2 z}{\\partial x\\partial y}=\\frac{\\partial}{\\partial x}[\\mathrm{e}^{-v}(2y-x)]=\\mathrm{e}^{-v}[-v_x(2y-x)-1]=\\mathrm{e}^{-v}[\\frac{y(2y-x)}{x^2+y^2}-1]=\\mathrm{e}^{-\\arctan\\frac{y}{x}}\\frac{y^2-xy-x^2}{x^2+y^2}$。"
+  },
+  {
+   "i": 1896,
+   "a": "\\(\\dfrac{8}{15}\\)",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。区域 $D:x^2+y^2\\le x$ 即 $(x-\\frac{1}{2})^2+y^2\\le\\frac{1}{4}$，是圆心 $(\\frac{1}{2},0)$、半径 $\\frac{1}{2}$ 的圆盘。用极坐标 $x=r\\cos\\theta,y=r\\sin\\theta$，则 $D$ 表示为 $-\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2}$，$0\\le r\\le\\cos\\theta$，且 $x\\ge0$，被积函数 $\\sqrt{x}=\\sqrt{r\\cos\\theta}$，面积元 $\\mathrm{d}x\\mathrm{d}y=r\\mathrm{d}r\\mathrm{d}\\theta$。于是 $\\iint_D\\sqrt{x}\\mathrm{d}x\\mathrm{d}y=\\int_{-\\pi/2}^{\\pi/2}\\int_0^{\\cos\\theta}(r\\cos\\theta)^{1/2}r\\mathrm{d}r\\mathrm{d}\\theta=\\int_{-\\pi/2}^{\\pi/2}(\\cos\\theta)^{1/2}\\frac{2}{5}(\\cos\\theta)^{5/2}\\mathrm{d}\\theta=\\frac{2}{5}\\int_{-\\pi/2}^{\\pi/2}\\cos^3\\theta\\mathrm{d}\\theta=\\frac{2}{5}\\cdot\\frac{4}{3}=\\frac{8}{15}$。故结果为 $\\frac{8}{15}$。"
+  },
+  {
+   "i": 1897,
+   "a": "\\(t=\\dfrac{1}{25r^2}\\) 年；当 \\(r=0.06\\) 时 \\(t=\\dfrac{100}{9}\\) 年（约 11.11 年）",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）。$t$ 年末收入 $R=R_0\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}}$ 按连续复利 $r$ 折现的现值为 $P(t)=R\\mathrm{e}^{-rt}=R_0\\mathrm{e}^{\\frac{2}{5}\\sqrt{t}-rt}$，$t\\ge0$。令 $g(t)=\\frac{2}{5}\\sqrt{t}-rt$，则 $P'(t)=R_0\\mathrm{e}^{g(t)}(\\frac{1}{5\\sqrt{t}}-r)$。令 $P'(t)=0$ 得 $\\sqrt{t}=\\frac{1}{5r}$，即 $t=\\frac{1}{25r^2}$。因 $g''(t)=-\\frac{1}{10t^{3/2}}<0$，且导数在 $t<\\frac{1}{25r^2}$ 时为正、在 $t>\\frac{1}{25r^2}$ 时为负，故该点为唯一极大值点也是最大值点。所以窖藏 $t=\\frac{1}{25r^2}$ 年出售现值最大。当 $r=0.06$ 时，$t=\\frac{1}{25(0.06)^2}=\\frac{1}{0.09}=\\frac{100}{9}\\approx11.11$ 年。"
+  },
+  {
+   "i": 1898,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。先证 $f(b)-f(a)\\neq0$：若 $f(b)=f(a)$，由罗尔定理存在 $c\\in(a,b)$ 使 $f'(c)=0$，与题设 $f'(x)\\neq0$ 矛盾。对 $f(x)$ 在 $[a,b]$ 上用拉格朗日中值定理，存在 $\\xi\\in(a,b)$，使 $f'(\\xi)=\\frac{f(b)-f(a)}{b-a}$。再对 $f(x)$ 与 $g(x)=\\mathrm{e}^x$ 在 $[a,b]$ 上用柯西中值定理（$f,\\mathrm{e}^x$ 连续可导，且 $(\\mathrm{e}^x)'=\\mathrm{e}^x\\neq0$），存在 $\\eta\\in(a,b)$，使 $\\frac{f(b)-f(a)}{\\mathrm{e}^b-\\mathrm{e}^a}=\\frac{f'(\\eta)}{\\mathrm{e}^{\\eta}}$，即 $f'(\\eta)=\\mathrm{e}^{\\eta}\\frac{f(b)-f(a)}{\\mathrm{e}^b-\\mathrm{e}^a}$。两式相除（$f(b)-f(a)\\neq0$，$f'(\\eta)\\neq0$）得 $\\frac{f'(\\xi)}{f'(\\eta)}=\\frac{\\frac{f(b)-f(a)}{b-a}}{\\mathrm{e}^{\\eta}\\frac{f(b)-f(a)}{\\mathrm{e}^b-\\mathrm{e}^a}}=\\frac{\\mathrm{e}^b-\\mathrm{e}^a}{b-a}\\mathrm{e}^{-\\eta}$，证毕。"
+  },
+  {
+   "i": 1899,
+   "a": "\\(S_n=\\dfrac{4}{3[n(n+1)]^{3/2}},\\quad \\sum_{n=1}^{\\infty}\\dfrac{S_n}{a_n}=\\dfrac{4}{3}\\)",
+   "atoms": [
+    "H3-S3-1",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】平面图形的面积、旋转体的体积、函数的平均值；定积分的应用。由 $nx^2+\\frac{1}{n}=(n+1)x^2+\\frac{1}{n+1}$ 得 $x^2=\\frac{1}{n(n+1)}$，故交点横坐标为 $\\pm\\frac{1}{\\sqrt{n(n+1)}}$，从而 $a_n=\\frac{1}{\\sqrt{n(n+1)}}$。在 $|x|<a_n$ 内 $nx^2+\\frac{1}{n}>(n+1)x^2+\\frac{1}{n+1}$，两曲线之差为 $\\frac{1}{n}-\\frac{1}{n+1}-x^2=a_n^2-x^2$。所以 $S_n=\\int_{-a_n}^{a_n}(a_n^2-x^2)\\mathrm{d}x=2[a_n^2x-\\frac{x^3}{3}]_0^{a_n}=\\frac{4}{3}a_n^3=\\frac{4}{3[n(n+1)]^{3/2}}$。又 $\\frac{S_n}{a_n}=\\frac{4}{3}a_n^2=\\frac{4}{3n(n+1)}=\\frac{4}{3}(\\frac{1}{n}-\\frac{1}{n+1})$，故 $\\sum_{n=1}^{\\infty}\\frac{S_n}{a_n}=\\frac{4}{3}\\sum_{n=1}^{\\infty}(\\frac{1}{n}-\\frac{1}{n+1})=\\frac{4}{3}\\cdot1=\\frac{4}{3}$。"
+  }
+ ]
+}

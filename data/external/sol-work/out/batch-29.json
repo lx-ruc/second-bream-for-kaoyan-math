@@ -1,0 +1,61 @@
+{
+ "batch": "29",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1703,
+   "a": "C",
+   "atoms": [
+    "L3-3",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；向量组的极大线性无关组。\n由 $|\\boldsymbol{A}|=0$ 知 $\\boldsymbol{A}$ 的行向量组（列向量组）线性相关，即存在不全为零的数 $k_1,\\cdots,k_n$ 使 $k_1\\boldsymbol{\\alpha}_1+\\cdots+k_n\\boldsymbol{\\alpha}_n=\\boldsymbol{0}$。取某个 $k_j\\neq 0$，则 $\\boldsymbol{\\alpha}_j=-\\frac{1}{k_j}\\sum_{i\\neq j}k_i\\boldsymbol{\\alpha}_i$，故至少有一行向量可由其余行向量线性表示。列向量组同理。\n逐项判断：A 不对，如 $\\boldsymbol{A}=\\begin{pmatrix}1&1\\\\1&1\\end{pmatrix}$（$n=2$）行列式为 0，但两行相同虽成比例（此例成立），然而如三阶矩阵 $\\begin{pmatrix}1&0&0\\\\0&1&0\\\\1&1&0\\end{pmatrix}$ 任意两行（列）都不对应成比例；B 不对，线性相关只保证存在某一行可由其余行表示，而非任意一行；D 不对，如上述矩阵没有零行。故只有 C 正确。\n故选 C。"
+  },
+  {
+   "i": 1704,
+   "a": "C",
+   "atoms": [
+    "L1-1",
+    "L1-2"
+   ],
+   "sol": "【大纲知识点】行列式的概念和基本性质；行列式按行（列）展开定理。\n由方阵乘积的行列式性质 $|\\boldsymbol{AB}|=|\\boldsymbol{A}|\\,|\\boldsymbol{B}|$ 及数乘的交换性，有 $|\\boldsymbol{AB}|=|\\boldsymbol{A}|\\,|\\boldsymbol{B}|=|\\boldsymbol{B}|\\,|\\boldsymbol{A}|=|\\boldsymbol{BA}|$。\n其余选项均可举反例：A 一般 $|\\boldsymbol{A}+\\boldsymbol{B}|\\neq|\\boldsymbol{A}|+|\\boldsymbol{B}|$（如 $\\boldsymbol{A}=\\boldsymbol{B}=\\boldsymbol{E}$ 时 $|2\\boldsymbol{E}|=2^n\\neq 2$）；B 矩阵乘法一般不交换；D 一般 $(\\boldsymbol{A}+\\boldsymbol{B})^{-1}\\neq\\boldsymbol{A}^{-1}+\\boldsymbol{B}^{-1}$（且 $\\boldsymbol{A},\\boldsymbol{B}$ 未必可逆）。\n故选 C。"
+  },
+  {
+   "i": 1705,
+   "a": "D",
+   "atoms": [
+    "P1-2",
+    "P1-1"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；随机事件与样本空间。\n记 $B=\\{\\text{甲种产品畅销}\\}$，$C=\\{\\text{乙种产品畅销}\\}$，则“甲畅销、乙滞销”即 $A=BC^{-1}$（$=B-C$）。由德摩根律（对偶律）\n$\\bar A=\\overline{BC^{-1}}=\\bar B\\cup \\overline{C^{-1}}=\\bar B\\cup C$，即“甲种产品滞销或乙种产品畅销”。\n注意对立事件是把“且”变成“或”并对每个事件取逆，而不是简单地把两个事件都取逆（那是选项 A）。\n故选 D。"
+  },
+  {
+   "i": 1706,
+   "a": "e",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。\n令 $t=\\dfrac1x$，则 $x\\to\\infty$ 时 $t\\to0^{+}$，原式 $=\\lim_{t\\to0^{+}}(\\sin t+\\cos t)^{\\frac1t}$。\n由泰勒展开（或由 $\\lim_{t\\to 0}\\frac{\\sin t}{t}=1,\\ \\lim_{t\\to0}\\frac{1-\\cos t}{t^2}=\\frac12$）得\n$\\sin t+\\cos t=1+t-\\dfrac{t^2}{2}+o(t^2)=1+t+o(t)$。\n取对数：\n$\\dfrac1t\\ln(\\sin t+\\cos t)=\\dfrac1t\\ln\\bigl(1+t+o(t)\\bigr)=\\dfrac1t\\bigl(t+o(t)\\bigr)\\to 1$（用到 $\\lim_{s\\to0}\\frac{\\ln(1+s)}{s}=1$，即重要极限 $\\lim_{s\\to0}(1+s)^{1/s}=\\mathrm e$ 的等价形式）。\n于是原极限 $=\\mathrm e^{1}=\\mathrm e$。\n结果：$\\lim_{x\\to\\infty}\\left(\\sin\\frac1x+\\cos\\frac1x\\right)^x=\\mathrm e$。"
+  },
+  {
+   "i": 1707,
+   "a": "f_{uu}+(x+y)f_{uv}+xy f_{vv}+f_v",
+   "atoms": [
+    "H5-6",
+    "H5-7",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数；多元函数的偏导数和全微分。\n由 $u=x+y,\\ v=xy$ 及链式法则\n$\\dfrac{\\partial z}{\\partial x}=f_u\\cdot\\dfrac{\\partial u}{\\partial x}+f_v\\cdot\\dfrac{\\partial v}{\\partial x}=f_u+y f_v$。\n再对 $y$ 求偏导，注意 $f_u,f_v$ 仍是 $u,v$ 的函数，且 $\\dfrac{\\partial u}{\\partial y}=1,\\ \\dfrac{\\partial v}{\\partial y}=x$：\n$\\dfrac{\\partial}{\\partial y}\\bigl(f_u\\bigr)=f_{uu}\\cdot1+f_{uv}\\cdot x$，\n$\\dfrac{\\partial}{\\partial y}\\bigl(y f_v\\bigr)=f_v+y\\bigl(f_{vu}\\cdot 1+f_{vv}\\cdot x\\bigr)$。\n由二阶偏导数连续知 $f_{uv}=f_{vu}$，合并得\n$\\dfrac{\\partial^2 z}{\\partial x\\partial y}=f_{uu}+(x+y)f_{uv}+xy f_{vv}+f_v$。"
+  },
+  {
+   "i": 1708,
+   "a": "y=C_1\\mathrm e^{-2x}+C_2\\mathrm e^{-3x}+\\mathrm e^{-x}",
+   "atoms": [
+    "H8-7",
+    "H8-5"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程；线性微分方程解的性质及解的结构定理。\n先解对应齐次方程 $y''+5y'+6y=0$：特征方程 $r^2+5r+6=0$，得 $r_1=-2,\\ r_2=-3$，故齐次通解为 $Y=C_1\\mathrm e^{-2x}+C_2\\mathrm e^{-3x}$。\n因自由项 $2\\mathrm e^{-x}$ 中 $\\lambda=-1$ 不是特征根，设特解 $y^{*}=A\\mathrm e^{-x}$，则 $(y^{*})'=-A\\mathrm e^{-x},\\ (y^{*})''=A\\mathrm e^{-x}$，代入方程：\n$A\\mathrm e^{-x}-5A\\mathrm e^{-x}+6A\\mathrm e^{-x}=2\\mathrm e^{-x}\\Rightarrow 2A=2\\Rightarrow A=1$，即 $y^{*}=\\mathrm e^{-x}$。\n由非齐次线性方程解的结构定理，通解为齐次通解加特解：\n$y=C_1\\mathrm e^{-2x}+C_2\\mathrm e^{-3x}+\\mathrm e^{-x}$（$C_1,C_2$ 为任意常数）。"
+  }
+ ]
+}

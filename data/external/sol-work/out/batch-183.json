@@ -1,0 +1,60 @@
+{
+ "batch": "183",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 890,
+   "a": "B",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关。由于 $\\lambda_1\\neq\\lambda_2$，属于不同特征值的特征向量 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性无关，且 $\\boldsymbol{A}(\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2)=\\lambda_1\\boldsymbol{\\alpha}_1+\\lambda_2\\boldsymbol{\\alpha}_2$。设 $k_1\\boldsymbol{\\alpha}_1+k_2\\boldsymbol{A}(\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2)=\\boldsymbol{0}$，则 $(k_1+k_2\\lambda_1)\\boldsymbol{\\alpha}_1+k_2\\lambda_2\\boldsymbol{\\alpha}_2=\\boldsymbol{0}$。由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性无关，得 $k_2\\lambda_2=0$，$k_1+k_2\\lambda_1=0$。当 $\\lambda_2\\neq0$ 时，$k_2=0$，从而 $k_1=0$，故两向量线性无关；当 $\\lambda_2=0$ 时，$\\lambda_1\\neq0$，$\\boldsymbol{A}(\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2)=\\lambda_1\\boldsymbol{\\alpha}_1$，与 $\\boldsymbol{\\alpha}_1$ 线性相关。因此充分必要条件为 $\\lambda_2\\neq0$。故选 B。"
+  },
+  {
+   "i": 891,
+   "a": "C",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质。设 $\\boldsymbol{P}$ 为交换单位矩阵第1、2行所得的初等矩阵，则 $\\boldsymbol{B}=\\boldsymbol{P}\\boldsymbol{A}$，且 $\\boldsymbol{P}=\\boldsymbol{P}^{-1}=\\boldsymbol{P}^{T}$，$|\\boldsymbol{P}|=-1$，故 $|\\boldsymbol{B}|=-|\\boldsymbol{A}|$，$\\boldsymbol{B}^{-1}=\\boldsymbol{A}^{-1}\\boldsymbol{P}$。由 $\\boldsymbol{B}^{*}=|\\boldsymbol{B}|\\boldsymbol{B}^{-1}$、$\\boldsymbol{A}^{*}=|\\boldsymbol{A}|\\boldsymbol{A}^{-1}$，得 $\\boldsymbol{B}^{*}=-|\\boldsymbol{A}|\\boldsymbol{A}^{-1}\\boldsymbol{P}=-\\boldsymbol{A}^{*}\\boldsymbol{P}$。右乘 $\\boldsymbol{P}$ 相当于交换 $\\boldsymbol{A}^{*}$ 的第1列与第2列，因此 $\\boldsymbol{A}^{*}\\boldsymbol{P}=-\\boldsymbol{B}^{*}$，即交换 $\\boldsymbol{A}^{*}$ 的第1列与第2列得 $-\\boldsymbol{B}^{*}$。故选 C。"
+  },
+  {
+   "i": 892,
+   "a": "B",
+   "atoms": [
+    "P3-4",
+    "P3-2"
+   ],
+   "sol": "【大纲知识点】随机变量的独立性和不相关性；二维离散型随机变量的概率分布、边缘分布和条件分布。由分布表总概率为1，得 $0.4+a+b+0.1=1$，即 $a+b=0.5$。又 $P\\{X=0\\}=0.4+a$，事件 $\\{X+Y=1\\}$ 包含 $(0,1),(1,0)$，故 $P\\{X+Y=1\\}=a+b=0.5$；而 $\\{X=0\\}\\cap\\{X+Y=1\\}=\\{(0,1)\\}$，其概率为 $a$。由独立性得 $(0.4+a)(a+b)=a$，即 $0.5(0.4+a)=a$，解得 $a=0.4$，从而 $b=0.1$。故选 B。"
+  },
+  {
+   "i": 893,
+   "a": "D",
+   "atoms": [
+    "P6-4",
+    "P6-6",
+    "P6-3"
+   ],
+   "sol": "【大纲知识点】$\\chi^2$ 分布、$t$ 分布、$F$ 分布；正态总体的常用抽样分布；样本均值、样本方差和样本矩。由 $X_i\\sim N(0,1)$ 独立，$\\bar X\\sim N(0,1/n)$，故 $n\\bar X\\sim N(0,n)$，A错误；$(n-1)S^2\\sim\\chi^2(n-1)$，不是 $nS^2\\sim\\chi^2(n)$，B错误；标准结论为 $\\sqrt n\\bar X/S\\sim t(n-1)$，故C中的 $(n-1)\\bar X/S$ 不服从 $t(n-1)$，C错误；由于 $X_1^2\\sim\\chi^2(1)$，$\\sum_{i=2}^nX_i^2\\sim\\chi^2(n-1)$，且二者独立，按 $F$ 分布定义有 $\\frac{X_1^2/1}{(\\sum_{i=2}^nX_i^2)/(n-1)}=\\frac{(n-1)X_1^2}{\\sum_{i=2}^nX_i^2}\\sim F(1,n-1)$，D正确。故选 D。"
+  },
+  {
+   "i": 894,
+   "a": "$\\frac{3}{8}$",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。区域 $D$ 为第一象限内 $x^2+y^2\\le\\sqrt2$ 的部分。令 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，则 $0\\le r\\le 2^{1/4}$，$0\\le\\theta\\le\\pi/2$，且 $1+x^2+y^2=1+r^2$。因 $0\\le r^2\\le\\sqrt2$，故当 $0\\le r<1$ 时 $[1+r^2]=1$；当 $1\\le r\\le2^{1/4}$ 时 $[1+r^2]=2$。又 $xy=r^2\\sin\\theta\\cos\\theta$，$\\mathrm{d}x\\mathrm{d}y=r\\,\\mathrm{d}r\\mathrm{d}\\theta$，所以 $\\iint_Dxy[1+x^2+y^2]\\,\\mathrm{d}x\\mathrm{d}y=\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,\\mathrm{d}\\theta\\left(\\int_0^1r^3\\,\\mathrm{d}r+2\\int_1^{2^{1/4}}r^3\\,\\mathrm{d}r\\right)$。计算得 $\\int_0^{\\pi/2}\\sin\\theta\\cos\\theta\\,\\mathrm{d}\\theta=\\frac12$，$\\int_0^1r^3\\,\\mathrm{d}r=\\frac14$，$2\\int_1^{2^{1/4}}r^3\\,\\mathrm{d}r=2\\cdot\\frac{2-1}{4}=\\frac12$，故原积分为 $\\frac12\\left(\\frac14+\\frac12\\right)=\\frac38$。结果为 $\\frac38$。"
+  },
+  {
+   "i": 895,
+   "a": "$(-1,1)$，$f(x)=\\frac{x^2}{1+x^2}-\\ln(1+x^2)+2x\\arctan x$",
+   "atoms": [
+    "H7-9",
+    "H7-11",
+    "H7-12"
+   ],
+   "sol": "【大纲知识点】幂级数的和函数；简单幂级数的和函数的求法；初等函数的幂级数展开式。记 $t=x^2$。当 $|x|<1$ 时，级数绝对收敛；当 $x=\\pm1$ 时，拆出的 $\\sum_{n=1}^{\\infty}(-1)^{n-1}x^{2n}$ 通项不趋于0，而 $\\sum(-1)^{n-1}x^{2n}/[n(2n-1)]$ 绝对收敛，故原级数通项不趋于0而发散。因此收敛区间为 $(-1,1)$。在 $|x|<1$ 内，$f(x)=\\sum_{n=1}^{\\infty}(-1)^{n-1}x^{2n}+\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}x^{2n}}{n(2n-1)}$。第一项为 $\\frac{x^2}{1+x^2}$。利用 $\\frac1{n(2n-1)}=-\\frac1n+\\frac2{2n-1}$，第二项为 $-\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}x^{2n}}n+2\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}x^{2n}}{2n-1}=-\\ln(1+x^2)+2x\\arctan x$，其中用到 $\\ln(1+t)=\\sum_{n=1}^{\\infty}(-1)^{n-1}t^n/n$ 与 $x\\arctan x=\\sum_{n=1}^{\\infty}(-1)^{n-1}x^{2n}/(2n-1)$。故 $f(x)=\\frac{x^2}{1+x^2}-\\ln(1+x^2)+2x\\arctan x$，$|x|<1$。收敛区间为 $(-1,1)$。"
+  }
+ ]
+}

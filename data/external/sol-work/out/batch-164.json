@@ -1,0 +1,60 @@
+{
+ "batch": "164",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 942,
+   "a": "证明见解析",
+   "atoms": [
+    "H6-4",
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】格林公式；两类曲线积分的概念、性质及计算。\n记\n$$I_1=\\oint_L x\\mathrm{e}^{\\sin y}\\,\\mathrm{d}y-y\\mathrm{e}^{-\\sin x}\\,\\mathrm{d}x,$$\n$$I_2=\\oint_L x\\mathrm{e}^{-\\sin y}\\,\\mathrm{d}y-y\\mathrm{e}^{\\sin x}\\,\\mathrm{d}x.$$\n(1) 对 $I_1$，令 $P_1=-y\\mathrm{e}^{-\\sin x}$，$Q_1=x\\mathrm{e}^{\\sin y}$。由于 $L$ 是区域 $D$ 的正向边界，且 $P_1,Q_1$ 在 $D$ 上有连续偏导数，由格林公式得\n$$I_1=\\iint_D\\left(\\frac{\\partial Q_1}{\\partial x}-\\frac{\\partial P_1}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y\n=\\iint_D\\left(\\mathrm{e}^{\\sin y}+\\mathrm{e}^{-\\sin x}\\right)\\mathrm{d}x\\mathrm{d}y.$$\n同理，对 $I_2$，令 $P_2=-y\\mathrm{e}^{\\sin x}$，$Q_2=x\\mathrm{e}^{-\\sin y}$，则\n$$I_2=\\iint_D\\left(\\mathrm{e}^{-\\sin y}+\\mathrm{e}^{\\sin x}\\right)\\mathrm{d}x\\mathrm{d}y.$$\n区域 $D=[0,\\pi]\\times[0,\\pi]$ 关于直线 $y=x$ 对称，且对仅含一个变量的被积函数有\n$$\\iint_D\\mathrm{e}^{\\sin y}\\,\\mathrm{d}x\\mathrm{d}y=\\iint_D\\mathrm{e}^{\\sin x}\\,\\mathrm{d}x\\mathrm{d}y\n=\\pi\\int_0^\\pi\\mathrm{e}^{\\sin t}\\,\\mathrm{d}t,$$\n$$\\iint_D\\mathrm{e}^{-\\sin x}\\,\\mathrm{d}x\\mathrm{d}y=\\iint_D\\mathrm{e}^{-\\sin y}\\,\\mathrm{d}x\\mathrm{d}y\n=\\pi\\int_0^\\pi\\mathrm{e}^{-\\sin t}\\,\\mathrm{d}t.$$\n因此\n$$I_1=I_2=\\pi\\int_0^\\pi\\left(\\mathrm{e}^{\\sin t}+\\mathrm{e}^{-\\sin t}\\right)\\mathrm{d}t,$$\n即所证等式成立。\n(2) 当 $0\\leqslant t\\leqslant\\pi$ 时，$\\sin t\\geqslant 0$，故令 $u=\\sin t\\geqslant 0$，有\n$$\\mathrm{e}^{\\sin t}+\\mathrm{e}^{-\\sin t}=\\mathrm{e}^u+\\mathrm{e}^{-u}\\geqslant 2.$$\n于是\n$$I_1=\\pi\\int_0^\\pi\\left(\\mathrm{e}^{\\sin t}+\\mathrm{e}^{-\\sin t}\\right)\\mathrm{d}t\n\\geqslant \\pi\\int_0^\\pi 2\\,\\mathrm{d}t=2\\pi^2.$$\n故 $\\displaystyle\\oint_L x\\mathrm{e}^{\\sin y}\\,\\mathrm{d}y-y\\mathrm{e}^{-\\sin x}\\,\\mathrm{d}x\\geqslant 2\\pi^2$。综上，(1)(2)均得证。"
+  },
+  {
+   "i": 943,
+   "a": "(1) $a\\sqrt{1+r+r^{2}}\\,\\mathrm{m}$；(2) $\\dfrac{a}{\\sqrt{1-r}}\\,\\mathrm{m}$",
+   "atoms": [
+    "H3-S1-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。\n设第 $n$ 次击打后桩累计被打入地下的深度为 $s_n$，并令 $s_0=0$。阻力大小为 $F(x)=kx$，其中 $x$ 为桩被打入地下的深度。第 $n$ 次击打所做的功为\n$$W_n=\\int_{s_{n-1}}^{s_n}kx\\,\\mathrm{d}x\n=\\frac{k}{2}\\left(s_n^2-s_{n-1}^2\\right).$$\n第一次击打后 $s_1=a$，故\n$$W_1=\\int_0^a kx\\,\\mathrm{d}x=\\frac{k}{2}a^2.$$\n由题意 $W_n/W_{n-1}=r$，所以\n$$W_n=W_1r^{n-1}=\\frac{k}{2}a^2r^{n-1}.$$\n于是\n$$\\frac{k}{2}\\left(s_n^2-s_{n-1}^2\\right)=\\frac{k}{2}a^2r^{n-1},$$\n即\n$$s_n^2-s_{n-1}^2=a^2r^{n-1}.$$\n累加得\n$$s_n^2=a^2\\left(1+r+\\cdots+r^{n-1}\\right)\n=a^2\\frac{1-r^n}{1-r}\\quad(0<r<1).$$\n(1) 当 $n=3$ 时，\n$$s_3=a\\sqrt{1+r+r^2}=a\\sqrt{\\frac{1-r^3}{1-r}}\\,\\mathrm{m}.$$\n(2) 当击打次数不限时，令 $n\\to\\infty$。因 $0<r<1$，$r^n\\to0$，故\n$$\\lim_{n\\to\\infty}s_n=\\frac{a}{\\sqrt{1-r}}\\,\\mathrm{m}.$$\n因此汽锤至多能将桩打进地下 $\\dfrac{a}{\\sqrt{1-r}}\\,\\mathrm{m}$。"
+  },
+  {
+   "i": 944,
+   "a": "(1) $y''-y=\\sin x$；(2) $y=\\mathrm{e}^{x}-\\mathrm{e}^{-x}-\\dfrac{1}{2}\\sin x$",
+   "atoms": [
+    "H8-S1-3",
+    "H8-7",
+    "H8-6"
+   ],
+   "sol": "【大纲知识点】可用简单的变量代换求解的某些微分方程；简单的二阶常系数非齐次线性微分方程；二阶常系数齐次线性微分方程。\n(1) 设 $y=y(x)$，记 $y'=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$，$y''=\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}$。因为 $x=x(y)$ 是 $y=y(x)$ 的反函数且 $y'\\neq0$，由反函数求导法则得\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}y}=\\frac{1}{y'},$$\n且\n$$\\frac{\\mathrm{d}^2x}{\\mathrm{d}y^2}\n=\\frac{\\mathrm{d}}{\\mathrm{d}y}\\left(\\frac{1}{y'}\\right)\n=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left(\\frac{1}{y'}\\right)\\cdot\\frac{\\mathrm{d}x}{\\mathrm{d}y}\n=-\\frac{y''}{(y')^2}\\cdot\\frac{1}{y'}\n=-\\frac{y''}{(y')^3}.$$\n代入原方程\n$$\\frac{\\mathrm{d}^2x}{\\mathrm{d}y^2}+(y+\\sin x)\\left(\\frac{\\mathrm{d}x}{\\mathrm{d}y}\\right)^3=0,$$\n得\n$$-\\frac{y''}{(y')^3}+(y+\\sin x)\\frac{1}{(y')^3}=0,$$\n即\n$$y''-y=\\sin x.$$\n(2) 齐次方程 $y''-y=0$ 的特征方程为 $r^2-1=0$，特征根为 $r=\\pm1$，其通解为\n$$Y=C_1\\mathrm{e}^x+C_2\\mathrm{e}^{-x}.$$\n由于 $\\sin x$ 不是齐次方程的解，设非齐次方程 $y''-y=\\sin x$ 的特解为\n$$y^*=A\\cos x+B\\sin x.$$\n则 $(y^*)''-y^*=-2(A\\cos x+B\\sin x)$，代入方程并比较系数得\n$$-2A=0,\\qquad -2B=1,$$\n即 $A=0,\\ B=-\\dfrac12$。故特解为\n$$y^*=-\\frac12\\sin x.$$\n原方程通解为\n$$y=C_1\\mathrm{e}^x+C_2\\mathrm{e}^{-x}-\\frac12\\sin x.$$\n由 $y(0)=0$，得 $C_1+C_2=0$，即 $C_2=-C_1$。又\n$$y'=C_1\\mathrm{e}^x-C_2\\mathrm{e}^{-x}-\\frac12\\cos x,$$\n由 $y'(0)=\\dfrac32$，得\n$$C_1-C_2-\\frac12=\\frac32.$$\n联立 $C_2=-C_1$，解得 $C_1=1$，$C_2=-1$。因此所求特解为\n$$y=\\mathrm{e}^x-\\mathrm{e}^{-x}-\\frac12\\sin x.$$\n此时 $y'=\\mathrm{e}^x+\\mathrm{e}^{-x}-\\frac12\\cos x\\geqslant 2-\\frac12=\\frac32>0$，满足题设 $y'\\neq0$ 的条件。"
+  },
+  {
+   "i": 945,
+   "a": "证明见解析",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。令 $A(t)=\\int_0^t r^2f(r^2)\\,dr$，$B(t)=\\int_0^t rf(r^2)\\,dr$，$C(t)=\\int_0^t f(r^2)\\,dr$。由三重积分的球坐标计算与二重积分的极坐标计算，当 $t>0$ 时，$\\iiint_{\\Omega(t)}f(x^2+y^2+z^2)\\,dv=4\\pi A(t)$，$\\iint_{D(t)}f(x^2+y^2)\\,d\\sigma=2\\pi B(t)$，且 $\\int_{-t}^{t}f(x^2)\\,dx=2C(t)$。因此 $F(t)=\\dfrac{2A(t)}{B(t)}$，$G(t)=\\dfrac{\\pi B(t)}{C(t)}$。(1) 因 $A'(t)=t^2f(t^2)$，$B'(t)=tf(t^2)$，故 $F'(t)=2\\dfrac{A'(t)B(t)-A(t)B'(t)}{B(t)^2}=2\\dfrac{tf(t^2)[tB(t)-A(t)]}{B(t)^2}$。又 $tB(t)-A(t)=\\int_0^t (tr-r^2)f(r^2)\\,dr=\\int_0^t r(t-r)f(r^2)\\,dr>0$（因 $0<r<t$ 且 $f>0$），所以 $F'(t)>0$，从而 $F(t)$ 在 $(0,+\\infty)$ 内严格单调增加。(2) 当 $t>0$ 时，$F(t)>\\dfrac{2}{\\pi}G(t)$ 等价于 $\\dfrac{2A}{B}>\\dfrac{2B}{C}$，即 $AC>B^2$。由柯西—施瓦茨不等式，$B^2=\\left(\\int_0^t r\\sqrt{f(r^2)}\\cdot\\sqrt{f(r^2)}\\,dr\\right)^2\\le \\left(\\int_0^t r^2f(r^2)\\,dr\\right)\\left(\\int_0^t f(r^2)\\,dr\\right)=AC$。由于 $f$ 连续且恒大于零，$r$ 与 $1$ 在 $(0,t)$ 上不成比例，故等号不成立，即 $AC>B^2$。于是 $F(t)>\\dfrac{2}{\\pi}G(t)$。得证。"
+  },
+  {
+   "i": 946,
+   "a": "$\\lambda=3$ 的特征向量为 $c(0,1,1)^T\\ (c\\ne0)$；$\\lambda=9$ 的特征向量为 $k_1(-1,1,0)^T+k_2(1,1,-1)^T\\ ((k_1,k_2)\\ne(0,0))$",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵。记 $J$ 为三阶全 $1$ 矩阵，则 $\\boldsymbol A=\\boldsymbol E+2\\boldsymbol J$。$\\boldsymbol J$ 的特征值为 $3,0,0$，对应特征向量分别为 $\\boldsymbol\\alpha_1=(1,1,1)^T$ 及平面 $x_1+x_2+x_3=0$ 中的任意非零向量。因此 $\\boldsymbol A$ 的特征值为 $7,1,1$，且 $\\boldsymbol A$ 为实对称矩阵，特征向量可取为 $\\boldsymbol\\alpha_1=(1,1,1)^T$（对应特征值 $7$）以及满足 $x_1+x_2+x_3=0$ 的向量（对应特征值 $1$）。因为 $\\det\\boldsymbol A=7\\cdot1\\cdot1=7$，且 $\\boldsymbol A$ 可逆，所以 $\\boldsymbol A^*=\\det\\boldsymbol A\\,\\boldsymbol A^{-1}=7\\boldsymbol A^{-1}$。若 $\\boldsymbol A\\boldsymbol x=\\lambda\\boldsymbol x$，则 $\\boldsymbol A^*\\boldsymbol x=\\dfrac{7}{\\lambda}\\boldsymbol x$。故 $\\boldsymbol A^*$ 的特征值为 $1$（对应 $(1,1,1)^T$）及 $7$（二重，特征向量为 $x_1+x_2+x_3=0$ 中的非零向量）。由 $\\boldsymbol P=\\begin{pmatrix}0&1&0\\\\1&0&1\\\\0&0&1\\end{pmatrix}$ 得 $\\boldsymbol P^{-1}=\\begin{pmatrix}0&1&-1\\\\1&0&0\\\\0&0&1\\end{pmatrix}$。由于 $\\boldsymbol B=\\boldsymbol P^{-1}\\boldsymbol A^*\\boldsymbol P$，若 $\\boldsymbol A^*\\boldsymbol q=\\mu\\boldsymbol q$，则 $\\boldsymbol B(\\boldsymbol P^{-1}\\boldsymbol q)=\\mu(\\boldsymbol P^{-1}\\boldsymbol q)$，故 $\\boldsymbol B+2\\boldsymbol E$ 的特征值为 $\\mu+2$，特征向量为 $\\boldsymbol P^{-1}\\boldsymbol q$。对 $\\mu=1$，取 $\\boldsymbol q=(1,1,1)^T$，得 $\\boldsymbol P^{-1}\\boldsymbol q=(0,1,1)^T$，对应 $\\lambda=1+2=3$。对 $\\mu=7$，取 $\\boldsymbol q_1=(1,-1,0)^T,\\ \\boldsymbol q_2=(1,0,-1)^T$，得 $\\boldsymbol P^{-1}\\boldsymbol q_1=(-1,1,0)^T$，$\\boldsymbol P^{-1}\\boldsymbol q_2=(1,1,-1)^T$，对应二重特征值 $\\lambda=7+2=9$。综上，$\\boldsymbol B+2\\boldsymbol E$ 的特征值为 $3,9,9$；特征值 $3$ 的全部特征向量为 $c(0,1,1)^T\\ (c\\ne0)$，特征值 $9$ 的全部特征向量为 $k_1(-1,1,0)^T+k_2(1,1,-1)^T$，其中 $k_1,k_2$ 不同时为零。"
+  },
+  {
+   "i": 947,
+   "a": "证明见解析",
+   "atoms": [
+    "L4-3",
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组有解的充分必要条件；齐次线性方程组有非零解的充分必要条件\n\n设三条直线交于一点 $(x_0,y_0)$，则 $(x_0,y_0,1)$ 是齐次线性方程组\n$$\\begin{cases} au+2bv+3cw=0,\\\\ bu+2cv+3aw=0,\\\\ cu+2av+3bw=0 \\end{cases}$$\n的非零解。由齐次线性方程组有非零解的充分必要条件，其系数行列式应为零。系数行列式为\n$$D=\\begin{vmatrix} a&2b&3c\\\\ b&2c&3a\\\\ c&2a&3b\\end{vmatrix}\n=6\\begin{vmatrix} a&b&c\\\\ b&c&a\\\\ c&a&b\\end{vmatrix}\n=-6\\bigl(a^3+b^3+c^3-3abc\\bigr)\n=-6(a+b+c)(a^2+b^2+c^2-ab-bc-ca).$$\n又\n$$a^2+b^2+c^2-ab-bc-ca=\\frac12\\bigl[(a-b)^2+(b-c)^2+(c-a)^2\\bigr].$$\n若该因式为零，则 $a=b=c$，此时三条直线方程相同（或全为 $0=0$），与三条直线不同矛盾。因此第二因式不为零，由 $D=0$ 得\n$$a+b+c=0.$$\n故必要性成立。\n\n反之，设 $a+b+c=0$。因三条直线不同，故 $a,b,c$ 不全为零。先看前两条直线所对应的非齐次线性方程组\n$$\\begin{cases} ax+2by=-3c,\\\\ bx+2cy=-3a. \\end{cases}$$\n其系数行列式\n$$\\Delta=\\begin{vmatrix} a&2b\\\\ b&2c\\end{vmatrix}=2(ac-b^2).$$\n由 $c=-a-b$，\n$$\\Delta=-2(a^2+ab+b^2)=-2\\left[\\left(a+\\frac b2\\right)^2+\\frac34b^2\\right]\\ne0,$$\n故前两式有唯一解 $(x^*,y^*)$。此时增广矩阵的三行即上面的系数矩阵 $M$，而\n$$D=-6(a+b+c)(a^2+b^2+c^2-ab-bc-ca)=0.$$\n又前两行线性无关（因为 $\\Delta\\ne0$），所以 $\\operatorname{rank}M=2$，第三行是前两行的线性组合。因此满足前两式的 $(x^*,y^*,1)$ 也必满足第三式，即第三条直线也经过同一点 $(x^*,y^*)$。故三条直线交于一点。\n\n综上，三条直线交于一点的充分必要条件为 $a+b+c=0$。证明完毕。"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "106",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1071,
+   "a": "f(u)=C_1\\mathrm{e}^{u}+C_2\\mathrm{e}^{-u}",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数。令 $u=\\mathrm{e}^{x}\\sin y$，则 $z=f(u)$。计算得 $u_x=\\mathrm{e}^{x}\\sin y=u$，$u_y=\\mathrm{e}^{x}\\cos y$，$u_{xx}=u$，$u_{yy}=-u$。由复合函数求导法，$z_{xx}=f''(u)u_x^2+f'(u)u_{xx}=f''(u)u^2+f'(u)u$，$z_{yy}=f''(u)u_y^2+f'(u)u_{yy}=f''(u)\\mathrm{e}^{2x}\\cos^2y-f'(u)u$。相加得 $z_{xx}+z_{yy}=f''(u)\\mathrm{e}^{2x}(\\sin^2y+\\cos^2y)=\\mathrm{e}^{2x}f''(u)$。代入方程并约去 $\\mathrm{e}^{2x}$，得 $f''(u)=f(u)$。其特征方程为 $r^2-1=0$，根为 $r=\\pm1$，故 $f(u)=C_1\\mathrm{e}^{u}+C_2\\mathrm{e}^{-u}$，其中 $C_1,C_2$ 为任意常数。"
+  },
+  {
+   "i": 1072,
+   "a": "\\varphi'(x)=\\begin{cases}\\dfrac{x f(x)-\\int_0^x f(t)\\,\\mathrm{d}t}{x^2},&x\\ne0,\\\\ \\dfrac{A}{2},&x=0,\\end{cases}\\quad \\varphi'(x)\\text{在 }x=0\\text{ 处连续}",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。由 $\\lim_{x\\to0}\\frac{f(x)}x=A$ 及 $f(x)$ 连续，得 $f(0)=0$。当 $x=0$ 时，$\\varphi(0)=\\int_0^1 f(0)\\,\\mathrm{d}t=0$。当 $x\\ne0$ 时，令 $s=xt$，则 $\\varphi(x)=\\frac1x\\int_0^x f(s)\\,\\mathrm{d}s$，由积分上限函数求导公式及商法则，$\\varphi'(x)=\\frac{x f(x)-\\int_0^x f(s)\\,\\mathrm{d}s}{x^2}$。又 $f(s)=As+o(s)$，故 $\\int_0^x f(s)\\,\\mathrm{d}s=\\frac A2x^2+o(x^2)$，从而 $\\varphi(x)=\\frac A2x+o(x)$，所以 $\\varphi'(0)=\\lim_{x\\to0}\\frac{\\varphi(x)-\\varphi(0)}x=\\frac A2$。再考察连续性：$\\lim_{x\\to0}\\varphi'(x)=\\lim_{x\\to0}\\frac{x f(x)-\\int_0^x f(s)\\,\\mathrm{d}s}{x^2}=\\lim_{x\\to0}\\frac{Ax^2+o(x^2)-\\frac A2x^2+o(x^2)}{x^2}=\\frac A2=\\varphi'(0)$，故 $\\varphi'(x)$ 在 $x=0$ 处连续。"
+  },
+  {
+   "i": 1073,
+   "a": "证明见解析",
+   "atoms": [
+    "H1-12",
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】极限存在的两个准则（单调有界准则、夹逼准则）；数列极限与函数极限的定义及其性质。证明：(1) 由 $a_1=2>1$，且当 $a_n>0$ 时 $a_{n+1}=\\frac12\\left(a_n+\\frac1{a_n}\\right)\\ge1$，可归纳得 $a_n>1$。又 $a_{n+1}-a_n=\\frac12\\left(\\frac1{a_n}-a_n\\right)<0$，故 $\\{a_n\\}$ 单调减少且有下界 $1$。由单调有界准则，$\\lim_{n\\to\\infty}a_n$ 存在。设其极限为 $a$，则 $a\\ge1$。对递推式取极限得 $a=\\frac12\\left(a+\\frac1a\\right)$，即 $a^2=1$，结合 $a\\ge1$ 得 $a=1$，故 $\\lim_{n\\to\\infty}a_n=1$。 (2) 由 $a_n>a_{n+1}$ 及 $a_{n+1}>1$，有 $0<\\frac{a_n}{a_{n+1}}-1=\\frac{a_n-a_{n+1}}{a_{n+1}}<a_n-a_{n+1}$。该正项级数的部分和满足 $S_N=\\sum_{n=1}^N\\left(\\frac{a_n}{a_{n+1}}-1\\right)\\le\\sum_{n=1}^N(a_n-a_{n+1})=a_1-a_{N+1}<a_1=2$，且 $S_N$ 单调增加，故 $S_N$ 有界并收敛，从而级数 $\\sum_{n=1}^{\\infty}\\left(\\frac{a_n}{a_{n+1}}-1\\right)$ 收敛。"
+  },
+  {
+   "i": 1074,
+   "a": "\\boldsymbol e_1=\\dfrac{1}{\\sqrt{15}}(1,1,2,3)^{\\mathrm T},\\quad \\boldsymbol e_2=\\dfrac{1}{\\sqrt{39}}(-2,1,5,-3)^{\\mathrm T}",
+   "atoms": [
+    "L4-5",
+    "L4-S1-1",
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；解空间；线性方程组解的性质和解的结构。因为 $\\boldsymbol B$ 是 $5\\times4$ 矩阵且 $r(\\boldsymbol B)=2$，故齐次方程组 $\\boldsymbol B\\boldsymbol x=\\boldsymbol0$ 的解空间维数为 $4-r(\\boldsymbol B)=2$。已知 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3$ 均为解，且直接验证 $\\boldsymbol\\alpha_3=2\\boldsymbol\\alpha_1-3\\boldsymbol\\alpha_2$；而 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2$ 线性无关（其前两个分量构成的二阶行列式为 $2\\ne0$）。因此 $\\{\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2\\}$ 是解空间的一组基。对其施以格拉姆–施密特正交化：取 $\\boldsymbol\\beta_1=\\boldsymbol\\alpha_1=(1,1,2,3)^{\\mathrm T}$，则 $\\|\\boldsymbol\\beta_1\\|^2=15$；$\\boldsymbol\\beta_2=\\boldsymbol\\alpha_2-\\frac{\\boldsymbol\\alpha_2\\cdot\\boldsymbol\\beta_1}{\\boldsymbol\\beta_1\\cdot\\boldsymbol\\beta_1}\\boldsymbol\\beta_1=(-1,1,4,-1)^{\\mathrm T}-\\frac13(1,1,2,3)^{\\mathrm T}=\\left(-\\frac43,\\frac23,\\frac{10}3,-2\\right)^{\\mathrm T}$，取其非零倍数 $(-2,1,5,-3)^{\\mathrm T}$。此时 $\\boldsymbol\\beta_1\\cdot\\boldsymbol\\beta_2=0$，$\\|\\boldsymbol\\beta_2\\|^2=39$。单位化得解空间的一个标准正交基：$\\boldsymbol e_1=\\frac1{\\sqrt{15}}(1,1,2,3)^{\\mathrm T}$，$\\boldsymbol e_2=\\frac1{\\sqrt{39}}(-2,1,5,-3)^{\\mathrm T}$。"
+  },
+  {
+   "i": 1075,
+   "a": "a=-3,\\ b=0,\\ \\lambda=-1；\\boldsymbol A不能相似于对角矩阵",
+   "atoms": [
+    "L5-3",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】矩阵可相似对角化的充分必要条件及相似对角矩阵；相似变换、相似矩阵的概念及性质。(1) 设 $\\boldsymbol A\\boldsymbol\\xi=\\lambda\\boldsymbol\\xi$。计算 $\\boldsymbol A\\boldsymbol\\xi=\\begin{pmatrix}-1\\\\a+2\\\\b+1\\end{pmatrix}$，而 $\\lambda\\boldsymbol\\xi=\\begin{pmatrix}\\lambda\\\\\\lambda\\\\-\\lambda\\end{pmatrix}$。比较分量得 $\\lambda=-1$，$a+2=-1$，$b+1=1$，故 $a=-3,\\ b=0,\\ \\lambda=-1$。 (2) 此时 $\\boldsymbol A=\\begin{pmatrix}2&-1&2\\\\5&-3&3\\\\-1&0&-2\\end{pmatrix}$。其特征多项式为 $|\\mu\\boldsymbol E-\\boldsymbol A|=(\\mu+1)^3$，故特征值 $\\mu=-1$ 的代数重数为 $3$。求解 $(\\boldsymbol A+\\boldsymbol E)\\boldsymbol x=\\boldsymbol0$，即 $\\begin{cases}3x_1-x_2+2x_3=0,\\\\5x_1-2x_2+3x_3=0,\\\\-x_1-x_3=0,\\end{cases}$ 得 $x_3=-x_1,\\ x_2=x_1$，故 $\\boldsymbol x=k(1,1,-1)^{\\mathrm T}$，对应特征子空间维数为 $1$。由于几何重数 $1<3$，矩阵不能对角化；等价地，若 $\\boldsymbol A$ 可相似于对角矩阵，则对角矩阵只能为 $-\\boldsymbol E$，这将推出 $\\boldsymbol A=-\\boldsymbol E$，与所给矩阵矛盾。因此 $\\boldsymbol A$ 不能相似于对角矩阵。"
+  },
+  {
+   "i": 1076,
+   "a": "(1) 证明见解析；(2) \\boldsymbol A\\boldsymbol B^{-1}=\\boldsymbol P",
+   "atoms": [
+    "L2-11",
+    "L2-10",
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】初等矩阵；矩阵的初等变换；矩阵的乘法。设 $\\boldsymbol P$ 为交换单位矩阵第 $i$ 行与第 $j$ 行所得的初等矩阵，则 $\\boldsymbol P^2=\\boldsymbol E$，$\\boldsymbol P^{-1}=\\boldsymbol P$，且左乘 $\\boldsymbol P$ 相当于交换矩阵的第 $i$ 行与第 $j$ 行。由题意 $\\boldsymbol B=\\boldsymbol P\\boldsymbol A$。(1) 因 $\\boldsymbol P$ 与 $\\boldsymbol A$ 均可逆，故 $\\boldsymbol B=\\boldsymbol P\\boldsymbol A$ 可逆；或由 $|\\boldsymbol B|=|\\boldsymbol P||\\boldsymbol A|=-|\\boldsymbol A|\\ne0$ 知 $\\boldsymbol B$ 可逆。(2) 由 $\\boldsymbol B^{-1}=(\\boldsymbol P\\boldsymbol A)^{-1}=\\boldsymbol A^{-1}\\boldsymbol P^{-1}=\\boldsymbol A^{-1}\\boldsymbol P$，得 $\\boldsymbol A\\boldsymbol B^{-1}=\\boldsymbol A(\\boldsymbol A^{-1}\\boldsymbol P)=\\boldsymbol P$。即 $\\boldsymbol A\\boldsymbol B^{-1}$ 是交换单位矩阵第 $i,j$ 行所得的初等矩阵：$P_{ii}=P_{jj}=0$，$P_{ij}=P_{ji}=1$，其余对角元为 $1$，其余元素为 $0$。"
+  }
+ ]
+}

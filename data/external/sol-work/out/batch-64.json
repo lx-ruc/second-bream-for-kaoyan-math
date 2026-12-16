@@ -1,0 +1,58 @@
+{
+ "batch": "64",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1152,
+   "a": "C",
+   "atoms": [
+    "H4-13",
+    "H4-12"
+   ],
+   "sol": "【大纲知识点】平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件；直线方程。直线 $L_1$ 的方向向量可取 $\\boldsymbol{s}_1=(1,-2,1)$。直线 $L_2$ 是两个平面 $x-y=6$ 与 $2y+z=3$ 的交线，其法向量分别为 $\\boldsymbol{n}_1=(1,-1,0)$、$\\boldsymbol{n}_2=(0,2,1)$，故 $L_2$ 的方向向量可取 $\\boldsymbol{s}_2=\\boldsymbol{n}_1\\times\\boldsymbol{n}_2=(-1,-1,2)$（取反向不影响夹角）。于是 $\\boldsymbol{s}_1\\cdot\\boldsymbol{s}_2=1\\times(-1)+(-2)\\times(-1)+1\\times2=3$，$|\\boldsymbol{s}_1|=\\sqrt{6}$，$|\\boldsymbol{s}_2|=\\sqrt{6}$，故 $\\cos\\theta=\\dfrac{|\\boldsymbol{s}_1\\cdot\\boldsymbol{s}_2|}{|\\boldsymbol{s}_1||\\boldsymbol{s}_2|}=\\dfrac{3}{6}=\\dfrac12$，从而 $\\theta=\\dfrac{\\pi}{3}$。故选 C。"
+  },
+  {
+   "i": 1153,
+   "a": "B",
+   "atoms": [
+    "H6-5"
+   ],
+   "sol": "【大纲知识点】平面曲线积分与路径无关的条件。设 $P=[f(x)-\\mathrm e^x]\\sin y$，$Q=-f(x)\\cos y$。曲线积分与路径无关的条件为 $\\dfrac{\\partial Q}{\\partial x}=\\dfrac{\\partial P}{\\partial y}$，即 $-f'(x)\\cos y=[f(x)-\\mathrm e^x]\\cos y$，从而 $f'(x)+f(x)=\\mathrm e^x$。乘以积分因子 $\\mathrm e^x$，得 $(\\mathrm e^x f(x))'=\\mathrm e^{2x}$，积分得 $\\mathrm e^x f(x)=\\dfrac12\\mathrm e^{2x}+C$，即 $f(x)=\\dfrac12\\mathrm e^x+C\\mathrm e^{-x}$。由 $f(0)=0$ 得 $C=-\\dfrac12$，于是 $f(x)=\\dfrac{\\mathrm e^x-\\mathrm e^{-x}}2$。故选 B。"
+  },
+  {
+   "i": 1154,
+   "a": "C",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩。由 $\\boldsymbol P\\boldsymbol Q=\\boldsymbol O$ 可知 $\\boldsymbol Q$ 的列空间包含于 $\\boldsymbol P$ 的零空间中，因此 $r(\\boldsymbol P)+r(\\boldsymbol Q)\\le 3$。当 $t=6$ 时，$\\boldsymbol Q$ 的三列均与 $(1,2,3)^{\\mathrm T}$ 成比例，故 $r(\\boldsymbol Q)=1$，只能得到 $r(\\boldsymbol P)\\le 2$；又因 $\\boldsymbol P\\ne\\boldsymbol O$，故 $r(\\boldsymbol P)$ 可能为 $1$ 或 $2$，不是必为 $1$ 或必为 $2$。当 $t\\ne6$ 时，$\\boldsymbol Q$ 的前两列成比例而第三列不与第一列成比例，故 $r(\\boldsymbol Q)=2$，于是 $r(\\boldsymbol P)\\le1$；又 $\\boldsymbol P\\ne\\boldsymbol O$，故 $r(\\boldsymbol P)\\ge1$，从而 $r(\\boldsymbol P)=1$。故选 C。"
+  },
+  {
+   "i": 1155,
+   "a": "\\mathrm{e}^{2}",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。令 $u=\\dfrac1x$，则 $u\\to0$，原式为 $\\left(\\sin2u+\\cos u\\right)^{1/u}$。取对数得 $\\lim_{u\\to0}\\dfrac{\\ln(\\sin2u+\\cos u)}{u}$。由于 $\\sin2u+\\cos u\\to1$，利用 $\\ln(1+v)\\sim v$，得 $\\ln(\\sin2u+\\cos u)\\sim \\sin2u+\\cos u-1\\sim 2u-\\dfrac{u^2}{2}$，故 $\\lim_{u\\to0}\\dfrac{\\ln(\\sin2u+\\cos u)}u=2$。因此原极限为 $\\mathrm e^2$，即 $\\lim_{x\\to\\infty}\\left(\\sin\\dfrac2x+\\cos\\dfrac1x\\right)^x=\\mathrm e^2$。"
+  },
+  {
+   "i": 1156,
+   "a": "2x\\sqrt{\\mathrm{e}^{x}-1}-4\\sqrt{\\mathrm{e}^{x}-1}+4\\arctan\\sqrt{\\mathrm{e}^{x}-1}+C",
+   "atoms": [
+    "H3-8",
+    "H3-S1-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分。令 $t=\\sqrt{\\mathrm e^x-1}$，则 $\\mathrm e^x=t^2+1$，$x=\\ln(t^2+1)$，且 $\\mathrm e^x\\mathrm dx=2t\\,\\mathrm dt$，所以 $\\mathrm dx=\\dfrac{2t}{t^2+1}\\mathrm dt$。代入得 $\\int\\dfrac{x\\mathrm e^x}{\\sqrt{\\mathrm e^x-1}}\\mathrm dx=\\int x\\cdot\\dfrac{t^2+1}{t}\\cdot\\dfrac{2t}{t^2+1}\\mathrm dt=2\\int x\\,\\mathrm dt=2\\int\\ln(t^2+1)\\,\\mathrm dt$。分部积分得 $\\int\\ln(t^2+1)\\mathrm dt=t\\ln(t^2+1)-\\int\\dfrac{2t^2}{t^2+1}\\mathrm dt=t\\ln(t^2+1)-2t+2\\arctan t$。故原积分 $=2t\\ln(t^2+1)-4t+4\\arctan t+C=2x\\sqrt{\\mathrm e^x-1}-4\\sqrt{\\mathrm e^x-1}+4\\arctan\\sqrt{\\mathrm e^x-1}+C$。"
+  },
+  {
+   "i": 1157,
+   "a": "y=\\frac{2x}{1+x^{2}}",
+   "atoms": [
+    "H8-3",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】齐次微分方程；变量可分离的微分方程。原方程两边除以 $x^2$，得 $y'+\\dfrac yx=\\left(\\dfrac yx\\right)^2$，即 $y'=\\left(\\dfrac yx\\right)^2-\\dfrac yx$，这是齐次微分方程。令 $u=\\dfrac yx$，则 $y=ux$，$y'=u+xu'$，代入得 $u+xu'=u^2-u$，即 $xu'=u^2-2u$。分离变量得 $\\dfrac{\\mathrm du}{u(u-2)}=\\dfrac{\\mathrm dx}{x}$，积分得 $\\dfrac12\\ln\\left|\\dfrac{u-2}{u}\\right|=\\ln|x|+C_1$，即 $\\dfrac{u-2}{u}=Cx^2$。由初值 $y(1)=1$ 得 $u(1)=1$，故 $C=-1$，于是 $\\dfrac{u-2}{u}=-x^2$，解得 $u=\\dfrac{2}{1+x^2}$。因此 $y=ux=\\dfrac{2x}{1+x^2}$。"
+  }
+ ]
+}

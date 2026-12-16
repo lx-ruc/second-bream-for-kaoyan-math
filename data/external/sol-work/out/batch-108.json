@@ -1,0 +1,58 @@
+{
+ "batch": "108",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1499,
+   "a": "3",
+   "atoms": [
+    "L3-6",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】向量组的秩；向量组的秩与矩阵的秩之间的关系。由 $\\boldsymbol{\\alpha}_1=(1,2,-1,1)$ 与 $\\boldsymbol{\\alpha}_3=(0,-4,5,-2)$ 不成比例，知该向量组的秩至少为 $2$。又秩为 $2$，故 $\\boldsymbol{\\alpha}_2$ 可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_3$ 线性表示。设 $\\boldsymbol{\\alpha}_2=a\\boldsymbol{\\alpha}_1+b\\boldsymbol{\\alpha}_3$，比较各分量得：第一个分量给出 $a=2$；第二个分量给出 $2a-4b=0$，故 $b=1$；第四个分量给出 $a-2b=0$，与上面一致。于是第三个分量为 $t=-a+5b=-2+5=3$。因此 $t=3$。"
+  },
+  {
+   "i": 1500,
+   "a": "C",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系。当 $x\\to0$ 时，$\\tan x-x\\sim\\dfrac{x^3}{3}$，且 $\\mathrm e^x\\to1$。由 $\\mathrm e^{\\tan x}-\\mathrm e^x=\\mathrm e^x(\\mathrm e^{\\tan x-x}-1)$，并利用 $u\\to0$ 时 $\\mathrm e^u-1\\sim u$，得 $\\mathrm e^{\\tan x}-\\mathrm e^x\\sim \\tan x-x\\sim \\dfrac{x^3}{3}$。故它是 $x^3$ 的同阶无穷小，所以 $n=3$。故选 C。"
+  },
+  {
+   "i": 1501,
+   "a": "B",
+   "atoms": [
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的极值。在已知等式中令 $x=x_0$，并利用 $f'(x_0)=0$，得 $x_0f''(x_0)=1-\\mathrm e^{-x_0}$，即 $f''(x_0)=\\dfrac{1-\\mathrm e^{-x_0}}{x_0}$。若 $x_0>0$，则 $1-\\mathrm e^{-x_0}>0$，故 $f''(x_0)>0$；若 $x_0<0$，则 $1-\\mathrm e^{-x_0}<0$，而分母 $x_0<0$，仍有 $f''(x_0)>0$。因此在驻点 $x_0$ 处 $f'(x_0)=0$ 且 $f''(x_0)>0$，由极值第二判别法知 $f(x_0)$ 是极小值。故选 B。"
+  },
+  {
+   "i": 1502,
+   "a": "D",
+   "atoms": [
+    "H1-3"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、分段函数和隐函数。当 $x<0$ 时，$f(x)=x^2>0$，而 $g(u)=u+2$（$u>0$），故 $g[f(x)]=x^2+2$。当 $x\\ge0$ 时，$f(x)=-x\\le0$，而 $g(u)=2-u$（$u\\le0$），故 $g[f(x)]=2-(-x)=2+x$；在 $x=0$ 时也给出 $2$，连续衔接。因此 $g[f(x)]=\\begin{cases}2+x^2,&x<0\\\\2+x,&x\\ge0\\end{cases}$。故选 D。"
+  },
+  {
+   "i": 1503,
+   "a": "1",
+   "atoms": [
+    "H1-11",
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】极限的四则运算；数列极限与函数极限的定义及其性质。因 $x\\to-\\infty$，有 $|x|=-x>0$。将分子、分母同除以 $-x$，得原式 $=\\lim_{x\\to-\\infty}\\dfrac{\\sqrt{4+\\frac1x-\\frac1{x^2}}+\\frac{x}{-x}+\\frac1{-x}}{\\sqrt{1+\\frac{\\sin x}{x^2}}}$。当 $x\\to-\\infty$ 时，$\\frac1x\\to0$，$\\frac1{x^2}\\to0$，且因 $|\\sin x|\\le1$，有 $\\left|\\frac{\\sin x}{x^2}\\right|\\le\\frac1{x^2}\\to0$。故分子括号内趋于 $\\sqrt4-1+0=1$，分母根号内趋于 $1$，从而原极限为 $1$。"
+  },
+  {
+   "i": 1504,
+   "a": "\\frac{\\mathrm d y}{\\mathrm d x}=(1+t^2)\\frac{y^2-\\mathrm e^t}{2(1-ty)}",
+   "atoms": [
+    "H2-S2-3",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；复合函数、反函数、隐函数的微分法。由 $x=\\arctan t$ 得 $\\dfrac{\\mathrm d x}{\\mathrm d t}=\\dfrac1{1+t^2}$。把 $y$ 看作由 $2y-ty^2+\\mathrm e^t=5$ 确定的 $t$ 的隐函数，两边对 $t$ 求导，得 $2\\dfrac{\\mathrm d y}{\\mathrm d t}-y^2-2ty\\dfrac{\\mathrm d y}{\\mathrm d t}+\\mathrm e^t=0$，所以 $\\dfrac{\\mathrm d y}{\\mathrm d t}=\\dfrac{y^2-\\mathrm e^t}{2(1-ty)}$。于是由参数方程求导公式 $\\dfrac{\\mathrm d y}{\\mathrm d x}=\\dfrac{\\mathrm d y/\\mathrm d t}{\\mathrm d x/\\mathrm d t}$，得 $\\dfrac{\\mathrm d y}{\\mathrm d x}=(1+t^2)\\dfrac{y^2-\\mathrm e^t}{2(1-ty)}$。"
+  }
+ ]
+}

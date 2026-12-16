@@ -1,0 +1,57 @@
+{
+ "batch": "143",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 973,
+   "a": "$\\displaystyle \\int_{1}^{2}\\mathrm{d}x\\int_{0}^{1-x}f(x,y)\\,\\mathrm{d}y$",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。原积分中，对固定的 $y\\in[-1,0]$，有 $2\\ge x\\ge 1-y$，故原积分为负向区域积分：$\\displaystyle \\int_{-1}^{0}\\mathrm{d}y\\int_{2}^{1-y}f(x,y)\\,\\mathrm{d}x=-\\int_{-1}^{0}\\mathrm{d}y\\int_{1-y}^{2}f(x,y)\\,\\mathrm{d}x$。对应区域可表示为 $-1\\le y\\le0,\\ 1-y\\le x\\le2$，即 $1\\le x\\le2,\\ 1-x\\le y\\le0$。于是原式 $=-\\displaystyle \\int_{1}^{2}\\mathrm{d}x\\int_{1-x}^{0}f(x,y)\\,\\mathrm{d}y=\\int_{1}^{2}\\mathrm{d}x\\int_{0}^{1-x}f(x,y)\\,\\mathrm{d}y$。"
+  },
+  {
+   "i": 974,
+   "a": "$\\dfrac{1}{2}(\\boldsymbol{A}+2\\boldsymbol{E})$",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件。由 $\\boldsymbol{A}^{2}+\\boldsymbol{A}-4\\boldsymbol{E}=\\boldsymbol{O}$ 得 $\\boldsymbol{A}^{2}+\\boldsymbol{A}=4\\boldsymbol{E}$。计算 $(\\boldsymbol{A}-\\boldsymbol{E})(\\boldsymbol{A}+2\\boldsymbol{E})=\\boldsymbol{A}^{2}+\\boldsymbol{A}-2\\boldsymbol{E}=4\\boldsymbol{E}-2\\boldsymbol{E}=2\\boldsymbol{E}$。因此 $(\\boldsymbol{A}-\\boldsymbol{E})\\cdot\\dfrac{1}{2}(\\boldsymbol{A}+2\\boldsymbol{E})=\\boldsymbol{E}$，故 $\\boldsymbol{A}-\\boldsymbol{E}$ 可逆，且 $(\\boldsymbol{A}-\\boldsymbol{E})^{-1}=\\dfrac{1}{2}(\\boldsymbol{A}+2\\boldsymbol{E})$。"
+  },
+  {
+   "i": 975,
+   "a": "$\\dfrac{1}{2}$",
+   "atoms": [
+    "P5-1"
+   ],
+   "sol": "【大纲知识点】切比雪夫不等式。由切比雪夫不等式，对任意 $\\varepsilon>0$，有 $P\\{|X-E(X)|\\ge\\varepsilon\\}\\le \\dfrac{D(X)}{\\varepsilon^{2}}$。题中 $D(X)=2,\\ \\varepsilon=2$，故 $P\\{|X-E(X)|\\ge2\\}\\le\\dfrac{2}{2^{2}}=\\dfrac{1}{2}$。"
+  },
+  {
+   "i": 976,
+   "a": "B",
+   "atoms": [
+    "H2-11",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；函数的极值。依据题干所给 $y=f(x)$ 图形：在 $f(x)$ 单调递增的区间应有 $f'(x)>0$，在 $f(x)$ 单调递减的区间应有 $f'(x)<0$，在极大值、极小值点处应有 $f'(x)=0$ 且导数变号；再结合图形的凹凸变化判断导函数图形的升降趋势。逐项对照，只有选项 B 的图形在相应区间上的正负、零点及升降变化同时与 $f(x)$ 图形吻合。故选 B。"
+  },
+  {
+   "i": 977,
+   "a": "C",
+   "atoms": [
+    "H5-5",
+    "H5-S1-1"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分；全微分存在的必要条件和充分条件。由 $f_x'(0,0)=3$ 知 $\\left.\\dfrac{\\mathrm{d}}{\\mathrm{d}x}f(x,0)\\right|_{x=0}=3$。曲线 $\\left\\{\\begin{array}{l}z=f(x,y)\\\\ y=0\\end{array}\\right.$ 可参数化为 $(x,0,f(x,0))$，故在 $x=0$ 处的切向量为 $(1,0,f_x'(0,0))=(1,0,3)$，所以 C 正确、D 错误。仅有偏导数存在不能保证 $f$ 在 $(0,0)$ 可微，故不能断言全微分为 $3\\mathrm{d}x+\\mathrm{d}y$，A 错；曲面法向量需在可微条件下确定，且相应法向量不是 $(3,1,1)$，B 错。故选 C。"
+  },
+  {
+   "i": 978,
+   "a": "B",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。因 $f(0)=0$，$f$ 在 $x=0$ 可导等价于极限 $\\lim\\limits_{x\\to0}\\dfrac{f(x)}{x}$ 存在。对 B，令 $u=1-\\mathrm{e}^{h}$，则 $h=\\ln(1-u)$，且 $h\\to0$ 时 $u\\to0$（可取正负两侧），有 $\\dfrac{1}{h}f(1-\\mathrm{e}^{h})=\\dfrac{f(u)}{\\ln(1-u)}=\\dfrac{f(u)}{u}\\cdot\\dfrac{u}{\\ln(1-u)}$。由于 $\\dfrac{u}{\\ln(1-u)}\\to-1\\ne0$，该极限存在当且仅当 $\\lim\\limits_{u\\to0}\\dfrac{f(u)}{u}$ 存在，即当且仅当 $f'(0)$ 存在。A 只涉及 $1-\\cos h\\ge0$ 的单侧情形，如 $f(x)=|x|$ 时 A 的极限存在但 $f$ 在 $0$ 不可导；C 中 $h-\\sin h\\sim h^3/6$，$f(x)=|x|$ 时其极限存在而 $f$ 不可导；D 中如令 $f(0)=0$、$f(x)=1(x\\ne0)$，则 D 的极限为 $0$ 存在，但 $f$ 在 $0$ 不可导。因此只有 B 为充要条件。故选 B。"
+  }
+ ]
+}

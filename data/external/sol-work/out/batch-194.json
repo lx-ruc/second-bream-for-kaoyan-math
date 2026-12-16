@@ -1,0 +1,56 @@
+{
+ "batch": "194",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 856,
+   "a": "$f_Y(y)=\\begin{cases}\\dfrac{3}{8\\sqrt y},&0<y<1\\\\ \\dfrac{1}{8\\sqrt y},&1\\le y<4\\\\0,&\\text{其他}\\end{cases}$，$F\\left(-\\dfrac12,4\\right)=\\dfrac14$",
+   "atoms": [
+    "P2-6",
+    "P2-4",
+    "P2-2"
+   ],
+   "sol": "【大纲知识点】随机变量函数的分布；连续型随机变量的概率密度；随机变量分布函数的概念及其性质。记 $F_Y(y)=P(Y\\le y)$。当 $y<0$ 时，$F_Y(y)=0$；当 $0\\le y<1$ 时，$Y\\le y$ 等价于 $-\\sqrt y\\le X\\le\\sqrt y$，故 $F_Y(y)=\\int_{-\\sqrt y}^0\\frac12\\,dx+\\int_0^{\\sqrt y}\\frac14\\,dx=\\frac34\\sqrt y$；当 $1\\le y<4$ 时，$-\\sqrt y\\le-1$，于是 $F_Y(y)=P(-1<X\\le\\sqrt y)=\\frac12+\\frac14\\sqrt y$；当 $y\\ge4$ 时，$F_Y(y)=1$。因此 $f_Y(y)=F_Y'(y)=\\begin{cases}\\dfrac{3}{8\\sqrt y},&0<y<1\\\\ \\dfrac{1}{8\\sqrt y},&1<y<4\\\\0,&\\text{其他}\\end{cases}$。又 $F\\left(-\\frac12,4\\right)=P\\left(X\\le-\\frac12,Y\\le4\\right)$。由于 $X\\le-\\frac12$ 时必有 $-1<X\\le-\\frac12$，从而 $Y=X^2<1<4$，所以 $F\\left(-\\frac12,4\\right)=P\\left(-1<X\\le-\\frac12\\right)=\\int_{-1}^{-1/2}\\frac12\\,dx=\\frac14$。最终结果为上述 $f_Y(y)$ 及 $F\\left(-\\frac12,4\\right)=\\frac14$。"
+  },
+  {
+   "i": 857,
+   "a": "$\\hat\\theta=\\dfrac{N}{n}$",
+   "atoms": [
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】最大似然估计法。对样本观测值，落在 $(0,1)$ 内的有 $N$ 个，落在 $[1,2)$ 内的有 $n-N$ 个，因此似然函数为 $L(\\theta)=\\theta^N(1-\\theta)^{n-N}$，$0<\\theta<1$。取对数得 $\\ln L=N\\ln\\theta+(n-N)\\ln(1-\\theta)$。求导得 $\\frac{d}{d\\theta}\\ln L=\\frac{N}{\\theta}-\\frac{n-N}{1-\\theta}$。令其为零，得 $N(1-\\theta)=\\theta(n-N)$，即 $\\theta=\\frac{N}{n}$。且 $\\frac{d^2}{d\\theta^2}\\ln L=-\\frac{N}{\\theta^2}-\\frac{n-N}{(1-\\theta)^2}<0$，故该点为最大值点，$\\theta$ 的最大似然估计为 $\\hat\\theta=\\frac{N}{n}$。"
+  },
+  {
+   "i": 858,
+   "a": "$y=\\dfrac15$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。因为 $|\\sin x|\\le1$、$|\\cos x|\\le1$，当 $x\\to+\\infty$ 或 $x\\to-\\infty$ 时，有 $\\frac{\\sin x}{x}\\to0$、$\\frac{\\cos x}{x}\\to0$，故 $y=\\frac{x+4\\sin x}{5x-2\\cos x}=\\frac{1+4\\frac{\\sin x}{x}}{5-2\\frac{\\cos x}{x}}\\to\\frac15$。因此水平渐近线方程为 $y=\\frac15$。"
+  },
+  {
+   "i": 859,
+   "a": "$\\dfrac13$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。函数在 $x=0$ 处连续要求 $a=\\lim_{x\\to0}\\frac{\\int_0^x\\sin t^2\\,dt}{x^3}$。该极限为 $\\frac00$ 型，由洛必达法则并利用积分上限函数的导数，得 $\\lim_{x\\to0}\\frac{\\int_0^x\\sin t^2\\,dt}{x^3}=\\lim_{x\\to0}\\frac{\\sin x^2}{3x^2}=\\frac13$。故 $a=\\frac13$。"
+  },
+  {
+   "i": 860,
+   "a": "$\\dfrac12$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。令 $u=1+x^2$，则 $du=2x\\,dx$，所以 $\\int_0^{+\\infty}\\frac{x\\,dx}{(1+x^2)^2}=\\frac12\\int_1^{+\\infty}u^{-2}\\,du=\\frac12\\left[-u^{-1}\\right]_1^{+\\infty}=\\frac12(0+1)=\\frac12$。该反常积分收敛，其值为 $\\frac12$。"
+  },
+  {
+   "i": 861,
+   "a": "$-\\mathrm e$",
+   "atoms": [
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法。由 $y=1-x\\mathrm e^y$，当 $x=0$ 时得 $y=1$。方程两边对 $x$ 求导，得 $y'=-\\mathrm e^y-x\\mathrm e^y y'$，即 $(1+x\\mathrm e^y)y'=-\\mathrm e^y$。代入 $x=0$、$y=1$，得 $y'|_{x=0}=-\\mathrm e$。故 $\\left.\\frac{dy}{dx}\\right|_{x=0}=-\\mathrm e$。"
+  }
+ ]
+}

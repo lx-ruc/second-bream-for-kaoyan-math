@@ -1,0 +1,58 @@
+{
+ "batch": "119",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1523,
+   "a": "$x=\\frac{\\pi}{4},\\frac{3\\pi}{4},\\frac{5\\pi}{4},\\frac{7\\pi}{4}$；其中 $x=\\frac{3\\pi}{4},\\frac{7\\pi}{4}$ 为可去间断点，$x=\\frac{\\pi}{4},\\frac{5\\pi}{4}$ 为第二类无穷间断点",
+   "atoms": [
+    "H1-15",
+    "H1-16",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；初等函数的连续性；函数连续的概念。在 $(0,2\\pi)$ 内 $1+x>0$，故\n$$f(x)=(1+x)^{\\frac{x}{\\tan(x-\\pi/4)}}=e^{\\frac{x\\ln(1+x)}{\\tan(x-\\pi/4)}}.$$\n由初等函数的连续性，间断点只能出现在分母 $\\tan(x-\\pi/4)$ 为零或不存在之处。在 $(0,2\\pi)$ 内：\n$\\tan(x-\\pi/4)=0$ 得 $x=\\frac{\\pi}{4},\\frac{5\\pi}{4}$；$\\tan(x-\\pi/4)$ 无定义得 $x=\\frac{3\\pi}{4},\\frac{7\\pi}{4}$。\n当 $x\\to\\frac{3\\pi}{4}$ 或 $x\\to\\frac{7\\pi}{4}$ 时，$|\\tan(x-\\pi/4)|\\to+\\infty$，所以 $\\frac{x}{\\tan(x-\\pi/4)}\\to0$，从而\n$$\\lim_{x\\to\\frac{3\\pi}{4}}f(x)=\\lim_{x\\to\\frac{7\\pi}{4}}f(x)=(1+x)^0=1.$$\n极限存在且有限，故 $x=\\frac{3\\pi}{4},\\frac{7\\pi}{4}$ 为可去间断点。\n当 $x\\to\\frac{\\pi}{4}$ 时，$\\tan(x-\\pi/4)\\sim x-\\frac{\\pi}{4}$，故 $x\\to\\frac{\\pi}{4}^+$ 时 $\\frac{x}{\\tan(x-\\pi/4)}\\to+\\infty$，$f(x)\\to+\\infty$；$x\\to\\frac{\\pi}{4}^-$ 时该指数趋于 $-\\infty$，$f(x)\\to0$。当 $x\\to\\frac{5\\pi}{4}$ 时同理，右、左极限分别趋于 $+\\infty$ 和 $0$。因此 $x=\\frac{\\pi}{4},\\frac{5\\pi}{4}$ 为第二类无穷间断点。"
+  },
+  {
+   "i": 1524,
+   "a": "$a=1,\\ b=0,\\ c=\\frac{1}{2}$",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。记 $g(t)=\\frac{\\ln(1+t^3)}{t}$（$t=0$ 处按极限值 $0$ 连续延拓）。当 $x\\to0$ 时分子 $ax-\\sin x\\to0$。因极限 $c\\ne0$，分母也必须趋于 $0$，即\n$$\\lim_{x\\to0}\\int_b^x g(t)\\,dt=\\int_b^0 g(t)\\,dt=0.$$\n在 $(-1,+\\infty)$ 上，$t\\ne0$ 时 $g(t)$ 恒正（$t>0$ 时分子、分母均正；$-1<t<0$ 时分子、分母均负），故积分 $\\int_b^0 g(t)dt$ 仅当 $b=0$ 时为零，从而 $b=0$。\n又 $x\\to0$ 时 $\\ln(1+t^3)/t\\sim t^2$，所以\n$$\\int_0^x\\frac{\\ln(1+t^3)}{t}\\,dt=\\int_0^x\\bigl(t^2+o(t^2)\\bigr)dt=\\frac{x^3}{3}+o(x^3)\\sim\\frac{x^3}{3}.$$\n而\n$$ax-\\sin x=ax-\\left(x-\\frac{x^3}{6}+o(x^3)\\right)=(a-1)x+\\frac{x^3}{6}+o(x^3).$$\n若 $a\\ne1$，则分子为 $x$ 的一阶无穷小，分母为 $x$ 的三阶无穷小，比值趋于无穷，不可能是有限非零常数 $c$，故 $a=1$。此时 $x-\\sin x\\sim\\frac{x^3}{6}$，于是\n$$c=\\lim_{x\\to0}\\frac{x-\\sin x}{\\int_0^x\\frac{\\ln(1+t^3)}{t}dt}=\\frac{1/6}{1/3}=\\frac12\\ne0.$$\n故 $a=1,\\ b=0,\\ c=\\frac12$。"
+  },
+  {
+   "i": 1525,
+   "a": "$u''+4u=\\mathrm{e}^x,\\quad y=\\dfrac{C_1\\cos 2x+C_2\\sin 2x+\\frac15\\mathrm{e}^x}{\\cos x}$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。由代换 $y=\\dfrac{u}{\\cos x}=u\\sec x$，得 $y'=u'\\sec x+u\\sec x\\tan x$，$y''=u''\\sec x+2u'\\sec x\\tan x+u(\\sec x\\tan^2x+\\sec^3x)$。代入原方程：$\\cos x\\,y''-2\\sin x\\,y'+3\\cos x\\,y=\\mathrm{e}^x$。逐项化简，$u'$ 项为 $2\\tan x-2\\tan x=0$；$u$ 的系数为 $(\\tan^2x+\\sec^2x)-2\\tan^2x+3=\\sec^2x-\\tan^2x+3=4$。故原方程化为常系数非齐次线性方程 $u''+4u=\\mathrm{e}^x$。对应齐次方程 $u''+4u=0$ 的特征方程为 $r^2+4=0$，得 $r=\\pm2i$，齐次通解为 $C_1\\cos2x+C_2\\sin2x$。设特解 $u^*=A\\mathrm{e}^x$，代入得 $A\\mathrm{e}^x+4A\\mathrm{e}^x=5A\\mathrm{e}^x=\\mathrm{e}^x$，故 $A=\\dfrac15$。因此 $u=C_1\\cos2x+C_2\\sin2x+\\dfrac15\\mathrm{e}^x$，回代 $y=\\dfrac{u}{\\cos x}$，得原方程通解 $y=\\dfrac{C_1\\cos2x+C_2\\sin2x+\\frac15\\mathrm{e}^x}{\\cos x}$（$C_1,C_2$ 为任意常数，$\\cos x\\neq0$）。"
+  },
+  {
+   "i": 1526,
+   "a": "$\\dfrac{\\pi}{2}+\\ln(2+\\sqrt3)$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。因为 $x-x^2=x(1-x)$，在积分区间 $[\\frac12,\\frac32]$ 内被积函数在 $x=1$ 处无界，故应分区间化为反常积分。\n\n当 $\\frac12\\le x<1$ 时，$|x-x^2|=x-x^2=\\frac14-\\left(x-\\frac12\\right)^2$，于是\n$$\\int_{1/2}^{1}\\frac{dx}{\\sqrt{x-x^2}}=\\left.\\arcsin(2x-1)\\right|_{1/2}^{1}=\\frac{\\pi}{2}.$$\n\n当 $1<x\\le\\frac32$ 时，$|x-x^2|=x^2-x=\\left(x-\\frac12\\right)^2-\\frac14$，于是\n$$\\int_{1}^{3/2}\\frac{dx}{\\sqrt{x^2-x}}=\\left[\\ln\\left(x-\\frac12+\\sqrt{x^2-x}\\right)-\\ln\\frac12\\right]_{1}^{3/2}=\\ln(2+\\sqrt3).$$\n两反常积分均收敛，相加得\n$$\\int_{1/2}^{3/2}\\frac{dx}{\\sqrt{|x-x^2|}}=\\frac{\\pi}{2}+\\ln(2+\\sqrt3).$$"
+  },
+  {
+   "i": 90402,
+   "a": "$\\dfrac{\\pi(11\\sqrt5-1)}{6}$",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值。\n\n设切点为 $(x_0,y_0)$，则 $y_0=\\sqrt{x_0-1}$，且曲线在切点处斜率为\n$$y'\\big|_{x=x_0}=\\frac1{2\\sqrt{x_0-1}}.$$\n切线过原点，故其斜率又等于 $y_0/x_0$，于是\n$$\\frac{\\sqrt{x_0-1}}{x_0}=\\frac1{2\\sqrt{x_0-1}}\\Longrightarrow 2(x_0-1)=x_0\\Longrightarrow x_0=2,\\quad y_0=1.$$\n因此切线为 $y=\\frac{x}{2}$。所围图形由 $x$ 轴上的线段 $[0,1]$、曲线 $y=\\sqrt{x-1}\\,(1\\le x\\le2)$ 及切线 $y=\\frac{x}{2}\\,(0\\le x\\le2)$ 围成；绕 $x$ 轴旋转时，$x$ 轴上的线段不产生曲面。\n\n切线生成的外侧面积为\n$$S_1=2\\pi\\int_0^2\\frac{x}{2}\\sqrt{1+\\left(\\frac12\\right)^2}\\,dx=\\pi\\sqrt5.$$\n曲线生成的内侧面积为\n$$S_2=2\\pi\\int_1^2\\sqrt{x-1}\\sqrt{1+\\frac1{4(x-1)}}\\,dx\n=2\\pi\\int_1^2\\frac12\\sqrt{4x-3}\\,dx\n=\\frac{\\pi}{6}(5\\sqrt5-1).$$\n故旋转体表面积为\n$$S=S_1+S_2=\\pi\\sqrt5+\\frac{\\pi}{6}(5\\sqrt5-1)=\\frac{\\pi(11\\sqrt5-1)}{6}.$$"
+  },
+  {
+   "i": 1528,
+   "a": "$y=1+\\ln(\\sin x+\\cos x)$，在 $x=\\frac{\\pi}{4}$ 处取得极大值（最大值）$1+\\frac12\\ln2$，无极小值",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用。\n\n曲率公式为\n$$K=\\frac{|y''|}{(1+y'^2)^{3/2}}.$$\n曲线向上凸，故 $y''<0$，从而\n$$\\frac{-y''}{(1+y'^2)^{3/2}}=\\frac1{\\sqrt{1+y'^2}},$$\n即\n$$y''=-(1+y'^2).$$\n令 $p=y'$，则 $p'=-(1+p^2)$，分离变量得\n$$\\frac{dp}{1+p^2}=-dx,$$\n积分得\n$$\\arctan p=-x+C.$$\n曲线上点 $(0,1)$ 处的切线方程为 $y=x+1$，故 $y'(0)=1$，即 $p(0)=1$，于是 $C=\\arctan1=\\frac{\\pi}{4}$，从而\n$$y'=p=\\tan\\left(\\frac{\\pi}{4}-x\\right).$$\n再积分得\n$$y=\\int\\tan\\left(\\frac{\\pi}{4}-x\\right)dx=\\ln\\cos\\left(\\frac{\\pi}{4}-x\\right)+C_1.$$\n由 $y(0)=1$，得\n$$1=\\ln\\cos\\frac{\\pi}{4}+C_1=-\\frac12\\ln2+C_1,$$\n故 $C_1=1+\\frac12\\ln2$，于是\n$$y=1+\\ln\\cos\\left(\\frac{\\pi}{4}-x\\right)+\\frac12\\ln2=1+\\ln(\\sin x+\\cos x).$$\n由 $\\sin x+\\cos x>0$ 且包含 $x=0$ 的连续区间为 $\\left(-\\frac{\\pi}{4},\\frac{3\\pi}{4}\\right)$。又\n$$y'=\\tan\\left(\\frac{\\pi}{4}-x\\right),$$\n令 $y'=0$，得 $x=\\frac{\\pi}{4}$。当 $-\\frac{\\pi}{4}<x<\\frac{\\pi}{4}$ 时 $y'>0$；当 $\\frac{\\pi}{4}<x<\\frac{3\\pi}{4}$ 时 $y'<0$，故 $x=\\frac{\\pi}{4}$ 为极大值点。极值为\n$$y\\left(\\frac{\\pi}{4}\\right)=1+\\ln\\sqrt2=1+\\frac12\\ln2.$$\n且在定义区间两端 $y\\to-\\infty$，故该极大值也是最大值，函数无极小值。"
+  }
+ ]
+}

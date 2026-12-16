@@ -1,0 +1,61 @@
+{
+ "batch": "201",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 811,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。令 $h(x)=f(x)-g(x)$，则 $h$ 在 $[a,b]$ 上连续、在 $(a,b)$ 内二阶可导，且 $h(a)=h(b)=0$。设 $f,g$ 取得相等的最大值 $M$，取得点分别为 $x_1,x_2\\in(a,b)$。于是 $h(x_1)=M-g(x_1)\\ge 0$，$h(x_2)=f(x_2)-M\\le 0$。由连续函数的介值定理，在 $x_1,x_2$ 之间存在 $\\eta\\in(a,b)$，使 $h(\\eta)=0$，即 $f(\\eta)=g(\\eta)$（数三第一问）。于是 $h(a)=h(\\eta)=h(b)=0$。对 $h$ 分别在 $[a,\\eta]$、$[\\eta,b]$ 上用罗尔定理，存在 $\\xi_1\\in(a,\\eta)$、$\\xi_2\\in(\\eta,b)$，使 $h'(\\xi_1)=h'(\\xi_2)=0$；再对 $h'$ 在 $[\\xi_1,\\xi_2]$ 上用罗尔定理，存在 $\\xi\\in(\\xi_1,\\xi_2)\\subset(a,b)$，使 $h''(\\xi)=0$，即 $f''(\\xi)=g''(\\xi)$。证毕。"
+  },
+  {
+   "i": 812,
+   "a": "$y(x)=x e^{x^2}$",
+   "atoms": [
+    "H7-9",
+    "H7-10",
+    "H7-12"
+   ],
+   "sol": "【大纲知识点】幂级数的和函数；幂级数在其收敛区间内的基本性质；初等函数的幂级数展开式。设 $y(x)=\\sum_{n=0}^{\\infty}a_nx^n$，则 $y(0)=a_0=0$，$y'(0)=a_1=1$。在收敛区间内逐项求导得 $y'=\\sum_{n=1}^{\\infty}na_nx^{n-1}$，$y''=\\sum_{n=2}^{\\infty}n(n-1)a_nx^{n-2}$。代入 $y''-2xy'-4y=0$ 并比较 $x^n$ 的系数：当 $n\\ge1$ 时，$(n+2)(n+1)a_{n+2}-2na_n-4a_n=0$，故 $a_{n+2}=\\dfrac{2}{n+1}a_n$；当 $n=0$ 时得 $a_2=0$，与 $a_0=0$ 一致。(2) 由 $a_0=0$ 知所有偶数下标系数为 $0$；由 $a_1=1$ 及递推式得 $a_{2k+1}=\\dfrac1{k!}\\ (k=0,1,2,\\cdots)$。因此 $y(x)=\\sum_{k=0}^{\\infty}\\dfrac{x^{2k+1}}{k!}=x\\sum_{k=0}^{\\infty}\\dfrac{(x^2)^k}{k!}=xe^{x^2}$。该级数在 $(-\\infty,+\\infty)$ 内收敛。"
+  },
+  {
+   "i": 813,
+   "a": "$a=1$ 时所有公共解为 $k(-1,0,1)^{T}\\ (k\\in\\mathbb R)$；$a=2$ 时唯一公共解为 $(0,1,-1)^{T}$",
+   "atoms": [
+    "L4-5",
+    "L4-3",
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；非齐次线性方程组有解的充分必要条件；齐次线性方程组有非零解的充分必要条件。由方程组(1)的第二式减第一式得 $x_2+(a-1)x_3=0$；第三式减第一式得 $3x_2+(a^2-1)x_3=0$。消去 $x_2$ 得 $(a-1)(a-2)x_3=0$。若 $(a-1)(a-2)\\ne0$，则 $x_3=x_2=x_1=0$；代入(2)得 $0=a-1$，只能 $a=1$，与 $(a-1)(a-2)\\ne0$ 矛盾，故 $a=1$ 或 $a=2$。当 $a=1$ 时，(1)的通解为 $k(-1,0,1)^{T}$，代入(2)得左端为 $0=a-1$，故全部为公共解。当 $a=2$ 时，(1)的通解为 $k(0,-1,1)^{T}$，代入(2)得 $-k=a-1=1$，即 $k=-1$，故唯一公共解为 $(0,1,-1)^{T}$。"
+  },
+  {
+   "i": 814,
+   "a": "$\\boldsymbol B$ 的特征值为 $-2,1,1$；特征值 $-2$ 对应特征向量 $k(1,-1,1)^{T}(k\\ne0)$，特征值 $1$ 对应特征向量为不全为零的 $c_1(1,1,0)^{T}+c_2(-1,0,1)^{T}$；$\\boldsymbol B=\\begin{pmatrix}0&1&-1\\\\1&0&1\\\\-1&1&0\\end{pmatrix}$",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵。由 $\\boldsymbol A\\boldsymbol\\alpha_1=\\boldsymbol\\alpha_1$，得 $\\boldsymbol B\\boldsymbol\\alpha_1=(\\boldsymbol A^5-4\\boldsymbol A^3+\\boldsymbol E)\\boldsymbol\\alpha_1=(1-4+1)\\boldsymbol\\alpha_1=-2\\boldsymbol\\alpha_1$，故 $\\boldsymbol\\alpha_1$ 是 $\\boldsymbol B$ 的特征向量。若 $\\boldsymbol A\\boldsymbol x=\\lambda\\boldsymbol x$，则 $\\boldsymbol B\\boldsymbol x=(\\lambda^5-4\\lambda^3+1)\\boldsymbol x$。对 $\\lambda=1,2,-2$ 分别得 $-2,1,1$，所以 $\\boldsymbol B$ 的特征值为 $-2,1,1$。因 $\\boldsymbol A$ 为实对称矩阵，不同特征值对应的特征向量正交；属于 $\\lambda_1=1$ 的特征子空间为 $\\operatorname{span}\\{\\boldsymbol\\alpha_1\\}$，而 $\\boldsymbol B$ 的特征值 $1$ 对应原特征值 $2,-2$ 的特征子空间之和，即 $\\boldsymbol\\alpha_1^{T}\\boldsymbol x=0$，也就是 $x_1-x_2+x_3=0$。故特征值 $-2$ 的特征向量为 $k(1,-1,1)^{T}\\ (k\\ne0)$；特征值 $1$ 的特征向量为不全为零的 $c_1(1,1,0)^{T}+c_2(-1,0,1)^{T}$。(2) 设 $\\boldsymbol P_1$ 为向 $\\operatorname{span}\\{\\boldsymbol\\alpha_1\\}$ 的投影矩阵，则 $\\boldsymbol P_1=\\dfrac{\\boldsymbol\\alpha_1\\boldsymbol\\alpha_1^{T}}{\\boldsymbol\\alpha_1^{T}\\boldsymbol\\alpha_1}=\\dfrac13\\boldsymbol\\alpha_1\\boldsymbol\\alpha_1^{T}$。因 $\\boldsymbol B$ 在 $\\boldsymbol\\alpha_1$ 方向上的特征值为 $-2$，在其正交补上的特征值为 $1$，故 $\\boldsymbol B=-2\\boldsymbol P_1+(\\boldsymbol E-\\boldsymbol P_1)=\\boldsymbol E-3\\boldsymbol P_1=\\boldsymbol E-\\boldsymbol\\alpha_1\\boldsymbol\\alpha_1^{T}$。计算得 $\\boldsymbol B=\\begin{pmatrix}0&1&-1\\\\1&0&1\\\\-1&1&0\\end{pmatrix}$。"
+  },
+  {
+   "i": 815,
+   "a": "$(1)\\ \\dfrac{7}{24}$；$(2)\\ f_Z(z)=\\begin{cases}z(2-z),&0<z<1,\\\\(2-z)^2,&1\\le z<2,\\\\0,&\\text{其他}.\\end{cases}$",
+   "atoms": [
+    "P3-6",
+    "P3-3"
+   ],
+   "sol": "【大纲知识点】两个及两个以上随机变量简单函数的分布；二维连续型随机变量的概率密度、边缘概率密度和条件密度。(1) 区域 $x>2y$ 在单位正方形内满足 $0<y<\\tfrac12$、$2y<x<1$，故 $P\\{X>2Y\\}=\\int_0^{1/2}\\int_{2y}^{1}(2-x-y)\\,dx\\,dy=\\int_0^{1/2}\\left(\\dfrac32-5y+4y^2\\right)dy=\\dfrac34-\\dfrac58+\\dfrac16=\\dfrac7{24}$。(2) 令 $Z=X+Y$，则由卷积公式 $f_Z(z)=\\int_{-\\infty}^{+\\infty}f(x,z-x)\\,dx$。当 $0<z<1$ 时，$0<x<z$，且 $f(x,z-x)=2-z$，故 $f_Z(z)=\\int_0^z(2-z)\\,dx=z(2-z)$；当 $1\\le z<2$ 时，$z-1<x<1$，故 $f_Z(z)=\\int_{z-1}^{1}(2-z)\\,dx=(2-z)^2$；当 $z\\le0$ 或 $z\\ge2$ 时 $f_Z(z)=0$。"
+  },
+  {
+   "i": 816,
+   "a": "$\\hat{\\theta}=2\\bar X-\\dfrac12$；$4\\bar X^2$ 不是 $\\theta^2$ 的无偏估计量",
+   "atoms": [
+    "P7-3",
+    "P7-2"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）；估计量与估计值。(1) 计算总体一阶矩：$E(X)=\\int_0^{\\theta}\\dfrac{x}{2\\theta}\\,dx+\\int_{\\theta}^{1}\\dfrac{x}{2(1-\\theta)}\\,dx=\\dfrac{\\theta}{4}+\\dfrac{1+\\theta}{4}=\\dfrac{1+2\\theta}{4}$。令 $\\bar X=E(X)$，得 $\\bar X=\\dfrac{1+2\\hat{\\theta}}4$，故矩估计量 $\\hat{\\theta}=2\\bar X-\\dfrac12$。(2) 又 $E(X^2)=\\int_0^{\\theta}\\dfrac{x^2}{2\\theta}\\,dx+\\int_{\\theta}^{1}\\dfrac{x^2}{2(1-\\theta)}\\,dx=\\dfrac{\\theta^2}{6}+\\dfrac{1+\\theta+\\theta^2}{6}=\\dfrac{1+\\theta+2\\theta^2}{6}$，从而 $D(X)=E(X^2)-[E(X)]^2=\\dfrac{4\\theta^2-4\\theta+5}{48}$。因此 $E(4\\bar X^2)=4E(\\bar X^2)=4\\left\\{D(X)/n+[E(X)]^2\\right\\}=\\dfrac{(1+2\\theta)^2}{4}+\\dfrac{4\\theta^2-4\\theta+5}{12n}$。于是 $E(4\\bar X^2)-\\theta^2=\\theta+\\dfrac14+\\dfrac{4\\theta^2-4\\theta+5}{12n}>0$，故 $E(4\\bar X^2)\\ne\\theta^2$，即 $4\\bar X^2$ 不是 $\\theta^2$ 的无偏估计量。"
+  }
+ ]
+}

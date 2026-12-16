@@ -1,0 +1,60 @@
+{
+ "batch": "09",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1659,
+   "a": "$e$",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。令 $u=xe^x$，当 $x\\to0$ 时 $u\\to0$，且 $(1+xe^x)^{1/x}=\\left[(1+u)^{1/u}\\right]^{e^x}$。由重要极限 $\\lim_{u\\to0}(1+u)^{1/u}=e$ 及 $e^x\\to1$，根据极限四则运算与指数函数连续性，原极限 $=e^{\\lim_{x\\to0}e^x}=e$。因此极限为 $e$。"
+  },
+  {
+   "i": 1660,
+   "a": "$\\dfrac{2}{x\\sqrt{1+x^2}}$",
+   "atoms": [
+    "H2-6",
+    "H2-5",
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；基本初等函数的导数；导数和微分的四则运算。令 $u=\\sqrt{1+x^2}$，则 $u'=x/u$，原函数定义域为 $x\\ne0$。将函数写成 $y=\\ln(u-1)-\\ln(u+1)$，按复合函数求导法：$y'=\\dfrac{u'}{u-1}-\\dfrac{u'}{u+1}=u'\\dfrac{2}{u^2-1}$。因 $u^2-1=x^2$，故 $y'=\\dfrac{x}{u}\\cdot\\dfrac{2}{x^2}=\\dfrac{2}{xu}=\\dfrac{2}{x\\sqrt{1+x^2}}$。"
+  },
+  {
+   "i": 1661,
+   "a": "$\\mathrm dz=\\dfrac{x\\mathrm dy-y\\mathrm dx}{x^2+y^2}$",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。令 $u=\\dfrac{x+y}{x-y}$，则 $\\dfrac{\\partial u}{\\partial x}=\\dfrac{-2y}{(x-y)^2}$，$\\dfrac{\\partial u}{\\partial y}=\\dfrac{2x}{(x-y)^2}$，且 $\\dfrac{1}{1+u^2}=\\dfrac{(x-y)^2}{2(x^2+y^2)}$。于是 $\\dfrac{\\partial z}{\\partial x}=\\dfrac{-y}{x^2+y^2}$，$\\dfrac{\\partial z}{\\partial y}=\\dfrac{x}{x^2+y^2}$，故 $\\mathrm dz=\\dfrac{\\partial z}{\\partial x}\\mathrm dx+\\dfrac{\\partial z}{\\partial y}\\mathrm dy=\\dfrac{x\\mathrm dy-y\\mathrm dx}{x^2+y^2}$。"
+  },
+  {
+   "i": 1662,
+   "a": "$(\\sqrt{2x-1}-1)e^{\\sqrt{2x-1}}+C$",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式。令 $t=\\sqrt{2x-1}$，则 $2x-1=t^2$，$x=\\dfrac{t^2+1}{2}$，$\\mathrm dx=t\\mathrm dt$。原积分 $=\\int e^t t\\mathrm dt$。由分部积分法 $\\int te^t\\mathrm dt=te^t-\\int e^t\\mathrm dt=te^t-e^t+C$。回代得 $\\int e^{\\sqrt{2x-1}}\\mathrm dx=(t-1)e^t+C=(\\sqrt{2x-1}-1)e^{\\sqrt{2x-1}}+C$。"
+  },
+  {
+   "i": 1663,
+   "a": "$t=\\dfrac{\\pi}{6}$ 时最小；$t=\\dfrac{\\pi}{2}$ 时最大",
+   "atoms": [
+    "H3-S3-1",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】平面图形的面积、旋转体的体积、函数的平均值；定积分的应用。题图未直接显示，按该真题常见图形：$y=\\sin x$ 在 $[0,\\pi/2]$ 上，竖线 $x=t$ 左侧曲线下方面积为 $S_1$，右侧曲线与直线 $y=1$ 之间的面积记为 $S_2$。于是 $S_1(t)=\\int_0^t\\sin x\\mathrm dx=1-\\cos t$，$S_2(t)=\\int_t^{\\pi/2}(1-\\sin x)\\mathrm dx=\\dfrac{\\pi}{2}-t-\\cos t$，故 $S(t)=1+\\dfrac{\\pi}{2}-t-2\\cos t$。求导得 $S'(t)=-1+2\\sin t$，$S''(t)=2\\cos t$。令 $S'=0$，在 $[0,\\pi/2]$ 内得 $t=\\pi/6$，且 $S''(\\pi/6)>0$，故为唯一极小点也是最小值点。比较端点：$S(0)=\\dfrac{\\pi}{2}-1$，$S(\\pi/2)=1$，最大值为 $S(\\pi/2)=1$。故 $t=\\pi/6$ 时最小，$t=\\pi/2$ 时最大。"
+  },
+  {
+   "i": 1664,
+   "a": "$\\sum_{n=0}^{\\infty}\\left(1-\\dfrac{1}{2^{n+1}}\\right)x^n,\\quad x\\in(-1,1)$",
+   "atoms": [
+    "H7-12",
+    "H7-8"
+   ],
+   "sol": "【大纲知识点】初等函数的幂级数展开式；幂级数及其收敛半径、收敛区间（指开区间）和收敛域。分解 $\\dfrac{1}{x^2-3x+2}=\\dfrac{1}{(x-1)(x-2)}=\\dfrac{1}{1-x}-\\dfrac{1}{2-x}$。在 $|x|<1$ 内，$\\dfrac{1}{1-x}=\\sum_{n=0}^{\\infty}x^n$，$\\dfrac{1}{2-x}=\\dfrac12\\cdot\\dfrac{1}{1-x/2}=\\sum_{n=0}^{\\infty}\\dfrac{x^n}{2^{n+1}}$。两式相减得 $f(x)=\\sum_{n=0}^{\\infty}\\left(1-\\dfrac{1}{2^{n+1}}\\right)x^n$。由于后一级数在 $|x|<2$ 收敛而前一级数要求 $|x|<1$，故展开式成立的收敛区间为 $(-1,1)$。"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "batch": "177",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1624,
+   "a": "D",
+   "atoms": [
+    "H5-S2-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。区域 $D$ 满足 $x^2+y^2\\leqslant 2y$，即 $x^2+(y-1)^2\\leqslant 1$。作极坐标变换 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，则 $r^2\\leqslant 2r\\sin\\theta$，即 $0\\leqslant r\\leqslant 2\\sin\\theta$，且需 $\\sin\\theta\\geqslant 0$，故 $0\\leqslant\\theta\\leqslant\\pi$。又 $xy=r^2\\sin\\theta\\cos\\theta$，面积元素 $\\mathrm dx\\mathrm dy=r\\mathrm dr\\mathrm d\\theta$，所以 $$\\iint_D f(xy)\\mathrm dx\\mathrm dy=\\int_0^{\\pi}\\mathrm d\\theta\\int_0^{2\\sin\\theta}f(r^2\\sin\\theta\\cos\\theta)r\\mathrm dr.$$ 选项 A 的积分区域是单位圆 $x^2+y^2\\leqslant1$，不符合；选项 B 只取了 $x\\geqslant0$ 的一半再乘 2，而 $f(xy)$ 关于 $x$ 不一定为偶函数，不能如此化简；选项 C 漏掉了极坐标面积元素中的因子 $r$。故选 D。"
+  },
+  {
+   "i": 1625,
+   "a": "$-\\frac16$",
+   "atoms": [
+    "H2-10",
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；两个重要极限；极限的四则运算。令 $a(x)=\\frac{2+\\cos x}{3}$，则 $a(x)\\to1$，原式为 $$\\lim_{x\\to0}\\frac{\\mathrm e^{x\\ln a(x)}-1}{x^3}.$$ 因 $x\\ln a(x)\\to0$，利用 $\\mathrm e^u-1\\sim u$，得 $$\\lim_{x\\to0}\\frac{\\mathrm e^{x\\ln a(x)}-1}{x^3}=\\lim_{x\\to0}\\frac{x\\ln a(x)}{x^3}=\\lim_{x\\to0}\\frac{\\ln a(x)}{x^2}.$$ 此为 $\\frac00$ 型，用洛必达法则： $$\\lim_{x\\to0}\\frac{\\ln\\frac{2+\\cos x}{3}}{x^2}=\\lim_{x\\to0}\\frac{\\frac{-\\sin x}{2+\\cos x}}{2x}=-\\lim_{x\\to0}\\frac{\\sin x}{x}\\cdot\\frac1{2(2+\\cos x)}=-1\\cdot\\frac1{2\\cdot3}=-\\frac16.$$ 故极限为 $-\\frac16$。"
+  },
+  {
+   "i": 1626,
+   "a": "(1) $f(x)=kx(x+2)(x+4)\\ (x\\in[-2,0))$；(2) $k=-\\frac12$",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系。(1) 当 $x\\in[-2,0)$ 时，$x+2\\in[0,2)$，由 $f(x)=kf(x+2)$ 及区间 $[0,2]$ 上的表达式得 $$f(x)=k(x+2)\\bigl[(x+2)^2-4\\bigr]=k(x+2)(x^2+4x)=kx(x+2)(x+4).$$ 此式在 $x=-2$ 时也成立，故 $f(x)=kx(x+2)(x+4)$，$x\\in[-2,0)$。 (2) 由 $f(x)=x(x^2-4)$（$x\\in[0,2]$）知 $f(0)=0$，且右导数 $$f'_+(0)=\\lim_{x\\to0^+}\\frac{x(x^2-4)-0}{x}=-4.$$ 左导数 $$f'_-(0)=\\lim_{x\\to0^-}\\frac{kx(x+2)(x+4)}{x}=k(0+2)(0+4)=8k.$$ 同时 $x\\to0^-$ 时 $f(x)\\to0=f(0)$，故对任意 $k$，$f(x)$ 在 $x=0$ 处连续。函数在 $x=0$ 处可导当且仅当左右导数存在且相等，即 $8k=-4$，故 $k=-\\frac12$。"
+  },
+  {
+   "i": 1627,
+   "a": "(1) 证明见解析；(2) 值域为 $[2-\\sqrt2,\\sqrt2]$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。(1) $$f(x+\\pi)=\\int_{x+\\pi}^{x+\\frac{3\\pi}2}|\\sin t|\\mathrm dt.$$ 令 $u=t-\\pi$，则 $|\\sin(u+\\pi)|=|\\sin u|$，积分上下限变为 $x$ 到 $x+\\frac{\\pi}2$，于是 $$f(x+\\pi)=\\int_x^{x+\\frac{\\pi}2}|\\sin u|\\mathrm du=f(x),$$ 故 $f(x)$ 是以 $\\pi$ 为周期的周期函数。 (2) 由积分上限函数求导公式， $$f'(x)=|\\sin(x+\\tfrac{\\pi}2)|-|\\sin x|=|\\cos x|-|\\sin x|.$$ 由于 $f$ 以 $\\pi$ 为周期，只考察 $[0,\\pi]$。当 $x\\in[0,\\frac{\\pi}2]$ 时，积分区间落在 $[0,\\pi]$ 内，$\\sin t\\geqslant0$，故 $$f(x)=\\int_x^{x+\\frac{\\pi}2}\\sin t\\mathrm dt=\\sin x+\\cos x,$$ 其值域为 $[1,\\sqrt2]$，最大值 $\\sqrt2$ 在 $x=\\frac{\\pi}4$ 取得。 当 $x\\in[\\frac{\\pi}2,\\pi]$ 时，积分区间跨过 $\\pi$，分段去绝对值可得 $$f(x)=\\int_x^{\\pi}\\sin t\\mathrm dt+\\int_{\\pi}^{x+\\frac{\\pi}2}(-\\sin t)\\mathrm dt=2+\\cos x-\\sin x.$$ 此段在 $x=\\frac{3\\pi}4$ 处取得最小值 $2-\\sqrt2$，两端值均为 $1$。结合连续性，$f$ 的值域为 $[2-\\sqrt2,\\sqrt2]$。"
+  },
+  {
+   "i": 1628,
+   "a": "(1) $\\frac{S(t)}{V(t)}=2$；(2) $\\lim_{t\\to+\\infty}\\frac{S(t)}{F(t)}=1$",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。记 $y=\\frac{\\mathrm e^x+\\mathrm e^{-x}}2=\\cosh x$，则 $y'=\\sinh x$，且 $$\\sqrt{1+y'^2}=\\sqrt{1+\\sinh^2x}=\\cosh x=y.$$ 绕 $x$ 轴旋转所得旋转体的体积、侧面积分别为 $$V(t)=\\pi\\int_0^t y^2\\mathrm dx=\\pi\\int_0^t\\cosh^2x\\,\\mathrm dx,$$ $$S(t)=2\\pi\\int_0^t y\\sqrt{1+y'^2}\\,\\mathrm dx=2\\pi\\int_0^t\\cosh^2x\\,\\mathrm dx.$$ 在 $x=t$ 处的底面是半径为 $y(t)=\\cosh t$ 的圆，故 $$F(t)=\\pi y^2(t)=\\pi\\cosh^2t.$$ (1) 直接得 $$\\frac{S(t)}{V(t)}=\\frac{2\\pi\\int_0^t\\cosh^2x\\mathrm dx}{\\pi\\int_0^t\\cosh^2x\\mathrm dx}=2.$$ (2) 设 $I(t)=\\int_0^t\\cosh^2x\\mathrm dx$，则 $$\\lim_{t\\to+\\infty}\\frac{S(t)}{F(t)}=\\lim_{t\\to+\\infty}\\frac{2\\pi I(t)}{\\pi\\cosh^2t}=2\\lim_{t\\to+\\infty}\\frac{I(t)}{\\cosh^2t}.$$ 此为 $\\frac\\infty\\infty$ 型，由洛必达法则 $$2\\lim_{t\\to+\\infty}\\frac{I(t)}{\\cosh^2t}=2\\lim_{t\\to+\\infty}\\frac{\\cosh^2t}{2\\cosh t\\sinh t}=\\lim_{t\\to+\\infty}\\frac{\\cosh t}{\\sinh t}=1.$$ 故极限为 $1$。"
+  },
+  {
+   "i": 1629,
+   "a": "$\\frac{\\partial z}{\\partial x}=2xf_1+ye^{xy}f_2$；$\\frac{\\partial z}{\\partial y}=-2yf_1+xe^{xy}f_2$；$\\frac{\\partial^2z}{\\partial x\\partial y}=-4xyf_{11}+2(x^2-y^2)e^{xy}f_{12}+e^{xy}(1+xy)f_2+xye^{2xy}f_{22}$",
+   "atoms": [
+    "H5-6",
+    "H5-7",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数；多元函数的偏导数和全微分。令 $u=x^2-y^2,\\ v=\\mathrm e^{xy}$，则 $$u_x=2x,\\quad u_y=-2y,\\quad v_x=y\\mathrm e^{xy},\\quad v_y=x\\mathrm e^{xy}.$$ 记 $f_1=\\frac{\\partial f}{\\partial u},f_2=\\frac{\\partial f}{\\partial v}$，则 $$\\frac{\\partial z}{\\partial x}=f_1u_x+f_2v_x=2xf_1+y\\mathrm e^{xy}f_2,$$ $$\\frac{\\partial z}{\\partial y}=f_1u_y+f_2v_y=-2yf_1+x\\mathrm e^{xy}f_2.$$ 再对 $y$ 求偏导： $$\\frac{\\partial^2z}{\\partial x\\partial y}=\\frac{\\partial}{\\partial y}\\bigl(2xf_1+y\\mathrm e^{xy}f_2\\bigr).$$ 其中 $$\\frac{\\partial}{\\partial y}(2xf_1)=2x\\bigl[f_{11}(-2y)+f_{12}x\\mathrm e^{xy}\\bigr]=-4xyf_{11}+2x^2\\mathrm e^{xy}f_{12},$$ $$\\frac{\\partial}{\\partial y}\\bigl(y\\mathrm e^{xy}f_2\\bigr)=\\mathrm e^{xy}(1+xy)f_2+y\\mathrm e^{xy}\\bigl[f_{21}(-2y)+f_{22}x\\mathrm e^{xy}\\bigr].$$ 因 $f$ 具有连续二阶偏导数，故 $f_{12}=f_{21}$，合并得 $$\\frac{\\partial^2z}{\\partial x\\partial y}=-4xyf_{11}+2(x^2-y^2)\\mathrm e^{xy}f_{12}+\\mathrm e^{xy}(1+xy)f_2+xy\\mathrm e^{2xy}f_{22}.$$"
+  }
+ ]
+}

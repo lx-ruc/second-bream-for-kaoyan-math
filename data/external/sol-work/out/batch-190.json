@@ -1,0 +1,58 @@
+{
+ "batch": "190",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 2039,
+   "a": "$a=2,b=1,c=2$",
+   "atoms": [
+    "L4-5",
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；线性方程组解的性质和解的结构。由(I)的前两式，第二式减第一式的 2 倍得 $-x_2-x_3=0$，即 $x_2=-x_3$；代入第一式得 $x_1=-x_3$。令 $x_3=t$，则前两式的解为 $t(-1,-1,1)^T$。第三式给出 $(a-2)t=0$ 对任意 $t$ 成立，故 $a=2$。此时(I)的系数矩阵秩为 2，解空间为一维 $\\mathrm{span}\\{(-1,-1,1)^T\\}$。两组同解，故 $(-1,-1,1)^T$ 满足(II)：$-1-b+c=0$，即 $c=b+1$；$-2-b^2+(c+1)=0$，即 $c=b^2+1$。于是 $b^2=b$，得 $b=0$ 或 $b=1$。若 $b=0,c=1$，则(II)的两行 $(1,0,1)$、$(2,0,2)$ 成比例，秩为 1，解空间为二维，不可能与(I)同解；若 $b=1,c=2$，则(II)的系数矩阵两行线性无关、秩为 2，解空间为一维且包含 $(-1,-1,1)^T$，故与(I)同解。因此 $a=2,b=1,c=2$。"
+  },
+  {
+   "i": 2040,
+   "a": "$P^TDP=\\begin{pmatrix}A&O\\\\O&B-C^TA^{-1}C\\end{pmatrix}$；$B-C^TA^{-1}C$ 为正定矩阵",
+   "atoms": [
+    "L6-7",
+    "L6-2"
+   ],
+   "sol": "【大纲知识点】二次型及其矩阵的正定性；合同变换与合同矩阵。记 $A=A^{\\mathrm T}$、$B=B^{\\mathrm T}$。由 $D$ 正定，取 $(x^{\\mathrm T},0)$ 可知 $A$ 正定，故 $A^{-1}$ 存在且对称。先算 $DP=\\begin{pmatrix}A&O\\\\C^{\\mathrm T}&B-C^{\\mathrm T}A^{-1}C\\end{pmatrix}$，再算 $P^{\\mathrm T}DP=\\begin{pmatrix}A&O\\\\O&B-C^{\\mathrm T}A^{-1}C\\end{pmatrix}$。由于 $P$ 是对角块为单位阵的分块三角矩阵，$\\det P=1$，故 $P$ 可逆，$P^{\\mathrm T}DP$ 与 $D$ 合同。合同变换保持正定性，所以 $P^{\\mathrm T}DP$ 正定；分块对角矩阵正定的充要条件是各对角块正定，而 $A$ 已正定，故 $S=B-C^{\\mathrm T}A^{-1}C$ 正定。并且 $S^{\\mathrm T}=B^{\\mathrm T}-C^{\\mathrm T}A^{-1}C=S$，故 $B-C^{\\mathrm T}A^{-1}C$ 是对称正定矩阵。"
+  },
+  {
+   "i": 2042,
+   "a": "(I) $D(Y_i)=\\frac{n-1}{n}\\sigma^2$； (II) $\\operatorname{Cov}(Y_1,Y_n)=-\\frac{\\sigma^2}{n}$； (III) $c=\\frac{n}{2(n-2)}$",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。由 $E(X_i)=0,\\ D(X_i)=\\sigma^2$，且样本独立，得 $D(\\bar X)=\\sigma^2/n$，$\\operatorname{Cov}(X_i,\\bar X)=\\sigma^2/n$。于是 $Y_i=X_i-\\bar X$ 零均值，且 (I) $D(Y_i)=D(X_i)+D(\\bar X)-2\\operatorname{Cov}(X_i,\\bar X)=\\sigma^2+\\sigma^2/n-2\\sigma^2/n=\\frac{n-1}{n}\\sigma^2$。对 $i\\ne j$，$\\operatorname{Cov}(Y_i,Y_j)=\\operatorname{Cov}(X_i,X_j)-\\operatorname{Cov}(X_i,\\bar X)-\\operatorname{Cov}(\\bar X,X_j)+D(\\bar X)=0-\\sigma^2/n-\\sigma^2/n+\\sigma^2/n=-\\sigma^2/n$；特别地 (II) $\\operatorname{Cov}(Y_1,Y_n)=-\\sigma^2/n$（$n>2$ 保证 $1\\ne n$）。 (III) $E[(Y_1+Y_n)^2]=D(Y_1+Y_n)=D(Y_1)+D(Y_n)+2\\operatorname{Cov}(Y_1,Y_n)=2\\frac{n-1}{n}\\sigma^2-2\\frac{\\sigma^2}{n}=\\frac{2(n-2)}{n}\\sigma^2$。若 $c(Y_1+Y_n)^2$ 为 $\\sigma^2$ 的无偏估计，则 $c\\cdot\\frac{2(n-2)}{n}\\sigma^2=\\sigma^2$，故 $c=\\frac{n}{2(n-2)}$。"
+  },
+  {
+   "i": 835,
+   "a": "2",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。当 $x\\to0$ 时，$\\frac{\\ln(1+x)}x\\to1$，即 $\\ln(1+x)\\sim x$；又 $1-\\cos x\\sim\\frac{x^2}{2}$。故 $\\lim_{x\\to0}\\frac{x\\ln(1+x)}{1-\\cos x}=\\lim_{x\\to0}\\frac{x^2}{x^2/2}=2$。最后结果为 $2$。"
+  },
+  {
+   "i": 836,
+   "a": "$y=Cxe^{-x}$（$C$ 为任意常数）",
+   "atoms": [
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程。当 $y\\ne0$ 时分离变量：$\\frac{dy}{y}=\\frac{1-x}{x}dx=(\\frac1x-1)dx$。积分得 $\\ln|y|=\\ln|x|-x+C_0$，即 $y=Cxe^{-x}$；$y=0$ 也包含在 $C=0$ 中。故通解为 $y=Cxe^{-x}$，其中 $C$ 为任意常数。"
+  },
+  {
+   "i": 837,
+   "a": "$2\\pi$",
+   "atoms": [
+    "H6-9",
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】高斯公式；两类曲面积分的概念、性质及计算。令 $\\mathbf F=(x,2y,3(z-1))$，积分即 $\\mathbf F$ 通过 $\\Sigma$ 的通量。补充顶盖 $\\Sigma_1:z=1,\\ x^2+y^2\\le1$，取上侧；锥面 $\\Sigma$ 的下侧正好是锥体 $V=\\{x^2+y^2\\le z^2,\\ 0\\le z\\le1\\}$ 的外侧边界。由高斯公式，$\\iint_{\\Sigma+\\Sigma_1}\\mathbf F\\cdot\\mathbf n\\,dS=\\iiint_V\\operatorname{div}\\mathbf F\\,dV$，其中 $\\operatorname{div}\\mathbf F=1+2+3=6$，$V$ 的体积为 $\\frac13\\pi\\cdot1^2\\cdot1=\\frac\\pi3$，故右端为 $6\\cdot\\frac\\pi3=2\\pi$。在 $\\Sigma_1$ 上 $z=1$，法向量为 $(0,0,1)$，$\\mathbf F\\cdot\\mathbf n=3(z-1)=0$，所以 $\\Sigma_1$ 上的积分为 0。于是原积分 $=2\\pi$。"
+  }
+ ]
+}

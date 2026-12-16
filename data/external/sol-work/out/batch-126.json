@@ -1,0 +1,56 @@
+{
+ "batch": "126",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1025,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。令 $F(x)=(x^2-1)\\ln x-(x-1)^2$，则只需证 $x>0$ 时 $F(x)\\geqslant 0$。显然 $F(1)=0$。求导得 $F'(x)=2x\\ln x+\\dfrac{x^2-1}{x}-2(x-1)=2x\\ln x-x-\\dfrac1x+2$，且 $F'(1)=0$。再求导得 $F''(x)=2\\ln x+1+\\dfrac1{x^2}$， $F'''(x)=\\dfrac2x-\\dfrac2{x^3}=\\dfrac{2(x^2-1)}{x^3}$。当 $0<x<1$ 时 $F'''(x)<0$，当 $x>1$ 时 $F'''(x)>0$，故 $F''(x)$ 在 $x=1$ 处取得最小值，且 $F''(1)=2>0$，从而对一切 $x>0$ 有 $F''(x)>0$。于是 $F'(x)$ 在 $(0,+\\infty)$ 上严格单调增加。又 $F'(1)=0$，故当 $0<x<1$ 时 $F'(x)<0$，当 $x>1$ 时 $F'(x)>0$。因此 $F(x)$ 在 $(0,1)$ 上严格递减，在 $(1,+\\infty)$ 上严格递增，所以 $F(x)\\geqslant F(1)=0$（等号仅在 $x=1$ 成立）。即当 $x>0$ 时 $(x^2-1)\\ln x\\geqslant(x-1)^2$。证毕。"
+  },
+  {
+   "i": 1026,
+   "a": "$91500\\ \\mathrm{J}$",
+   "atoms": [
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】定积分的应用。按题图（抓斗由井底竖直提升至井口，悬挂缆绳长度随抓斗上升而缩短）及题目忽略条件建模。设抓斗上升高度为 $x$（单位 $\\mathrm{m}$，$0\\leqslant x\\leqslant30$）。提升速度为 $3\\mathrm{m/s}$，故用时 $t=\\dfrac{x}{3}$；污泥以 $20\\mathrm{N/s}$ 漏掉，故此时污泥重为 $2000-20t=2000-\\dfrac{20}{3}x$（$\\mathrm{N}$）。缆绳悬挂长度为 $30-x$，重量为 $50(30-x)$（$\\mathrm{N}$）。抓斗自重恒为 $400\\mathrm{N}$。因此上升高度 $x$ 时需克服的重力为 $F(x)=400+\\left(2000-\\dfrac{20}{3}x\\right)+50(30-x)=3900-\\dfrac{170}{3}x$（$\\mathrm{N}$）。故所求功为 $W=\\int_0^{30}F(x)\\,dx=\\int_0^{30}\\left(3900-\\dfrac{170}{3}x\\right)dx=3900\\times30-\\dfrac{170}{3}\\cdot\\dfrac{30^2}{2}=117000-25500=91500$（$\\mathrm{J}$）。因此克服重力需做功 $91500\\mathrm{J}$。"
+  },
+  {
+   "i": 1027,
+   "a": "$\\dfrac{3\\pi}{2}$",
+   "atoms": [
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】两类曲面积分的概念、性质及计算。设 $F(x,y,z)=\\dfrac{x^2}{2}+\\dfrac{y^2}{2}+z^2$，则在 $P(x,y,z)\\in S$ 处的切平面 $\\pi$ 的法向量可取为 $\\nabla F=(x,y,2z)$，故 $\\pi$ 的方程为 $xX+yY+2zZ=x^2+y^2+2z^2$。由 $P$ 在椭球面上，有 $\\dfrac{x^2}{2}+\\dfrac{y^2}{2}+z^2=1$，即 $x^2+y^2+2z^2=2$，所以切平面为 $xX+yY+2zZ=2$。因此原点到 $\\pi$ 的距离为 $\\rho=\\dfrac{2}{\\sqrt{x^2+y^2+4z^2}}$ 的一边，即 $\\dfrac{1}{\\rho}=\\dfrac{\\sqrt{x^2+y^2+4z^2}}{2}$。将 $S$ 的上半部分表示为函数图形 $z=\\sqrt{1-\\dfrac{x^2+y^2}{2}}$，$z\\ge0$，其投影区域为 $D:x^2+y^2\\le2$。因为 $z_x=-\\dfrac{x}{2z},\\ z_y=-\\dfrac{y}{2z}$，故 $dS=\\sqrt{1+z_x^2+z_y^2}\\,dxdy=\\dfrac{\\sqrt{x^2+y^2+4z^2}}{2z}\\,dxdy$（$z>0$；边界 $z=0$ 处按极限处理）。于是 $\\dfrac{z}{\\rho}dS=\\dfrac{z\\sqrt{x^2+y^2+4z^2}}{2}\\cdot\\dfrac{\\sqrt{x^2+y^2+4z^2}}{2z}dxdy=\\dfrac{x^2+y^2+4z^2}{4}dxdy$。在椭球面上 $z^2=1-\\dfrac{x^2+y^2}{2}$，故 $x^2+y^2+4z^2=4-(x^2+y^2)$。令 $r^2=x^2+y^2$，则原积分化为 $\\iint_D \\dfrac{4-r^2}{4}\\,dxdy=\\int_0^{2\\pi}\\int_0^{\\sqrt2}\\dfrac{4-r^2}{4}r\\,drd\\theta$。计算得 $2\\pi\\cdot\\dfrac14\\left[2r^2-\\dfrac{r^4}{4}\\right]_0^{\\sqrt2}=2\\pi\\cdot\\dfrac14(4-1)=\\dfrac{3\\pi}{2}$。最终结果为 $\\dfrac{3\\pi}{2}$。"
+  },
+  {
+   "i": 1028,
+   "a": "(1) $1$；(2) 证明见解析",
+   "atoms": [
+    "H7-5",
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】正项级数收敛性的判别法（比较、比值、根值、积分判别法）；几何级数与 p 级数及其收敛性。由 $1+\\tan^2x=\\sec^2x$ 及 $\\mathrm{d}(\\tan x)=\\sec^2x\\,\\mathrm{d}x$，得 $a_n+a_{n+2}=\\int_0^{\\frac{\\pi}{4}}\\tan^n x(1+\\tan^2x)\\,\\mathrm{d}x=\\int_0^{\\frac{\\pi}{4}}\\tan^n x\\,\\mathrm{d}(\\tan x)=\\left[\\frac{\\tan^{n+1}x}{n+1}\\right]_0^{\\frac{\\pi}{4}}=\\frac{1}{n+1}$。故 $\\frac1n(a_n+a_{n+2})=\\frac{1}{n(n+1)}=\\frac1n-\\frac1{n+1}$，部分和 $S_N=\\sum_{n=1}^N\\left(\\frac1n-\\frac1{n+1}\\right)=1-\\frac1{N+1}\\to1$，所以 (1) 的值为 $1$。又 $a_n>0$，由 $a_n+a_{n+2}=\\frac1{n+1}$ 得 $0<a_n<\\frac1{n+1}<\\frac1n$，于是对任意 $\\lambda>0$，有 $0<\\frac{a_n}{n^\\lambda}<\\frac{1}{n^\\lambda(n+1)}<\\frac1{n^{\\lambda+1}}$。因 $\\lambda+1>1$，$p$ 级数 $\\sum_{n=1}^{\\infty}\\frac1{n^{\\lambda+1}}$ 收敛，由正项级数的比较判别法知 $\\sum_{n=1}^{\\infty}\\frac{a_n}{n^\\lambda}$ 收敛。"
+  },
+  {
+   "i": 1029,
+   "a": "$a=2,\\ b=-3,\\ c=2,\\ \\lambda_0=1$",
+   "atoms": [
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质。由 $|\\boldsymbol A|=-1\\ne0$ 知 $\\boldsymbol A$ 可逆，且 $\\boldsymbol A^*=|\\boldsymbol A|\\boldsymbol A^{-1}=-\\boldsymbol A^{-1}$。设 $\\boldsymbol A\\boldsymbol\\alpha=\\mu\\boldsymbol\\alpha$。由 $\\boldsymbol A^*\\boldsymbol\\alpha=\\lambda_0\\boldsymbol\\alpha$，两边左乘 $\\boldsymbol A$，得 $\\lambda_0\\mu\\boldsymbol\\alpha=\\boldsymbol A\\boldsymbol A^*\\boldsymbol\\alpha=|\\boldsymbol A|\\boldsymbol\\alpha=-\\boldsymbol\\alpha$，故 $\\lambda_0\\mu=-1$。计算 $\\boldsymbol A\\boldsymbol\\alpha=(1+c-a,\\,-2-b,\\,c-1-a)^{\\mathrm T}$，而 $\\mu\\boldsymbol\\alpha=(-\\mu,\\,-\\mu,\\,\\mu)^{\\mathrm T}$。比较分量得 $1+c-a=-\\mu$，$-2-b=-\\mu$，$c-1-a=\\mu$。前、后两式相加得 $2c-2a=0$，即 $a=c$，代回得 $\\mu=-1$。由第二式得 $-2-b=1$，即 $b=-3$。将 $a=c,\\ b=-3$ 代入并展开行列式，得 $|\\boldsymbol A|=3a^2+(-2a-3)+a(3-3a)=a-3$。由 $|\\boldsymbol A|=-1$ 得 $a=2$，从而 $c=2$。最后由 $\\lambda_0\\mu=-1$ 得 $\\lambda_0=1$。故 $a=2,\\ b=-3,\\ c=2,\\ \\lambda_0=1$。"
+  },
+  {
+   "i": 1030,
+   "a": "证明见解析",
+   "atoms": [
+    "L6-7",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】二次型及其矩阵的正定性；二次型及其矩阵表示。记 $\\boldsymbol C=\\boldsymbol B^{\\mathrm T}\\boldsymbol A\\boldsymbol B$。因 $\\boldsymbol A$ 实对称，$\\boldsymbol C^{\\mathrm T}=\\boldsymbol B^{\\mathrm T}\\boldsymbol A^{\\mathrm T}\\boldsymbol B=\\boldsymbol C$，故 $\\boldsymbol C$ 为 $n$ 阶实对称矩阵，其二次型为 $f(\\boldsymbol x)=\\boldsymbol x^{\\mathrm T}\\boldsymbol C\\boldsymbol x=(\\boldsymbol B\\boldsymbol x)^{\\mathrm T}\\boldsymbol A(\\boldsymbol B\\boldsymbol x)$。必要性：若 $\\boldsymbol C$ 正定而 $r(\\boldsymbol B)<n$，则 $\\boldsymbol B$ 的 $n$ 列线性相关，齐次方程 $\\boldsymbol B\\boldsymbol x=\\boldsymbol 0$ 有非零解 $\\boldsymbol x_0$。此时 $f(\\boldsymbol x_0)=0$，与 $\\boldsymbol C$ 正定要求任意 $\\boldsymbol x\\ne\\boldsymbol 0$ 有 $\\boldsymbol x^{\\mathrm T}\\boldsymbol C\\boldsymbol x>0$ 矛盾，故 $r(\\boldsymbol B)=n$。充分性：若 $r(\\boldsymbol B)=n$，则对任意 $\\boldsymbol x\\ne\\boldsymbol 0$ 有 $\\boldsymbol B\\boldsymbol x\\ne\\boldsymbol 0$；又 $\\boldsymbol A$ 正定，故 $f(\\boldsymbol x)=(\\boldsymbol B\\boldsymbol x)^{\\mathrm T}\\boldsymbol A(\\boldsymbol B\\boldsymbol x)>0$，所以 $\\boldsymbol C=\\boldsymbol B^{\\mathrm T}\\boldsymbol A\\boldsymbol B$ 正定。综上，$\\boldsymbol B^{\\mathrm T}\\boldsymbol A\\boldsymbol B$ 正定的充分必要条件是 $r(\\boldsymbol B)=n$。"
+  }
+ ]
+}

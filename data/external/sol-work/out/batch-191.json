@@ -1,0 +1,58 @@
+{
+ "batch": "191",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 838,
+   "a": "$\\sqrt{2}$",
+   "atoms": [
+    "H4-14",
+    "H4-11"
+   ],
+   "sol": "【大纲知识点】点到平面和点到直线的距离；平面方程。\n由点到平面的距离公式，点 $(x_0,y_0,z_0)$ 到平面 $Ax+By+Cz+D=0$ 的距离为\n$$d=\\frac{|Ax_0+By_0+Cz_0+D|}{\\sqrt{A^2+B^2+C^2}}.$$\n取 $(x_0,y_0,z_0)=(2,1,0)$，平面为 $3x+4y+5z=0$，则\n$$d=\\frac{|3\\times2+4\\times1+5\\times0|}{\\sqrt{3^2+4^2+5^2}}=\\frac{10}{\\sqrt{50}}=\\frac{10}{5\\sqrt{2}}=\\sqrt{2}.$$\n故 $d=\\sqrt{2}$。"
+  },
+  {
+   "i": 839,
+   "a": "$2$",
+   "atoms": [
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法。\n由 $\\boldsymbol{BA}=\\boldsymbol{B}+2\\boldsymbol{E}$ 得 $\\boldsymbol{BA}-\\boldsymbol{B}=2\\boldsymbol{E}$，即 $\\boldsymbol{B}(\\boldsymbol{A}-\\boldsymbol{E})=2\\boldsymbol{E}$。\n两边取行列式，利用 $|\\boldsymbol{B}(\\boldsymbol{A}-\\boldsymbol{E})|=|\\boldsymbol{B}||\\boldsymbol{A}-\\boldsymbol{E}|$ 及 $|2\\boldsymbol{E}|=2^2|\\boldsymbol{E}|=4$，得\n$$|\\boldsymbol{B}|\\,|\\boldsymbol{A}-\\boldsymbol{E}|=4.$$\n而\n$$\\boldsymbol{A}-\\boldsymbol{E}=\\begin{pmatrix}1&1\\\\-1&1\\end{pmatrix},\\qquad |\\boldsymbol{A}-\\boldsymbol{E}|=1\\times1-1\\times(-1)=2.$$\n故 $|\\boldsymbol{B}|=\\dfrac{4}{2}=2$。"
+  },
+  {
+   "i": 840,
+   "a": "$\\dfrac{1}{9}$",
+   "atoms": [
+    "P3-4",
+    "P3-6"
+   ],
+   "sol": "【大纲知识点】随机变量的独立性和不相关性；两个及两个以上随机变量简单函数的分布。\n事件 $\\{\\max\\{X,Y\\}\\leqslant 1\\}$ 等价于 $\\{X\\leqslant 1\\}\\cap\\{Y\\leqslant 1\\}$。由于 $X,Y$ 相互独立，\n$$P\\{\\max\\{X,Y\\}\\leqslant1\\}=P\\{X\\leqslant1\\}P\\{Y\\leqslant1\\}.$$\n又 $X,Y$ 均服从 $[0,3]$ 上的均匀分布，其分布函数在 $[0,3]$ 上为 $F(x)=\\dfrac{x}{3}$，故\n$$P\\{X\\leqslant1\\}=P\\{Y\\leqslant1\\}=\\frac{1-0}{3-0}=\\frac13.$$\n于是\n$$P\\{\\max\\{X,Y\\}\\leqslant1\\}=\\frac13\\cdot\\frac13=\\frac19.$$"
+  },
+  {
+   "i": 841,
+   "a": "A",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。\n由微分定义 $\\mathrm{d}y=f'(x_0)\\Delta x$。因 $f'(x)>0$ 且 $\\Delta x>0$，故 $\\mathrm{d}y>0$。\n又 $\\Delta y=f(x_0+\\Delta x)-f(x_0)$，由拉格朗日中值定理（或积分表示）\n$$\\Delta y=f'(x_0+\\theta\\Delta x)\\Delta x,\\qquad 0<\\theta<1.$$\n因 $f''(x)>0$，$f'(x)$ 单调增加，且 $\\theta\\Delta x>0$，故 $f'(x_0+\\theta\\Delta x)>f'(x_0)$，从而\n$$\\Delta y=f'(x_0+\\theta\\Delta x)\\Delta x>f'(x_0)\\Delta x=\\mathrm{d}y.$$\n综上 $0<\\mathrm{d}y<\\Delta y$。故选 A。"
+  },
+  {
+   "i": 842,
+   "a": "C",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。\n积分 $\\int_0^{\\pi/4}\\mathrm{d}\\theta\\int_0^1 f(r\\cos\\theta,r\\sin\\theta)r\\mathrm{d}r$ 是以极坐标表示的二重积分，其积分区域为\n$$D=\\{(r,\\theta):0\\leqslant\\theta\\leqslant\\pi/4,\\ 0\\leqslant r\\leqslant1\\},$$\n即单位圆 $x^2+y^2\\leqslant1$ 内第一象限中位于直线 $y=x$ 下方的部分：$0\\leqslant y\\leqslant x$，$x^2+y^2\\leqslant1$。\n把它化为先对 $x$ 后对 $y$ 的累次积分：对固定的 $y$，由 $y\\leqslant x$ 得 $x\\geqslant y$，由圆内得 $x\\leqslant\\sqrt{1-y^2}$；而区域中 $y$ 的范围由 $y=x$ 与圆弧 $x^2+y^2=1$ 交点 $(\\frac{\\sqrt2}{2},\\frac{\\sqrt2}{2})$ 给出，即 $0\\leqslant y\\leqslant\\frac{\\sqrt2}{2}$。\n因此\n$$\\iint_D f(x,y)\\,\\mathrm{d}x\\mathrm{d}y=\\int_0^{\\frac{\\sqrt2}{2}}\\mathrm{d}y\\int_y^{\\sqrt{1-y^2}}f(x,y)\\,\\mathrm{d}x.$$\n故选 C。"
+  },
+  {
+   "i": 843,
+   "a": "D",
+   "atoms": [
+    "H7-3",
+    "H7-1",
+    "H7-7"
+   ],
+   "sol": "【大纲知识点】级数的基本性质与收敛的必要条件；常数项级数的收敛与发散的概念；任意项级数的绝对收敛与条件收敛。\n设 $\\sum a_n$ 收敛，考察 D 的部分和：\n$$S_N=\\sum_{n=1}^N\\frac{a_n+a_{n+1}}{2}=\\frac12\\sum_{n=1}^N a_n+\\frac12\\sum_{n=1}^N a_{n+1}.$$\n由收敛级数的线性性质及 $\\lim_{n\\to\\infty}a_n=0$（收敛的必要条件），第二个和为 $\\sum_{n=2}^{N+1}a_n=\\sum_{n=1}^N a_n+a_{N+1}-a_1$，故\n$$S_N=\\sum_{n=1}^N a_n+\\frac{a_{N+1}-a_1}{2}\\to\\sum_{n=1}^\\infty a_n-\\frac{a_1}{2},$$\n极限存在，故 D 中级数收敛。\n其余选项不成立：取 $a_n=\\frac{(-1)^n}{n}$，则 $\\sum a_n$ 收敛；但 A 中 $\\sum|a_n|=\\sum\\frac1n$ 发散；B 中 $\\sum(-1)^n a_n=\\sum\\frac1n$ 发散；取 $a_n=\\frac{(-1)^n}{\\sqrt n}$，则 $\\sum a_n$ 收敛，而 $a_n a_{n+1}=-\\frac{1}{\\sqrt{n(n+1)}}$，其级数发散（与 $\\sum\\frac1n$ 同阶），故 C 不成立。\n故选 D。"
+  }
+ ]
+}

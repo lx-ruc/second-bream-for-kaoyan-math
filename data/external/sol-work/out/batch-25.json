@@ -1,0 +1,59 @@
+{
+ "batch": "25",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1341,
+   "a": "y=2x",
+   "atoms": [
+    "H2-3",
+    "H2-S2-1"
+   ],
+   "sol": "【大纲知识点】[数学二] 平面曲线的切线与法线；[数学二] 导数的几何意义和物理意义。由变上限积分求导，\\(y'(x)=(x-1)(x-2)\\)，故在 \\(x=0\\) 处切线斜率 \\(k=y'(0)=(-1)(-2)=2\\)。切点为 \\((0,0)\\)，由点斜式得切线方程 \\(y=2x\\)。最终结果：\\(y=2x\\)。"
+  },
+  {
+   "i": 1342,
+   "a": "n!",
+   "atoms": [
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】[数学二] 导数和微分的四则运算。令 \\(g(x)=(x+1)(x+2)\\cdots(x+n)\\)，则 \\(f(x)=xg(x)\\)。由乘积求导法则，\\(f'(x)=g(x)+xg'(x)\\)，故 \\(f'(0)=g(0)=1\\cdot2\\cdots n=n!\\)。最终结果：\\(n!\\)。"
+  },
+  {
+   "i": 1344,
+   "a": "a=b",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】[数学二] 函数连续的概念；[数学二] 初等函数的连续性。函数在 \\(x=0\\) 处连续需满足左极限、右极限与函数值相等。左极限及函数值为 \\(f(0)=\\lim_{x\\to0^-}(a+bx^2)=a\\)；右极限为 \\(\\lim_{x\\to0^+}\\dfrac{\\sin bx}{x}=b\\)。由连续性得 \\(a=b\\)。最终结果：\\(a=b\\)。"
+  },
+  {
+   "i": 1345,
+   "a": "\\dfrac{\\mathrm{d}x}{(x+y)^2}",
+   "atoms": [
+    "H2-6",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】[数学二] 复合函数、反函数、隐函数的微分法；[数学二] 基本初等函数的导数。对 \\(\\tan y=x+y\\) 两边微分，得 \\(\\sec^2y\\,\\mathrm{d}y=\\mathrm{d}x+\\mathrm{d}y\\)，于是 \\((\\sec^2y-1)\\mathrm{d}y=\\mathrm{d}x\\)，即 \\(\\tan^2y\\,\\mathrm{d}y=\\mathrm{d}x\\)。由 \\(\\tan y=x+y\\)，得 \\(\\mathrm{d}y=\\dfrac{\\mathrm{d}x}{\\tan^2y}=\\dfrac{\\mathrm{d}x}{(x+y)^2}\\)。最终结果：\\(\\mathrm{d}y=\\dfrac{\\mathrm{d}x}{(x+y)^2}\\)。"
+  },
+  {
+   "i": 1352,
+   "a": "-\\dfrac{\\mathrm{e}^{-\\sqrt{x}}}{2\\sqrt{x}\\sqrt{1-\\mathrm{e}^{-2\\sqrt{x}}}}",
+   "atoms": [
+    "H2-6",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】[数学二] 复合函数、反函数、隐函数的微分法；[数学二] 基本初等函数的导数。设 \\(u=\\mathrm{e}^{-\\sqrt{x}}\\)，则 \\(y=\\arcsin u\\)。由复合函数求导法，\\(y'=\\dfrac{1}{\\sqrt{1-u^2}}\\cdot u'\\)，而 \\(u'=\\mathrm{e}^{-\\sqrt{x}}\\left(-\\dfrac{1}{2\\sqrt{x}}\\right)=-\\dfrac{\\mathrm{e}^{-\\sqrt{x}}}{2\\sqrt{x}}\\)。因此 \\(y'=-\\dfrac{\\mathrm{e}^{-\\sqrt{x}}}{2\\sqrt{x}\\sqrt{1-\\mathrm{e}^{-2\\sqrt{x}}}}\\)。最终结果：\\(y'=-\\dfrac{\\mathrm{e}^{-\\sqrt{x}}}{2\\sqrt{x}\\sqrt{1-\\mathrm{e}^{-2\\sqrt{x}}}}\\)。"
+  },
+  {
+   "i": 1353,
+   "a": "-\\dfrac{1}{\\ln x}+C",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】[数学二] 不定积分和定积分的换元积分法与分部积分法；[数学二] 基本积分公式。令 \\(u=\\ln x\\)，则 \\(\\mathrm{d}u=\\dfrac{\\mathrm{d}x}{x}\\)。原积分化为 \\(\\displaystyle\\int\\frac{\\mathrm{d}u}{u^2}=-\\frac{1}{u}+C\\)。回代得 \\(\\displaystyle\\int\\frac{\\mathrm{d}x}{x\\ln^2x}=-\\frac{1}{\\ln x}+C\\)。最终结果：\\(-\\dfrac{1}{\\ln x}+C\\)。"
+  }
+ ]
+}

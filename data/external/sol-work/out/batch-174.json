@@ -1,0 +1,57 @@
+{
+ "batch": "174",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 918,
+   "a": "A",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。由协方差的双线性与独立性，$\\operatorname{Cov}(X_1,Y)=\\operatorname{Cov}(X_1,\\frac1n\\sum_{i=1}^nX_i)=\\frac1n(\\operatorname{Cov}(X_1,X_1)+\\sum_{i=2}^n\\operatorname{Cov}(X_1,X_i))=\\frac{D X_1}{n}=\\frac{\\sigma^2}{n}$。又$D(X_1+Y)=D(\\frac{n+1}{n}X_1+\\frac1n\\sum_{i=2}^nX_i)=\\frac{(n+1)^2+(n-1)}{n^2}\\sigma^2=\\frac{n+3}{n}\\sigma^2$，故C错；$D(X_1-Y)=\\frac{(n-1)^2+(n-1)}{n^2}\\sigma^2=\\frac{n-1}{n}\\sigma^2$，故D错；B显然不对。故选 A。"
+  },
+  {
+   "i": 919,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。构造辅助函数$\\varphi(x)=\\ln^2x-\\frac4{e^2}x$。对$e<x<e^2$，$\\varphi'(x)=\\frac{2\\ln x}{x}-\\frac4{e^2}$。考察$h(x)=\\frac{2\\ln x}{x}$，则$h'(x)=\\frac{2(1-\\ln x)}{x^2}<0$（因$x>e$时$\\ln x>1$），故$h(x)$在$(e,e^2)$内严格递减，从而$h(x)>h(e^2)=\\frac4{e^2}$。于是$\\varphi'(x)>0$，即$\\varphi(x)$在$(e,e^2)$内严格单调递增。由$e<a<b<e^2$得$\\varphi(b)>\\varphi(a)$，即$\\ln^2b-\\frac4{e^2}b>\\ln^2a-\\frac4{e^2}a$，移项得$\\ln^2b-\\ln^2a>\\frac4{e^2}(b-a)$。证毕。"
+  },
+  {
+   "i": 920,
+   "a": "1.05\\mathrm{km}",
+   "atoms": [
+    "H8-8",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用；变量可分离的微分方程。设飞机着陆后$t$时刻速度为$v(t)$，滑行方向为正，初始速度$v_0=700\\mathrm{km/h}$。总阻力与速度成正比且与运动方向相反，故$m\\frac{dv}{dt}=-kv$，$v(0)=v_0$。分离变量得$\\frac{dv}{v}=-\\frac{k}{m}dt$，积分并代入初值得$v=v_0e^{-\\frac{k}{m}t}$。于是最长滑行距离$S=\\int_0^{\\infty}v(t)dt=v_0\\int_0^{\\infty}e^{-\\frac{k}{m}t}dt=\\frac{mv_0}{k}$。代入$m=9000$、$v_0=700\\mathrm{km/h}$、$k=6.0\\times10^6$（按题给公里/小时单位制），得$S=\\frac{9000\\times700}{6.0\\times10^6}=1.05\\mathrm{km}$（即$1050\\mathrm m$）。故滑行最长距离为$1.05\\mathrm{km}$。"
+  },
+  {
+   "i": 921,
+   "a": "-\\pi",
+   "atoms": [
+    "H6-9",
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】高斯公式；两类曲面积分的概念、性质及计算。补面$\\Sigma_1:z=0,\\ x^2+y^2\\le1$，取下侧，与$\\Sigma$的上侧共同构成区域$\\Omega: x^2+y^2\\le1,\\ 0\\le z\\le1-x^2-y^2$的外侧。令$P=2x^3,Q=2y^3,R=3(z^2-1)$，则$\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}=6x^2+6y^2+6z=6(x^2+y^2+z)$。由高斯公式，$\\iint_{\\Sigma}+\\iint_{\\Sigma_1}=\\iiint_{\\Omega}6(x^2+y^2+z)dV$。用柱坐标：$\\iiint_{\\Omega}6(r^2+z)dV=\\int_0^{2\\pi}d\\theta\\int_0^1r dr\\int_0^{1-r^2}6(r^2+z)dz=2\\pi\\int_0^1 3r(1-r^4)dr=2\\pi$。在$\\Sigma_1$上$z=0,R=-3$，取下侧，故$\\iint_{\\Sigma_1}R\\,dxdy=-\\iint_{x^2+y^2\\le1}(-3)dxdy=3\\pi$。因此$I=2\\pi-3\\pi=-\\pi$。"
+  },
+  {
+   "i": 922,
+   "a": "证明见解析",
+   "atoms": [
+    "H1-17",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】闭区间上连续函数的性质；函数单调性的判别。令$f_n(x)=x^n+nx-1$。它在$[0,1]$上连续，且$f_n(0)=-1<0$，$f_n(1)=n>0$。由闭区间上连续函数的零点定理，存在$x_n\\in(0,1)$使$f_n(x_n)=0$，即方程存在正实根。对$x>0$，$f_n'(x)=nx^{n-1}+n>0$，故$f_n(x)$在$(0,+\\infty)$上严格单调递增，从而正实根唯一。由$x_n^n+nx_n-1=0$得$nx_n=1-x_n^n<1$，故$0<x_n<\\frac1n$。当$\\alpha>1$时，$0<x_n^{\\alpha}<\\frac1{n^{\\alpha}}$，而$p$-级数$\\sum_{n=1}^{\\infty}\\frac1{n^{\\alpha}}$收敛，由比较判别法知$\\sum_{n=1}^{\\infty}x_n^{\\alpha}$收敛。证毕。"
+  },
+  {
+   "i": 923,
+   "a": "极小点$(9,3)$，极小值$3$；极大点$(-9,-3)$，极大值$-3$",
+   "atoms": [
+    "H5-8"
+   ],
+   "sol": "【大纲知识点】多元函数的极值和条件极值、最大值和最小值。令$F=x^2-6xy+10y^2-2yz-z^2+18$。在$y+z\\ne0$处，$F_z=-2(y+z)\\ne0$，由隐函数求导得$z_x=\\frac{x-3y}{y+z}$，$z_y=\\frac{-3x+10y-z}{y+z}$。令$z_x=0,z_y=0$，得$x=3y$及$z=-3x+10y=y$。代入原方程得$-2y^2+18=0$，故$y=\\pm3$。于是驻点为$(x,y)=(9,3)$（此时$z=3$）与$(x,y)=(-9,-3)$（此时$z=-3$），且两处均满足$y+z\\ne0$。在驻点处求二阶偏导：$A=z_{xx}=\\frac1{2y}$，$B=z_{xy}=-\\frac3{2y}$，$C=z_{yy}=\\frac5y$，判别式$AC-B^2=\\frac1{4y^2}>0$。当$y=3$时$A=\\frac16>0$，故$(9,3)$为极小点，极小值为$3$；当$y=-3$时$A=-\\frac16<0$，故$(-9,-3)$为极大点，极大值为$-3$。"
+  }
+ ]
+}

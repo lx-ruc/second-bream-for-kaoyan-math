@@ -1,0 +1,58 @@
+{
+ "batch": "141",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1933,
+   "a": "C",
+   "atoms": [
+    "P1-2",
+    "P1-1"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；随机事件与样本空间\n设四个温控器的显示温度按递增顺序为 \\(T_{(1)}\\leqslant T_{(2)}\\leqslant T_{(3)}\\leqslant T_{(4)}\\)。电炉断电当且仅当至少有两个显示温度不低于 \\(t_0\\)，即四个数中至少有两个不小于 \\(t_0\\)。排序后，四个数中最大的两个是 \\(T_{(3)},T_{(4)}\\)，故至少有两个数不小于 \\(t_0\\) 等价于 \\(T_{(3)}\\geqslant t_0\\)。因此 \\(E=\\{T_{(3)}\\geqslant t_0\\}\\)。故选 C。"
+  },
+  {
+   "i": 1934,
+   "a": "y=\\frac{3}{4}+\\frac{1}{4}\\mathrm{e}^{2x}+\\frac{1}{2}x\\mathrm{e}^{2x}",
+   "atoms": [
+    "H8-7",
+    "H8-5"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程；线性微分方程解的性质及解的结构定理\n对应齐次方程的特征方程为 \\(r^2-2r=0\\)，得 \\(r=0,2\\)，故齐次通解为 \\(y_h=C_1+C_2\\mathrm{e}^{2x}\\)。右端为 \\(\\mathrm{e}^{2x}\\)，而 \\(2\\) 是特征方程的单根，故设特解 \\(y^*=Ax\\mathrm{e}^{2x}\\)。求导得\n\\[ (y^*)'=A(1+2x)\\mathrm{e}^{2x},\\qquad (y^*)''=A(4+4x)\\mathrm{e}^{2x}. \\]\n代入原方程得 \\(2A\\mathrm{e}^{2x}=\\mathrm{e}^{2x}\\)，故 \\(A=\\frac12\\)。因此非齐次方程通解为\n\\[ y=C_1+C_2\\mathrm{e}^{2x}+\\frac12x\\mathrm{e}^{2x}. \\]\n由 \\(y(0)=1\\) 得 \\(C_1+C_2=1\\)。又\n\\[ y'=2C_2\\mathrm{e}^{2x}+\\frac12\\mathrm{e}^{2x}+x\\mathrm{e}^{2x}, \\]\n由 \\(y'(0)=1\\) 得 \\(2C_2+\\frac12=1\\)，即 \\(C_2=\\frac14\\)，从而 \\(C_1=\\frac34\\)。故所求特解为\n\\[ y=\\frac34+\\frac14\\mathrm{e}^{2x}+\\frac12x\\mathrm{e}^{2x}. \\]"
+  },
+  {
+   "i": 1935,
+   "a": "\\frac{a^2(\\pi^2-8)}{16}",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）\n题中曲线 \\(y=-a+\\sqrt{a^2-x^2}\\) 即圆 \\(x^2+(y+a)^2=a^2\\) 的上半部分。它与直线 \\(y=-x\\) 的交点由\n\\[ x^2+(-x+a)^2=a^2 \\]\n解得为 \\((0,0)\\) 与 \\((a,-a)\\)。由题干条件可知，所围区域 \\(D\\) 是这两点之间圆弧与直线段围成的区域。令 \\(x=r\\cos\\theta,\\ y=r\\sin\\theta\\)，则圆 \\(x^2+y^2+2ay=0\\) 化为 \\(r=-2a\\sin\\theta\\)，直线 \\(y=-x\\) 对应 \\(\\theta=-\\frac{\\pi}{4}\\)，故\n\\[ D=\\left\\{(r,\\theta):-\\frac{\\pi}{4}\\leqslant\\theta\\leqslant0,\\ 0\\leqslant r\\leqslant-2a\\sin\\theta\\right\\}. \\]\n于是原积分\n\\[ I=\\int_{-\\pi/4}^{0}\\mathrm{d}\\theta\\int_0^{-2a\\sin\\theta}\\frac{r}{\\sqrt{4a^2-r^2}}\\,r\\,\\mathrm{d}r\n=\\int_{-\\pi/4}^{0}\\mathrm{d}\\theta\\int_0^{-2a\\sin\\theta}\\frac{r^2}{\\sqrt{4a^2-r^2}}\\,\\mathrm{d}r. \\]\n对内层积分令 \\(r=2a\\sin\\varphi\\)，得\n\\[ \\int_0^{R}\\frac{r^2}{\\sqrt{4a^2-r^2}}\\,\\mathrm{d}r\n=4a^2\\int_0^{\\arcsin\\frac{R}{2a}}\\sin^2\\varphi\\,\\mathrm{d}\\varphi\n=2a^2\\varphi-a^2\\sin2\\varphi. \\]\n此处 \\(R=-2a\\sin\\theta\\)，因 \\(\\theta\\in[-\\pi/4,0]\\)，取 \\(\\varphi=-\\theta\\)，则内层积分为\n\\[ -2a^2\\theta+a^2\\sin2\\theta. \\]\n故\n\\[ I=\\int_{-\\pi/4}^{0}\\left(-2a^2\\theta+a^2\\sin2\\theta\\right)\\mathrm{d}\\theta\n=\\left[-a^2\\theta^2-\\frac{a^2}{2}\\cos2\\theta\\right]_{-\\pi/4}^{0}\n=\\frac{a^2\\pi^2}{16}-\\frac{a^2}{2}\n=\\frac{a^2(\\pi^2-8)}{16}. \\]"
+  },
+  {
+   "i": 1936,
+   "a": "(1) $Q_1=4,\\ Q_2=5,\\ p_1=10,\\ p_2=7$（万元/吨），最大利润 $52$ 万元；(2) $Q_1=5,\\ Q_2=4$，统一价格 $p=8$（万元/吨），最大利润 $49$ 万元；价格差别策略的总利润更大（$52>49$，多 $3$ 万元）",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）\n\n解：总收益 $R=p_1Q_1+p_2Q_2=(18-2Q_1)Q_1+(12-Q_2)Q_2$，总成本 $C=2(Q_1+Q_2)+5$，故利润函数为\n$$L(Q_1,Q_2)=R-C=16Q_1-2Q_1^2+10Q_2-Q_2^2-5 .$$\n\n(1) 价格差别策略下，对 $Q_1,Q_2$ 分别求偏导并令其为零（边际利润为零）：\n$$\\frac{\\partial L}{\\partial Q_1}=16-4Q_1=0\\Rightarrow Q_1=4,\\qquad \\frac{\\partial L}{\\partial Q_2}=10-2Q_2=0\\Rightarrow Q_2=5.$$\n又 $A=\\frac{\\partial^2L}{\\partial Q_1^2}=-4<0$，$C=\\frac{\\partial^2L}{\\partial Q_2^2}=-2$，$B=\\frac{\\partial^2L}{\\partial Q_1\\partial Q_2}=0$，$AC-B^2=8>0$，故 $(4,5)$ 为极大值点即最大值点。此时\n$$p_1=18-2\\times4=10,\\qquad p_2=12-5=7,\\qquad L_{\\max}=16\\cdot4-2\\cdot16+10\\cdot5-25-5=52\\text{（万元）}.$$\n\n(2) 价格无差别策略下 $p_1=p_2=p$，由需求函数反解\n$$Q_1=\\frac{18-p}{2}=9-\\frac p2,\\qquad Q_2=12-p,\\qquad Q=Q_1+Q_2=21-\\frac32p .$$\n总利润为\n$$L(p)=pQ-2Q-5=(p-2)\\left(21-\\frac32p\\right)-5=-\\frac32p^2+24p-47 .$$\n令 $L'(p)=-3p+24=0$ 得 $p=8$，且 $L''(p)=-3<0$，故 $p=8$ 为唯一极大值点即最大值点。此时\n$$Q_1=9-4=5,\\qquad Q_2=12-8=4,\\qquad L_{\\max}=-\\frac32\\cdot64+24\\cdot8-47=49\\text{（万元）}.$$\n\n比较：$52>49$，即实行价格差别策略比统一价格多获利 $3$ 万元，价格差别策略总利润更大。"
+  },
+  {
+   "i": 1937,
+   "a": "单调增区间 $(-\\infty,-1]$ 与 $[0,+\\infty)$，单调减区间 $[-1,0]$；极大值 $y(-1)=-2\\mathrm{e}^{\\frac{\\pi}{4}}$，极小值 $y(0)=-\\mathrm{e}^{\\frac{\\pi}{2}}$；渐近线为 $y=\\mathrm{e}^{\\pi}x-2\\mathrm{e}^{\\pi}$（$x\\to+\\infty$）与 $y=x-2$（$x\\to-\\infty$），无垂直渐近线与水平渐近线",
+   "atoms": [
+    "H2-11",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；函数的极值\n\n解：函数定义域为 $(-\\infty,+\\infty)$，且处处可导。\n$$y'=\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}+(x-1)\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}\\cdot\\frac{1}{1+x^2}=\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}\\cdot\\frac{x^2+x}{1+x^2}=\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}\\cdot\\frac{x(x+1)}{1+x^2}.$$\n因 $\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}>0$，$1+x^2>0$，故 $y'$ 的符号由 $x(x+1)$ 决定：\n当 $x<-1$ 时 $y'>0$；当 $-1<x<0$ 时 $y'<0$；当 $x>0$ 时 $y'>0$。\n\n因此：单调增加区间为 $(-\\infty,-1]$ 和 $[0,+\\infty)$；单调减少区间为 $[-1,0]$。\n\n由单调性知 $x=-1$ 为极大值点，$x=0$ 为极小值点：\n$$y(-1)=(-2)\\mathrm{e}^{\\frac{\\pi}{2}-\\frac{\\pi}{4}}=-2\\mathrm{e}^{\\frac{\\pi}{4}}\\ (\\text{极大值}),\\qquad y(0)=(-1)\\mathrm{e}^{\\frac{\\pi}{2}+0}=-\\mathrm{e}^{\\frac{\\pi}{2}}\\ (\\text{极小值}).$$\n\n渐近线：函数在 $(-\\infty,+\\infty)$ 上连续，无垂直渐近线；又 $x\\to+\\infty$ 时 $y\\to+\\infty$，$x\\to-\\infty$ 时 $y\\to-\\infty$，故无水平渐近线，考察斜渐近线 $y=kx+b$。\n\n（i）$x\\to+\\infty$：$\\arctan x=\\frac{\\pi}{2}-\\frac1x+o\\!\\left(\\frac1x\\right)$，故 $\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}=\\mathrm{e}^{\\pi}\\mathrm{e}^{-\\frac1x+o(1/x)}=\\mathrm{e}^{\\pi}\\left(1-\\frac1x+o\\!\\left(\\frac1x\\right)\\right)$。于是\n$$k_1=\\lim_{x\\to+\\infty}\\frac yx=\\lim_{x\\to+\\infty}\\left(1-\\frac1x\\right)\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}=\\mathrm{e}^{\\pi},$$\n$$y-\\mathrm{e}^{\\pi}x=\\mathrm{e}^{\\pi}(x-1)\\left(1-\\frac1x+o\\!\\left(\\frac1x\\right)\\right)-\\mathrm{e}^{\\pi}x\\to-2\\mathrm{e}^{\\pi},$$\n得斜渐近线 $y=\\mathrm{e}^{\\pi}x-2\\mathrm{e}^{\\pi}$（$x\\to+\\infty$）。\n\n（ii）$x\\to-\\infty$：$\\arctan x=-\\frac{\\pi}{2}-\\frac1x+o\\!\\left(\\frac1x\\right)$，故 $\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}=\\mathrm{e}^{-\\frac1x+o(1/x)}=1-\\frac1x+o\\!\\left(\\frac1x\\right)$。于是\n$$k_2=\\lim_{x\\to-\\infty}\\frac yx=\\lim_{x\\to-\\infty}\\left(1-\\frac1x\\right)\\mathrm{e}^{\\frac{\\pi}{2}+\\arctan x}=1,$$\n$$b_2=\\lim_{x\\to-\\infty}(y-x)=\\lim_{x\\to-\\infty}\\left[(x-1)\\left(1-\\frac1x+o\\!\\left(\\frac1x\\right)\\right)-x\\right]=-2,$$\n得斜渐近线 $y=x-2$（$x\\to-\\infty$）。\n\n综上：增区间 $(-\\infty,-1]$、$[0,+\\infty)$，减区间 $[-1,0]$；极大值 $y(-1)=-2\\mathrm{e}^{\\frac{\\pi}{4}}$，极小值 $y(0)=-\\mathrm{e}^{\\frac{\\pi}{2}}$；渐近线 $y=\\mathrm{e}^{\\pi}x-2\\mathrm{e}^{\\pi}$（$x\\to+\\infty$）与 $y=x-2$（$x\\to-\\infty$）。"
+  },
+  {
+   "i": 1938,
+   "a": "$\\ln(2+\\sqrt{2})$",
+   "atoms": [
+    "H7-5",
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】正项级数收敛性的判别法（比较、比值、根值、积分判别法）；几何级数与 p 级数及其收敛性。\n\n先计算 $I_n$。由于 $\\mathrm{d}(\\sin x)=\\cos x\\,\\mathrm{d}x$，可作代换 $u=\\sin x$，于是\n$$I_n=\\int_0^{\\frac{\\pi}{4}}\\sin^n x\\cos x\\,\\mathrm{d}x\n=\\int_0^{\\sin\\frac{\\pi}{4}}u^n\\,\\mathrm{d}u\n=\\left[\\frac{u^{n+1}}{n+1}\\right]_0^{\\frac{\\sqrt2}{2}}\n=\\frac1{n+1}\\left(\\frac{\\sqrt2}{2}\\right)^{n+1},\\qquad n=0,1,2,\\cdots .$$\n记 $r=\\frac{\\sqrt2}{2}$，则 $0<r<1$，且\n$$0<I_n=\\frac{r^{n+1}}{n+1}\\le r^{n+1}.$$\n由几何级数 $\\sum_{n=0}^{\\infty}r^{n+1}$ 收敛，再用正项级数的比较判别法，可知 $\\sum_{n=0}^{\\infty}I_n$ 收敛。\n\n下面求其和。令 $k=n+1$，并利用 $\\ln(1-r)$ 的展开式：$-\\ln(1-r)=\\sum_{k=1}^{\\infty}\\frac{r^k}{k}$。因为 $0<r<1$，该展开式成立。于是\n$$\\sum_{n=0}^{\\infty}I_n\n=\\sum_{n=0}^{\\infty}\\frac{r^{n+1}}{n+1}\n=\\sum_{k=1}^{\\infty}\\frac{r^k}{k}\n=-\\ln(1-r).$$\n代入 $r=\\frac{\\sqrt2}{2}$：\n$$1-r=1-\\frac{\\sqrt2}{2}=\\frac{2-\\sqrt2}{2},$$\n故\n$$\\sum_{n=0}^{\\infty}I_n\n=-\\ln\\frac{2-\\sqrt2}{2}\n=\\ln\\frac{2}{2-\\sqrt2}\n=\\ln(2+\\sqrt2).$$\n最终结果为\n$$\\boxed{\\sum_{n=0}^{\\infty}I_n=\\ln(2+\\sqrt2)}.$$"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "34",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1228,
+   "a": "\\begin{pmatrix}1&0&0&0\\\\-2&1&0&0\\\\1&-2&1&0\\\\0&1&-2&1\\end{pmatrix}",
+   "atoms": [
+    "L2-3",
+    "L2-10"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法；矩阵的初等变换。因为 $(C^{-1})^{\\mathrm T}=(C^{\\mathrm T})^{-1}$，所以\\[ (E-C^{-1}B)^{\\mathrm T}C^{\\mathrm T}=[E-B^{\\mathrm T}(C^{-1})^{\\mathrm T}]C^{\\mathrm T}=C^{\\mathrm T}-B^{\\mathrm T}(C^{-1})^{\\mathrm T}C^{\\mathrm T}=C^{\\mathrm T}-B^{\\mathrm T}. \\]于是原关系式化为 $A(C^{\\mathrm T}-B^{\\mathrm T})=E$，即 $A(C-B)^{\\mathrm T}=E$。计算得\\[ D=C-B=\\begin{pmatrix}1&2&3&4\\\\0&1&2&3\\\\0&0&1&2\\\\0&0&0&1\\end{pmatrix}. \\]用初等行变换求上三角矩阵 $D$ 的逆，得\\[ D^{-1}=\\begin{pmatrix}1&-2&1&0\\\\0&1&-2&1\\\\0&0&1&-2\\\\0&0&0&1\\end{pmatrix}. \\]故 $A=(D^{\\mathrm T})^{-1}=(D^{-1})^{\\mathrm T}$，即\\[ A=\\begin{pmatrix}1&0&0&0\\\\-2&1&0&0\\\\1&-2&1&0\\\\0&1&-2&1\\end{pmatrix}. \\]"
+  },
+  {
+   "i": 1229,
+   "a": "取 $\\boldsymbol{x}=Q\\boldsymbol{y}$，其中 $Q=\\begin{pmatrix}\\frac13&\\frac{2}{\\sqrt5}&\\frac{2}{3\\sqrt5}\\\\-\\frac23&\\frac1{\\sqrt5}&-\\frac{4}{3\\sqrt5}\\\\\\frac23&0&-\\frac5{3\\sqrt5}\\end{pmatrix}$，则标准形为 $f=9y_1^2$",
+   "atoms": [
+    "L6-6",
+    "L6-1",
+    "L6-5"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示；二次型的标准形和规范形。二次型矩阵为\\[ A=\\begin{pmatrix}1&-2&2\\\\-2&4&-4\\\\2&-4&4\\end{pmatrix}. \\]令 $\\alpha=(1,-2,2)^{\\mathrm T}$，则 $A=\\alpha\\alpha^{\\mathrm T}$，且 $\\|\\alpha\\|^2=9$，故 $A$ 的特征值为 $9,0,0$。属于特征值 $9$ 的单位特征向量可取\\[ q_1=\\frac{\\alpha}{3}=\\left(\\frac13,-\\frac23,\\frac23\\right)^{\\mathrm T}. \\]零特征值的特征空间为 $\\alpha^{\\mathrm T}x=0$，取两个互相正交的单位向量\\[ q_2=\\frac1{\\sqrt5}(2,1,0)^{\\mathrm T},\\qquad q_3=\\frac1{3\\sqrt5}(2,-4,-5)^{\\mathrm T}. \\]令 $Q=(q_1,q_2,q_3)$，则 $Q$ 为正交矩阵。作正交变换 $\\boldsymbol{x}=Q\\boldsymbol{y}$，即\\[ \\begin{cases}x_1=\\dfrac13y_1+\\dfrac2{\\sqrt5}y_2+\\dfrac2{3\\sqrt5}y_3,\\\\x_2=-\\dfrac23y_1+\\dfrac1{\\sqrt5}y_2-\\dfrac4{3\\sqrt5}y_3,\\\\x_3=\\dfrac23y_1-\\dfrac5{3\\sqrt5}y_3,\\end{cases} \\]则 $Q^{\\mathrm T}AQ=\\mathrm{diag}(9,0,0)$，二次型化为标准形\\[ f=9y_1^2. \\]"
+  },
+  {
+   "i": 1230,
+   "a": "2\\pi-2",
+   "atoms": [
+    "H6-2",
+    "H6-4"
+   ],
+   "sol": "【大纲知识点】两类曲线积分的概念、性质及计算；格林公式。设 $P(x,y)$ 为质点位置，$OP$ 的长为 $r=\\sqrt{x^2+y^2}$。力 $F$ 垂直于 $OP$，大小等于 $r$；又因 $F$ 与 $y$ 轴正向夹角小于 $\\dfrac{\\pi}{2}$，故其 $y$ 分量为正。沿途 $x>0$，因此\\[ \\boldsymbol F=(-y,x). \\]所做的功为\\[ W=\\int_C(-y\\,dx+x\\,dy), \\]其中 $C$ 为以 $A(1,2)$、$B(3,4)$ 为端点的直径所确定的半圆周。圆心为 $(2,3)$，半径为 $\\sqrt2$；无图时按从 $A$ 到 $B$ 绕圆心逆时针的半圆周（位于直径右下方的一侧）计算。补上线段 $BA$，则 $C\\cup BA$ 构成正向闭曲线。记 $P=-y,Q=x$，则\\[ \\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}=1-(-1)=2. \\]由格林公式，闭曲线积分等于 $2$ 乘半圆面积：\\[ \\oint_{C+BA}(-y\\,dx+x\\,dy)=2\\cdot\\frac12\\pi(\\sqrt2)^2=2\\pi. \\]在线段 $BA$ 上，$y=x+1$，$x$ 从 $3$ 变到 $1$，故\\[ \\int_{BA}(-y\\,dx+x\\,dy)=\\int_3^1[-(x+1)+x]\\,dx=2. \\]于是 $W+2=2\\pi$，从而\\[ W=2\\pi-2. \\]"
+  },
+  {
+   "i": 1231,
+   "a": "F(x)=\\begin{cases}\\dfrac12\\mathrm e^{x},&x<0,\\\\[2mm]1-\\dfrac12\\mathrm e^{-x},&x\\ge 0.\\end{cases}",
+   "atoms": [
+    "P2-4",
+    "P2-2"
+   ],
+   "sol": "【大纲知识点】连续型随机变量的概率密度；随机变量分布函数的概念及其性质。由分布函数定义 $F(x)=\\int_{-\\infty}^{x}f(t)\\,dt$。当 $x<0$ 时，$f(t)=\\dfrac12\\mathrm e^{t}$，故\\[ F(x)=\\frac12\\int_{-\\infty}^{x}\\mathrm e^{t}\\,dt=\\frac12\\mathrm e^{x}. \\]当 $x\\ge0$ 时，\\[ F(x)=\\frac12\\int_{-\\infty}^{0}\\mathrm e^{t}\\,dt+\\frac12\\int_0^{x}\\mathrm e^{-t}\\,dt=\\frac12+\\frac12(1-\\mathrm e^{-x})=1-\\frac12\\mathrm e^{-x}. \\]所以\\[ F(x)=\\begin{cases}\\dfrac12\\mathrm e^{x},&x<0,\\\\1-\\dfrac12\\mathrm e^{-x},&x\\ge0.\\end{cases} \\]"
+  },
+  {
+   "i": 1232,
+   "a": "0.3",
+   "atoms": [
+    "P1-9",
+    "P1-2"
+   ],
+   "sol": "【大纲知识点】概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；事件的关系与运算。由加法公式\\[ P(A\\cup B)=P(A)+P(B)-P(AB) \\]得\\[ P(AB)=P(A)+P(B)-P(A\\cup B)=0.4+0.3-0.6=0.1. \\]又 $A\\bar B=A-AB$，且 $AB\\subset A$，故由减法公式\\[ P(A\\bar B)=P(A)-P(AB)=0.4-0.1=0.3. \\]"
+  },
+  {
+   "i": 1233,
+   "a": "4",
+   "atoms": [
+    "P4-1",
+    "P4-2"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质；随机变量函数的数学期望。由于 $X$ 服从参数为 $2$ 的泊松分布，故\\[ E(X)=\\lambda=2. \\]又 $Z=3X-2$，由数学期望的线性性质\\[ E(Z)=E(3X-2)=3E(X)-2=3\\times2-2=4. \\]"
+  }
+ ]
+}

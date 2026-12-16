@@ -1,0 +1,58 @@
+{
+ "batch": "71",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1790,
+   "a": "B",
+   "atoms": [
+    "L5-3",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】矩阵可相似对角化的充分必要条件及相似对角矩阵；相似变换、相似矩阵的概念及性质。若 $n$ 阶矩阵 $\\boldsymbol A$ 有 $n$ 个不同的特征值，则属于不同特征值的特征向量线性无关，因此可取得 $n$ 个线性无关的特征向量，$\\boldsymbol A$ 必可相似对角化，故该条件充分。反之，可相似对角化的矩阵不一定有 $n$ 个不同特征值，例如单位矩阵本身就是对角矩阵，但其特征值全为 $1$，故该条件非必要。因此是充分非必要条件。故选 B。"
+  },
+  {
+   "i": 1791,
+   "a": "D",
+   "atoms": [
+    "P1-8",
+    "P1-5",
+    "P1-2"
+   ],
+   "sol": "【大纲知识点】条件概率；概率的基本性质；事件的关系与运算。由条件概率定义及 $P(B\\mid A)=1$（此时 $P(A)>0$），有 $P(B\\mid A)=\\frac{P(AB)}{P(A)}=1$，故 $P(AB)=P(A)$。于是 $P(A\\bar B)=P(A)-P(AB)=0$，即 $A$ 发生而 $B$ 不发生的事件为零概率事件。因此在概率意义下（除零概率事件外）$A$ 包含于 $B$，即 $A\\subset B$。其余选项均不能推出。故选 D。"
+  },
+  {
+   "i": 1792,
+   "a": "B",
+   "atoms": [
+    "P2-4",
+    "P2-2"
+   ],
+   "sol": "【大纲知识点】连续型随机变量的概率密度；随机变量分布函数的概念及其性质。因 $\\varphi(-x)=\\varphi(x)$，密度关于 $y$ 轴对称，故 $\\int_{-\\infty}^{0}\\varphi(x)\\,\\mathrm dx=\\frac12$，且 $F(0)=\\frac12$。于是 $F(a)=\\frac12+\\int_0^a\\varphi(x)\\,\\mathrm dx$。又 $F(-a)=\\int_{-\\infty}^{-a}\\varphi(x)\\,\\mathrm dx$，令 $t=-x$，得 $F(-a)=\\int_a^{+\\infty}\\varphi(t)\\,\\mathrm dt=1-F(a)=\\frac12-\\int_0^a\\varphi(x)\\,\\mathrm dx$。与选项 B 一致。故选 B。"
+  },
+  {
+   "i": 1793,
+   "a": "$\\mathrm dz=\\left(1-\\frac{\\mathrm e^{z-y-x}}{1+x\\mathrm e^{z-y-x}}\\right)\\mathrm dx+\\mathrm dy$",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。令 $u=z-y-x$，则方程化为 $u+x\\mathrm e^u=0$。两边取全微分：$(1+x\\mathrm e^u)\\,\\mathrm du+\\mathrm e^u\\,\\mathrm dx=0$，故 $\\mathrm du=-\\frac{\\mathrm e^u}{1+x\\mathrm e^u}\\,\\mathrm dx$。由 $u=z-y-x$ 得 $\\mathrm du=\\mathrm dz-\\mathrm dy-\\mathrm dx$，所以 $\\mathrm dz=\\mathrm dy+\\mathrm dx+\\mathrm du=\\mathrm dy+\\left(1-\\frac{\\mathrm e^u}{1+x\\mathrm e^u}\\right)\\mathrm dx$。将 $u=z-y-x$ 代回，得 $\\mathrm dz=\\left(1-\\frac{\\mathrm e^{z-y-x}}{1+x\\mathrm e^{z-y-x}}\\right)\\mathrm dx+\\mathrm dy$。"
+  },
+  {
+   "i": 1794,
+   "a": "$a=0$ 或 $a=-1$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。左端极限为 $\\lim_{x\\to\\infty}\\left(\\frac{x-a}{x+a}\\right)^x=\\lim_{x\\to\\infty}\\left(\\frac{1-a/x}{1+a/x}\\right)^x=\\frac{\\mathrm e^{-a}}{\\mathrm e^a}=\\mathrm e^{-2a}$。右端反常积分中，$\\int 4x^2\\mathrm e^{-2x}\\,\\mathrm dx=-(2x^2+2x+1)\\mathrm e^{-2x}+C$，故 $\\int_a^{+\\infty}4x^2\\mathrm e^{-2x}\\,\\mathrm dx=(2a^2+2a+1)\\mathrm e^{-2a}$。由等式得 $\\mathrm e^{-2a}=(2a^2+2a+1)\\mathrm e^{-2a}$，即 $2a^2+2a+1=1$，从而 $2a(a+1)=0$，所以 $a=0$ 或 $a=-1$。两者均满足原式。"
+  },
+  {
+   "i": 1795,
+   "a": "$q^*=\\frac{d-b}{2(a+e)},\\ L_{\\max}=\\frac{(d-b)^2}{4(a+e)}-c;\\ \\eta=-\\frac{p}{eq}=\\frac{eq-d}{eq};\\ q=\\frac{d}{2e}$",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）。由 $q=\\frac{1}{e}(d-p)$ 得反需求函数 $p=d-eq$。利润函数 $L(q)=pq-C=(d-eq)q-(aq^2+bq+c)=(d-b)q-(a+e)q^2-c$。求导得 $L'(q)=d-b-2(a+e)q$，且 $L''(q)=-2(a+e)<0$，故 $q^*=\\frac{d-b}{2(a+e)}$ 时利润最大，最大利润为 $L_{\\max}=\\frac{(d-b)^2}{4(a+e)}-c$。需求对价格的弹性为 $\\eta=\\frac{\\mathrm dq/q}{\\mathrm dp/p}=\\frac{p}{q}\\frac{\\mathrm dq}{\\mathrm dp}=-\\frac{p}{eq}$；又 $p=d-eq$，故 $\\eta=-\\frac{d-eq}{eq}=\\frac{eq-d}{eq}$。当 $|\\eta|=1$ 时，$\\frac{p}{eq}=1$，即 $p=eq$，与 $p=d-eq$ 联立得 $q=\\frac{d}{2e}$。"
+  }
+ ]
+}

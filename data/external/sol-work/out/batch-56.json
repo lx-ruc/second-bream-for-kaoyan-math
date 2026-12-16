@@ -1,0 +1,59 @@
+{
+ "batch": "56",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1188,
+   "a": "\\frac{4}{3}",
+   "atoms": [
+    "P4-1",
+    "P4-2"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质；随机变量函数的数学期望。由 $X$ 服从参数为 $1$ 的指数分布，其密度为 $f_X(x)=\\mathrm e^{-x}\\ (x>0)$，故 $E(X)=1$。又 $E(\\mathrm e^{-2X})=\\int_0^{+\\infty}\\mathrm e^{-2x}\\mathrm e^{-x}\\,\\mathrm dx=\\int_0^{+\\infty}\\mathrm e^{-3x}\\,\\mathrm dx=\\frac13$。由数学期望的线性性质，$E(X+\\mathrm e^{-2X})=E(X)+E(\\mathrm e^{-2X})=1+\\frac13=\\frac43$。"
+  },
+  {
+   "i": 1189,
+   "a": "f_Z(z)=\\frac{1}{2\\pi}\\left[\\Phi\\left(\\frac{z+\\pi-\\mu}{\\sigma}\\right)-\\Phi\\left(\\frac{z-\\pi-\\mu}{\\sigma}\\right)\\right],\\quad -\\infty<z<+\\infty",
+   "atoms": [
+    "P3-6",
+    "P3-4"
+   ],
+   "sol": "【大纲知识点】两个及两个以上随机变量简单函数的分布；随机变量的独立性和不相关性。由 $X\\sim N(\\mu,\\sigma^2)$，$Y\\sim U[-\\pi,\\pi]$，且 $X$ 与 $Y$ 独立，故 $X$ 的密度为 $f_X(x)=\\frac{1}{\\sigma\\sqrt{2\\pi}}\\mathrm e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$，$Y$ 的密度为 $f_Y(y)=\\frac{1}{2\\pi}\\ (-\\pi\\le y\\le\\pi)$。由独立随机变量和的密度卷积公式，$f_Z(z)=\\int_{-\\infty}^{+\\infty}f_X(z-y)f_Y(y)\\,\\mathrm dy=\\frac{1}{2\\pi}\\int_{-\\pi}^{\\pi}\\frac{1}{\\sigma\\sqrt{2\\pi}}\\mathrm e^{-\\frac{(z-y-\\mu)^2}{2\\sigma^2}}\\,\\mathrm dy$。令 $s=\\frac{z-y-\\mu}{\\sigma}$，则 $\\mathrm dy=-\\sigma\\,\\mathrm ds$，当 $y=-\\pi$ 时 $s=\\frac{z+\\pi-\\mu}{\\sigma}$，当 $y=\\pi$ 时 $s=\\frac{z-\\pi-\\mu}{\\sigma}$，于是 $f_Z(z)=\\frac{1}{2\\pi}\\int_{\\frac{z-\\pi-\\mu}{\\sigma}}^{\\frac{z+\\pi-\\mu}{\\sigma}}\\frac{1}{\\sqrt{2\\pi}}\\mathrm e^{-\\frac{s^2}{2}}\\,\\mathrm ds=\\frac{1}{2\\pi}\\left[\\Phi\\left(\\frac{z+\\pi-\\mu}{\\sigma}\\right)-\\Phi\\left(\\frac{z-\\pi-\\mu}{\\sigma}\\right)\\right]$，其中 $-\\infty<z<+\\infty$。"
+  },
+  {
+   "i": 1400,
+   "a": "3",
+   "atoms": [
+    "H2-S2-3",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；复合函数、反函数、隐函数的微分法。由参数方程 $x=f(t)-\\pi$，$y=f(\\mathrm e^{3t}-1)$，得 $\\frac{\\mathrm dx}{\\mathrm dt}=f'(t)$，$\\frac{\\mathrm dy}{\\mathrm dt}=f'(\\mathrm e^{3t}-1)\\cdot 3\\mathrm e^{3t}$。因此 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{3\\mathrm e^{3t}f'(\\mathrm e^{3t}-1)}{f'(t)}$。当 $t=0$ 时，$\\mathrm e^{3t}-1=0$，故 $\\left.\\frac{\\mathrm dy}{\\mathrm dx}\\right|_{t=0}=\\frac{3f'(0)}{f'(0)}=3$（因 $f'(0)\\ne0$）。"
+  },
+  {
+   "i": 1401,
+   "a": "\\frac{\\pi}{6}+\\sqrt{3}",
+   "atoms": [
+    "H2-15",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的最大值与最小值；函数单调性的判别。$y=x+2\\cos x$，$y'=1-2\\sin x$。在 $[0,\\frac{\\pi}{2}]$ 上令 $y'=0$，得 $\\sin x=\\frac12$，即 $x=\\frac{\\pi}{6}$。当 $0\\le x<\\frac{\\pi}{6}$ 时 $y'>0$，函数单调增加；当 $\\frac{\\pi}{6}<x\\le\\frac{\\pi}{2}$ 时 $y'<0$，函数单调减少，故最大值在 $x=\\frac{\\pi}{6}$ 处取得。$y(\\frac{\\pi}{6})=\\frac{\\pi}{6}+2\\cos\\frac{\\pi}{6}=\\frac{\\pi}{6}+\\sqrt3$。又端点值 $y(0)=2$，$y(\\frac{\\pi}{2})=\\frac{\\pi}{2}$，均不超过该值，故最大值为 $\\frac{\\pi}{6}+\\sqrt3$。"
+  },
+  {
+   "i": 1402,
+   "a": "0",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算。当 $x\\to0$ 时，分子 $1-\\sqrt{1-x^2}\\to0$，分母 $\\mathrm e^x-\\cos x\\to1-1=0$，为 $\\frac00$ 型未定式。由洛必达法则，$\\lim_{x\\to0}\\frac{1-\\sqrt{1-x^2}}{\\mathrm e^x-\\cos x}=\\lim_{x\\to0}\\frac{\\frac{x}{\\sqrt{1-x^2}}}{\\mathrm e^x+\\sin x}$。当 $x\\to0$ 时，分子 $\\frac{x}{\\sqrt{1-x^2}}\\to0$，分母 $\\mathrm e^x+\\sin x\\to1$，故原极限为 $\\frac01=0$。"
+  },
+  {
+   "i": 1403,
+   "a": "\\frac{1}{2}\\ln 2",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。由于 $\\frac{1}{x(x^2+1)}=\\frac1x-\\frac{x}{x^2+1}$，故 $\\int_1^{+\\infty}\\frac{\\mathrm dx}{x(x^2+1)}=\\lim_{A\\to+\\infty}\\int_1^A\\left(\\frac1x-\\frac{x}{x^2+1}\\right)\\mathrm dx=\\lim_{A\\to+\\infty}\\left[\\ln x-\\frac12\\ln(x^2+1)\\right]_1^A=\\lim_{A\\to+\\infty}\\ln\\frac{A}{\\sqrt{A^2+1}}-\\left(0-\\frac12\\ln2\\right)$。因 $\\lim_{A\\to+\\infty}\\ln\\frac{A}{\\sqrt{A^2+1}}=\\ln1=0$，所以原反常积分 $=0+\\frac12\\ln2=\\frac12\\ln2$。"
+  }
+ ]
+}

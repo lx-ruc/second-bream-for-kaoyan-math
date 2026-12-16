@@ -1,0 +1,61 @@
+{
+ "batch": "50",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1745,
+   "a": "D",
+   "atoms": [
+    "H7-7",
+    "H7-5",
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；正项级数收敛性的判别法（比较、比值、根值、积分判别法）；几何级数与 p 级数及其收敛性\n由 $0\\le a_n<\\frac{1}{n}$ 得 $0\\le a_n^2<\\frac{1}{n^2}$。由于 $p=2$ 的 $p$ 级数 $\\sum_{n=1}^{\\infty}\\frac{1}{n^2}$ 收敛，由比较判别法知 $\\sum_{n=1}^{\\infty}a_n^2$ 收敛，故 $\\sum_{n=1}^{\\infty}(-1)^n a_n^2$ 绝对收敛，从而一定收敛。其余选项不能保证：取 $a_n=\\frac{1}{2n}$，则 $\\sum a_n$ 与 $\\sum\\sqrt{a_n}$ 均发散；取 $a_{2k-1}=\\frac{1}{4k}$、$a_{2k}=0$，则 $\\sum(-1)^n a_n$ 发散。故选 D。"
+  },
+  {
+   "i": 1746,
+   "a": "B",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质\n设 $\\boldsymbol{A}\\boldsymbol{x}=\\lambda\\boldsymbol{x}$，其中 $\\boldsymbol{x}\\ne\\boldsymbol{0}$。由于 $\\boldsymbol{A}$ 可逆，故 $\\lambda\\ne0$，且 $\\boldsymbol{A}^{-1}\\boldsymbol{x}=\\lambda^{-1}\\boldsymbol{x}$。由 $\\boldsymbol{A}\\boldsymbol{A}^*=|\\boldsymbol{A}|\\boldsymbol{E}$ 得 $\\boldsymbol{A}^*=|\\boldsymbol{A}|\\boldsymbol{A}^{-1}$，于是\n$\\boldsymbol{A}^*\\boldsymbol{x}=|\\boldsymbol{A}|\\boldsymbol{A}^{-1}\\boldsymbol{x}=\\lambda^{-1}|\\boldsymbol{A}|\\boldsymbol{x}$。\n因此 $\\boldsymbol{A}^*$ 的一个特征值为 $\\lambda^{-1}|\\boldsymbol{A}|$。故选 B。"
+  },
+  {
+   "i": 1747,
+   "a": "D",
+   "atoms": [
+    "P1-2",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；概率的基本公式（加法、减法、乘法、全概率、贝叶斯）\n因为 $A$ 与 $B$ 互不相容，所以 $AB=\\varnothing$，从而 $P(AB)=0$。由减法公式\n$P(A-B)=P(A)-P(AB)=P(A)$，\n故 D 一定正确。若 $A\\cup B=\\Omega$，则 $\\bar A\\bar B=\\overline{A\\cup B}=\\varnothing$，此时 $\\bar A$ 与 $\\bar B$ 不相容；而若 $A\\cup B\\ne\\Omega$，则它们相容，故 A、B 均不一定成立。又 $P(A)>0,P(B)>0$，若 $A,B$ 独立则 $P(AB)=P(A)P(B)>0$，与 $P(AB)=0$ 矛盾，故 C 不成立。故选 D。"
+  },
+  {
+   "i": 1748,
+   "a": "B",
+   "atoms": [
+    "P4-3",
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质；随机变量的数学期望（均值）、方差、标准差及其性质\n由题意 $\\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$。于是\n$D(X+Y)=D(X)+D(Y)+2\\operatorname{Cov}(X,Y)=D(X)+D(Y)$，\n故 B 正确。$E(XY)=E(X)E(Y)$ 只说明 $X,Y$ 不相关，不一定独立，也不一定不独立；独立时也满足该式，故 C、D 均不一定成立。$D(XY)=D(X)D(Y)$ 一般也不成立，A 错。故选 B。"
+  },
+  {
+   "i": 1749,
+   "a": "$\\mathrm{e}^{\\frac{n+1}{2}}$",
+   "atoms": [
+    "H2-10",
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；两个重要极限；极限的四则运算\n令 $S(x)=\\frac{\\mathrm{e}^x+\\mathrm{e}^{2x}+\\cdots+\\mathrm{e}^{nx}}{n}$，则 $S(0)=1$，原极限为 $1^{\\infty}$ 型。取对数得\n$\\lim_{x\\to0}\\frac{1}{x}\\ln S(x)=\\lim_{x\\to0}\\frac{\\ln\\left(\\frac{\\mathrm{e}^x+\\mathrm{e}^{2x}+\\cdots+\\mathrm{e}^{nx}}{n}\\right)}{x}$。\n这是 $\\frac00$ 型，用洛必达法则：\n$\\lim_{x\\to0}\\frac{1}{x}\\ln S(x)=\\lim_{x\\to0}\\frac{1}{S(x)}\\cdot\\frac{\\mathrm{e}^x+2\\mathrm{e}^{2x}+\\cdots+n\\mathrm{e}^{nx}}{n\\cdot (\\sum_{k=1}^n\\mathrm{e}^{kx})?}$\n更直接地，$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\ln S(x)=\\frac{\\sum_{k=1}^n k\\mathrm{e}^{kx}}{\\sum_{k=1}^n\\mathrm{e}^{kx}}$，故\n$\\lim_{x\\to0}\\frac{\\ln S(x)}{x}=\\lim_{x\\to0}\\frac{\\sum_{k=1}^n k\\mathrm{e}^{kx}}{\\sum_{k=1}^n\\mathrm{e}^{kx}}=\\frac{\\sum_{k=1}^n k}{n}=\\frac{n(n+1)/2}{n}=\\frac{n+1}{2}$。\n所以原极限为 $\\exp\\left(\\frac{n+1}{2}\\right)=\\mathrm{e}^{\\frac{n+1}{2}}$。"
+  },
+  {
+   "i": 1750,
+   "a": "$\\frac{ab^2}{30}$",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）\n由边界 $\\sqrt{\\frac{x}{a}}+\\sqrt{\\frac{y}{b}}=1$ 得，在第一象限内\n$y=b\\left(1-\\sqrt{\\frac{x}{a}}\\right)^2,\\quad 0\\le x\\le a$。\n因此区域 $D$ 可表示为 $0\\le x\\le a$，$0\\le y\\le b\\left(1-\\sqrt{\\frac{x}{a}}\\right)^2$。于是\n$I=\\int_0^a\\mathrm{d}x\\int_0^{b\\left(1-\\sqrt{x/a}\\right)^2}y\\,\\mathrm{d}y\n=\\frac{b^2}{2}\\int_0^a\\left(1-\\sqrt{\\frac{x}{a}}\\right)^4\\mathrm{d}x$。\n令 $t=\\sqrt{\\frac{x}{a}}$，则 $x=at^2$，$\\mathrm{d}x=2at\\,\\mathrm{d}t$，$t$ 从 $0$ 到 $1$，故\n$I=\\frac{b^2}{2}\\int_0^1(1-t)^4\\cdot2at\\,\\mathrm{d}t\n=ab^2\\int_0^1t(1-t)^4\\mathrm{d}t$。\n而 $\\int_0^1t(1-t)^4\\mathrm{d}t=\\mathrm{B}(2,5)=\\frac{1!\\,4!}{6!}=\\frac1{30}$，所以\n$I=\\frac{ab^2}{30}$。"
+  }
+ ]
+}

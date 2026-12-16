@@ -1,0 +1,59 @@
+{
+ "batch": "02",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1286,
+   "a": "$(f_1'(x,xy)+y f_2'(x,xy))(1+y)g'(x+xy)$",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分。令 $f$ 的两个中间变量分别为 $u_1=x,\\ u_2=xy$，则 $f_1'=\\frac{\\partial f}{\\partial u_1},\\ f_2'=\\frac{\\partial f}{\\partial u_2}$。由多元复合函数求导法，$\\frac{\\partial u}{\\partial x}=f_1'(x,xy)\\frac{\\partial x}{\\partial x}+f_2'(x,xy)\\frac{\\partial(xy)}{\\partial x}=f_1'(x,xy)+y f_2'(x,xy)$。又 $v=g(x+xy)$，故 $\\frac{\\partial v}{\\partial x}=g'(x+xy)\\cdot\\frac{\\partial(x+xy)}{\\partial x}=(1+y)g'(x+xy)$。因此 $\\frac{\\partial u}{\\partial x}\\cdot\\frac{\\partial v}{\\partial x}=(f_1'(x,xy)+y f_2'(x,xy))(1+y)g'(x+xy)$。"
+  },
+  {
+   "i": 1287,
+   "a": "$\\begin{pmatrix}5&-2&-2\\\\4&-3&-2\\\\-2&2&3\\end{pmatrix}$",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件。由 $AB=A+2B$ 得 $(A-2E)B=A$。计算 $A-2E=\\begin{pmatrix}1&0&1\\\\1&-1&0\\\\0&1&2\\end{pmatrix}$，其行列式为 $-1\\ne0$，故 $A-2E$ 可逆。于是 $B=(A-2E)^{-1}A$。求得 $(A-2E)^{-1}=\\begin{pmatrix}2&-1&-1\\\\2&-2&-1\\\\-1&1&1\\end{pmatrix}$，又 $A=(A-2E)+2E$，所以 $B=E+2(A-2E)^{-1}=E+2\\begin{pmatrix}2&-1&-1\\\\2&-2&-1\\\\-1&1&1\\end{pmatrix}=\\begin{pmatrix}5&-2&-2\\\\4&-3&-2\\\\-2&2&3\\end{pmatrix}$。"
+  },
+  {
+   "i": 1288,
+   "a": "$y=C_1+e^{-3x}(C_2\\cos ax+C_3\\sin ax)+\\frac{x}{9+a^2}$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。对应齐次方程的特征方程为 $r^3+6r^2+(9+a^2)r=r[(r+3)^2+a^2]=0$，特征根为 $r_1=0,\\ r_{2,3}=-3\\pm ai$。故齐次方程通解为 $Y=C_1+e^{-3x}(C_2\\cos ax+C_3\\sin ax)$。右端为非零常数 $1$，且 $r=0$ 是单特征根，故设特解 $y^*=Ax$。代入原方程得 $(9+a^2)A=1$，即 $A=\\frac1{9+a^2}$。因此原方程通解为 $y=C_1+e^{-3x}(C_2\\cos ax+C_3\\sin ax)+\\frac{x}{9+a^2}$。"
+  },
+  {
+   "i": 1289,
+   "a": "C",
+   "atoms": [
+    "H7-7",
+    "H7-6",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；交错级数与莱布尼茨定理；正项级数收敛性的判别法（比较、比值、根值、积分判别法）。记 $a_n=\\frac{k+n}{n^2}=\\frac1n+\\frac{k}{n^2}>0$。先看绝对收敛性：$\\sum_{n=1}^{\\infty}a_n=\\sum_{n=1}^{\\infty}\\left(\\frac1n+\\frac{k}{n^2}\\right)$，因 $\\sum\\frac1n$ 发散而 $\\sum\\frac{k}{n^2}$ 收敛，故 $\\sum a_n$ 发散。再看交错级数：$a_n=\\frac1n+\\frac{k}{n^2}\\to0$，且 $a_n-a_{n+1}=\\frac{n^2+2kn+n+k}{n^2(n+1)^2}>0$，故 $a_n$ 单调递减。由莱布尼茨定理，$\\sum_{n=1}^{\\infty}(-1)^na_n$ 收敛。由于不绝对收敛但本身收敛，故为条件收敛。故选 C。"
+  },
+  {
+   "i": 1290,
+   "a": "D",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。作换元 $u=tx$，则 $x=\\frac{u}{t}$，$\\mathrm dx=\\frac1t\\mathrm du$；当 $x=0$ 时 $u=0$，当 $x=\\frac{s}{t}$ 时 $u=s$。于是 $I=t\\int_0^{s/t}f(tx)\\mathrm dx=t\\cdot\\frac1t\\int_0^s f(u)\\mathrm du=\\int_0^s f(u)\\mathrm du$。定积分值与积分变量记号 $x$ 无关，且结果只依赖 $s$，不依赖 $t$。故选 D。"
+  },
+  {
+   "i": 1291,
+   "a": "B",
+   "atoms": [
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的极值。由 $\\lim_{x\\to a}\\frac{f(x)-f(a)}{(x-a)^2}=-1<0$，根据极限的局部保号性，当 $x$ 充分接近 $a$ 但 $x\\ne a$ 时，有 $\\frac{f(x)-f(a)}{(x-a)^2}<0$。由于 $(x-a)^2>0$，故 $f(x)<f(a)$，即 $f$ 在点 $a$ 的某去心邻域内有 $f(x)<f(a)$，所以 $f(x)$ 在 $x=a$ 处取得极大值。并且 $\\frac{f(x)-f(a)}{x-a}=\\frac{f(x)-f(a)}{(x-a)^2}(x-a)\\to(-1)\\cdot0=0$，故 $f'(a)=0$，排除 A、D；由 $f(x)<f(a)$ 排除 C。故选 B。"
+  }
+ ]
+}

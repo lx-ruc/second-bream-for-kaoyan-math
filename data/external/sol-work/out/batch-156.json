@@ -1,0 +1,55 @@
+{
+ "batch": "156",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1584,
+   "a": "\\frac{2\\sqrt{2}}{\\pi}",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质。将区间 $[0,1]$ 作 $n$ 等分，取 $x_k=\\frac{k}{n}$，则原极限可化为定积分：\\[\\lim_{n\\to\\infty}\\frac1n\\sum_{k=1}^{n}\\sqrt{1+\\cos\\frac{k\\pi}{n}}=\\int_0^1\\sqrt{1+\\cos(\\pi x)}\\,\\mathrm{d}x.\\] 在 $[0,1]$ 上 $0\\le \\pi x\\le\\pi$，且 $\\sqrt{1+\\cos\\theta}=\\sqrt{2}\\left|\\cos\\frac{\\theta}{2}\\right|$，于是 $\\sqrt{1+\\cos(\\pi x)}=\\sqrt{2}\\cos\\frac{\\pi x}{2}$。因此原式 $=\\sqrt{2}\\int_0^1\\cos\\frac{\\pi x}{2}\\,\\mathrm{d}x=\\sqrt{2}\\cdot\\frac{2}{\\pi}\\left[\\sin\\frac{\\pi x}{2}\\right]_0^1=\\frac{2\\sqrt{2}}{\\pi}$。故填 $\\frac{2\\sqrt{2}}{\\pi}$。"
+  },
+  {
+   "i": 1585,
+   "a": "4",
+   "atoms": [
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质。设所给矩阵为 $A$，计算特征多项式：\\[|\\lambda E-A|=\\begin{vmatrix}\\lambda&2&2\\\\-2&\\lambda-2&2\\\\2&2&\\lambda-2\\end{vmatrix}=\\lambda^2(\\lambda-4).\\] 故特征值为 $\\lambda_1=\\lambda_2=0$，$\\lambda_3=4$。矩阵的非零特征值为 $4$。故填 $4$。"
+  },
+  {
+   "i": 1586,
+   "a": "D",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。函数的线性主部就是微分。由 $y=f(x^2)$ 得 \\[\\mathrm{d}y=f'(x^2)\\cdot 2x\\,\\mathrm{d}x.\\] 当 $x=-1$，$\\mathrm{d}x=\\Delta x=-0.1$ 时，线性主部为 \\[\\mathrm{d}y=2(-1)f'(1)(-0.1)=0.2f'(1).\\] 由题意 $0.2f'(1)=0.1$，解得 $f'(1)=0.5$。故选 D。"
+  },
+  {
+   "i": 1587,
+   "a": "D",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。记 $\\Phi(x)=\\int_0^x g(t)\\,\\mathrm{d}t$，则当 $g(t)$ 为连续奇函数时，\\[\\Phi(-x)=\\int_0^{-x}g(t)\\,\\mathrm{d}t=\\int_0^x g(u)\\,\\mathrm{d}u=\\Phi(x),\\] 故 $\\Phi(x)$ 必为偶函数。对选项 D，被积函数 $g(t)=t[f(t)+f(-t)]$，其中 $f(t)+f(-t)$ 为偶函数，乘以 $t$ 后为奇函数，因此 $\\int_0^x t[f(t)+f(-t)]\\,\\mathrm{d}t$ 必为偶函数。A、C 的被积函数为偶函数，其变上限积分一般为奇函数；B 的被积函数无确定的奇偶性，不能保证为偶函数。故选 D。"
+  },
+  {
+   "i": 1588,
+   "a": "C",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。由初始条件 $y(0)=y'(0)=0$，将 $x=0$ 代入微分方程 \\[y''+py'+qy=\\mathrm{e}^{3x}\\] 得 $y''(0)=\\mathrm{e}^0=1$。因此当 $x\\to0$ 时，由泰勒公式 \\[y(x)=y(0)+y'(0)x+\\frac12y''(0)x^2+o(x^2)=\\frac{x^2}{2}+o(x^2).\\] 又 $\\ln(1+x^2)\\sim x^2$，故 \\[\\lim_{x\\to0}\\frac{\\ln(1+x^2)}{y(x)}=\\lim_{x\\to0}\\frac{x^2}{x^2/2}=2.\\] 故选 C。"
+  },
+  {
+   "i": 1589,
+   "a": "A",
+   "atoms": [
+    "L3-3",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；向量组的极大线性无关组。因为 $\\boldsymbol{\\beta}_1$ 可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性表示，而 $\\boldsymbol{\\beta}_2$ 不能，所以 $\\boldsymbol{\\beta}_2\\notin\\operatorname{span}\\{\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\}$。对任意常数 $k$，$k\\boldsymbol{\\beta}_1\\in\\operatorname{span}\\{\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\}$，若 $k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2$ 也在该空间中，则 $\\boldsymbol{\\beta}_2=(k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2)-k\\boldsymbol{\\beta}_1$ 也在该空间中，矛盾，故 $k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2\\notin\\operatorname{span}\\{\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3\\}$。设 \\[c_1\\boldsymbol{\\alpha}_1+c_2\\boldsymbol{\\alpha}_2+c_3\\boldsymbol{\\alpha}_3+c_4(k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2)=\\mathbf 0,\\] 若 $c_4\\ne0$，则 $k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2$ 可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性表示，矛盾，故 $c_4=0$。又 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性无关，得 $c_1=c_2=c_3=0$。因此 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,k\\boldsymbol{\\beta}_1+\\boldsymbol{\\beta}_2$ 必线性无关，A 正确。对于 $\\boldsymbol{\\beta}_1+k\\boldsymbol{\\beta}_2$，当 $k=0$ 时 $\\boldsymbol{\\beta}_1$ 可由前三者表示，组线性相关；当 $k\\ne0$ 时组线性无关，故 C、D 均不恒成立。故选 A。"
+  }
+ ]
+}

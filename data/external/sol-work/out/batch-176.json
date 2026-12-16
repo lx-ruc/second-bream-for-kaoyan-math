@@ -1,0 +1,56 @@
+{
+ "batch": "176",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1618,
+   "a": "$\\frac{\\pi}{2}$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。令 $x=\\sec t$，则 $\\mathrm{d}x=\\sec t\\tan t\\,\\mathrm{d}t$，且 $\\sqrt{x^2-1}=\\tan t$。当 $x=1$ 时 $t=0$；当 $x\\to+\\infty$ 时 $t\\to\\frac{\\pi}{2}^{-}$。于是\n$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{x\\sqrt{x^2-1}}=\\int_0^{\\frac{\\pi}{2}}\\frac{\\sec t\\tan t}{\\sec t\\tan t}\\,\\mathrm{d}t=\\int_0^{\\frac{\\pi}{2}}\\mathrm{d}t=\\frac{\\pi}{2}.$$\n该反常积分收敛，结果为 $\\frac{\\pi}{2}$。"
+  },
+  {
+   "i": 1619,
+   "a": "$2$",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分。设 $E=\\mathrm{e}^{2x-3z}$。将 $z=\\mathrm{e}^{2x-3z}+2y$ 两边分别对 $x,y$ 求偏导：\n对 $x$：$z_x=2E-3Ez_x$，故 $z_x=\\frac{2E}{1+3E}$；\n对 $y$：$z_y=-3Ez_y+2$，故 $z_y=\\frac{2}{1+3E}$。\n因此\n$$3\\frac{\\partial z}{\\partial x}+\\frac{\\partial z}{\\partial y}=3\\cdot\\frac{2E}{1+3E}+\\frac{2}{1+3E}=\\frac{6E+2}{1+3E}=2.$$\n故结果为 $2$。"
+  },
+  {
+   "i": 1620,
+   "a": "$y=\\sqrt{x}+\\frac{x^3}{5}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。原方程化为\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}-\\frac{1}{2x}y=\\frac{x^2}{2}.$$\n这是一阶线性方程，积分因子为\n$$\\mu=\\mathrm{e}^{\\int-\\frac{1}{2x}\\mathrm{d}x}=x^{-1/2}.$$\n两边乘 $x^{-1/2}$ 得\n$$\\left(x^{-1/2}y\\right)'=\\frac12 x^{3/2}.$$\n积分得\n$$x^{-1/2}y=\\frac15 x^{5/2}+C,$$\n即\n$$y=\\frac{x^3}{5}+C\\sqrt{x}.$$\n由 $\\left.y\\right|_{x=1}=\\frac65$，得 $\\frac65=\\frac15+C$，故 $C=1$。于是特解为\n$$y=\\sqrt{x}+\\frac{x^3}{5}.$$"
+  },
+  {
+   "i": 1621,
+   "a": "C",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别。分段写出：当 $x<0$ 时，$x(1-x)<0$，故 $f(x)=x^2-x$；当 $0<x<1$ 时，$f(x)=x-x^2$；当 $x>1$ 时，$f(x)=x^2-x$。\n在 $x=0$ 的邻域内，总有 $f(x)\\ge 0=f(0)$，且仅在 $x=0$ 取等号，所以 $x=0$ 是 $f(x)$ 的极小值点。\n再看凹凸性：$x<0$ 时 $f''(x)=2>0$，曲线凹向上；$0<x<1$ 时 $f''(x)=-2<0$，曲线凹向下。故在点 $(0,0)$ 两侧曲线凹凸性改变，且 $f$ 在该点连续，所以 $(0,0)$ 是曲线 $y=f(x)$ 的拐点。\n因此 $x=0$ 是极值点，且 $(0,0)$ 是拐点，故选 C。"
+  },
+  {
+   "i": 1622,
+   "a": "B",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质。设\n$$A_n=\\sqrt[n]{\\left(1+\\frac1n\\right)^2\\left(1+\\frac2n\\right)^2\\cdots\\left(1+\\frac nn\\right)^2}.$$\n则\n$$\\ln A_n=\\frac1n\\ln\\prod_{k=1}^n\\left(1+\\frac{k}{n}\\right)^2=\\frac{2}{n}\\sum_{k=1}^n\\ln\\left(1+\\frac{k}{n}\\right).$$\n由定积分作为积分和的极限，得\n$$\\lim_{n\\to\\infty}\\ln A_n=2\\int_0^1\\ln(1+x)\\,\\mathrm{d}x.$$\n令 $u=1+x$，则\n$$\\int_0^1\\ln(1+x)\\,\\mathrm{d}x=\\int_1^2\\ln u\\,\\mathrm{d}u.$$\n所以原极限为 $2\\int_1^2\\ln x\\,\\mathrm{d}x$，故选 B。"
+  },
+  {
+   "i": 906,
+   "a": "A",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。齐次方程 $y''+y=0$ 的特征方程为 $r^2+1=0$，特征根为 $r=\\pm i$。\n非齐次项 $x^2+1+\\sin x$ 可拆为两部分。对于 $x^2+1$，由于 $0$ 不是特征根，特解可设为 $ax^2+bx+c$；对于 $\\sin x$，由于 $\\pm i$ 是特征根，需乘以 $x$，特解可设为 $x(A\\sin x+B\\cos x)$。\n由叠加原理，原方程特解形式可设为\n$$y^*=ax^2+bx+c+x(A\\sin x+B\\cos x).$$\n故选 A。"
+  }
+ ]
+}

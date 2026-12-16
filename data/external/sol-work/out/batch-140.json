@@ -1,0 +1,56 @@
+{
+ "batch": "140",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1927,
+   "a": "[1,3]",
+   "atoms": [
+    "P2-4"
+   ],
+   "sol": "【大纲知识点】连续型随机变量的概率密度。\n由概率密度可知，随机变量 $X$ 落在一段的概率等于密度在该段上的积分。于是\n$$P\\{X\\in[0,1]\\}=\\int_0^1\\frac13\\,dx=\\frac13,\\qquad\nP\\{X\\in[3,6]\\}=\\int_3^6\\frac29\\,dx=\\frac29\\cdot3=\\frac23.$$\n其余区间的概率为 $0$。注意到 $X$ 为连续型随机变量，取任一单点的概率为 $0$，故当 $k\\in[1,3]$ 时，区间 $[k,+\\infty)$ 只覆盖概率为 $\\frac23$ 的 $[3,6]$ 段，故\n$$P\\{X\\ge k\\}=P\\{X\\in[3,6]\\}=\\frac23.$$\n若 $k<1$，还会多出 $[k,1]$ 上的正概率，使 $P\\{X\\ge k\\}>\\frac23$；若 $k>3$，则 $P\\{X\\ge k\\}<\\frac23$。因此\n$$\\boxed{k\\in[1,3]}.$$"
+  },
+  {
+   "i": 1928,
+   "a": "\\frac{8}{9}",
+   "atoms": [
+    "P4-2",
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量函数的数学期望；随机变量的数学期望（均值）、方差、标准差及其性质。\n$X$ 在 $[-1,2]$ 上服从均匀分布，故 $X$ 为连续型随机变量，$P\\{X=0\\}=0$，从而 $Y$ 不取 $0$（概率意义下）。又\n$$P\\{Y=1\\}=P\\{X>0\\}=\\frac{2-0}{2-(-1)}=\\frac23,\\qquad\nP\\{Y=-1\\}=P\\{X<0\\}=\\frac{0-(-1)}{3}=\\frac13.$$\n由随机变量函数的数学期望公式，\n$$E(Y)=1\\cdot\\frac23+(-1)\\cdot\\frac13=\\frac13,$$\n$$E(Y^2)=1^2\\cdot\\frac23+(-1)^2\\cdot\\frac13=1.$$\n由方差性质 $D(Y)=E(Y^2)-[E(Y)]^2$，得\n$$D(Y)=1-\\left(\\frac13\\right)^2=1-\\frac19=\\boxed{\\frac89}.$$"
+  },
+  {
+   "i": 1929,
+   "a": "D",
+   "atoms": [
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】数列极限与函数极限的定义及其性质。\n由 $\\varphi(x)\\le f(x)\\le g(x)$ 可得\n$$0\\le f(x)-\\varphi(x)\\le g(x)-\\varphi(x).$$\n又 $\\lim\\limits_{x\\to\\infty}[g(x)-\\varphi(x)]=0$，由夹逼原理（极限的性质）知\n$$\\lim_{x\\to\\infty}[f(x)-\\varphi(x)]=0,$$\n即 $f(x)=\\varphi(x)+o(1)$。但这只能说明 $f(x)$ 与 $\\varphi(x)$ 的极限同时存在或同时不存在，题目并未给出 $\\varphi(x)$ 的极限存在。反例：取\n$$\\varphi(x)=f(x)=g(x)=\\sin x,$$\n则条件 $\\varphi\\le f\\le g$ 与 $g-\\varphi=0\\to0$ 均满足，但 $\\lim\\limits_{x\\to\\infty}\\sin x$ 不存在，从而 $\\lim\\limits_{x\\to\\infty}f(x)$ 也不存在。所以 $\\lim\\limits_{x\\to\\infty}f(x)$ 不一定存在。故选 D。"
+  },
+  {
+   "i": 1930,
+   "a": "B",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。\n逐项考察 $|f(x)|$ 在 $x=a$ 处的可导性。\n若 $f(a)>0$ 或 $f(a)<0$，由连续性，$f$ 在 $a$ 的某邻域内不变号，于是该邻域内 $|f(x)|=f(x)$ 或 $|f(x)|=-f(x)$，从而 $|f(x)|$ 在 $a$ 处可导。故 C、D 不是使 $|f|$ 不可导的条件。\n若 $f(a)=0$ 且 $f'(a)\\neq0$，记 $A=f'(a)$。由导数定义可写出 $f(x)=A(x-a)+o(x-a)$，于是\n$$\\frac{|f(x)|-|f(a)|}{x-a}=\\frac{|f(x)|}{x-a}\\longrightarrow \\begin{cases}|A|,&x\\to a^+,\\\\-|A|,&x\\to a^-,\\end{cases}$$\n左右极限不相等（因 $A\\neq0$），故 $|f(x)|$ 在 $a$ 处不可导，B 是充分条件。\n若 $f(a)=0$ 且 $f'(a)=0$，则 $f(x)=o(x-a)$，此时 $|f(x)|$ 在 $a$ 处未必不可导（例如 $f(x)=(x-a)^2$ 时 $|f(x)|=(x-a)^2$ 可导），故 A 不是充分条件。\n因此选 B。"
+  },
+  {
+   "i": 1931,
+   "a": "C",
+   "atoms": [
+    "L4-6",
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组的通解；线性方程组解的性质和解的结构。\n$\\boldsymbol{A}$ 是 $4$ 元方程组且 $r(\\boldsymbol{A})=3$，故齐次方程组 $\\boldsymbol{Ax}=\\boldsymbol{0}$ 的基础解系含 $n-r=4-3=1$ 个向量，非齐次方程组的通解为「一个特解 $+$ 通解」。\n已知 $\\boldsymbol{\\alpha}_1$ 是 $\\boldsymbol{Ax}=\\boldsymbol{b}$ 的解，故可作为特解。又 $\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 也是解，则\n$$\\boldsymbol{A}(\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3-2\\boldsymbol{\\alpha}_1)=\\boldsymbol{b}+\\boldsymbol{b}-2\\boldsymbol{b}=\\boldsymbol{0},$$\n所以 $\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3-2\\boldsymbol{\\alpha}_1$ 是齐次方程组的解。由已知\n$$\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3-2\\boldsymbol{\\alpha}_1=(0,1,2,3)^{\\mathrm T}-2(1,2,3,4)^{\\mathrm T}=(-2,-3,-4,-5)^{\\mathrm T},$$\n其非零，故可作为基础解系，等价地取 $(2,3,4,5)^{\\mathrm T}$。于是通解为\n$$\\boldsymbol{x}=(1,2,3,4)^{\\mathrm T}+c(2,3,4,5)^{\\mathrm T},$$\n其中 $c$ 为任意常数。故选 C。"
+  },
+  {
+   "i": 1932,
+   "a": "A",
+   "atoms": [
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】线性方程组解的性质和解的结构。\n先证 (I) 的解是 (II) 的解：若 $\\boldsymbol{Ax}=\\boldsymbol{0}$，两边左乘 $\\boldsymbol{A}^{\\mathrm T}$，得 $\\boldsymbol{A}^{\\mathrm T}\\boldsymbol{Ax}=\\boldsymbol{0}$，故 (I) 的解一定是 (II) 的解。\n再证 (II) 的解是 (I) 的解：若 $\\boldsymbol{A}^{\\mathrm T}\\boldsymbol{Ax}=\\boldsymbol{0}$，两边左乘 $\\boldsymbol{x}^{\\mathrm T}$，得\n$$\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{A}^{\\mathrm T}\\boldsymbol{Ax}=(\\boldsymbol{Ax})^{\\mathrm T}(\\boldsymbol{Ax})=\\|\\boldsymbol{Ax}\\|^2=0.$$\n由于 $\\boldsymbol{A}$ 为实矩阵，$\\boldsymbol{Ax}$ 为实向量，其长度平方为 $0$ 必有 $\\boldsymbol{Ax}=\\boldsymbol{0}$，即 (II) 的解也是 (I) 的解。\n因此两方程组的解完全相同，即 (II) 的解是 (I) 的解，(I) 的解也是 (II) 的解。故选 A。"
+  }
+ ]
+}

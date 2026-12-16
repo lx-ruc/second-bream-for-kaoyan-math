@@ -1,0 +1,55 @@
+{
+ "batch": "81",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1809,
+   "a": "\\frac{3\\pi}{2}",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。由条件得 $x^2-x+y^2-y\\le 1$，即 $\\left(x-\\frac12\\right)^2+\\left(y-\\frac12\\right)^2\\le \\frac32$。令 $u=x-\\frac12,\\ v=y-\\frac12$，则积分区域化为 $D'=\\{(u,v)\\mid u^2+v^2\\le \\frac32\\}$，且 $x+y=u+v+1$。于是 $\\iint_D(x+y)\\,dxdy=\\iint_{D'}(u+v+1)\\,dudv$。由于 $D'$ 关于坐标轴对称，$\\iint_{D'}u\\,dudv=\\iint_{D'}v\\,dudv=0$，故原积分等于 $D'$ 的面积，即 $\\frac32\\pi$。最终结果为 $\\frac{3\\pi}{2}$。"
+  },
+  {
+   "i": 1810,
+   "a": "1",
+   "atoms": [
+    "H8-6"
+   ],
+   "sol": "【大纲知识点】二阶常系数齐次线性微分方程。微分方程的特征方程为 $r^2+4r+4=0$，即 $(r+2)^2=0$，故有二重特征根 $r=-2$。通解为 $y=(C_1+C_2x)e^{-2x}$。由 $y(0)=C_1=2$；又 $y'=(C_2-2C_1-2C_2x)e^{-2x}$，故 $y'(0)=C_2-2C_1=-4$，代入 $C_1=2$ 得 $C_2=0$。因此 $y=2e^{-2x}$。于是 $\\int_0^{+\\infty}y(x)\\,dx=\\int_0^{+\\infty}2e^{-2x}\\,dx=\\left[-e^{-2x}\\right]_0^{+\\infty}=1$。最终结果为 $1$。"
+  },
+  {
+   "i": 1811,
+   "a": "\\frac{x^2-y^2}{x^2+y^2}",
+   "atoms": [
+    "H5-7",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】二阶偏导数；多元函数的偏导数和全微分。先对 $x$ 求偏导：$f_x=2x\\arctan\\frac yx+x^2\\cdot\\frac{-y}{x^2+y^2}-y^2\\cdot\\frac{y}{x^2+y^2}$$=2x\\arctan\\frac yx-\\frac{x^2y+y^3}{x^2+y^2}=2x\\arctan\\frac yx-y$。再对 $y$ 求偏导：$\\frac{\\partial^2 f}{\\partial x\\partial y}=2x\\cdot\\frac{x}{x^2+y^2}-1=\\frac{2x^2}{x^2+y^2}-1=\\frac{x^2-y^2}{x^2+y^2}$。最终结果为 $\\frac{x^2-y^2}{x^2+y^2}$。"
+  },
+  {
+   "i": 1812,
+   "a": "\\frac{f'(0)}{2n}",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。设 $n$ 为正整数，令 $s=t^n$，则 $ds=nt^{n-1}dt$，从而 $F(x)=\\frac1n\\int_0^{x^n}f(x^n-s)\\,ds=\\frac1n\\int_0^{x^n}f(u)\\,du$。当 $x\\to0$ 时，$F(x)\\to0$，分母 $x^{2n}\\to0$，且 $F'(x)=x^{n-1}f(x^n)$。应用洛必达法则，$\\lim_{x\\to0}\\frac{F(x)}{x^{2n}}=\\lim_{x\\to0}\\frac{x^{n-1}f(x^n)}{2nx^{2n-1}}=\\frac1{2n}\\lim_{x\\to0}\\frac{f(x^n)}{x^n}$。由于 $f(0)=0$ 且 $f$ 在 $0$ 处可导，$\\lim_{u\\to0}\\frac{f(u)}{u}=f'(0)$，故原极限为 $\\frac{f'(0)}{2n}$。最终结果为 $\\frac{f'(0)}{2n}$。"
+  },
+  {
+   "i": 1813,
+   "a": "a=\\frac1e,\\ (x_0,y_0)=(e^2,1),\\ V_x=\\frac{\\pi}{2}",
+   "atoms": [
+    "H2-3"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线。设切点为 $(x_0,y_0)$，两曲线在该点有公共切线，故函数值相等且导数相等。由 $y_1=a\\sqrt x$，$y_2=\\ln\\sqrt x=\\frac12\\ln x$，得 $a\\sqrt{x_0}=\\frac12\\ln x_0$，且 $\\frac{a}{2\\sqrt{x_0}}=\\frac1{2x_0}$。第二式化为 $a\\sqrt{x_0}=1$。令 $u=\\sqrt{x_0}$，则 $au=1$，且由函数值相等得 $1=\\frac12\\ln u^2=\\ln u$，所以 $u=e$。于是 $x_0=e^2$，$a=\\frac1e$，$y_0=1$。两曲线与 $x$ 轴围成的图形在 $0\\le x\\le1$ 上由 $x$ 轴与 $y_1=\\frac1e\\sqrt x$ 围成，在 $1\\le x\\le e^2$ 上由 $y_2=\\frac12\\ln x$ 与 $y_1$ 围成。绕 $x$ 轴旋转，用圆盘法：$V_x=\\pi\\int_0^1 y_1^2dx+\\pi\\int_1^{e^2}(y_1^2-y_2^2)dx$$=\\pi\\left[\\int_0^{e^2}\\frac{x}{e^2}dx-\\frac14\\int_1^{e^2}(\\ln x)^2dx\\right]$。其中 $\\int_0^{e^2}\\frac{x}{e^2}dx=\\frac{e^2}{2}$，且 $\\int(\\ln x)^2dx=x[(\\ln x)^2-2\\ln x+2]$，故 $\\int_1^{e^2}(\\ln x)^2dx=2e^2-2$。于是 $V_x=\\pi\\left[\\frac{e^2}{2}-\\frac14(2e^2-2)\\right]=\\frac{\\pi}{2}$。最终结果为 $a=\\frac1e$，$(x_0,y_0)=(e^2,1)$，$V_x=\\frac{\\pi}{2}$。"
+  },
+  {
+   "i": 1814,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。对任意 $x>a$，由 $f$ 在 $[a,x]$ 上连续、在 $(a,x)$ 内可导，应用拉格朗日中值定理，存在 $\\xi\\in(a,x)$，使 $f(x)-f(a)=f'(\\xi)(x-a)$。于是 $F'(x)=\\frac{(x-a)f'(x)-[f(x)-f(a)]}{(x-a)^2}=\\frac{f'(x)-f'(\\xi)}{x-a}$。又 $f''(x)>0$，故 $f'(x)$ 在 $(a,+\\infty)$ 内严格单调增加；因 $\\xi<x$，所以 $f'(x)>f'(\\xi)$，从而 $F'(x)>0$。因此 $F(x)$ 在 $(a,+\\infty)$ 内严格单调增加。证毕。"
+  }
+ ]
+}

@@ -87,20 +87,27 @@ console.log('\n--- 2. buildTree 结构：不崩、字段齐、章数与大纲数
   });
 }
 
-console.log('\n--- 3. 未映射考点：qCount=0、empty=true、不编造 ---');
+console.log('\n--- 3. 未映射/无 2009+ 真题的考点：qCount=0、empty=true、不编造 ---');
 {
   const t = ST.buildTree('1');
-  // H4 向量代数和空间解析几何：真题索引缺整章，映射表明确留空
+  // H4 向量代数和空间解析几何：三轮（2026-12-14）按 archive 段补了 3 条真题考点
+  // （向量运算 / 平面与直线 / 空间曲面与曲线），映射表已全章挂上。但这三条只有
+  // 1987–2008 的出场（存在 data/kp-archive.js），大纲树只认 2009+ 的 kp.js，
+  // 所以 qCount 仍为 0、famCount 为 0——如实显示「暂无」。
   const h4 = t.subjects[0].chapters.filter((c) => c.code === 'H4')[0];
   ok('数一 H4 整章 18 个考点全部 qCount=0', h4.atomCount === 18 && h4.atoms.every((a) => a.qCount === 0),
     'atom=' + h4.atomCount + ' q>0=' + h4.atoms.filter((a) => a.qCount > 0).length);
-  ok('未映射考点 empty=true 且 kpIds 为空',
-    h4.atoms.every((a) => a.empty === true && a.kpIds.length === 0 && a.kps.length === 0 && a.famCount === 0));
-  ok('未映射考点 emptyText 为统一口径', h4.atoms.every((a) => a.emptyText === '本考点真题库暂无对应题目'));
-  ok('未映射考点照样列出，不隐藏', h4.mappedCount === 0 && h4.atomCount === 18);
+  ok('H4 已映射（kpIds 非空），但 2009+ 无出场 → empty=true、famCount=0',
+    h4.atoms.every((a) => a.empty === true && a.kpIds.length > 0 && a.kps.length > 0 && a.famCount === 0));
+  ok('H4 考点 emptyText 为统一口径', h4.atoms.every((a) => a.emptyText === '本考点真题库暂无对应题目'));
+  ok('H4 映射后仍照样列出 18 条、不隐藏（mappedCount 统计的是 2009+ 有题条数，仍为 0）',
+    h4.mappedCount === 0 && h4.atomCount === 18);
 
-  const d = ST.atomDetail('H4-1', '1');
-  ok('atomDetail 未映射考点：qCount=0、empty=true', d && d.qCount === 0 && d.empty === true);
+  // 真正未映射的原子考点（映射表留空，原因见文件头）
+  const d = ST.atomDetail('H5-1', '1');
+  ok('atomDetail 未映射考点：qCount=0、empty=true、kpIds 为空',
+    d && d.qCount === 0 && d.empty === true && d.kpIds.length === 0 && d.kps.length === 0);
+  ok('未映射考点 mapKpIds 为空', ST.mapKpIds('H1-1', '1').length === 0 && ST.mapKpIds('H5-1', '1').length === 0);
   ok('atomDetail 考点不适用该卷返回 null（H4-1 数二不考）', ST.atomDetail('H4-1', '2') === null);
   ok('atomDetail 非法 id / 卷返回 null', ST.atomDetail('ZZZ-9', '1') === null && ST.atomDetail('H2-9', '9') === null);
 
@@ -111,11 +118,11 @@ console.log('\n--- 3. 未映射考点：qCount=0、empty=true、不编造 ---');
     scattered.map((id) => id + '=' + ST.atomDetail(id, '1').qCount).join(' '));
   ok('留空考点搜索时仍按原文命中、不隐藏（搜「伯努利」命中 H8-S1-1）',
     ST.visibleAtomIds(t, '伯努利').indexOf('H8-S1-1') >= 0 && ST.visibleAtomIds(t, '伯努利').indexOf('P5-3') >= 0);
-  // 三卷留空总数：241 - 188 = 53（映射表 key 数 188）
+  // 三卷留空总数：241 - 208 = 33（映射表 key 数 208；三轮补了 H1-2/H1-3 与 H4 整章 18 条）
   const MAP0 = require(path.join(ROOT, 'data', 'syllabus-kp-map.js'));
   const mappedAtoms = Object.keys(MAP0).filter((k) => MAP0[k] && MAP0[k].length).length;
-  ok('映射覆盖 188/241 原子考点（二轮 +4：H1-17、L3-S1-1/2/3；H2-11 原已映射）',
-    mappedAtoms === 188 && ST.atoms().length === 241 && mappedAtoms + 53 === 241, 'mapped=' + mappedAtoms);
+  ok('映射覆盖 208/241 原子考点（三轮 +20：H1-2、H1-3、H4-1~18）',
+    mappedAtoms === 208 && ST.atoms().length === 241 && mappedAtoms + 33 === 241, 'mapped=' + mappedAtoms);
 }
 
 console.log('\n--- 4. 映射考点：挂出真题 + fams，且 has 口径正确 ---');
@@ -275,7 +282,7 @@ console.log('\n--- 8. mapKpIds 的 @卷 语法 ---');
     ['1', '2', '3'].every((v) => ST.mapKpIds('H2-9', v).indexOf('K4586eb88') >= 0));
   ok('H1-7 数一不含 @3 的 K8d94766f，数三含',
     ST.mapKpIds('H1-7', '1').indexOf('K8d94766f') < 0 && ST.mapKpIds('H1-7', '3').indexOf('K8d94766f') >= 0);
-  ok('未列出的原子考点返回空数组', ST.mapKpIds('H4-1', '1').length === 0 && ST.mapKpIds('ZZZ', '1').length === 0);
+  ok('未列出的原子考点返回空数组', ST.mapKpIds('H1-1', '1').length === 0 && ST.mapKpIds('ZZZ', '1').length === 0);
   ok('映射到不存在的真题考点会被过滤', (() => {
     const MAP = require(path.join(ROOT, 'data', 'syllabus-kp-map.js'));
     const ids = new Set(KP.nodes.map((n) => n.id));
@@ -475,8 +482,8 @@ console.log('\n--- 11. 入口：syllabus 页 / map 页，navigateTo，不加 tab
     noThrow('无映射考点 goSylTree 不崩', () => mp.goSylTree());
     ok('无映射 → 不跳转，toast「该考点尚未映射到大纲考点」',
       navs.length === 0 && toasts[toasts.length - 1] === '该考点尚未映射到大纲考点');
-    ok('92 个真题考点里仍有未映射的（本用例样本不被映射表填满而失效）',
-      KP.nodes.some((n) => !mappedKp.has(n.id)) && mappedKp.size === 88 && KP.nodes.length === 92,
+    ok('100 个真题考点里仍有未映射的（本用例样本不被映射表填满而失效）',
+      KP.nodes.some((n) => !mappedKp.has(n.id)) && mappedKp.size === 94 && KP.nodes.length === 100,
       'mapped=' + mappedKp.size + '/' + KP.nodes.length);
   } else {
     ok('（所有真题考点都已映射，跳过无映射分支）', true);

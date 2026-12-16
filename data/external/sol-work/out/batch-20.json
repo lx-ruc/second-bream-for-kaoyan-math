@@ -1,0 +1,60 @@
+{
+ "batch": "20",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1691,
+   "a": "s为奇数时线性无关；s为偶数时线性相关",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关\n设 $\\boldsymbol\\beta=(\\boldsymbol\\beta_1,\\cdots,\\boldsymbol\\beta_s)$，$\\boldsymbol\\alpha=(\\boldsymbol\\alpha_1,\\cdots,\\boldsymbol\\alpha_s)$。由 $\\boldsymbol\\beta_i=\\boldsymbol\\alpha_i+\\boldsymbol\\alpha_{i+1}\\ (i<s)$、$\\boldsymbol\\beta_s=\\boldsymbol\\alpha_s+\\boldsymbol\\alpha_1$，可写成 $\\boldsymbol\\beta=\\boldsymbol\\alpha C$，其中 $C=I+P$，$P$ 为循环置换矩阵：$P\\boldsymbol e_j=\\boldsymbol e_{j+1}\\ (j<s)$，$P\\boldsymbol e_s=\\boldsymbol e_1$。由于 $\\boldsymbol\\alpha_1,\\cdots,\\boldsymbol\\alpha_s$ 线性无关，$\\boldsymbol\\beta_1,\\cdots,\\boldsymbol\\beta_s$ 的相关性由 $C$ 的可逆性决定。$P$ 的特征值为 $s$ 次单位根 $\\zeta_k=\\mathrm e^{2\\pi\\mathrm i k/s}$，故 $\\det C=\\det(I+P)=\\prod_{k=0}^{s-1}(1+\\zeta_k)=1-(-1)^s$。当 $s$ 为奇数时，$\\det C=2\\ne0$，$C$ 可逆，故 $\\boldsymbol\\beta_1,\\cdots,\\boldsymbol\\beta_s$ 线性无关；当 $s$ 为偶数时，$\\det C=0$，且 $\\boldsymbol\\beta_1-\\boldsymbol\\beta_2+\\cdots-\\boldsymbol\\beta_s=0$，故它们线性相关。因此：$s$ 为奇数时线性无关，$s$ 为偶数时线性相关。"
+  },
+  {
+   "i": 1692,
+   "a": "-\\dfrac{16}{27}",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质\n由伴随矩阵性质 $\\boldsymbol A^*=|\\boldsymbol A|\\boldsymbol A^{-1}$，且 $|\\boldsymbol A|=\\dfrac12$，得 $\\boldsymbol A^*=\\dfrac12\\boldsymbol A^{-1}$，从而 $2\\boldsymbol A^*=\\boldsymbol A^{-1}$。又 $(3\\boldsymbol A)^{-1}=\\dfrac13\\boldsymbol A^{-1}$，所以 $(3\\boldsymbol A)^{-1}-2\\boldsymbol A^*=\\dfrac13\\boldsymbol A^{-1}-\\boldsymbol A^{-1}=-\\dfrac23\\boldsymbol A^{-1}$。因 $\\boldsymbol A$ 为 3 阶方阵，故 $\\left|-\\dfrac23\\boldsymbol A^{-1}\\right|=\\left(-\\dfrac23\\right)^3|\\boldsymbol A^{-1}|=-\\dfrac{8}{27}\\cdot\\dfrac{1}{|\\boldsymbol A|}=-\\dfrac{8}{27}\\cdot 2=-\\dfrac{16}{27}$。最终结果为 $-\\dfrac{16}{27}$。"
+  },
+  {
+   "i": 1693,
+   "a": "\\alpha=\\dfrac{448}{475},\\quad \\beta=\\dfrac{95}{112}",
+   "atoms": [
+    "P1-9",
+    "P1-3",
+    "P1-6"
+   ],
+   "sol": "【大纲知识点】概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；完备事件组；古典型概率\n设 $H_i$ 表示箱中含 $i$ 只次品 $(i=0,1,2)$，$A$ 表示顾客买下该箱。则 $P(H_0)=0.8$，$P(H_1)=P(H_2)=0.1$。开箱查看 4 只全为正品时买下，故 $P(A|H_0)=1$，$P(A|H_1)=\\dfrac{\\binom{19}{4}}{\\binom{20}{4}}=\\dfrac45$，$P(A|H_2)=\\dfrac{\\binom{18}{4}}{\\binom{20}{4}}=\\dfrac{12}{19}$。由全概率公式 $\\alpha=P(A)=\\sum_{i=0}^2P(H_i)P(A|H_i)=0.8\\times1+0.1\\times\\dfrac45+0.1\\times\\dfrac{12}{19}=\\dfrac45+\\dfrac{2}{25}+\\dfrac{6}{95}=\\dfrac{448}{475}$。由贝叶斯公式 $\\beta=P(H_0|A)=\\dfrac{P(H_0)P(A|H_0)}{P(A)}=\\dfrac{\\frac45}{\\frac{448}{475}}=\\dfrac{95}{112}$。"
+  },
+  {
+   "i": 1694,
+   "a": "P\\{X=k\\}=\\binom{100}{k}(0.2)^k(0.8)^{100-k},\\ k=0,1,\\cdots,100;\\quad P\\{14\\le X\\le30\\}\\approx0.9270",
+   "atoms": [
+    "P5-4",
+    "P4-S3-1"
+   ],
+   "sol": "【大纲知识点】辛钦大数定律；切比雪夫不等式（数三原文列于本章，数一列于下一章）\n（1）每户是否为被盗索赔户可看作一次试验，概率为 $0.2$，抽查 $100$ 户相互独立，故 $X\\sim B(100,0.2)$，其概率分布为 $P\\{X=k\\}=\\binom{100}{k}(0.2)^k(0.8)^{100-k},\\quad k=0,1,\\cdots,100$。\n（2）这里 $n=100,p=0.2$，故 $E(X)=np=20$，$D(X)=np(1-p)=16$，标准差 $\\sqrt{D(X)}=4$。按棣莫弗—拉普拉斯定理作正态近似：$P\\{14\\le X\\le30\\}\\approx\\Phi\\left(\\dfrac{30-20}{4}\\right)-\\Phi\\left(\\dfrac{14-20}{4}\\right)=\\Phi(2.5)-\\Phi(-1.5)=\\Phi(2.5)+\\Phi(1.5)-1$。取 $\\Phi(2.5)\\approx0.9938$，$\\Phi(1.5)\\approx0.9332$，得近似值 $0.9938+0.9332-1=0.9270$。"
+  },
+  {
+   "i": 1695,
+   "a": "f(y)=\\begin{cases}\\dfrac{1}{2y},& e^2<y<e^4,\\\\0,&\\text{其他}.\\end{cases}",
+   "atoms": [
+    "P2-6",
+    "P2-4",
+    "P2-5"
+   ],
+   "sol": "【大纲知识点】随机变量函数的分布；连续型随机变量的概率密度；常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）\n因为 $X$ 在 $(1,2)$ 上服从均匀分布，所以其密度为 $f_X(x)=1\\ (1<x<2)$，其余为 $0$。函数 $Y=\\mathrm e^{2X}$ 在 $(1,2)$ 上严格单调递增，值域为 $(\\mathrm e^2,\\mathrm e^4)$。由分布函数法，$F_Y(y)=P\\{\\mathrm e^{2X}\\le y\\}$：当 $y\\le\\mathrm e^2$ 时为 $0$；当 $y\\ge\\mathrm e^4$ 时为 $1$；当 $\\mathrm e^2<y<\\mathrm e^4$ 时，$F_Y(y)=P\\left\\{X\\le\\dfrac12\\ln y\\right\\}=\\dfrac12\\ln y-1$。求导得 $f_Y(y)=\\dfrac{1}{2y}\\ (\\mathrm e^2<y<\\mathrm e^4)$，其余为 $0$。即 $f(y)=\\begin{cases}\\dfrac{1}{2y},& e^2<y<e^4,\\\\0,&\\text{其他}.\\end{cases}$"
+  },
+  {
+   "i": 1235,
+   "a": "-1",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念\n由导数定义 $f'(3)=\\lim_{t\\to0}\\dfrac{f(3+t)-f(3)}{t}=2$。令 $t=-h$，则 $\\lim_{h\\to0}\\dfrac{f(3-h)-f(3)}{-h}=2$，从而 $\\lim_{h\\to0}\\dfrac{f(3-h)-f(3)}{h}=-2$。因此原式 $=\\dfrac12\\lim_{h\\to0}\\dfrac{f(3-h)-f(3)}{h}=\\dfrac12\\times(-2)=-1$。"
+  }
+ ]
+}

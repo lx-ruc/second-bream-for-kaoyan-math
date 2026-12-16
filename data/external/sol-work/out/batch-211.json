@@ -1,0 +1,56 @@
+{
+ "batch": "211",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 778,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】[数学二] 微分中值定理（罗尔、拉格朗日、柯西、泰勒）。(1) 因 $f(x)$ 在 $[a,b]$ 上连续，由最值定理知 $f$ 在 $[a,b]$ 上有最小值 $m$ 和最大值 $M$，于是 $m\\le f(x)\\le M$。积分得 $m(b-a)\\le\\int_a^b f(x)\\,\\mathrm{d}x\\le M(b-a)$，即平均值 $\\mu=\\dfrac{1}{b-a}\\int_a^b f(x)\\,\\mathrm{d}x$ 满足 $m\\le\\mu\\le M$。由连续函数的介值定理，至少存在一点 $\\eta\\in[a,b]$，使 $f(\\eta)=\\mu$，即 $\\int_a^b f(x)\\,\\mathrm{d}x=f(\\eta)(b-a)$。(2) 对 $\\varphi(x)$ 在 $[2,3]$ 上应用已证的积分中值定理，存在 $\\eta\\in[2,3]$，使 $\\int_2^3\\varphi(x)\\,\\mathrm{d}x=\\varphi(\\eta)$。若 $\\eta=2$，则由条件得 $\\varphi(2)>\\varphi(2)$，矛盾，故 $\\eta>2$。又 $\\varphi(2)>\\varphi(1)$，由拉格朗日中值定理，存在 $\\xi_1\\in(1,2)$，使 $\\varphi'(\\xi_1)=\\varphi(2)-\\varphi(1)>0$。在 $[2,\\eta]$ 上由拉格朗日中值定理，存在 $\\xi_2\\in(2,\\eta)$，使 $\\varphi'(\\xi_2)=\\dfrac{\\varphi(\\eta)-\\varphi(2)}{\\eta-2}<0$。因 $\\varphi$ 具有二阶导数，故 $\\varphi'$ 可导从而连续，对 $\\varphi'$ 在 $[\\xi_1,\\xi_2]$ 上再用拉格朗日中值定理，存在 $\\xi\\in(\\xi_1,\\xi_2)\\subset(1,3)$，使 $\\varphi''(\\xi)=\\dfrac{\\varphi'(\\xi_2)-\\varphi'(\\xi_1)}{\\xi_2-\\xi_1}<0$。证毕。"
+  },
+  {
+   "i": 779,
+   "a": "最大值为 $72$，最小值为 $6$",
+   "atoms": [
+    "H5-8"
+   ],
+   "sol": "【大纲知识点】[数学二] 多元函数的极值和条件极值、最大值和最小值。令 $z=x^2+y^2$，则 $z\\ge0$，且由 $x+y+z=4$ 得 $x+y=4-z$。由 $(x+y)^2\\le2(x^2+y^2)=2z$，得 $(4-z)^2\\le2z$，即 $z^2-10z+16\\le0$，解得 $2\\le z\\le8$。当 $z=2$ 时取 $x=y=1$，当 $z=8$ 时取 $x=y=-2$，故可行 $z$ 的范围为 $[2,8]$。目标函数 $u=x^2+y^2+z^2=z+z^2$。在 $[2,8]$ 上 $\\dfrac{\\mathrm{d}u}{\\mathrm{d}z}=1+2z>0$，所以 $u$ 随 $z$ 单调递增。因此最小值在 $z=2$ 处取得：$u_{\\min}=2+2^2=6$；最大值在 $z=8$ 处取得：$u_{\\max}=8+8^2=72$。最大值点为 $(-2,-2,8)$，最小值点为 $(1,1,2)$。故最大值为 $72$，最小值为 $6$。"
+  },
+  {
+   "i": 780,
+   "a": "(1) 证明见解析；(2) $\\begin{pmatrix}-1&0&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$",
+   "atoms": [
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】[数学二/数学三] 相似变换、相似矩阵的概念及性质。(1) 设 $k_1\\boldsymbol{\\alpha}_1+k_2\\boldsymbol{\\alpha}_2+k_3\\boldsymbol{\\alpha}_3=\\boldsymbol{0}$。两边左乘 $\\boldsymbol{A}$，利用 $\\boldsymbol{A}\\boldsymbol{\\alpha}_1=-\\boldsymbol{\\alpha}_1$，$\\boldsymbol{A}\\boldsymbol{\\alpha}_2=\\boldsymbol{\\alpha}_2$，$\\boldsymbol{A}\\boldsymbol{\\alpha}_3=\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3$，得 $-k_1\\boldsymbol{\\alpha}_1+k_2\\boldsymbol{\\alpha}_2+k_3(\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3)=\\boldsymbol{0}$。与原式相减得 $-2k_1\\boldsymbol{\\alpha}_1+k_3\\boldsymbol{\\alpha}_2=\\boldsymbol{0}$。由于 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 分别是不同特征值 $-1,1$ 的特征向量，故线性无关，于是 $k_1=0$，$k_3=0$；代回原式得 $k_2=0$。所以 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性无关。(2) 令 $\\boldsymbol{P}=(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3)$，由(1)知 $\\boldsymbol{P}$ 可逆。并且 $\\boldsymbol{A}\\boldsymbol{P}=(\\boldsymbol{A}\\boldsymbol{\\alpha}_1,\\boldsymbol{A}\\boldsymbol{\\alpha}_2,\\boldsymbol{A}\\boldsymbol{\\alpha}_3)=(-\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3)=(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3)\\boldsymbol{B}$，其中坐标矩阵为 $\\boldsymbol{B}=\\begin{pmatrix}-1&0&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$。故 $\\boldsymbol{P}^{-1}\\boldsymbol{A}\\boldsymbol{P}=\\begin{pmatrix}-1&0&0\\\\0&1&1\\\\0&0&1\\end{pmatrix}$。"
+  },
+  {
+   "i": 781,
+   "a": "B",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】[数学三] 函数间断点的类型；[数学三] 函数连续的概念。由于 $f(x)$ 在 $[-1,1]$ 上连续，故 $f$ 在 $0$ 处连续，即 $f(x)\\to f(0)$（$x\\to0$）。由积分中值定理，$\\int_0^x f(t)\\,\\mathrm{d}t=f(\\theta_x)x$（$\\theta_x$ 介于 $0$ 与 $x$ 之间），于是 $g(x)=\\dfrac{\\int_0^x f(t)\\,\\mathrm{d}t}{x}=f(\\theta_x)$。当 $x\\to0$ 时，$\\theta_x\\to0$，由连续性得 $\\lim_{x\\to0}g(x)=f(0)$，极限存在且有限。但 $g(x)$ 在 $x=0$ 处分母为零，未定义，故 $x=0$ 是其可去间断点。故选 B。"
+  },
+  {
+   "i": 782,
+   "a": "B",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】[数学三] 多元函数的偏导数和全微分。在 $(0,0)$ 处，$f(0,0)=e^{\\sqrt{0}}=1$。关于 $x$ 的偏导数为 $f_x'(0,0)=\\lim_{x\\to0}\\dfrac{f(x,0)-f(0,0)}{x}=\\lim_{x\\to0}\\dfrac{e^{\\sqrt{x^2}}-1}{x}=\\lim_{x\\to0}\\dfrac{e^{|x|}-1}{x}$。右极限 $\\lim_{x\\to0^+}\\dfrac{e^x-1}{x}=1$，左极限 $\\lim_{x\\to0^-}\\dfrac{e^{-x}-1}{x}=-1$，左右极限不等，故 $f_x'(0,0)$ 不存在。关于 $y$ 的偏导数为 $f_y'(0,0)=\\lim_{y\\to0}\\dfrac{f(0,y)-f(0,0)}{y}=\\lim_{y\\to0}\\dfrac{e^{\\sqrt{y^4}}-1}{y}=\\lim_{y\\to0}\\dfrac{e^{y^2}-1}{y}=\\lim_{y\\to0}y=0$，故 $f_y'(0,0)$ 存在。因此 $f_x'(0,0)$ 不存在，$f_y'(0,0)$ 存在。故选 B。"
+  },
+  {
+   "i": 783,
+   "a": "1",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】[数学三] 函数连续的概念；[数学三] 初等函数的连续性。函数在分段点 $|x|=c$ 处需要连续，其他点由初等函数的连续性可知连续。若 $c>0$，在 $x=c$ 处内侧值为 $c^2+1$，外侧极限为 $\\lim_{x\\to c^+}\\dfrac{2}{|x|}=\\dfrac{2}{c}$，故需 $c^2+1=\\dfrac{2}{c}$，即 $c^3+c-2=0$，分解得 $(c-1)(c^2+c+2)=0$。因 $c^2+c+2>0$，故唯一实根 $c=1$。当 $c=1$ 时左右分段点处均连续；而 $c=0$ 时函数在 $0$ 处不连续，故 $c=1$。答案为 $c=1$。"
+  }
+ ]
+}

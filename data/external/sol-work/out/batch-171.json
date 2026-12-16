@@ -1,0 +1,60 @@
+{
+ "batch": "171",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1999,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。由 $f(0)+f(1)+f(2)=3$ 知 $f(0),f(1),f(2)$ 的平均值为 $1$。若其中某点函数值等于 $1$，取该点为 $c$；否则三点中必有一点函数值小于 $1$，另有一点函数值大于 $1$，由 $f(x)$ 在 $[0,2]$ 上连续及介值定理，存在 $c\\in(0,2)$ 使 $f(c)=1$。于是 $c\\in[0,2]\\subset[0,3)$，且 $f(c)=1=f(3)$。函数 $f(x)$ 在 $[c,3]$ 上连续，在 $(c,3)$ 内可导，满足罗尔定理条件，故存在 $\\xi\\in(c,3)\\subset(0,3)$，使 $f^{\\prime}(\\xi)=0$。"
+  },
+  {
+   "i": 2000,
+   "a": "当 $b\\neq0$ 且 $b\\neq-\\sum_{i=1}^n a_i$ 时仅有零解；当 $b=0$ 时基础解系为 $\\eta_i=e_i-\\frac{a_i}{a_k}e_k\\ (i\\neq k)$，其中 $a_k\\neq0$；当 $b=-\\sum_{i=1}^n a_i$ 时基础解系为 $(1,1,\\cdots,1)^{\\mathrm T}$。",
+   "atoms": [
+    "L4-2",
+    "L4-5"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件；齐次线性方程组的基础解系和通解。记 $S=\\sum_{i=1}^n a_i\\neq0$，$\\boldsymbol e=(1,1,\\cdots,1)^{\\mathrm T}$，$\\boldsymbol a=(a_1,a_2,\\cdots,a_n)^{\\mathrm T}$。方程组系数矩阵为 $\\boldsymbol A=b\\boldsymbol I+\\boldsymbol e\\boldsymbol a^{\\mathrm T}$，且 $\\det\\boldsymbol A=b^{n-1}(b+S)$。齐次方程组仅有零解当且仅当 $\\det\\boldsymbol A\\neq0$，即 $b\\neq0$ 且 $b\\neq-S$。\n（1）当 $b\\neq0$ 且 $b\\neq-S$ 时，$\\det\\boldsymbol A\\neq0$，方程组仅有零解。\n（2）当 $b=0$ 时，原方程等价于 $a_1x_1+a_2x_2+\\cdots+a_nx_n=0$。因 $S\\neq0$，可取 $a_k\\neq0$，则对每个 $i\\neq k$，令 $\\eta_i$ 的第 $i$ 个分量为 $1$，第 $k$ 个分量为 $-\\frac{a_i}{a_k}$，其余分量为 $0$，得 $n-1$ 个线性无关解，构成基础解系。\n当 $b=-S\\neq0$ 时，方程写为 $b\\boldsymbol x+\\boldsymbol e(\\boldsymbol a^{\\mathrm T}\\boldsymbol x)=0$，故 $\\boldsymbol x$ 各分量相等，即 $\\boldsymbol x=c(1,1,\\cdots,1)^{\\mathrm T}$。又 $\\boldsymbol A\\boldsymbol e=(-S+S)\\boldsymbol e=0$，所以基础解系为 $\\{(1,1,\\cdots,1)^{\\mathrm T}\\}$。"
+  },
+  {
+   "i": 2001,
+   "a": "$a=1,\\ b=2$；取 $\\boldsymbol Q=\\begin{pmatrix}\\frac1{\\sqrt5}&0&\\frac2{\\sqrt5}\\\\0&1&0\\\\-\\frac2{\\sqrt5}&0&\\frac1{\\sqrt5}\\end{pmatrix}$，正交变换 $\\boldsymbol x=\\boldsymbol Q\\boldsymbol y$ 下 $f=-3y_1^2+2y_2^2+2y_3^2$。",
+   "atoms": [
+    "L6-6",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示。二次型的矩阵为 $\\boldsymbol A=\\begin{pmatrix}a&0&b\\\\0&2&0\\\\b&0&-2\\end{pmatrix}$。特征值之和等于 $\\boldsymbol A$ 的迹，即 $a+2-2=a=1$，故 $a=1$。特征值之积等于 $\\det\\boldsymbol A=2(-2a-b^2)$。代入 $a=1$ 得 $-4-2b^2=-12$，所以 $b^2=4$。又 $b>0$，故 $b=2$。于是 $\\boldsymbol A=\\begin{pmatrix}1&0&2\\\\0&2&0\\\\2&0&-2\\end{pmatrix}$。求特征值：在 $x_2$ 方向有特征值 $2$；子块 $\\begin{pmatrix}1&2\\\\2&-2\\end{pmatrix}$ 的特征多项式为 $\\lambda^2+\\lambda-6=(\\lambda-2)(\\lambda+3)$，故全部特征值为 $2,2,-3$。对应特征向量可取 $\\boldsymbol\\alpha_1=(1,0,-2)^{\\mathrm T}$ 对应 $-3$，$\\boldsymbol\\alpha_2=(0,1,0)^{\\mathrm T}$、$\\boldsymbol\\alpha_3=(2,0,1)^{\\mathrm T}$ 对应 $2$。单位化后令 $\\boldsymbol q_1=\\frac1{\\sqrt5}(1,0,-2)^{\\mathrm T}$，$\\boldsymbol q_2=(0,1,0)^{\\mathrm T}$，$\\boldsymbol q_3=\\frac1{\\sqrt5}(2,0,1)^{\\mathrm T}$，组成正交矩阵 $\\boldsymbol Q=(\\boldsymbol q_1,\\boldsymbol q_2,\\boldsymbol q_3)$。作正交变换 $\\boldsymbol x=\\boldsymbol Q\\boldsymbol y$，即 $x_1=\\frac1{\\sqrt5}y_1+\\frac2{\\sqrt5}y_3,\\ x_2=y_2,\\ x_3=-\\frac2{\\sqrt5}y_1+\\frac1{\\sqrt5}y_3$，则 $f=\\boldsymbol y^{\\mathrm T}\\boldsymbol Q^{\\mathrm T}\\boldsymbol A\\boldsymbol Q\\boldsymbol y=-3y_1^2+2y_2^2+2y_3^2$。"
+  },
+  {
+   "i": 2002,
+   "a": "$G(y)=\\begin{cases}0,&y<0,\\\\y,&0\\leq y<1,\\\\1,&y\\geq1.\\end{cases}$（即 $Y\\sim U(0,1)$）",
+   "atoms": [
+    "P2-6",
+    "P2-2",
+    "P2-4"
+   ],
+   "sol": "【大纲知识点】随机变量函数的分布；随机变量分布函数的概念及其性质；连续型随机变量的概率密度。先求 $X$ 的分布函数：当 $x<1$ 时 $F(x)=0$；当 $1\\leq x\\leq8$ 时，$$F(x)=\\int_1^x\\frac1{3t^{2/3}}\\,dt=\\left[t^{1/3}\\right]_1^x=x^{1/3}-1;$$ 当 $x>8$ 时 $F(x)=1$。故 $F(x)=\\begin{cases}0,&x<1,\\\\x^{1/3}-1,&1\\leq x<8,\\\\1,&x\\geq8.\\end{cases}$ 在 $[1,8]$ 上 $F(x)$ 严格递增且连续。令 $Y=F(X)$，其分布函数记为 $G(y)$。当 $y<0$ 时 $G(y)=0$；当 $0\\leq y<1$ 时，由 $F(X)\\leq y\\iff X\\leq(y+1)^3$，得 $G(y)=P(Y\\leq y)=P(X\\leq(y+1)^3)=F((y+1)^3)=y$；当 $y\\geq1$ 时 $G(y)=1$。因此 $G(y)=\\begin{cases}0,&y<0,\\\\y,&0\\leq y<1,\\\\1,&y\\geq1,\\end{cases}$ 即 $Y$ 服从 $(0,1)$ 上的均匀分布。"
+  },
+  {
+   "i": 2003,
+   "a": "$g(u)=0.3f(u-1)+0.7f(u-2)$",
+   "atoms": [
+    "P3-6",
+    "P3-4"
+   ],
+   "sol": "【大纲知识点】两个及两个以上随机变量简单函数的分布；随机变量的独立性和不相关性。由 $X$ 的分布知 $P\\{X=1\\}=0.3$，$P\\{X=2\\}=0.7$。设 $U=X+Y$，其分布函数为 $G(u)=P\\{U\\leq u\\}=P\\{X+Y\\leq u\\}$。由于 $X$ 与 $Y$ 独立，按 $X$ 的取值作全概率分解：$G(u)=P\\{X=1,Y\\leq u-1\\}+P\\{X=2,Y\\leq u-2\\}=0.3F_Y(u-1)+0.7F_Y(u-2)$，其中 $F_Y$ 为 $Y$ 的分布函数。两边对 $u$ 求导（在几乎处处意义下），得 $U$ 的概率密度 $g(u)=0.3f(u-1)+0.7f(u-2)$。"
+  },
+  {
+   "i": 903,
+   "a": "$y=x-1$",
+   "atoms": [
+    "H2-S1-1",
+    "H2-3"
+   ],
+   "sol": "【大纲知识点】导数的几何意义和物理意义；平面曲线的切线与法线。直线 $x+y=1$ 的斜率为 $-1$，与其垂直的直线斜率应为 $1$。设切点为 $(x_0,\\ln x_0)$，曲线 $y=\\ln x$ 的导数为 $y^{\\prime}=\\frac1x$，故切线斜率 $k=\\frac1{x_0}$。令 $\\frac1{x_0}=1$，得 $x_0=1$，切点为 $(1,0)$。因此切线方程为 $y-0=1\\cdot(x-1)$，即 $y=x-1$。"
+  }
+ ]
+}

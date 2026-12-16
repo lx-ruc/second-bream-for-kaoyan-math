@@ -1,0 +1,61 @@
+{
+ "batch": "208",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 762,
+   "a": "证明见解析",
+   "atoms": [
+    "L2-12",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系\n\n证明：(1) 记 $\\boldsymbol C=(\\boldsymbol\\alpha,\\boldsymbol\\beta)$，它是 $3\\times 2$ 矩阵，且 $\\boldsymbol C^{\\mathrm T}=\\begin{pmatrix}\\boldsymbol\\alpha^{\\mathrm T}\\\\ \\boldsymbol\\beta^{\\mathrm T}\\end{pmatrix}$，于是\n$$\\boldsymbol A=\\boldsymbol\\alpha\\boldsymbol\\alpha^{\\mathrm T}+\\boldsymbol\\beta\\boldsymbol\\beta^{\\mathrm T}=\\boldsymbol C\\boldsymbol C^{\\mathrm T}.$$\n由矩阵秩的性质（乘积的秩不超过各因子的秩）有\n$$r(\\boldsymbol A)=r(\\boldsymbol C\\boldsymbol C^{\\mathrm T})\\leqslant \\min\\{r(\\boldsymbol C),\\,r(\\boldsymbol C^{\\mathrm T})\\}=r(\\boldsymbol C).$$\n而 $\\boldsymbol C$ 只有两个列向量 $\\boldsymbol\\alpha,\\boldsymbol\\beta$，其列向量组的秩 $\\leqslant 2$，故 $r(\\boldsymbol A)\\leqslant 2$。\n\n(2) 若 $\\boldsymbol\\alpha,\\boldsymbol\\beta$ 线性相关：当 $\\boldsymbol\\alpha=\\boldsymbol 0$ 时，$\\boldsymbol A=\\boldsymbol\\beta\\boldsymbol\\beta^{\\mathrm T}$，其列向量都是 $\\boldsymbol\\beta$ 的倍数，故 $r(\\boldsymbol A)\\leqslant 1$；当 $\\boldsymbol\\alpha\\ne\\boldsymbol 0$ 时，存在数 $k$ 使 $\\boldsymbol\\beta=k\\boldsymbol\\alpha$，于是\n$$\\boldsymbol A=\\boldsymbol\\alpha\\boldsymbol\\alpha^{\\mathrm T}+k^2\\boldsymbol\\alpha\\boldsymbol\\alpha^{\\mathrm T}=(1+k^2)\\boldsymbol\\alpha\\boldsymbol\\alpha^{\\mathrm T},$$\n其列向量都平行于 $\\boldsymbol\\alpha$，故 $r(\\boldsymbol A)\\leqslant 1$。\n综上，若 $\\boldsymbol\\alpha,\\boldsymbol\\beta$ 线性相关，则总有 $r(\\boldsymbol A)\\leqslant 1<2$。证毕。"
+  },
+  {
+   "i": 763,
+   "a": "(1) 见解析；(2) $a\\neq 0$ 时方程组有唯一解，$x_1=\\dfrac{n}{(n+1)a}$；(3) $a=0$ 时有无穷多解，通解为 $\\boldsymbol x=c(1,0,\\cdots,0)^{\\mathrm T}+(0,1,0,\\cdots,0)^{\\mathrm T}$，$c$ 为任意常数",
+   "atoms": [
+    "L4-1",
+    "L4-3",
+    "L4-6"
+   ],
+   "sol": "【大纲知识点】线性方程组的克拉默（Cramer）法则；非齐次线性方程组有解的充分必要条件；非齐次线性方程组的通解\n\n(1) 记 $D_n=|\\boldsymbol A|$，补充规定 $D_0=1$。按第一行展开得递推\n$$D_n=2aD_{n-1}-a^{2}D_{n-2}\\quad(n\\geqslant 2),\\qquad D_1=2a,\\ D_2=4a^{2}-a^{2}=3a^{2}.$$\n对 $n$ 用数学归纳法验证 $D_n=(n+1)a^{n}$：$n=1,2$ 显然成立；若对 $n-1,n-2$ 成立，则\n$$D_n=2a\\cdot n a^{n-1}-a^{2}(n-1)a^{n-2}=2na^{n}-(n-1)a^{n}=(n+1)a^{n}.$$\n故 $|\\boldsymbol A|=(n+1)a^{n}$。\n\n(2) 由克拉默法则，当 $|\\boldsymbol A|=(n+1)a^{n}\\neq 0$，即 $a\\neq 0$ 时，方程组有唯一解。由克拉默法则\n$$x_1=\\frac{D_1}{|\\boldsymbol A|},$$\n其中 $D_1$ 是把 $|\\boldsymbol A|$ 的第一列换成 $\\boldsymbol b=(1,0,\\cdots,0)^{\\mathrm T}$ 所得的行列式。按第一列展开，因第一列仅有 $a_{11}=1$，其代数余子式的余子式恰为 $n-1$ 阶同型行列式，故 $D_1=n a^{n-1}$。于是\n$$x_1=\\frac{n a^{n-1}}{(n+1)a^{n}}=\\frac{n}{(n+1)a}.$$\n\n(3) 若方程组有无穷多解，必有 $|\\boldsymbol A|=0$，即 $a=0$。当 $a=0$ 时 $\\boldsymbol A$ 的元素为 $a_{i,i+1}=1\\,(i=1,\\cdots,n-1)$，其余全为 $0$，于是 $r(\\boldsymbol A)=n-1$；增广矩阵中最后一行全为 $0$（$\\boldsymbol b$ 的最后一个分量为 $0$），故 $r(\\overline{\\boldsymbol A})=r(\\boldsymbol A,\\boldsymbol b)=n-1=nr$，方程组相容且 $r(\\boldsymbol A)=n-1<n$，所以有无穷多解。由方程组的各个方程直接回代：\n$$x_2=1,\\quad x_3=0,\\quad\\cdots,\\quad x_n=0,$$\n最后一个方程 $0=0$ 恒成立，$x_1$ 可自由取值。取 $x_1=c$，得通解\n$$\\boldsymbol x=c(1,0,\\cdots,0)^{\\mathrm T}+(0,1,0,\\cdots,0)^{\\mathrm T},\\qquad c\\in\\mathbb R.$$"
+  },
+  {
+   "i": 764,
+   "a": "(1) $\\dfrac12$；(2) $f_Z(z)=\\begin{cases}\\dfrac13,&-1\\leqslant z<2\\\\[2pt]0,&\\text{其他}\\end{cases}$",
+   "atoms": [
+    "P3-6",
+    "P3-4",
+    "P3-1"
+   ],
+   "sol": "【大纲知识点】两个及两个以上随机变量简单函数的分布；随机变量的独立性和不相关性；多维随机变量及其分布（函数）\n\n(1) 因 $X$ 与 $Y$ 相互独立，条件分布 $Y\\mid X=0$ 就是 $Y$ 本身的分布，故\n$$P\\Bigl\\{Z\\leqslant \\tfrac12\\Bigm| X=0\\Bigr\\}=P\\Bigl\\{X+Y\\leqslant \\tfrac12\\Bigm| X=0\\Bigr\\}=P\\Bigl\\{Y\\leqslant \\tfrac12\\Bigr\\}=\\int_0^{1/2}1\\,\\mathrm dy=\\frac12.$$\n\n(2) 由全概率公式（分布函数写法），对任意 $z$\n$$F_Z(z)=P\\{Z\\leqslant z\\}=P\\{X+Y\\leqslant z\\}=\\sum_{i=-1}^{1}P\\{X=i\\}P\\{Y\\leqslant z-i\\}=\\frac13\\sum_{i=-1}^{1}F_Y(z-i),$$\n其中用到了独立性，$F_Y$ 为 $Y$ 的分布函数。对 $z$ 求导，得 $Z$ 的概率密度\n$$f_Z(z)=\\frac13\\bigl[f_Y(z+1)+f_Y(z)+f_Y(z-1)\\bigr].$$\n由 $f_Y(y)=1\\,(0\\leqslant y<1)$，$f_Y(y)=0$（其他）：\n- 当 $-1\\leqslant z<0$ 时，仅 $f_Y(z+1)=1$，故 $f_Z(z)=\\tfrac13$；\n- 当 $0\\leqslant z<1$ 时，仅 $f_Y(z)=1$，故 $f_Z(z)=\\tfrac13$；\n- 当 $1\\leqslant z<2$ 时，仅 $f_Y(z-1)=1$，故 $f_Z(z)=\\tfrac13$；\n- 其他情形三项全为 $0$，故 $f_Z(z)=0$。\n\n即\n$$f_Z(z)=\\begin{cases}\\dfrac13,&-1\\leqslant z<2,\\\\[4pt]0,&\\text{其他}.\\end{cases}$$\n（即 $Z$ 服从 $[-1,2)$ 上的均匀分布。）"
+  },
+  {
+   "i": 765,
+   "a": "(1) 见解析；(2) $D(T)=\\dfrac{2}{n(n-1)}$",
+   "atoms": [
+    "P7-S1-1",
+    "P7-2"
+   ],
+   "sol": "【大纲知识点】估计量的评选标准（无偏性、有效性、一致性）；估计量与估计值\n\n(1) 由总体 $N(\\mu,\\sigma^{2})$ 有 $E(\\bar X)=\\mu$，$D(\\bar X)=\\dfrac{\\sigma^{2}}{n}$，故\n$$E(\\bar X^{2})=D(\\bar X)+[E(\\bar X)]^{2}=\\frac{\\sigma^{2}}{n}+\\mu^{2}.$$\n又 $S^{2}$ 是 $\\sigma^{2}$ 的无偏估计，即 $E(S^{2})=\\sigma^{2}$。于是\n$$E(T)=E\\Bigl(\\bar X^{2}-\\frac1nS^{2}\\Bigr)=E(\\bar X^{2})-\\frac1nE(S^{2})=\\Bigl(\\frac{\\sigma^{2}}{n}+\\mu^{2}\\Bigr)-\\frac{\\sigma^{2}}{n}=\\mu^{2}.$$\n所以 $T$ 是 $\\mu^{2}$ 的无偏估计量。\n\n(2) 当 $\\mu=0,\\ \\sigma=1$ 时，$\\bar X\\sim N\\bigl(0,\\tfrac1n\\bigr)$，$(n-1)S^{2}\\sim\\chi^{2}(n-1)$，且由正态总体样本均值与样本方差的独立性知 $\\bar X$ 与 $S^{2}$ 相互独立，从而 $\\bar X^{2}$ 与 $S^{2}$ 也相互独立。于是\n$$D(T)=D\\Bigl(\\bar X^{2}-\\frac1nS^{2}\\Bigr)=D(\\bar X^{2})+\\frac{1}{n^{2}}D(S^{2}).$$\n由于 $\\sqrt n\\,\\bar X\\sim N(0,1)$，故 $n\\bar X^{2}\\sim\\chi^{2}(1)$，$D(n\\bar X^{2})=2$，即\n$$D(\\bar X^{2})=\\frac{2}{n^{2}}.$$\n又 $D\\bigl[(n-1)S^{2}\\bigr]=2(n-1)$，故 $D(S^{2})=\\dfrac{2(n-1)}{(n-1)^{2}}=\\dfrac{2}{n-1}$。因此\n$$D(T)=\\frac{2}{n^{2}}+\\frac{1}{n^{2}}\\cdot\\frac{2}{n-1}=\\frac{2}{n^{2}}\\Bigl(1+\\frac{1}{n-1}\\Bigr)=\\frac{2}{n^{2}}\\cdot\\frac{n}{n-1}=\\frac{2}{n(n-1)}.$$"
+  },
+  {
+   "i": 766,
+   "a": "D",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质\n\n解法一（直接求导）：\n$$f(x)=x^{2}(x-1)(x-2)=x^{4}-3x^{3}+2x^{2},$$\n$$f'(x)=4x^{3}-9x^{2}+4x=x(4x^{2}-9x+4).$$\n令 $f'(x)=0$，得 $x=0$ 或 $4x^{2}-9x+4=0$，其判别式 $\\Delta=81-64=17>0$，两根为\n$$x=\\frac{9\\pm\\sqrt{17}}{8},$$\n它们互不相同且均不为 $0$（其中 $\\dfrac{9-\\sqrt{17}}{8}\\approx0.61$，$\\dfrac{9+\\sqrt{17}}{8}\\approx1.64$）。故 $f'(x)$ 有 $3$ 个零点。\n\n解法二（罗尔定理与次数）：$f(x)$ 是 $4$ 次多项式，故 $f'(x)$ 是 $3$ 次多项式，至多有 $3$ 个零点；又 $f(0)=f(1)=f(2)=0$，在 $[0,1]$、$[1,2]$ 上分别用罗尔定理知 $f'$ 在 $(0,1)$、$(1,2)$ 内各至少有一个零点，且 $x=0$ 是 $f$ 的二重零点使 $f'(0)=0$，共至少 $3$ 个互异零点。因此恰有 $3$ 个零点。\n\n故选 D。"
+  },
+  {
+   "i": 767,
+   "a": "C",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质\n\n由分部积分法（牛顿-莱布尼茨公式结合定积分性质），\n$$\\int_0^a x f'(x)\\,\\mathrm dx=\\Bigl[xf(x)\\Bigr]_0^a-\\int_0^a f(x)\\,\\mathrm dx=af(a)-\\int_0^a f(x)\\,\\mathrm dx.$$\n依据题图（图中 $O$ 为坐标原点，$B=(a,0)$，$A=(a,f(a))$ 在曲线上，$C=(0,f(a))$，$D=(0,f(0))$ 也在曲线上，曲线段 $DA$ 为 $y=f(x)$ 在 $[0,a]$ 上的图形，且 $f(x)\\geqslant0$）：\n\n- $af(a)$ 恰为矩形 $OBAC$ 的面积；\n- $\\displaystyle\\int_0^a f(x)\\,\\mathrm dx$ 恰为曲边梯形 $ABOD$ 的面积（由 $x=0$、$x=a$、$y=0$ 与曲线 $y=f(x)$ 所围）；\n- 矩形 $OBAC$ 去掉曲边梯形 $ABOD$ 后剩下的区域，是由曲线段 $DA$、线段 $AC$ 与线段 $CD$ 所围的曲边三角形 $ACD$。\n\n因此\n$$\\int_0^a xf'(x)\\,\\mathrm dx=af(a)-\\int_0^a f(x)\\,\\mathrm dx=\\text{曲边三角形 }ACD\\text{ 的面积}.$$\n故选 C。"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "batch": "181",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 2020,
+   "a": "特征值 $\\lambda_1=1+(n-1)b$（对应特征向量 $k(1,1,\\cdots,1)^{\\mathrm T},k\\ne0$）与 $\\lambda_2=1-b$（$n-1$ 重，特征向量为满足 $x_1+\\cdots+x_n=0$ 的非零向量）；当 $b=0$ 时 $A=I$，所有非零向量都是特征向量。取 $P=(\\boldsymbol{1},e_1-e_2,\\cdots,e_1-e_n)$，则 $P^{-1}AP=\\operatorname{diag}(1+(n-1)b,1-b,\\cdots,1-b)$。",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵。令 $J$ 为全 $1$ 矩阵，则 $A=(1-b)I+bJ$。$J$ 的特征值为 $n$（对应 $\\boldsymbol 1=(1,\\cdots,1)^{\\mathrm T}$）和 $0$（$n-1$ 重，对应子空间 $x_1+\\cdots+x_n=0$）。因此 $A$ 的特征值为 $\\lambda_1=1+(n-1)b$，相应非零特征向量为 $k\\boldsymbol 1$；以及 $\\lambda_2=\\cdots=\\lambda_n=1-b$（$n-1$ 重），相应特征向量为满足 $x_1+\\cdots+x_n=0$ 的任意非零向量。若 $b=0$，则 $A=I$，特征值全为 $1$，任意非零向量都是特征向量；上述两组仍给出重根情形。取 $P$ 的列依次为 $\\boldsymbol 1,e_1-e_2,\\cdots,e_1-e_n$，这些列线性无关，故 $P$ 可逆，且 $P^{-1}AP=\\operatorname{diag}(1+(n-1)b,1-b,\\cdots,1-b)$。"
+  },
+  {
+   "i": 2022,
+   "a": "(1) $\\hat{\\beta}=\\frac{\\bar X}{\\bar X-1}$；(2) $\\hat{\\beta}=\\frac{n}{\\sum_{i=1}^{n}\\ln X_i}$；(3) $\\hat{\\alpha}=\\min_{1\\le i\\le n}X_i$。",
+   "atoms": [
+    "P7-3",
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）；最大似然估计法。总体密度在 $x>\\alpha$ 时为 $f(x;\\alpha,\\beta)=\\beta\\alpha^{\\beta}x^{-(\\beta+1)}$，否则为 $0$。 (1) 当 $\\alpha=1$ 时，$E(X)=\\int_1^{\\infty}x\\beta x^{-(\\beta+1)}dx=\\frac{\\beta}{\\beta-1}$。令一阶样本矩 $\\bar X=E(X)$，得 $\\bar X=\\frac{\\beta}{\\beta-1}$，解得矩估计量 $\\hat{\\beta}=\\frac{\\bar X}{\\bar X-1}$。 (2) 当 $\\alpha=1$ 时，似然函数 $L(\\beta)=\\prod_{i=1}^n\\beta X_i^{-(\\beta+1)}=\\beta^n(\\prod X_i)^{-(\\beta+1)}$，取对数 $\\ln L=n\\ln\\beta-(\\beta+1)\\sum_{i=1}^n\\ln X_i$。令 $\\frac{d\\ln L}{d\\beta}=\\frac{n}{\\beta}-\\sum\\ln X_i=0$，得最大似然估计量 $\\hat{\\beta}=\\frac{n}{\\sum_{i=1}^n\\ln X_i}$。 (3) 当 $\\beta=2$ 时，$L(\\alpha)=\\prod_{i=1}^n2\\alpha^2X_i^{-3}=2^n\\alpha^{2n}(\\prod X_i)^{-3}$，其中 $0<\\alpha<\\min_i X_i$。由于 $L(\\alpha)$ 关于 $\\alpha$ 单调增加，故在允许范围内取最大时 $\\hat{\\alpha}=\\min_{1\\le i\\le n}X_i$。"
+  },
+  {
+   "i": 880,
+   "a": "$y=\\frac{1}{2}x-\\frac{1}{4}$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。设斜渐近线为 $y=ax+b$，则 $a=\\lim_{x\\to\\infty}\\frac{y}{x}=\\lim_{x\\to\\infty}\\frac{x}{2x+1}=\\frac12$，$b=\\lim_{x\\to\\infty}(y-ax)=\\lim_{x\\to\\infty}\\left(\\frac{x^2}{2x+1}-\\frac{x}{2}\\right)=\\lim_{x\\to\\infty}\\frac{-x}{2(2x+1)}=-\\frac14$。也可由 $\\frac{x^2}{2x+1}=\\frac{x}{2}-\\frac14+\\frac{1}{4(2x+1)}$ 看出。因此斜渐近线方程为 $y=\\frac12x-\\frac14$。"
+  },
+  {
+   "i": 881,
+   "a": "$y=\\frac{x}{3}\\ln x-\\frac{x}{9}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。将方程化为 $y'+\\frac{2}{x}y=\\ln x$，积分因子为 $\\mu(x)=e^{\\int\\frac{2}{x}dx}=x^2$。于是 $(x^2y)'=x^2\\ln x$，积分得 $x^2y=\\frac{x^3}{3}\\ln x-\\frac{x^3}{9}+C$，即 $y=\\frac{x}{3}\\ln x-\\frac{x}{9}+\\frac{C}{x^2}$。由 $y(1)=-\\frac19$，得 $-\\frac19+C=-\\frac19$，故 $C=0$。所求特解为 $y=\\frac{x}{3}\\ln x-\\frac{x}{9}$。"
+  },
+  {
+   "i": 882,
+   "a": "$\\frac{\\sqrt{3}}{3}$",
+   "atoms": [
+    "H5-S1-3"
+   ],
+   "sol": "【大纲知识点】方向导数和梯度。$\\nabla u=\\left(\\frac{x}{3},\\frac{y}{6},\\frac{z}{9}\\right)$，在 $(1,2,3)$ 处 $\\nabla u=\\left(\\frac13,\\frac13,\\frac13\\right)$。沿单位向量 $\\boldsymbol n$ 的方向导数为 $\\frac{\\partial u}{\\partial \\boldsymbol n}=\\nabla u\\cdot \\boldsymbol n$，故 $\\left.\\frac{\\partial u}{\\partial \\boldsymbol n}\\right|_{(1,2,3)}=\\left(\\frac13,\\frac13,\\frac13\\right)\\cdot\\frac1{\\sqrt3}(1,1,1)=\\frac1{\\sqrt3}=\\frac{\\sqrt3}{3}$。"
+  },
+  {
+   "i": 883,
+   "a": "$\\pi(2-\\sqrt{2})R^{3}$",
+   "atoms": [
+    "H6-9",
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】高斯公式；两类曲面积分的概念、性质及计算。由高斯公式，$\\iint_{\\Sigma}x\\,dy\\,dz+y\\,dz\\,dx+z\\,dx\\,dy=\\iiint_{\\Omega}(1+1+1)dV=3V$。锥面 $z=\\sqrt{x^2+y^2}$ 在球坐标中对应 $\\theta=\\pi/4$，故 $\\Omega$ 可表示为 $0\\le r\\le R,0\\le\\theta\\le\\pi/4,0\\le\\varphi\\le2\\pi$（$\\theta$ 为与 $z$ 轴正向夹角）。于是 $V=\\int_0^{2\\pi}d\\varphi\\int_0^{\\pi/4}\\sin\\theta\\,d\\theta\\int_0^R r^2dr=2\\pi\\cdot\\left(1-\\frac{\\sqrt2}{2}\\right)\\cdot\\frac{R^3}{3}=\\frac{\\pi R^3}{3}(2-\\sqrt2)$。所以原积分 $=3V=\\pi(2-\\sqrt2)R^3$。"
+  }
+ ]
+}

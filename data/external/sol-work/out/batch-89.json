@@ -1,0 +1,58 @@
+{
+ "batch": "89",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1471,
+   "a": "$y=\\mathrm{e}^{x}-\\mathrm{e}^{-\\frac{1}{2}}\\mathrm{e}^{x+\\mathrm{e}^{-x}}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程\n\n由 $y=\\mathrm{e}^{x}$ 是方程 $xy'+p(x)y=x$ 的解，代入得\n$$x\\mathrm{e}^{x}+p(x)\\mathrm{e}^{x}=x\\ \\Longrightarrow\\ p(x)\\mathrm{e}^{x}=x-x\\mathrm{e}^{x}\\ \\Longrightarrow\\ p(x)=x\\mathrm{e}^{-x}-x.$$\n于是方程（$x\\neq0$ 时两边除以 $x$）化为标准形\n$$y'+\\left(\\mathrm{e}^{-x}-1\\right)y=1,$$\n这是一阶线性非齐次方程。因\n$$\\int\\left(\\mathrm{e}^{-x}-1\\right)\\mathrm{d}x=-\\mathrm{e}^{-x}-x,$$\n故积分因子为 $\\mathrm{e}^{-\\mathrm{e}^{-x}-x}$，通解为\n$$y=\\mathrm{e}^{x+\\mathrm{e}^{-x}}\\left[\\int \\mathrm{e}^{-\\mathrm{e}^{-x}-x}\\,\\mathrm{d}x+C\\right].$$\n而令 $u=\\mathrm{e}^{-x},\\ \\mathrm{d}u=-\\mathrm{e}^{-x}\\mathrm{d}x$，有\n$$\\int \\mathrm{e}^{-\\mathrm{e}^{-x}-x}\\mathrm{d}x=-\\int \\mathrm{e}^{-u}\\mathrm{d}u=\\mathrm{e}^{-u}=\\mathrm{e}^{-\\mathrm{e}^{-x}},$$\n所以通解为\n$$y=\\mathrm{e}^{x}+C\\mathrm{e}^{x+\\mathrm{e}^{-x}}$$\n（$C=0$ 即已知的特解 $y=\\mathrm{e}^{x}$）。\n\n由条件 $y|_{x=\\ln 2}=0$：$\\mathrm{e}^{\\ln 2}=2,\\ \\mathrm{e}^{-\\ln 2}=\\dfrac12$，得\n$$0=2+C\\mathrm{e}^{\\ln2+\\frac12}=2+2\\mathrm{e}^{\\frac12}C\\ \\Longrightarrow\\ C=-\\mathrm{e}^{-\\frac12}.$$\n故所求特解为\n$$y=\\mathrm{e}^{x}-\\mathrm{e}^{-\\frac12}\\mathrm{e}^{x+\\mathrm{e}^{-x}}=\\mathrm{e}^{x}-\\mathrm{e}^{x+\\mathrm{e}^{-x}-\\frac12}.$$"
+  },
+  {
+   "i": 1472,
+   "a": "$\\xi=x_0-\\dfrac{y_0'(1+y_0'^2)}{y_0''},\\quad \\eta=y_0+\\dfrac{1+y_0'^2}{y_0''}$",
+   "atoms": [
+    "H2-3",
+    "H2-S2-4"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；弧微分、曲率的概念、曲率圆与曲率半径\n\n（图形依据：按题干，曲线 $y=f(x)$ 上 $y''>0$，曲线凹向上；$MT$ 为 $M$ 处切线，$MP$ 为 $M$ 处法线，点 $P$ 位于法线上曲线的凹侧（$M$ 上方），且 $|MP|=\\dfrac{(1+y_0'^2)^{3/2}}{y_0''}$ 恰为曲率半径，即 $P$ 为曲率中心。）\n\n设 $P(\\xi,\\eta)$。切线 $MT$ 的斜率为 $y_0'$，因 $MP\\perp MT$，法线斜率为 $-\\dfrac{1}{y_0'}$，于是\n$$\\frac{\\eta-y_0}{\\xi-x_0}=-\\frac{1}{y_0'}\\ \\Longrightarrow\\ \\xi-x_0=-y_0'(\\eta-y_0)$$\n（当 $y_0'=0$ 时法线为 $x=x_0$，即 $\\xi=x_0$，与上式一致）。\n\n又由 $|MP|$ 的长度条件：\n$$(\\xi-x_0)^2+(\\eta-y_0)^2=(1+y_0'^2)(\\eta-y_0)^2=\\left[\\frac{(1+y_0'^2)^{3/2}}{y_0''}\\right]^2=\\frac{(1+y_0'^2)^3}{y_0''^2},$$\n从而\n$$(\\eta-y_0)^2=\\frac{(1+y_0'^2)^2}{y_0''^2}\\ \\Longrightarrow\\ |\\eta-y_0|=\\frac{1+y_0'^2}{y_0''}.$$\n由于 $y_0''>0$，曲线在 $M$ 附近凹向上，曲率中心在凹侧即 $M$ 的上方（图中 $P$ 在 $M$ 上方），故取正号：\n$$\\eta-y_0=\\frac{1+y_0'^2}{y_0''}.$$\n代入 $\\xi-x_0=-y_0'(\\eta-y_0)$ 得 $\\xi-x_0=-\\dfrac{y_0'(1+y_0'^2)}{y_0''}$。\n\n因此\n$$\\xi=x_0-\\frac{y_0'(1+y_0'^2)}{y_0''},\\qquad \\eta=y_0+\\frac{1+y_0'^2}{y_0''}.$$"
+  },
+  {
+   "i": 1473,
+   "a": "$2$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式\n\n由牛顿-莱布尼茨公式及变限积分求导，$f'(x)=\\dfrac{\\sin x}{\\pi-x}\\ (0\\le x<\\pi)$，且 $f(0)=0$，$f$ 在 $[0,\\pi]$ 上连续（$\\dfrac{\\sin t}{\\pi-t}\\to1\\ (t\\to\\pi^-)$）。\n\n对所求积分用分部积分法：\n$$\\int_0^\\pi f(x)\\,\\mathrm{d}x=\\Big[x f(x)\\Big]_0^\\pi-\\int_0^\\pi x f'(x)\\,\\mathrm{d}x=\\pi f(\\pi)-\\int_0^\\pi \\frac{x\\sin x}{\\pi-x}\\,\\mathrm{d}x.$$\n其中\n$$\\pi f(\\pi)=\\pi\\int_0^\\pi \\frac{\\sin t}{\\pi-t}\\,\\mathrm{d}t=\\int_0^\\pi \\frac{\\pi\\sin t}{\\pi-t}\\,\\mathrm{d}t,$$\n与上式合并（同一积分变量）得\n$$\\int_0^\\pi f(x)\\,\\mathrm{d}x=\\int_0^\\pi \\frac{(\\pi-x)\\sin x}{\\pi-x}\\,\\mathrm{d}x=\\int_0^\\pi \\sin x\\,\\mathrm{d}x=\\Big[-\\cos x\\Big]_0^\\pi=1+1=2.$$\n\n故所求积分为 $2$。"
+  },
+  {
+   "i": 1474,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别\n\n证明：由 $f''(x)>0$ 知 $f'$ 存在，故 $f$ 连续。又 $\\lim\\limits_{x\\to0}\\dfrac{f(x)}{x}=1$，所以\n$$f(0)=\\lim_{x\\to0}x\\cdot\\frac{f(x)}{x}=0,$$\n且由导数定义\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=\\lim_{x\\to0}\\frac{f(x)}{x}=1.$$\n\n令 $g(x)=f(x)-x$，则 $g(0)=0$，$g'(x)=f'(x)-1$。因 $f''(x)>0$，$f'$ 单调增加，故：\n\n当 $x>0$ 时，$f'(x)>f'(0)=1$，即 $g'(x)>0$，$g$ 在 $[0,+\\infty)$ 上单调增加，从而 $g(x)>g(0)=0$；\n\n当 $x<0$ 时，$f'(x)<f'(0)=1$，即 $g'(x)<0$，$g$ 在 $(-\\infty,0]$ 上单调减少，故对 $x<0$ 有 $g(x)>g(0)=0$。\n\n又 $x=0$ 时 $g(0)=0$。综上，对一切 $x$ 都有 $g(x)\\ge 0$，即\n$$f(x)\\geqslant x.\\qquad\\blacksquare$$"
+  },
+  {
+   "i": 1819,
+   "a": "$(-1)^n\\dfrac{2\\,n!}{(1+x)^{n+1}}$",
+   "atoms": [
+    "H2-7",
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】高阶导数；导数和微分的四则运算\n\n先化简：\n$$f(x)=\\frac{1-x}{1+x}=\\frac{2-(1+x)}{1+x}=\\frac{2}{1+x}-1=2(1+x)^{-1}-1.$$\n常数 $-1$ 的各阶导数（$n\\ge1$）为 $0$。对 $g(x)=(1+x)^{-1}$，用四则运算逐次求导找规律：\n$$g'(x)=-(1+x)^{-2},\\quad g''(x)=(-1)(-2)(1+x)^{-3}=2(1+x)^{-3},$$\n$$g'''(x)=(-1)(-2)(-3)(1+x)^{-4}=-6(1+x)^{-4},$$\n一般地（对 $n$ 归纳可得）\n$$g^{(n)}(x)=(-1)^{n}n!\\,(1+x)^{-(n+1)}.$$\n故\n$$f^{(n)}(x)=2\\,g^{(n)}(x)=2(-1)^{n}n!\\,(1+x)^{-(n+1)}=\\frac{2(-1)^{n}n!}{(1+x)^{n+1}}\\quad(n\\ge1).$$\n\n所以 $f^{(n)}(x)=(-1)^n\\dfrac{2\\,n!}{(1+x)^{n+1}}$。"
+  },
+  {
+   "i": 1820,
+   "a": "$2xyf\\left(\\dfrac{y}{x}\\right)$",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分\n\n令 $u=\\dfrac{y}{x}$，则 $z=xyf(u)$，其中 $u=u(x,y)$，用多元复合函数求导法：\n\n对 $x$ 求偏导（$y$ 视为常数）：\n$$z_x=yf(u)+xy\\,f'(u)\\cdot\\left(-\\frac{y}{x^{2}}\\right)=yf(u)-\\frac{y^{2}}{x}f'(u),$$\n故\n$$x z_x=xyf(u)-y^{2}f'(u).$$\n\n对 $y$ 求偏导（$x$ 视为常数）：\n$$z_y=xf(u)+xy\\,f'(u)\\cdot\\frac{1}{x}=xf(u)+yf'(u),$$\n故\n$$y z_y=xyf(u)+y^{2}f'(u).$$\n\n两式相加，含 $f'(u)$ 的项相消：\n$$x z_x+y z_y=2xyf(u)=2xyf\\left(\\frac{y}{x}\\right)=2z.$$\n（也可由齐次性验证：$z(\\lambda x,\\lambda y)=\\lambda^{2}z(x,y)$ 为二次齐次函数，由欧拉公式即得 $xz_x+yz_y=2z$。）\n\n所以 $x z_x'+y z_y'=2xyf\\left(\\dfrac{y}{x}\\right)$。"
+  }
+ ]
+}

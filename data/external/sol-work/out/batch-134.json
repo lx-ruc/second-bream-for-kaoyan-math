@@ -1,0 +1,59 @@
+{
+ "batch": "134",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 998,
+   "a": "D",
+   "atoms": [
+    "H7-3",
+    "H7-1"
+   ],
+   "sol": "【大纲知识点】级数的基本性质与收敛的必要条件；常数项级数的收敛与发散的概念。由 $\\sum_{n=1}^{\\infty}u_n$ 收敛，有部分和 $S_N=\\sum_{n=1}^N u_n$ 收敛，且 $u_{N+1}\\to 0$。对选项 D，考察部分和：$\\sum_{n=1}^N(u_n+u_{n+1})=(u_1+\\cdots+u_N)+(u_2+\\cdots+u_{N+1})=u_1+2\\sum_{n=2}^{N}u_n+u_{N+1}=2S_N-u_1+u_{N+1}$，当 $N\\to\\infty$ 时其极限为 $2S-u_1$，故级数 $\\sum_{n=1}^{\\infty}(u_n+u_{n+1})$ 必收敛。反例排除其余选项：取 $u_n=\\frac{(-1)^n}{\\sqrt n}$，则 $\\sum u_n$ 条件收敛，而 $u_n^2=\\frac1n$，使 B 发散；同时 $u_{2n-1}-u_{2n}$ 为正项，量级约为 $\\frac{2}{\\sqrt n}$，使 C 发散；取 $u_n=\\frac{(-1)^n}{n}$，A 中通项为 $(-1)^n\\frac{u_n}{n}=\\frac{1}{n^2}$ 时仅说明可收敛，但一般情形不能由 $\\sum u_n$ 收敛推出。故选 D。"
+  },
+  {
+   "i": 999,
+   "a": "D",
+   "atoms": [
+    "L3-3",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；向量组的极大线性无关组。记 $A=(\\alpha_1,\\cdots,\\alpha_m)$，$B=(\\beta_1,\\cdots,\\beta_m)$，二者都是 $n\\times m$ 矩阵。由 $\\alpha_1,\\cdots,\\alpha_m$ 线性无关知 $r(A)=m$；而 $\\beta_1,\\cdots,\\beta_m$ 线性无关当且仅当 $r(B)=m$。两矩阵等价当且仅当它们同型且秩相等，因此 $A$ 与 $B$ 等价 $\\Leftrightarrow r(B)=r(A)=m$ $\\Leftrightarrow$ $\\beta_1,\\cdots,\\beta_m$ 线性无关，这正是充分必要条件。再看其他选项：A 可由 $\\beta$ 表示时，$\\alpha$ 张成空间含于 $\\beta$ 张成空间，因 $\\alpha$ 线性无关可得 $\\beta$ 线性无关，故 A 条件充分但不必必要；B 只给出相反方向，不充分；C 为等价，虽充分但不必必要。故选 D。"
+  },
+  {
+   "i": 1000,
+   "a": "B",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。随机变量 $\\xi=X+Y$ 与 $\\eta=X-Y$ 不相关等价于 $\\operatorname{Cov}(\\xi,\\eta)=0$。计算得 $\\operatorname{Cov}(X+Y,X-Y)=\\operatorname{Cov}(X,X)-\\operatorname{Cov}(X,Y)+\\operatorname{Cov}(Y,X)-\\operatorname{Cov}(Y,Y)=D(X)-D(Y)$。因此不相关的充要条件为 $D(X)=D(Y)$，即 $E(X^2)-[E(X)]^2=E(Y^2)-[E(Y)]^2$。故选 B。"
+  },
+  {
+   "i": 1001,
+   "a": "1",
+   "atoms": [
+    "H1-8",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】函数的左极限和右极限；极限的四则运算。需分别考察左右极限。当 $x\\to0^+$ 时，$\\frac1x\\to+\\infty$，$e^{4/x}$ 比 $e^{1/x}$ 高阶增长，故 $\\frac{2+e^{1/x}}{1+e^{4/x}}\\to0$，且 $\\frac{\\sin x}{|x|}=\\frac{\\sin x}{x}\\to1$，所以右极限为 $0+1=1$。当 $x\\to0^-$ 时，$\\frac1x\\to-\\infty$，$e^{1/x}\\to0$，$e^{4/x}\\to0$，故 $\\frac{2+e^{1/x}}{1+e^{4/x}}\\to2$，且 $\\frac{\\sin x}{|x|}=\\frac{\\sin x}{-x}\\to-1$，所以左极限为 $2-1=1$。左右极限相等，因此 $\\lim_{x\\to0}\\left(\\frac{2+e^{1/x}}{1+e^{4/x}}+\\frac{\\sin x}{|x|}\\right)=1$。"
+  },
+  {
+   "i": 1002,
+   "a": "$f_1'+xy f_{11}''-\\dfrac{f_2'}{y^2}-\\dfrac{x}{y^3}f_{22}''-\\dfrac{1}{x^2}g'\\!\\left(\\dfrac yx\\right)-\\dfrac{y}{x^3}g''\\!\\left(\\dfrac yx\\right)$",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数。令 $u=xy,\\ v=x/y,\\ w=y/x$，则 $z=f(u,v)+g(w)$。先对 $x$ 求偏导：$\\frac{\\partial z}{\\partial x}=y f_1'+\\frac1y f_2'-\\frac{y}{x^2}g'(w)$。再对 $y$ 求偏导，注意 $u_y=x,\\ v_y=-x/y^2,\\ w_y=1/x$，得 $\\frac{\\partial^2z}{\\partial x\\partial y}=f_1'+y(xf_{11}''-\\frac{x}{y^2}f_{12}'')-\\frac1{y^2}f_2'+\\frac1y(xf_{21}''-\\frac{x}{y^2}f_{22}'')-\\frac1{x^2}g'(w)-\\frac{y}{x^2}g''(w)\\frac1x$。因 $f$ 具有二阶连续偏导数，$f_{12}''=f_{21}''$，其中含 $f_{12}''$ 的项 $-\\frac{x}{y}f_{12}''+\\frac{x}{y}f_{21}''$ 相消，整理得 $\\frac{\\partial^2 z}{\\partial x\\partial y}=f_1'+xy f_{11}''-\\frac1{y^2}f_2'-\\frac{x}{y^3}f_{22}''-\\frac1{x^2}g'\\!\\left(\\frac yx\\right)-\\frac{y}{x^3}g''\\!\\left(\\frac yx\\right)$，其中 $f_1',f_2'$ 分别表示 $f$ 对第一、第二变量的偏导数，$f_{11}'',f_{22}''$ 表示相应二阶偏导数。"
+  },
+  {
+   "i": 1003,
+   "a": "$\\pi$",
+   "atoms": [
+    "H6-4",
+    "H6-5"
+   ],
+   "sol": "【大纲知识点】格林公式；平面曲线积分与路径无关的条件。记 $P=-\\frac{y}{4x^2+y^2}$，$Q=\\frac{x}{4x^2+y^2}$。在原点以外，$\\frac{\\partial Q}{\\partial x}=\\frac{y^2-4x^2}{(4x^2+y^2)^2}=\\frac{\\partial P}{\\partial y}$，故在不含原点的区域内该曲线积分与路径无关（且沿任意闭曲线积分为零）。圆周 $L$ 以 $(1,0)$ 为中心、$R>1$ 为半径，因原点到圆心的距离为 $1<R$，故原点位于 $L$ 内部。取足够小的正向椭圆 $L_\\varepsilon:4x^2+y^2=\\varepsilon^2$，它与 $L$ 之间的环形区域不含原点，由格林公式得沿 $L$ 与沿 $L_\\varepsilon$ 的积分相等。令 $x=\\frac{\\varepsilon}{2}\\cos\\theta,\\ y=\\varepsilon\\sin\\theta$，$\\theta:0\\to2\\pi$，则 $4x^2+y^2=\\varepsilon^2$，$x\\,dy-y\\,dx=\\frac{\\varepsilon^2}{2}(\\cos^2\\theta+\\sin^2\\theta)\\,d\\theta=\\frac{\\varepsilon^2}{2}\\,d\\theta$，于是 $I=\\int_0^{2\\pi}\\frac{\\varepsilon^2/2}{\\varepsilon^2}\\,d\\theta=\\int_0^{2\\pi}\\frac12\\,d\\theta=\\pi$。"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "batch": "121",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1888,
+   "a": "\\mathrm{diag}(2,-4,2)",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质。由 $\\boldsymbol{A}=\\mathrm{diag}(1,-2,1)$，得 $|\\boldsymbol{A}|=-2$，且 $\\boldsymbol{A}^{-1}=\\mathrm{diag}(1,-\\frac12,1)$。于是 $\\boldsymbol{A}^*=|\\boldsymbol{A}|\\boldsymbol{A}^{-1}=\\mathrm{diag}(-2,1,-2)$。原式化为 $(\\boldsymbol{A}^*-2\\boldsymbol{E})\\boldsymbol{B}\\boldsymbol{A}=-8\\boldsymbol{E}$，其中 $\\boldsymbol{A}^*-2\\boldsymbol{E}=\\mathrm{diag}(-4,-1,-4)$，可逆。故 $\\boldsymbol{B}\\boldsymbol{A}=-8(\\boldsymbol{A}^*-2\\boldsymbol{E})^{-1}=\\mathrm{diag}(2,8,2)$，从而 $\\boldsymbol{B}=\\mathrm{diag}(2,8,2)\\boldsymbol{A}^{-1}=\\mathrm{diag}(2,-4,2)$。"
+  },
+  {
+   "i": 1889,
+   "a": "a=\\dfrac{1}{20},\\ b=\\dfrac{1}{100},\\ n=2",
+   "atoms": [
+    "P6-4",
+    "P6-6"
+   ],
+   "sol": "【大纲知识点】χ² 分布、t 分布、F 分布；正态总体的常用抽样分布。由于 $X_i\\sim N(0,2^2)$ 且相互独立，故 $X_1-2X_2\\sim N(0,4+4\\cdot4)=N(0,20)$，$3X_3-4X_4\\sim N(0,4(9+16))=N(0,100)$，且二者相互独立。令 $U=\\dfrac{X_1-2X_2}{\\sqrt{20}}$，$V=\\dfrac{3X_3-4X_4}{10}$，则 $U,V$ 独立且均服从 $N(0,1)$。于是 $X=a\\cdot20U^2+b\\cdot100V^2$。要使其服从 $\\chi^2$ 分布，应取 $20a=1,100b=1$，即 $a=\\dfrac1{20},b=\\dfrac1{100}$，此时 $X=U^2+V^2\\sim\\chi^2(2)$，故自由度为 $2$。"
+  },
+  {
+   "i": 1890,
+   "a": "D",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。由导数定义，$\\displaystyle \\lim_{x\\to0}\\frac{f(1)-f(1-x)}{x}=f'(1)$，故题设极限给出 $\\dfrac12 f'(1)=-1$，即 $f'(1)=-2$。因 $f(x)$ 以 $4$ 为周期且可导，故 $f'(x)$ 也以 $4$ 为周期。又 $5=1+4$，所以 $f'(5)=f'(1)=-2$，即曲线在 $(5,f(5))$ 处切线斜率为 $-2$。故选 D。"
+  },
+  {
+   "i": 1891,
+   "a": "B",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；函数连续的概念。对极限 $\\displaystyle f(x)=\\lim_{n\\to\\infty}\\frac{1+x}{1+x^{2n}}$ 分情况：当 $|x|<1$ 时，$x^{2n}\\to0$，故 $f(x)=1+x$；当 $|x|>1$ 时，分母趋于无穷，故 $f(x)=0$；当 $x=1$ 时，$f(1)=1$；当 $x=-1$ 时，$f(-1)=0$。在 $x=-1$ 处，左极限为 $0$，右极限为 $1+x\\to0$，且等于函数值，故连续；在 $x=0$ 处 $f(x)=1+x$ 连续。在 $x=1$ 处，左极限为 $2$，右极限为 $0$，函数值为 $1$，三者不全相等，故 $x=1$ 是间断点。因此存在间断点 $x=1$。故选 B。"
+  },
+  {
+   "i": 1892,
+   "a": "C",
+   "atoms": [
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件。系数矩阵为 $\\boldsymbol{A}=\\begin{pmatrix}\\lambda&1&\\lambda^2\\\\1&\\lambda&1\\\\1&1&\\lambda\\end{pmatrix}$，其行列式 $|\\boldsymbol{A}|=(\\lambda-1)^2$。若存在 $\\boldsymbol{B}\\neq\\boldsymbol{O}$ 使 $\\boldsymbol{AB}=\\boldsymbol{O}$，则 $\\boldsymbol{B}$ 至少有一个非零列向量是齐次方程组 $\\boldsymbol{Ax}=\\boldsymbol 0$ 的非零解，故 $\\boldsymbol{A}$ 奇异，即 $|\\boldsymbol{A}|=0$，从而 $\\lambda=1$。又若 $|\\boldsymbol{B}|\\neq0$，则 $\\boldsymbol B$ 可逆，由 $\\boldsymbol{AB}=\\boldsymbol O$ 得 $\\boldsymbol A=\\boldsymbol O$，与 $\\boldsymbol A$ 非零矩阵矛盾，故 $|\\boldsymbol{B}|=0$。因此 $\\lambda=1$ 且 $|\\boldsymbol B|=0$。故选 C。"
+  },
+  {
+   "i": 1893,
+   "a": "B",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩。矩阵 $\\boldsymbol A=(1-a)\\boldsymbol E+a\\boldsymbol J$，其中 $\\boldsymbol J$ 为元素全为 $1$ 的 $n$ 阶矩阵。其特征值为 $1-a$（$n-1$ 重）和 $1+(n-1)a$（$1$ 重）。由于秩为 $n-1$，矩阵奇异且零特征值只能有一个（计重数）。若 $a=1$，则零特征值有 $n-1$ 重，矩阵秩为 $1$，不符合 $n\\ge3$ 时秩为 $n-1$。故须有 $1+(n-1)a=0$，得 $a=\\dfrac1{1-n}$，此时 $1-a\\ne0$，秩确为 $n-1$。故选 B。"
+  }
+ ]
+}

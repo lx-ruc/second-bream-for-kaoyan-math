@@ -1,0 +1,60 @@
+{
+ "batch": "199",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 799,
+   "a": "A",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关\n由于 $(\\boldsymbol{\\alpha}_{1}-\\boldsymbol{\\alpha}_{2})+(\\boldsymbol{\\alpha}_{2}-\\boldsymbol{\\alpha}_{3})+(\\boldsymbol{\\alpha}_{3}-\\boldsymbol{\\alpha}_{1})=\\mathbf{0}$，即存在不全为零的系数 $1,1,1$，使这三个向量的线性组合为零，故选项 A 中的向量组线性相关。其余各组的系数矩阵行列式分别为 $2,-7,9$，均不为零；又 $\\boldsymbol{\\alpha}_{1},\\boldsymbol{\\alpha}_{2},\\boldsymbol{\\alpha}_{3}$ 线性无关，故它们均线性无关。故选 A。"
+  },
+  {
+   "i": 800,
+   "a": "B",
+   "atoms": [
+    "L5-4",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】实对称矩阵的特征值、特征向量及其相似对角矩阵；相似变换、相似矩阵的概念及性质\n令 $\\boldsymbol{J}$ 为三阶全 $1$ 矩阵，则 $\\boldsymbol{A}=3\\boldsymbol{E}-\\boldsymbol{J}$。$\\boldsymbol{J}$ 的特征值为 $3,0,0$，故 $\\boldsymbol{A}$ 的特征值为 $0,3,3$，且 $\\boldsymbol{A}$ 为实对称矩阵，可相似对角化；$\\boldsymbol{B}$ 的特征值为 $1,1,0$。二者特征值及其重数不同，故不相似。另一方面，$\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 均为实对称矩阵，正惯性指数均为 $2$、负惯性指数均为 $0$、秩均为 $2$，故合同（都可经合同变换化为 $\\operatorname{diag}(1,1,0)$）。所以 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 合同但不相似。故选 B。"
+  },
+  {
+   "i": 801,
+   "a": "C",
+   "atoms": [
+    "P1-11",
+    "P1-10"
+   ],
+   "sol": "【大纲知识点】独立重复试验；事件的独立性\n“第 $4$ 次射击恰好第 $2$ 次命中目标”等价于：前 $3$ 次射击恰好命中 $1$ 次，且第 $4$ 次命中。前 $3$ 次恰好命中 $1$ 次的概率为 $\\binom{3}{1}p(1-p)^{2}=3p(1-p)^{2}$，第 $4$ 次命中的概率为 $p$，由独立性得所求概率为 $3p^{2}(1-p)^{2}$。故选 C。"
+  },
+  {
+   "i": 802,
+   "a": "A",
+   "atoms": [
+    "P3-4",
+    "P3-5",
+    "P3-3"
+   ],
+   "sol": "【大纲知识点】随机变量的独立性和不相关性；常用二维随机变量的分布（二维均匀、二维正态）；二维连续型随机变量的概率密度、边缘概率密度和条件密度\n$(X,Y)$ 服从二维正态分布时，$X$ 与 $Y$ 不相关等价于 $X$ 与 $Y$ 相互独立（此时相关系数 $\\rho=0$）。于是联合密度 $f_{XY}(x,y)=f_X(x)f_Y(y)$，由条件密度定义 $f_{X\\mid Y}(x\\mid y)=\\dfrac{f_{XY}(x,y)}{f_Y(y)}=\\dfrac{f_X(x)f_Y(y)}{f_Y(y)}=f_X(x)$。故选 A。"
+  },
+  {
+   "i": 803,
+   "a": "\\frac{\\sqrt{e}}{2}",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式\n作换元 $t=\\dfrac{1}{x}$，则 $x=\\dfrac{1}{t}$，$\\mathrm{d}x=-\\dfrac{1}{t^{2}}\\mathrm{d}t$，当 $x=1$ 时 $t=1$，当 $x=2$ 时 $t=\\dfrac12$。于是\n$\\displaystyle \\int_{1}^{2}\\frac{1}{x^{3}}\\mathrm{e}^{1/x}\\mathrm{d}x=\\int_{1}^{1/2}t^{3}\\mathrm{e}^{t}\\left(-\\frac{1}{t^{2}}\\right)\\mathrm{d}t=\\int_{1/2}^{1}t\\mathrm{e}^{t}\\mathrm{d}t$。\n由分部积分 $\\int t\\mathrm{e}^{t}\\mathrm{d}t=(t-1)\\mathrm{e}^{t}+C$，故原式 $=\\big[(t-1)\\mathrm{e}^{t}\\big]_{1/2}^{1}=0-\\left(-\\frac{1}{2}\\mathrm{e}^{1/2}\\right)=\\frac{\\sqrt{e}}{2}$。"
+  },
+  {
+   "i": 804,
+   "a": "y x^{y-1}f_1'(x^y,y^x)+y^x\\ln y\\,f_2'(x^y,y^x)",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分\n令 $u=x^{y}$，$v=y^{x}$，则 $z=f(u,v)$。由多元复合函数求导的链式法则，\n$\\displaystyle \\frac{\\partial z}{\\partial x}=f_1'(u,v)\\frac{\\partial u}{\\partial x}+f_2'(u,v)\\frac{\\partial v}{\\partial x}$。\n其中 $\\dfrac{\\partial u}{\\partial x}=y x^{y-1}$，$\\dfrac{\\partial v}{\\partial x}=y^{x}\\ln y$。故\n$\\displaystyle \\frac{\\partial z}{\\partial x}=y x^{y-1}f_1'(x^y,y^x)+y^x\\ln y\\,f_2'(x^y,y^x)$。"
+  }
+ ]
+}

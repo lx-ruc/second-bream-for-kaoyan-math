@@ -1,0 +1,57 @@
+{
+ "batch": "77",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1438,
+   "a": "$-3\\sin 3x\\, f(\\cos 3x)$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n\n设 $\\Phi(u)=\\int_0^{u}f(t)\\,\\mathrm{d}t$，由积分上限函数求导定理 $\\Phi'(u)=f(u)$。本题上限 $u=\\cos 3x$ 是 $x$ 的可导函数，由复合函数求导的链式法则：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^{\\cos 3x}f(t)\\,\\mathrm{d}t=f(\\cos 3x)\\cdot(\\cos 3x)'=f(\\cos 3x)\\cdot(-3\\sin 3x).$$\n故应填 $-3\\sin 3x\\,f(\\cos 3x)$。"
+  },
+  {
+   "i": 1439,
+   "a": "$\\dfrac{1}{2}\\mathrm{e}^{x^{2}}(x^{2}-1)+C$",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式\n\n被积式中含 $x^2$ 与 $x\\,\\mathrm{d}x$，先作换元：令 $u=x^2$，则 $\\mathrm{d}u=2x\\,\\mathrm{d}x$，且 $x^3\\mathrm{d}x=x^2\\cdot x\\,\\mathrm{d}x=\\dfrac{u}{2}\\mathrm{d}u$，于是\n$$\\int x^3\\mathrm{e}^{x^2}\\mathrm{d}x=\\frac12\\int u\\,\\mathrm{e}^{u}\\,\\mathrm{d}u.$$\n再用分部积分法（$\\int u\\mathrm{e}^u\\mathrm{d}u=u\\mathrm{e}^u-\\int\\mathrm{e}^u\\mathrm{d}u=(u-1)\\mathrm{e}^u+C$）：\n$$\\frac12\\int u\\mathrm{e}^u\\,\\mathrm{d}u=\\frac12(u-1)\\mathrm{e}^u+C.$$\n回代 $u=x^2$ 得\n$$\\int x^3\\mathrm{e}^{x^2}\\mathrm{d}x=\\frac12(x^2-1)\\mathrm{e}^{x^2}+C.$$\n故应填 $\\dfrac{1}{2}\\mathrm{e}^{x^{2}}(x^{2}-1)+C$。"
+  },
+  {
+   "i": 1440,
+   "a": "$y=C\\sqrt[4]{\\dfrac{x}{x-4}}$（或 $y^{4}=C\\dfrac{x}{x-4}$）",
+   "atoms": [
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程\n\n当 $y\\neq 0$ 且 $x\\neq 0,4$ 时，方程可分离变量：\n$$\\frac{\\mathrm{d}y}{y}=-\\frac{\\mathrm{d}x}{x^{2}-4x}=-\\frac{\\mathrm{d}x}{x(x-4)}.$$\n部分分式分解：$\\dfrac{1}{x(x-4)}=-\\dfrac{1}{4}\\cdot\\dfrac1x+\\dfrac{1}{4}\\cdot\\dfrac{1}{x-4}$，故\n$$-\\frac{1}{x(x-4)}=\\frac{1}{4x}-\\frac{1}{4(x-4)}.$$\n两边积分：\n$$\\ln|y|=\\frac14\\ln|x|-\\frac14\\ln|x-4|+C_1=\\frac14\\ln\\left|\\frac{x}{x-4}\\right|+C_1.$$\n即 $|y|=C_2\\left|\\dfrac{x}{x-4}\\right|^{1/4}$，去掉绝对值得\n$$y=C\\sqrt[4]{\\frac{x}{x-4}}\\quad\\left(\\text{亦可写成 } y^{4}=C\\frac{x}{x-4}\\right),\\ C\\text{ 为任意常数}.$$\n（另 $y\\equiv 0$ 也是解，已含于 $C=0$ 的情形。）\n故应填 $y=C\\sqrt[4]{\\dfrac{x}{x-4}}$。"
+  },
+  {
+   "i": 1441,
+   "a": "A",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较\n\n由泰勒公式（$x\\to 0$）\n$$\\ln(1+x)=x-\\frac{x^{2}}{2}+o(x^{2}),$$\n故分子为\n$$\\ln(1+x)-\\left(ax+bx^{2}\\right)=(1-a)x-\\left(\\frac12+b\\right)x^{2}+o(x^{2}).$$\n于是\n$$\\frac{\\ln(1+x)-(ax+bx^{2})}{x^{2}}=\\frac{1-a}{x}-\\left(\\frac12+b\\right)+o(1).$$\n极限存在且为有限值 $2$，故必须 $1-a=0$，即 $a=1$；此时极限为 $-\\left(\\frac12+b\\right)=2$，得 $b=-\\frac52$。\n即 $a=1,\\ b=-\\dfrac52$。故选 A。"
+  },
+  {
+   "i": 1442,
+   "a": "B",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系\n\n先看 $x=1$ 处函数值：$f(1)=\\frac23\\cdot1^3=\\frac23$。\n\n左导数：当 $x\\to 1^{-}$ 时 $f(x)=\\dfrac23x^{3}$，\n$$f'_{-}(1)=\\lim_{x\\to1^{-}}\\frac{\\frac23x^{3}-\\frac23}{x-1}=\\frac23\\lim_{x\\to1^{-}}\\frac{x^{3}-1}{x-1}=\\frac23\\cdot 3=2,$$\n左导数存在。\n\n右导数：当 $x\\to1^{+}$ 时 $f(x)=x^{2}$，而 $\\lim_{x\\to 1^{+}}f(x)=1\\neq f(1)=\\frac23$，函数在 $x=1$ 处不连续（右不连续）。按导数定义\n$$\\lim_{x\\to1^{+}}\\frac{f(x)-f(1)}{x-1}=\\lim_{x\\to1^{+}}\\frac{x^{2}-\\frac23}{x-1},$$\n分子趋于 $\\frac13>0$，分母趋于 $0^{+}$，故该极限为 $+\\infty$，右导数不存在（也可由可导必连续的逆否命题直接判定：右不连续故右不可导）。\n\n因此左导数存在而右导数不存在。故选 B。"
+  },
+  {
+   "i": 1443,
+   "a": "C",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别\n\n由微分方程 $y''+y'-\\mathrm{e}^{\\sin x}=0$ 得\n$$f''(x)=\\mathrm{e}^{\\sin x}-f'(x).$$\n右端为连续函数，故 $f''(x)$ 在 $x_0$ 处连续。代入 $f'(x_0)=0$：\n$$f''(x_0)=\\mathrm{e}^{\\sin x_0}-f'(x_0)=\\mathrm{e}^{\\sin x_0}>0.$$\n由连续性及 $f''(x_0)>0$ 知，存在 $x_0$ 的某邻域，在此邻域内 $f''(x)>0$，从而 $f'(x)$ 在该邻域内严格单调增加；又 $f'(x_0)=0$，故\n$$x<x_0\\ (x\\text{ 在该邻域内})\\ \\Rightarrow\\ f'(x)<0;\\qquad x>x_0\\ \\Rightarrow\\ f'(x)>0.$$\n于是 $f$ 在 $x_0$ 左侧单调减少、右侧单调增加，$f(x_0)$ 为极小值。故选 C。"
+  }
+ ]
+}

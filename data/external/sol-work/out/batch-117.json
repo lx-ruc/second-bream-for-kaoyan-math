@@ -1,0 +1,61 @@
+{
+ "batch": "117",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1051,
+   "a": "证明见解析",
+   "atoms": [
+    "L3-3",
+    "L2-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；方阵的幂\n\n设 $c_0\\boldsymbol{\\alpha}+c_1\\boldsymbol{A}\\boldsymbol{\\alpha}+\\cdots+c_{k-1}\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}=\\mathbf{0}$，考察此齐次组合。\n\n由题设 $\\boldsymbol{A}^{k}\\boldsymbol{\\alpha}=\\mathbf{0}$，故当 $i\\ge k$ 时 $\\boldsymbol{A}^{i}\\boldsymbol{\\alpha}=\\boldsymbol{A}^{i-k}\\left(\\boldsymbol{A}^{k}\\boldsymbol{\\alpha}\\right)=\\mathbf{0}$（方阵的幂满足 $\\boldsymbol{A}^p\\boldsymbol{A}^q=\\boldsymbol{A}^{p+q}$）。\n\n第一步：对上面等式两边左乘 $\\boldsymbol{A}^{k-1}$，得\n$$c_0\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}+c_1\\boldsymbol{A}^{k}\\boldsymbol{\\alpha}+\\cdots+c_{k-1}\\boldsymbol{A}^{2k-2}\\boldsymbol{\\alpha}=\\mathbf{0},$$\n由于 $\\boldsymbol{A}^{k}\\boldsymbol{\\alpha}=\\mathbf{0}$，故上式化为 $c_0\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}=\\mathbf{0}$。因为 $\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}\\neq\\mathbf{0}$，所以 $c_0=0$。\n\n第二步：原式化为 $c_1\\boldsymbol{A}\\boldsymbol{\\alpha}+c_2\\boldsymbol{A}^2\\boldsymbol{\\alpha}+\\cdots+c_{k-1}\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}=\\mathbf{0}$，两边左乘 $\\boldsymbol{A}^{k-2}$，同理得 $c_1\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}=\\mathbf{0}$，故 $c_1=0$。\n\n依此类推（第 $j$ 步：去掉前面已证为零的项后左乘 $\\boldsymbol{A}^{k-1-j}$），逐次得到 $c_2=c_3=\\cdots=c_{k-1}=0$。\n\n于是仅有 $c_0=c_1=\\cdots=c_{k-1}=0$ 使该组合为零向量，故向量组 $\\boldsymbol{\\alpha},\\boldsymbol{A}\\boldsymbol{\\alpha},\\cdots,\\boldsymbol{A}^{k-1}\\boldsymbol{\\alpha}$ 线性无关。"
+  },
+  {
+   "i": 1052,
+   "a": "$(y_1,\\cdots,y_{2n})^{\\mathrm T}=c_1(a_{11},\\cdots,a_{1,2n})^{\\mathrm T}+\\cdots+c_n(a_{n1},\\cdots,a_{n,2n})^{\\mathrm T}$，$c_1,\\cdots,c_n$ 为任意常数",
+   "atoms": [
+    "L4-5",
+    "L4-4",
+    "L4-S1-1"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；线性方程组解的性质和解的结构；解空间\n\n记方程组 (I) 的系数矩阵 $\\boldsymbol{A}=(a_{ij})_{n\\times 2n}$，方程组 (II) 的系数矩阵 $\\boldsymbol{B}=(b_{ij})_{n\\times 2n}$。\n\n由已知，(I) 的基础解系含 $n$ 个向量，即其解空间 $N(\\boldsymbol{A})=\\{\\boldsymbol{x}:\\boldsymbol{A}\\boldsymbol{x}=\\mathbf{0}\\}$ 的维数为 $n$，故 $r(\\boldsymbol{A})=2n-n=n$，且基础解系即 $\\boldsymbol{B}$ 的 $n$ 个行向量 $\\boldsymbol{\\beta}_j=(b_{j1},\\cdots,b_{j,2n})$ 线性无关，故 $r(\\boldsymbol{B})=n$。\n\n每个 $\\boldsymbol{\\beta}_j$ 是 (I) 的解，即 $\\boldsymbol{A}\\boldsymbol{\\beta}_j^{\\mathrm T}=\\mathbf{0}$，写成矩阵为 $\\boldsymbol{A}\\boldsymbol{B}^{\\mathrm T}=\\boldsymbol{O}$，取转置得 $\\boldsymbol{B}\\boldsymbol{A}^{\\mathrm T}=\\boldsymbol{O}$。\n\n这说明 $\\boldsymbol{A}$ 的每个行向量 $(a_{i1},\\cdots,a_{i,2n})$ 都满足方程组 (II)（即都是 (II) 的解）。又 $r(\\boldsymbol{A})=n$，故 $\\boldsymbol{A}$ 的 $n$ 个行向量线性无关，恰为 (II) 的 $n$ 个线性无关解。\n\n而 (II) 的解空间维数为 $2n-r(\\boldsymbol{B})=2n-n=n$，故 $\\boldsymbol{A}$ 的 $n$ 个行向量构成 (II) 的一个基础解系。\n\n因此 (II) 的通解为\n$$\\boldsymbol{y}=(y_1,\\cdots,y_{2n})^{\\mathrm T}=c_1(a_{11},\\cdots,a_{1,2n})^{\\mathrm T}+c_2(a_{21},\\cdots,a_{2,2n})^{\\mathrm T}+\\cdots+c_n(a_{n1},\\cdots,a_{n,2n})^{\\mathrm T},$$\n其中 $c_1,c_2,\\cdots,c_n$ 为任意常数。"
+  },
+  {
+   "i": 1053,
+   "a": "$1-\\dfrac{2}{\\pi}$",
+   "atoms": [
+    "P4-1",
+    "P4-2"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质；随机变量函数的数学期望\n\n由 $X,Y$ 相互独立，$X\\sim N(0,\\tfrac12)$，$Y\\sim N(0,\\tfrac12)$，令 $Z=X-Y$。由独立正态变量的线性组合仍服从正态分布，\n$$E(Z)=E(X)-E(Y)=0,\\qquad D(Z)=D(X)+D(Y)=\\frac12+\\frac12=1,$$\n故 $Z\\sim N(0,1)$，其密度 $\\varphi(z)=\\dfrac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-z^2/2}$。\n\n由随机变量函数的数学期望，\n$$E|Z|=\\int_{-\\infty}^{+\\infty}|z|\\cdot\\frac{1}{\\sqrt{2\\pi}}\\mathrm{e}^{-z^2/2}\\,\\mathrm{d}z=2\\int_0^{+\\infty}\\frac{z}{\\sqrt{2\\pi}}\\mathrm{e}^{-z^2/2}\\,\\mathrm{d}z=\\sqrt{\\frac{2}{\\pi}}\\int_0^{+\\infty}\\mathrm{e}^{-z^2/2}\\,\\mathrm{d}(z^2/2)\\Big/\\cdots$$\n更直接地，利用 $\\int_0^{+\\infty}z\\mathrm{e}^{-z^2/2}\\,\\mathrm{d}z=1$，得\n$$E|Z-Z|=\\sqrt{\\frac{2}{\\pi}}\\cdot 1=\\sqrt{\\frac{2}{\\pi}}.$$\n即 $E|X-Y|=\\sqrt{\\dfrac{2}{\\pi}}$。\n\n又 $E\\left(Z^2\\right)=D(Z)+[E(Z)]^2=1$，由方差公式\n$$D|X-Y|=D|Z|=E\\left(Z^2\\right)-\\left(E|Z|\\right)^2=1-\\frac{2}{\\pi}.$$\n\n故 $|X-Y|$ 的方差为 $1-\\dfrac{2}{\\pi}$。"
+  },
+  {
+   "i": 1054,
+   "a": "$35$",
+   "atoms": [
+    "P6-6",
+    "P6-3"
+   ],
+   "sol": "【大纲知识点】正态总体的常用抽样分布；样本均值、样本方差和样本矩\n\n设样本 $X_1,\\cdots,X_n$ 来自 $N(3.4,6^2)$，则样本均值\n$$\\bar X\\sim N\\left(3.4,\\ \\frac{6^2}{n}\\right),$$\n标准化得 $U=\\dfrac{\\bar X-3.4}{6/\\sqrt{n}}\\sim N(0,1)$。\n\n所求条件为\n$$P(1.4<\\bar X<5.4)=P\\left(\\frac{1.4-3.4}{6/\\sqrt n}<U<\\frac{5.4-3.4}{6/\\sqrt n}\\right)=P\\left(-\\frac{\\sqrt n}{3}<U<\\frac{\\sqrt n}{3}\\right)=2\\Phi\\!\\left(\\frac{\\sqrt n}{3}\\right)-1\\ge 0.95.$$\n\n于是 $\\Phi\\left(\\dfrac{\\sqrt n}{3}\\right)\\ge 0.975$。查表 $\\Phi(1.96)=0.975$，且 $\\Phi$ 单调增，故\n$$\\frac{\\sqrt n}{3}\\ge 1.96\\ \\Longrightarrow\\ \\sqrt n\\ge 5.88\\ \\Longrightarrow\\ n\\ge 34.5744.$$\n\n因 $n$ 为整数，故 $n$ 至少取 $35$。"
+  },
+  {
+   "i": 1055,
+   "a": "可以认为平均成绩为70分（接受原假设）",
+   "atoms": [
+    "P8-3",
+    "P8-1"
+   ],
+   "sol": "【大纲知识点】单个及两个正态总体的均值和方差的假设检验；显著性检验\n\n设全体考生成绩 $X\\sim N(\\mu,\\sigma^2)$，$\\mu,\\sigma^2$ 均未知。检验\n$$H_0:\\ \\mu=70,\\qquad H_1:\\ \\mu\\ne 70,$$\n显著性水平 $\\alpha=0.05$。\n\n由于方差未知，采用 $t$ 检验。统计量\n$$t=\\frac{\\bar X-\\mu_0}{S/\\sqrt n}\\sim t(n-1),$$\n其中 $n=36$，$\\bar x=66.5$，$s=15$，$\\mu_0=70$，自由度 $n-1=35$。计算得\n$$t=\\frac{66.5-70}{15/\\sqrt{36}}=\\frac{-3.5}{2.5}=-1.4,\\qquad |t|=1.4.$$\n\n双侧检验的拒绝域为 $|t|\\ge t_{1-\\alpha/2}(n-1)=t_{0.975}(35)$。由附表 $t_{0.975}(35)=2.0301$。\n\n因为 $|t|=1.4<2.0301$，未落入拒绝域，故在显著性水平 $0.05$ 下不拒绝 $H_0$，即可以认为这次考试全体考生的平均成绩为 $70$ 分。"
+  },
+  {
+   "i": 1514,
+   "a": "$\\dfrac{37}{12}$",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积\n\n曲线 $y=-x^3+x^2+2x=-x(x^2-x-2)=-x(x-2)(x+1)$ 与 $x$ 轴的交点为 $x=-1,\\ 0,\\ 2$。\n\n在 $(-1,0)$ 内取 $x=-\\frac12$：$y=-(-\\frac12)(-\\frac52)(\\frac12)<0$，即 $y<0$；在 $(0,2)$ 内取 $x=1$：$y=-1\\cdot(-1)\\cdot 2=2>0$，即 $y>0$。\n\n故所围图形面积\n$$A=\\int_{-1}^{0}\\bigl(-y\\bigr)\\,\\mathrm{d}x+\\int_{0}^{2}y\\,\\mathrm{d}x=\\int_{-1}^{0}\\left(x^3-x^2-2x\\right)\\mathrm{d}x+\\int_{0}^{2}\\left(-x^3+x^2+2x\\right)\\mathrm{d}x.$$\n\n计算第一项：\n$$\\int_{-1}^{0}\\left(x^3-x^2-2x\\right)\\mathrm{d}x=\\left[\\frac{x^4}{4}-\\frac{x^3}{3}-x^2\\right]_{-1}^{0}=0-\\left(\\frac14+\\frac13-1\\right)=\\frac{5}{12}.$$\n\n计算第二项：\n$$\\int_{0}^{2}\\left(-x^3+x^2+2x\\right)\\mathrm{d}x=\\left[-\\frac{x^4}{4}+\\frac{x^3}{3}+x^2\\right]_{0}^{2}=-4+\\frac83+4=\\frac{8}{3}.$$\n\n所以\n$$A=\\frac{5}{12}+\\frac{8}{3}=\\frac{5}{12}+\\frac{32}{12}=\\frac{37}{12}.$$"
+  }
+ ]
+}

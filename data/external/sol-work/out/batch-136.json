@@ -1,0 +1,56 @@
+{
+ "batch": "136",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1010,
+   "a": "$E(X)=\\frac{1}{p},\\ D(X)=\\frac{1-p}{p^2}$",
+   "atoms": [
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质\n设第一次停机是在第 $k$ 件产品生产后发生，则前 $k-1$ 件均合格、第 $k$ 件不合格，因此\n$$P(X=k)=(1-p)^{k-1}p,\\quad k=1,2,\\cdots,$$\n即 $X$ 服从参数为 $p$ 的几何分布。利用幂级数公式 $\\sum_{k=1}^{\\infty} kq^{k-1}=\\frac1{(1-q)^2}$、$\\sum_{k=1}^{\\infty} k^2q^{k-1}=\\frac{1+q}{(1-q)^3}$（令 $q=1-p$），得\n$$E(X)=\\sum_{k=1}^{\\infty}k(1-p)^{k-1}p=\\frac{p}{[1-(1-p)]^2}=\\frac1p,$$\n$$E(X^2)=\\sum_{k=1}^{\\infty}k^2(1-p)^{k-1}p=\\frac{2-p}{p^2}.$$\n于是\n$$D(X)=E(X^2)-[E(X)]^2=\\frac{2-p}{p^2}-\\frac1{p^2}=\\frac{1-p}{p^2}.$$\n故 $E(X)=\\frac1p$，$D(X)=\\frac{1-p}{p^2}$。"
+  },
+  {
+   "i": 1011,
+   "a": "$\\hat\\theta=\\min\\{x_1,x_2,\\cdots,x_n\\}$",
+   "atoms": [
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】最大似然估计法\n样本的似然函数为\n$$L(\\theta)=\\prod_{i=1}^n f(x_i;\\theta).$$\n由于当且仅当所有 $x_i>\\theta$ 时密度均非零，故当 $\\theta<\\min\\{x_1,\\cdots,x_n\\}$ 时\n$$L(\\theta)=\\prod_{i=1}^n2e^{-2(x_i-\\theta)}=2^n e^{-2\\sum_{i=1}^n x_i}e^{2n\\theta},$$\n而当 $\\theta\\ge \\min\\{x_1,\\cdots,x_n\\}$ 时，至少有一个因子为 $0$，从而 $L(\\theta)=0$。在可行区间 $0<\\theta<\\min\\{x_i\\}$ 内，$e^{2n\\theta}$ 关于 $\\theta$ 严格递增，故似然函数在 $\\theta$ 尽可能大时达到最大；按最大似然估计的约定取边界值，得\n$$\\hat\\theta=\\min\\{x_1,x_2,\\cdots,x_n\\}.$$"
+  },
+  {
+   "i": 1645,
+   "a": "$-\\frac16$",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算\n当 $x\\to0$ 时，分子 $\\arctan x-x\\to0$，分母 $\\ln(1+2x^3)\\to0$，为 $\\frac00$ 型，应用洛必达法则：\n$$\\lim_{x\\to0}\\frac{\\arctan x-x}{\\ln(1+2x^3)}\n=\\lim_{x\\to0}\\frac{\\frac1{1+x^2}-1}{\\frac{6x^2}{1+2x^3}}.$$\n化简得\n$$\\frac{\\frac1{1+x^2}-1}{\\frac{6x^2}{1+2x^3}}\n=\\frac{-x^2}{1+x^2}\\cdot\\frac{1+2x^3}{6x^2}\n=-\\frac{1+2x^3}{6(1+x^2)}.$$\n令 $x\\to0$，得极限为\n$$-\\frac{1}{6}.$$\n故应填 $-\\frac16$。"
+  },
+  {
+   "i": 1646,
+   "a": "$(\\ln2-1)\\mathrm d x$",
+   "atoms": [
+    "H2-6",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；基本初等函数的导数\n方程 $2^{xy}=x+y$ 确定隐函数 $y=y(x)$。先求 $x=0$ 时的函数值：\n$$2^{0\\cdot y(0)}=0+y(0)\\Rightarrow y(0)=1.$$\n两边对 $x$ 求导，注意 $2^{xy}$ 为复合函数及乘积形式，得\n$$(\\ln2)2^{xy}(y+xy')=1+y'.$$\n代入 $x=0,\\ y=1$，得\n$$(\\ln2)\\cdot 2^0(1+0)=1+y'(0),$$\n所以\n$$y'(0)=\\ln2-1.$$\n因此\n$$\\left.\\mathrm dy\\right|_{x=0}=y'(0)\\mathrm dx=(\\ln2-1)\\mathrm dx.$$"
+  },
+  {
+   "i": 1647,
+   "a": "$\\frac{\\pi}{3}$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分\n令 $t=\\sqrt{x-2}$，则 $x=t^2+2$，$\\mathrm dx=2t\\,\\mathrm dt$，且 $x+7=t^2+9$。当 $x=2$ 时 $t=0$，当 $x\\to+\\infty$ 时 $t\\to+\\infty$。于是\n$$\\int_2^{+\\infty}\\frac{\\mathrm dx}{(x+7)\\sqrt{x-2}}\n=\\int_0^{+\\infty}\\frac{2t\\,\\mathrm dt}{(t^2+9)t}\n=2\\int_0^{+\\infty}\\frac{\\mathrm dt}{t^2+9}.$$\n由\n$$\\int\\frac{\\mathrm dt}{t^2+9}=\\frac13\\arctan\\frac t3+C,$$\n得原积分等于\n$$\\lim_{T\\to+\\infty}2\\cdot\\frac13\\left[\\arctan\\frac t3\\right]_0^T\n=\\frac23\\cdot\\frac{\\pi}{2}=\\frac{\\pi}{3}.$$\n故应填 $\\frac{\\pi}{3}$。"
+  },
+  {
+   "i": 1547,
+   "a": "$y=2x+1$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线\n设斜渐近线为 $y=ax+b$。由\n$$a=\\lim_{x\\to\\infty}\\frac{y}{x}=\\lim_{x\\to\\infty}\\frac{2x-1}{x}e^{1/x}=2,$$\n再求\n$$b=\\lim_{x\\to\\infty}(y-2x)=\\lim_{x\\to\\infty}\\left[(2x-1)e^{1/x}-2x\\right].$$\n令 $t=\\frac1x$，则 $t\\to0$，于是\n$$b=\\lim_{t\\to0}\\left[\\left(\\frac2t-1\\right)e^t-\\frac2t\\right]\n=\\lim_{t\\to0}\\left[\\frac{2(e^t-1)}t-e^t\\right]=2\\cdot1-1=1.$$\n同样计算可知 $x\\to-\\infty$ 时也得到 $a=2,\\ b=1$。因此曲线的斜渐近线方程为\n$$y=2x+1.$$"
+  }
+ ]
+}

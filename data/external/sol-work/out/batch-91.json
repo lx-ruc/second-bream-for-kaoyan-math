@@ -1,0 +1,58 @@
+{
+ "batch": "91",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1827,
+   "a": "D",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。由协方差的双线性性质，并注意 $X,Y$ 独立同分布，有 $\\mathrm{Cov}(X,Y)=0$，$\\mathrm{Var}(X)=\\mathrm{Var}(Y)$，于是 $\\mathrm{Cov}(U,V)=\\mathrm{Cov}(X-Y,X+Y)=\\mathrm{Cov}(X,X)+\\mathrm{Cov}(X,Y)-\\mathrm{Cov}(Y,X)-\\mathrm{Cov}(Y,Y)=\\mathrm{Var}(X)-\\mathrm{Var}(Y)=0$。当方差非零时，$\\rho_{UV}=\\frac{\\mathrm{Cov}(U,V)}{\\sqrt{\\mathrm{Var}(U)\\mathrm{Var}(V)}}=0$；退化情形下协方差仍为零。$U,V$ 不一定独立，例如一般情形下不能由协方差为零推出独立。因此必然成立的是相关系数为零。故选 D。"
+  },
+  {
+   "i": 1828,
+   "a": "C",
+   "atoms": [
+    "P2-5",
+    "P2-2"
+   ],
+   "sol": "【大纲知识点】常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）；随机变量分布函数的概念及其性质。令 $Z=\\frac{X-\\mu}{\\sigma}$，则 $Z\\sim N(0,1)$，因此 $P\\{|X-\\mu|<\\sigma\\}=P\\{|Z|<1\\}=\\Phi(1)-\\Phi(-1)=2\\Phi(1)-1$。该值与 $\\sigma$ 无关，所以随 $\\sigma$ 增加保持不变。故选 C。"
+  },
+  {
+   "i": 1829,
+   "a": "在 $x=0$ 处连续且可导，$f'(0)=0$",
+   "atoms": [
+    "H2-2",
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】函数的可导性与连续性之间的关系；导数和微分的概念。先看连续性：当 $x\\to0^-$ 时，$1-\\cos x\\sim \\frac{x^2}{2}$，故 $f(x)=\\frac{2}{x^2}(1-\\cos x)\\to1$；当 $x\\to0^+$ 时，由积分中值定理或洛必达法则，$\\lim_{x\\to0^+}\\frac1x\\int_0^x\\cos t^2\\,dt=1$。而 $f(0)=1$，所以 $f(x)$ 在 $x=0$ 处连续。再看可导性：左导数为 $\\lim_{x\\to0^-}\\frac{f(x)-1}{x}=\\lim_{x\\to0^-}\\frac{\\frac{2}{x^2}(1-\\cos x)-1}{x}$。由 $1-\\cos x=\\frac{x^2}{2}-\\frac{x^4}{24}+o(x^4)$，得 $f(x)=1-\\frac{x^2}{12}+o(x^2)$，故左导数为 $0$。右导数为 $\\lim_{x\\to0^+}\\frac{\\frac1x\\int_0^x\\cos t^2dt-1}{x}=\\lim_{x\\to0^+}\\frac{\\int_0^x\\cos t^2dt-x}{x^2}$，用洛必达法则得 $\\lim_{x\\to0^+}\\frac{\\cos x^2-1}{2x}=0$。左右导数相等，故 $f(x)$ 在 $x=0$ 处可导且 $f'(0)=0$。"
+  },
+  {
+   "i": 1830,
+   "a": "$f(x)=3e^{3x}-2e^{2x}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。在积分 $\\int_0^{3x}f\\left(\\frac t3\\right)dt$ 中作代换 $t=3u$，得 $\\int_0^{3x}f\\left(\\frac t3\\right)dt=3\\int_0^x f(u)\\,du$。因此 $f(x)=3\\int_0^x f(u)\\,du+e^{2x}$。令 $x=0$，得 $f(0)=1$。两边求导得 $f'(x)=3f(x)+2e^{2x}$，即 $f'(x)-3f(x)=2e^{2x}$。乘以积分因子 $e^{-3x}$，得 $(e^{-3x}f(x))'=2e^{-x}$，积分得 $e^{-3x}f(x)=-2e^{-x}+C$，即 $f(x)=Ce^{3x}-2e^{2x}$。由 $f(0)=1$ 得 $C-2=1$，$C=3$，故 $f(x)=3e^{3x}-2e^{2x}$。代回原方程检验成立。"
+  },
+  {
+   "i": 1831,
+   "a": "$y=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}-2^n}{n}x^n,\\quad x\\in\\left(-\\frac12,\\frac12\\right)$",
+   "atoms": [
+    "H7-12",
+    "H7-8"
+   ],
+   "sol": "【大纲知识点】初等函数的幂级数展开式；幂级数及其收敛半径、收敛区间（指开区间）和收敛域。因 $1-x-2x^2=(1-2x)(1+x)$，在 $x=0$ 的邻域内有 $y=\\ln(1-2x)+\\ln(1+x)$。利用 $\\ln(1+u)=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}u^n$（$|u|<1$），得 $\\ln(1-2x)=-\\sum_{n=1}^{\\infty}\\frac{2^n}{n}x^n$（$|x|<\\frac12$），$\\ln(1+x)=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}x^n$（$|x|<1$）。在公共收敛区间 $|x|<\\frac12$ 内相加，得 $y=\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}-2^n}{n}x^n$。由于 $x=\\frac12$ 为函数的奇点，而 $x=-\\frac12$ 不是最近的奇点，故收敛半径 $R=\\frac12$，收敛区间为 $\\left(-\\frac12,\\frac12\\right)$。（若求收敛域，则 $x=-\\frac12$ 处级数收敛，$x=\\frac12$ 处发散，收敛域为 $[-\\frac12,\\frac12)$。）"
+  },
+  {
+   "i": 1832,
+   "a": "$-\\sqrt{\\frac{\\pi}{2}}$",
+   "atoms": [
+    "H5-S3-3",
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】无界区域上简单的反常二重积分；二重积分的概念、基本性质和计算（直角坐标、极坐标）。利用 $\\min\\{x,y\\}=\\frac{x+y-|x-y|}{2}$，得 $I=\\frac12\\iint_{\\mathbb R^2}(x+y)e^{-(x^2+y^2)}dxdy-\\frac12\\iint_{\\mathbb R^2}|x-y|e^{-(x^2+y^2)}dxdy$。由于 $xe^{-(x^2+y^2)}$ 与 $ye^{-(x^2+y^2)}$ 关于相应变量为奇函数，前一个积分为 $0$。作旋转代换 $u=\\frac{x-y}{\\sqrt2}$，$v=\\frac{x+y}{\\sqrt2}$，其雅可比绝对值为 $1$，且 $x^2+y^2=u^2+v^2$，$|x-y|=\\sqrt2|u|$。于是 $\\iint_{\\mathbb R^2}|x-y|e^{-(x^2+y^2)}dxdy=\\sqrt2\\int_{-\\infty}^{+\\infty}|u|e^{-u^2}du\\int_{-\\infty}^{+\\infty}e^{-v^2}dv=\\sqrt2\\cdot1\\cdot\\sqrt\\pi=\\sqrt{2\\pi}$。故 $I=-\\frac12\\sqrt{2\\pi}=-\\sqrt{\\frac{\\pi}{2}}$。"
+  }
+ ]
+}

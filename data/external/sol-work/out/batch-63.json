@@ -1,0 +1,57 @@
+{
+ "batch": "63",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1146,
+   "a": "$(0,\\sqrt{\\frac{2}{5}},\\sqrt{\\frac{3}{5}})$",
+   "atoms": [
+    "H5-S1-5"
+   ],
+   "sol": "【大纲知识点】曲面的切平面和法线。曲线 $3x^{2}+2y^{2}=12,z=0$ 绕 $y$ 轴旋转时，原曲线上点 $(x_0,y_0,0)$ 到 $y$ 轴的距离平方为 $x_0^{2}$，旋转后满足 $x^{2}+z^{2}=x_0^{2}$。代入原方程得旋转曲面 $F(x,y,z)=3x^{2}+2y^{2}+3z^{2}-12=0$。令 $F=3x^{2}+2y^{2}+3z^{2}-12$，则 $\\nabla F=(6x,4y,6z)$，在点 $(0,\\sqrt3,\\sqrt2)$ 处法向量方向为 $(0,4\\sqrt3,6\\sqrt2)$。其模为 $\\sqrt{(4\\sqrt3)^2+(6\\sqrt2)^2}=\\sqrt{120}=2\\sqrt{30}$。单位化得 $(0,\\frac{4\\sqrt3}{2\\sqrt{30}},\\frac{6\\sqrt2}{2\\sqrt{30}})=(0,\\sqrt{\\frac25},\\sqrt{\\frac35})$。椭球内部满足 $F<0$，故 $\\nabla F$ 指向外侧。因此所求单位法向量为 $(0,\\sqrt{\\frac25},\\sqrt{\\frac35})$。"
+  },
+  {
+   "i": 1147,
+   "a": "$\\frac{2\\pi}{3}$",
+   "atoms": [
+    "H7-S1-2"
+   ],
+   "sol": "【大纲知识点】函数的傅里叶系数与傅里叶级数。在区间 $[-\\pi,\\pi]$ 上，傅里叶系数 $b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}f(x)\\sin nx\\,dx$。因为 $x^{2}\\sin nx$ 为奇函数，其在 $[-\\pi,\\pi]$ 上积分为 $0$，故 $b_n=\\frac1\\pi\\int_{-\\pi}^{\\pi}\\pi x\\sin nx\\,dx=\\int_{-\\pi}^{\\pi}x\\sin nx\\,dx=2\\int_0^{\\pi}x\\sin nx\\,dx$。由 $\\int x\\sin nx\\,dx=-\\frac{x\\cos nx}{n}+\\frac{\\sin nx}{n^{2}}$，得 $b_n=2\\left[-\\frac{x\\cos nx}{n}+\\frac{\\sin nx}{n^{2}}\\right]_0^{\\pi}=2\\left(-\\frac{\\pi(-1)^n}{n}\\right)=\\frac{2\\pi(-1)^{n+1}}{n}$。取 $n=3$，得 $b_3=\\frac{2\\pi(-1)^4}{3}=\\frac{2\\pi}{3}$。"
+  },
+  {
+   "i": 1148,
+   "a": "$\\frac{1}{x^{2}+y^{2}+z^{2}}$",
+   "atoms": [
+    "H6-11"
+   ],
+   "sol": "【大纲知识点】散度、旋度的概念及计算。设 $r^{2}=x^{2}+y^{2}+z^{2}$，则 $u=\\ln\\sqrt{x^{2}+y^{2}+z^{2}}=\\frac12\\ln(x^{2}+y^{2}+z^{2})$。于是 $\\frac{\\partial u}{\\partial x}=\\frac{x}{x^{2}+y^{2}+z^{2}}$，同理 $\\frac{\\partial u}{\\partial y}=\\frac{y}{x^{2}+y^{2}+z^{2}}$，$\\frac{\\partial u}{\\partial z}=\\frac{z}{x^{2}+y^{2}+z^{2}}$。记 $s=x^{2}+y^{2}+z^{2}$，则 $\\operatorname{div}(\\operatorname{grad}u)=\\frac{\\partial}{\\partial x}\\left(\\frac{x}{s}\\right)+\\frac{\\partial}{\\partial y}\\left(\\frac{y}{s}\\right)+\\frac{\\partial}{\\partial z}\\left(\\frac{z}{s}\\right)$。计算得 $\\frac{\\partial}{\\partial x}\\left(\\frac{x}{s}\\right)=\\frac1s-\\frac{2x^{2}}{s^{2}}$，三项相加为 $\\frac3s-\\frac{2(x^{2}+y^{2}+z^{2})}{s^{2}}=\\frac3s-\\frac2s=\\frac1s$。因此 $\\operatorname{div}(\\operatorname{grad}u)=\\frac{1}{x^{2}+y^{2}+z^{2}}$（在原点外）。"
+  },
+  {
+   "i": 1149,
+   "a": "$k(1,1,\\cdots,1)^{\\mathrm{T}},\\ k\\in\\mathbb{R}$",
+   "atoms": [
+    "L4-5",
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；齐次线性方程组有非零解的充分必要条件。矩阵 $A$ 的各行元素之和均为零，即 $(1,1,\\cdots,1)A^{\\mathrm{T}}=0$ 按行理解，等价于 $A(1,1,\\cdots,1)^{\\mathrm{T}}=0$，故 $\\eta=(1,1,\\cdots,1)^{\\mathrm{T}}$ 是齐次方程组 $Ax=0$ 的非零解。又 $r(A)=n-1$，所以齐次方程组解空间的维数为 $n-r(A)=1$，基础解系只含一个向量，$\\eta$ 即可作为基础解系。因此通解为 $x=k(1,1,\\cdots,1)^{\\mathrm{T}}$，其中 $k$ 为任意常数。"
+  },
+  {
+   "i": 1150,
+   "a": "B",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系。由变上限积分可得 $f'(x)=\\sin((\\sin x)^2)\\cos x$，而 $g'(x)=3x^{2}+4x^{3}$。当 $x\\to0$ 时，$\\sin((\\sin x)^2)\\sim(\\sin x)^2\\sim x^{2}$，$\\cos x\\to1$，故 $f'(x)\\sim x^{2}$；同时 $g'(x)\\sim3x^{2}$。又 $f(0)=g(0)=0$，由洛必达法则 $\\lim_{x\\to0}\\frac{f(x)}{g(x)}=\\lim_{x\\to0}\\frac{f'(x)}{g'(x)}=\\frac13$。极限为非零常数且不等于 $1$，所以当 $x\\to0$ 时 $f(x)$ 与 $g(x)$ 是同阶但非等价无穷小。故选 B。"
+  },
+  {
+   "i": 1151,
+   "a": "A",
+   "atoms": [
+    "H3-S1-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。令 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，则 $x^{2}+y^{2}=r^{2}$，$x^{2}-y^{2}=r^{2}\\cos2\\theta$。代入双纽线方程 $(x^{2}+y^{2})^{2}=x^{2}-y^{2}$，得 $r^{4}=r^{2}\\cos2\\theta$，即 $r^{2}=\\cos2\\theta$（非原点部分），并要求 $\\cos2\\theta\\ge0$。图形关于坐标轴对称，位于第一象限的部分对应 $0\\le\\theta\\le\\frac\\pi4$。每象限部分的面积为 $\\frac12\\int_0^{\\pi/4}r^{2}\\,d\\theta=\\frac12\\int_0^{\\pi/4}\\cos2\\theta\\,d\\theta$，共有四块对称部分，故总面积 $S=4\\cdot\\frac12\\int_0^{\\pi/4}\\cos2\\theta\\,d\\theta=2\\int_0^{\\pi/4}\\cos2\\theta\\,d\\theta$。故选 A。"
+  }
+ ]
+}

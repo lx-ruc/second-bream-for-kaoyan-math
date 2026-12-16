@@ -1,0 +1,58 @@
+{
+ "batch": "74",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1129,
+   "a": "D",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。偏导数存在只反映函数沿坐标轴方向的变化，不能控制沿任意方向的变化，故不是连续的充分条件。反例：令 $f(x,y)=\\frac{xy}{x^2+y^2}\\ ((x,y)\\ne(0,0))$，且 $f(0,0)=0$，则 $f_x'(0,0)=f_y'(0,0)=0$，但沿 $y=x$ 有 $f(x,x)\\to \\frac12\\ne f(0,0)$，故不连续。另一方面，连续也不保证偏导数存在，例如 $f(x,y)=\\sqrt{x^2+y^2}$ 在原点连续，但 $f_x'(0,0)=\\lim_{h\\to0}\\frac{|h|}{h}$ 不存在。因此偏导数存在既非充分条件又非必要条件。故选 D。"
+  },
+  {
+   "i": 1130,
+   "a": "C",
+   "atoms": [
+    "H7-7",
+    "H7-5",
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；正项级数收敛性的判别法（比较、比值、根值、积分判别法）；几何级数与 $p$ 级数及其收敛性。因为 $\\lambda>0$，所以 $\\sqrt{n^2+\\lambda}>n$，从而 $0\\le \\frac{|a_n|}{\\sqrt{n^2+\\lambda}}\\le \\frac{|a_n|}{n}$。由柯西不等式，$\\sum_{n=1}^{\\infty}\\frac{|a_n|}{n}\\le \\left(\\sum_{n=1}^{\\infty}a_n^2\\right)^{1/2}\\left(\\sum_{n=1}^{\\infty}\\frac1{n^2}\\right)^{1/2}$。已知 $\\sum a_n^2$ 收敛，且 $p=2>1$ 时 $\\sum \\frac1{n^2}$ 收敛，故 $\\sum \\frac{|a_n|}{\\sqrt{n^2+\\lambda}}$ 收敛，即原级数绝对收敛。故选 C。"
+  },
+  {
+   "i": 1131,
+   "a": "D",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。当 $x\\to0$ 时，$\\tan x\\sim x$，$1-\\cos x\\sim\\frac{x^2}{2}$，$\\ln(1-2x)=-2x-2x^2+o(x^2)$，$1-\\mathrm e^{-x^2}=x^2+o(x^2)$。故分子为 $ax+\\frac b2x^2+o(x^2)$，分母为 $-2cx+(d-2c)x^2+o(x^2)$。由于 $a^2+c^2\\ne0$ 且极限为有限非零数 $2$，必须 $a\\ne0,c\\ne0$，并且最低阶项系数之比满足 $\\frac{a}{-2c}=2$，即 $a=-4c$。反之，当 $a=-4c$ 时，极限最低阶项之比即为 $2$，与 $b,d$ 无关。故选 D。"
+  },
+  {
+   "i": 1132,
+   "a": "C",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关。因 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性无关，判断变换后向量组是否线性无关等价于判断相应系数矩阵是否非奇异。选项 A 中 $(\\alpha_1+\\alpha_2)-(\\alpha_2+\\alpha_3)+(\\alpha_3+\\alpha_4)-(\\alpha_4+\\alpha_1)=0$，线性相关；选项 B 中四个向量之和为 $0$，线性相关；选项 D 中 $(\\alpha_1+\\alpha_2)-(\\alpha_2+\\alpha_3)+(\\alpha_3-\\alpha_4)+(\\alpha_4-\\alpha_1)=0$，线性相关。对选项 C，设 $x_1(\\alpha_1+\\alpha_2)+x_2(\\alpha_2+\\alpha_3)+x_3(\\alpha_3+\\alpha_4)+x_4(\\alpha_4-\\alpha_1)=0$，由 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4$ 线性无关得 $x_1-x_4=0,\\ x_1+x_2=0,\\ x_2+x_3=0,\\ x_3+x_4=0$，解得 $x_1=x_2=x_3=x_4=0$，故其线性无关。故选 C。"
+  },
+  {
+   "i": 1133,
+   "a": "$\\left.\\frac{\\mathrm dy}{\\mathrm dx}\\right|_{t=\\sqrt{\\pi/2}}=\\sqrt{\\frac{\\pi}{2}},\\quad \\left.\\frac{\\mathrm d^2y}{\\mathrm dx^2}\\right|_{t=\\sqrt{\\pi/2}}=-\\frac1{\\sqrt{2\\pi}}$",
+   "atoms": [
+    "H2-S1-3",
+    "H2-7",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；高阶导数；复合函数、反函数、隐函数的微分法。在 $t_0=\\sqrt{\\pi/2}>0$ 的邻域内 $t>0$。记 $F(t)=\\int_1^{t^2}\\frac{\\cos u}{2\\sqrt u}\\,\\mathrm du$，由变上限积分求导及复合函数求导，$F'(t)=\\frac{\\cos(t^2)}{2\\sqrt{t^2}}\\cdot 2t=\\cos t^2$。于是 $y_t'=\\cos t^2-2t^2\\sin t^2-\\cos t^2=-2t^2\\sin t^2$，而 $x_t'=-2t\\sin t^2$，故 $\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{y_t'}{x_t'}=t$。当 $t=\\sqrt{\\pi/2}$ 时，$t^2=\\pi/2$，$\\sin t^2=1$，所以 $\\left.\\frac{\\mathrm dy}{\\mathrm dx}\\right|_{t=\\sqrt{\\pi/2}}=\\sqrt{\\frac{\\pi}{2}}$。又 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)}{x_t'}=\\frac1{-2t\\sin t^2}$，代入 $t=\\sqrt{\\pi/2}$ 得 $\\left.\\frac{\\mathrm d^2y}{\\mathrm dx^2}\\right|_{t=\\sqrt{\\pi/2}}=-\\frac1{2\\sqrt{\\pi/2}}=-\\frac1{\\sqrt{2\\pi}}$。"
+  },
+  {
+   "i": 1134,
+   "a": "$\\displaystyle \\sum_{m=1}^{\\infty}\\frac{x^{4m+1}}{4m+1}=x^5/5+x^9/9+x^{13}/13+\\cdots,\\quad |x|<1$",
+   "atoms": [
+    "H7-12"
+   ],
+   "sol": "【大纲知识点】初等函数的幂级数展开式。当 $|x|<1$ 时，$\\frac14\\ln\\frac{1+x}{1-x}=\\frac12\\sum_{k=0}^{\\infty}\\frac{x^{2k+1}}{2k+1}$，$\\frac12\\arctan x=\\frac12\\sum_{k=0}^{\\infty}\\frac{(-1)^k x^{2k+1}}{2k+1}$。两式相加得 $\\frac12\\sum_{k=0}^{\\infty}\\frac{1+(-1)^k}{2k+1}x^{2k+1}$，其中只有 $k=2m$ 时 $1+(-1)^k=2$，故等于 $\\sum_{m=0}^{\\infty}\\frac{x^{4m+1}}{4m+1}$。再减去 $x$，恰好消去 $m=0$ 时的首项 $x$，所以 $f(x)=\\sum_{m=1}^{\\infty}\\frac{x^{4m+1}}{4m+1}=\\frac{x^5}{5}+\\frac{x^9}{9}+\\frac{x^{13}}{13}+\\cdots$，收敛区间为 $|x|<1$。"
+  }
+ ]
+}

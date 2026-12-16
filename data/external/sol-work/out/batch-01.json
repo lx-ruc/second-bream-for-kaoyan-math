@@ -1,0 +1,59 @@
+{
+ "batch": "01",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1280,
+   "a": "正确",
+   "atoms": [
+    "H4-13",
+    "H4-11",
+    "H4-12"
+   ],
+   "sol": "【大纲知识点】平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件；平面方程；直线方程。第一条直线的方向向量为 $\\boldsymbol v_1=(0,1,1)$，第二条直线的方向向量为 $\\boldsymbol v_2=(1,2,1)$。所求平面与两直线都平行，故其法向量 $\\boldsymbol n$ 同时垂直于 $\\boldsymbol v_1,\\boldsymbol v_2$，可取 $\\boldsymbol n=\\boldsymbol v_1\\times\\boldsymbol v_2=(-1,1,-1)$，等价地取 $(1,-1,1)$。平面过原点，故平面方程为 $x-y+z=0$。因此题中断言正确。"
+  },
+  {
+   "i": 1281,
+   "a": "x=-\\frac{1}{\\ln 2}，极小值为 -\\frac{1}{e\\ln 2}",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别。由 $y=x2^x$ 得 $y'=2^x+x2^x\\ln2=2^x(1+x\\ln2)$。令 $y'=0$，得唯一驻点 $x_0=-\\frac{1}{\\ln2}$。因 $2^x>0$，且 $1+x\\ln2$ 随 $x$ 增大而增大，故当 $x<x_0$ 时 $y'<0$，当 $x>x_0$ 时 $y'>0$，所以 $x=x_0$ 为极小值点。极小值为 $y(x_0)=\\left(-\\frac{1}{\\ln2}\\right)2^{-1/\\ln2}=-\\frac{1}{\\ln2}\\cdot e^{-1}=-\\frac{1}{e\\ln2}$。故填 $x=-\\frac{1}{\\ln2}$，极小值为 $-\\frac{1}{e\\ln2}$。"
+  },
+  {
+   "i": 1282,
+   "a": "\\frac{3}{2}",
+   "atoms": [
+    "H3-10",
+    "H3-S1-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值。曲线 $y=\\ln x$ 与 $y=0$ 交于 $(1,0)$；直线 $y=e+1-x$ 与 $y=0$ 交于 $(e+1,0)$；曲线与直线交于 $(e,1)$。因此所围图形在 $[1,e]$ 上由 $y=\\ln x$ 为上边界，在 $[e,e+1]$ 上由 $y=e+1-x$ 为上边界。面积 $S=\\int_1^e\\ln x\\,\\mathrm dx+\\int_e^{e+1}(e+1-x)\\,\\mathrm dx$。其中 $\\int_1^e\\ln x\\,\\mathrm dx=[x\\ln x-x]_1^e=1$，$\\int_e^{e+1}(e+1-x)\\,\\mathrm dx=\\frac12$，故 $S=1+\\frac12=\\frac32$。"
+  },
+  {
+   "i": 1283,
+   "a": "-18\\pi",
+   "atoms": [
+    "H6-4",
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】格林公式；两类曲线积分的概念、性质及计算。设 $P=2xy-2y$，$Q=x^2-4x$，则 $\\frac{\\partial Q}{\\partial x}=2x-4$，$\\frac{\\partial P}{\\partial y}=2x-2$，于是 $\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}=-2$。$L$ 为取正向的圆 $x^2+y^2=9$，其所围区域 $D$ 的面积为 $9\\pi$。由格林公式，原积分 $=\\iint_D\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)\\mathrm dx\\mathrm dy=\\iint_D(-2)\\,\\mathrm dx\\mathrm dy=-2\\cdot 9\\pi=-18\\pi$。"
+  },
+  {
+   "i": 1284,
+   "a": "(1,1,-1)",
+   "atoms": [
+    "L3-2"
+   ],
+   "sol": "【大纲知识点】向量的线性组合与线性表示。设 $\\boldsymbol\\alpha=x_1\\boldsymbol\\alpha_1+x_2\\boldsymbol\\alpha_2+x_3\\boldsymbol\\alpha_3$，则 $(2,0,0)=x_1(1,1,0)+x_2(1,0,1)+x_3(0,1,1)$。比较分量得方程组 $x_1+x_2=2$，$x_1+x_3=0$，$x_2+x_3=0$。由后两式得 $x_2=-x_3=x_1$，代入第一式得 $2x_1=2$，故 $x_1=1,x_2=1,x_3=-1$。因此 $\\boldsymbol\\alpha$ 在该基底下的坐标为 $(1,1,-1)$。"
+  },
+  {
+   "i": 1285,
+   "a": "a=4,\\ b=1",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。记 $F(x)=\\int_0^x\\frac{t^2}{\\sqrt{a+t^2}}\\,\\mathrm dt$。因 $a>0$，当 $t\\to0$ 时 $\\frac{t^2}{\\sqrt{a+t^2}}\\sim\\frac{t^2}{\\sqrt a}$，故 $F(x)\\sim\\frac{x^3}{3\\sqrt a}$。又 $bx-\\sin x=(b-1)x+\\frac{x^3}{6}+o(x^3)$。若 $b\\ne1$，则分母为一阶无穷小，而分子为三阶无穷小，极限只能为 $0$，不可能等于 $1$，所以必有 $b=1$。此时 $x-\\sin x\\sim\\frac{x^3}{6}$，从而 $\\lim_{x\\to0}\\frac{F(x)}{x-\\sin x}=\\lim_{x\\to0}\\frac{x^3/(3\\sqrt a)}{x^3/6}=\\frac{2}{\\sqrt a}$。由 $\\frac{2}{\\sqrt a}=1$，得 $a=4$。故 $a=4,\\ b=1$。"
+  }
+ ]
+}

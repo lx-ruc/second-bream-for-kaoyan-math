@@ -20,6 +20,12 @@
       "pages": [
         "pages/exam/exam"
       ]
+    },
+    {
+      "root": "packageFormula",
+      "pages": [
+        "pages/deck/deck"
+      ]
     }
   ],
   "window": {

@@ -1,0 +1,61 @@
+{
+ "batch": "167",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1609,
+   "a": "$-\\dfrac{e}{16(1+2\\ln 2)^2}$",
+   "atoms": [
+    "H2-S2-3",
+    "H2-7",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；高阶导数；复合函数、反函数、隐函数的微分法。由 $x=1+2t^2$ 得 $\\dfrac{dx}{dt}=4t$。令 $v=1+2\\ln t$，则 $\\dfrac{dv}{dt}=\\dfrac{2}{t}$，于是 $\\dfrac{dy}{dt}=\\dfrac{e^v}{v}\\cdot\\dfrac{2}{t}=\\dfrac{2e^v}{tv}$。因此 $\\dfrac{dy}{dx}=\\dfrac{dy/dt}{dx/dt}=\\dfrac{e^v}{2t^2v}$。记 $g(t)=\\dfrac{e^v}{2t^2v}$，由乘积求导及复合求导得 $\\dfrac{dg}{dt}=g(t)\\left(\\dfrac{2}{t}-\\dfrac{2}{t}-\\dfrac{2}{tv}\\right)=-\\dfrac{e^v}{t^3v^2}$。故 $\\dfrac{d^2y}{dx^2}=\\dfrac{dg/dt}{dx/dt}=-\\dfrac{e^v}{4t^4v^2}$。当 $x=9$ 时，$1+2t^2=9$，结合 $t>1$ 得 $t=2$，此时 $v=1+2\\ln 2$，$e^v=4e$。所以 $\\left.\\dfrac{d^2y}{dx^2}\\right|_{x=9}=-\\dfrac{4e}{4\\cdot 2^4(1+2\\ln 2)^2}=-\\dfrac{e}{16(1+2\\ln 2)^2}$。"
+  },
+  {
+   "i": 1610,
+   "a": "$\\dfrac{(x-1)e^{\\arctan x}}{2\\sqrt{1+x^2}}+C$",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分；基本积分公式。令 $t=\\arctan x$，则 $x=\\tan t$，$dx=\\sec^2 t\\,dt$，$1+x^2=\\sec^2 t$。原积分化为 $\\displaystyle\\int \\frac{\\tan t\\,e^t\\sec^2t}{\\sec^3t}\\,dt=\\int e^t\\tan t\\cos t\\,dt=\\int e^t\\sin t\\,dt$。由分部积分得 $\\displaystyle\\int e^t\\sin t\\,dt=\\frac12 e^t(\\sin t-\\cos t)+C$。回代 $t=\\arctan x$，有 $\\sin t=\\dfrac{x}{\\sqrt{1+x^2}}$，$\\cos t=\\dfrac{1}{\\sqrt{1+x^2}}$，故原积分 $=\\dfrac{(x-1)e^{\\arctan x}}{2\\sqrt{1+x^2}}+C$。"
+  },
+  {
+   "i": 1611,
+   "a": "当 $k<4$ 时无交点；当 $k=4$ 时有 $1$ 个交点；当 $k>4$ 时有 $2$ 个交点。",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质。交点满足 $4\\ln x+k=4x+\\ln^4x$，即 $k=4x+(\\ln x)^4-4\\ln x$，其中 $x>0$。令 $t=\\ln x$，则 $x=e^t$，并设 $F(t)=4e^t+t^4-4t$。则 $F'(t)=4(e^t+t^3-1)$。令 $h(t)=e^t+t^3-1$，因 $h'(t)=e^t+3t^2>0$，故 $h$ 严格递增，且 $h(0)=0$。于是当 $t<0$ 时 $F'(t)<0$，当 $t>0$ 时 $F'(t)>0$，即 $F$ 在 $(-\\infty,0)$ 上严格递减，在 $(0,\\infty)$ 上严格递增，最小值 $F(0)=4$。又 $t\\to-\\infty$ 时 $t^4-4t\\to+\\infty$，$t\\to+\\infty$ 时 $F(t)\\to+\\infty$。结合连续性与单调性：当 $k<4$ 时方程无解；当 $k=4$ 时只有 $t=0$ 一解，即 $x=1$；当 $k>4$ 时在 $(-\\infty,0)$ 和 $(0,\\infty)$ 内各有一个解，共两个交点。"
+  },
+  {
+   "i": 1612,
+   "a": "(1) $x^2+2y^2=1\\ (x>0,y>0)$，即 $f(x)=\\sqrt{\\dfrac{1-x^2}{2}}$；(2) $s=\\dfrac{l}{2\\sqrt2}$。",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用。设 $P(x,y)$ 在第一象限曲线上，$y>0$。设法线与 $y$ 轴交于 $Q(0,Y)$。由于线段 $PQ$ 被 $x$ 轴平分，其中点在 $x$ 轴上，故 $\\dfrac{y+Y}{2}=0$，即 $Y=-y$。于是法线 $PQ$ 的斜率为 $\\dfrac{-y-y}{0-x}=\\dfrac{2y}{x}$。又曲线在 $P$ 处法线斜率为 $-\\dfrac1{y'}$，所以 $-\\dfrac1{y'}=\\dfrac{2y}{x}$，即 $y'=-\\dfrac{x}{2y}$。分离变量得 $2y\\,dy=-x\\,dx$，积分得 $x^2+2y^2=C$。代入点 $\\left(\\dfrac{\\sqrt2}{2},\\dfrac12\\right)$ 得 $C=\\dfrac12+2\\cdot\\dfrac14=1$。故曲线在第一象限的方程为 $x^2+2y^2=1$，即 $y=f(x)=\\sqrt{\\dfrac{1-x^2}{2}}$（$0<x<1$）。对于第二问，参数化该椭圆第一象限部分：$x=\\cos\\theta$，$y=\\dfrac1{\\sqrt2}\\sin\\theta$，$0\\le\\theta\\le\\dfrac{\\pi}{2}$。其弧长为 $s=\\displaystyle\\int_0^{\\pi/2}\\sqrt{\\sin^2\\theta+\\dfrac12\\cos^2\\theta}\\,d\\theta=\\dfrac1{\\sqrt2}\\int_0^{\\pi/2}\\sqrt{1+\\sin^2\\theta}\\,d\\theta$。而 $y=\\sin x$ 在 $[0,\\pi]$ 上的弧长为 $l=\\displaystyle\\int_0^{\\pi}\\sqrt{1+\\cos^2x}\\,dx=2\\int_0^{\\pi/2}\\sqrt{1+\\cos^2x}\\,dx$。令 $x=\\dfrac{\\pi}{2}-\\theta$，则 $\\displaystyle\\int_0^{\\pi/2}\\sqrt{1+\\cos^2x}\\,dx=\\int_0^{\\pi/2}\\sqrt{1+\\sin^2\\theta}\\,d\\theta$。因此 $s=\\dfrac1{\\sqrt2}\\cdot\\dfrac l2=\\dfrac{l}{2\\sqrt2}$。"
+  },
+  {
+   "i": 1613,
+   "a": "(1) $\\varphi^2(y)=t+4$（$y$ 为 $t$ 时刻液面高度）；(2) $x=\\varphi(y)=2e^{\\frac{\\pi}{6}y}\\ (y\\ge 0)$。",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用。依据题干和示意图，容器是由曲线 $x=\\varphi(y)$ 绕 $y$ 轴旋转而成的旋转曲面；底面半径为 $2$，故 $\\varphi(0)=2$，任一水平截面为半径 $\\varphi(y)$ 的圆，面积为 $\\pi\\varphi^2(y)$。设 $t$ 时刻液面高度为 $y$，液面面积为 $\\pi\\varphi^2(y)$。由于液面面积以 $\\pi\\,\\mathrm{m^2/min}$ 的速率均匀扩大，且初始液面位于底面，面积为 $\\pi\\cdot2^2=4\\pi$，故 $\\pi\\varphi^2(y)=4\\pi+\\pi t$，即 $\\varphi^2(y)=t+4$，亦即时 $t=\\varphi^2(y)-4$。这就是第(1)问的关系式。第(2)问中，液面以下体积为 $V(y)=\\displaystyle\\int_0^y\\pi\\varphi^2(u)\\,du$。注入速率为 $3\\,\\mathrm{m^3/min}$，故 $V(y)=3t=3[\\varphi^2(y)-4]$。两边对 $y$ 求导，得 $\\pi\\varphi^2(y)=6\\varphi(y)\\varphi'(y)$。因 $\\varphi(y)>0$，所以 $\\varphi'(y)=\\dfrac{\\pi}{6}\\varphi(y)$。这是变量可分离方程，解得 $\\varphi(y)=Ce^{\\frac{\\pi}{6}y}$。由 $\\varphi(0)=2$ 得 $C=2$，故 $\\varphi(y)=2e^{\\frac{\\pi}{6}y}$，即曲线方程为 $x=2e^{\\frac{\\pi}{6}y}\\ (y\\ge 0)$。"
+  },
+  {
+   "i": 1614,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。(1) 设 $\\displaystyle\\lim_{x\\to a^+}\\frac{f(2x-a)}{x-a}=L$ 存在（有限）。由于分母 $x-a\\to0$，必有分子 $f(2x-a)\\to0$；又 $2x-a\\to a^+$ 且 $f$ 在 $a$ 处连续，所以 $f(a)=0$。因为在 $(a,b)$ 内 $f'(x)>0$，故 $f$ 在 $[a,b]$ 上严格递增。于是对任意 $x\\in(a,b)$，有 $x>a$，从而 $f(x)>f(a)=0$，即在 $(a,b)$ 内 $f(x)>0$。(2) 在 $[a,b]$ 上令 $F(x)=x^2$，$G(x)=\\displaystyle\\int_a^x f(t)\\,dt$。则 $F,G$ 在 $[a,b]$ 上连续，在 $(a,b)$ 内可导，且 $F'(x)=2x$，$G'(x)=f(x)$。由(1)知在 $(a,b)$ 内 $G'(x)=f(x)>0$，不恒为零。对 $F,G$ 在 $[a,b]$ 上用柯西中值定理，存在 $\\xi\\in(a,b)$，使 $\\dfrac{F(b)-F(a)}{G(b)-G(a)}=\\dfrac{F'(\\xi)}{G'(\\xi)}=\\dfrac{2\\xi}{f(\\xi)}$。即 $\\dfrac{b^2-a^2}{\\int_a^b f(x)\\,dx}=\\dfrac{2\\xi}{f(\\xi)}$。(3) 由(2)得 $\\displaystyle\\int_a^b f(x)\\,dx=\\frac{(b^2-a^2)f(\\xi)}{2\\xi}$。在 $[a,\\xi]$ 上对 $f$ 应用拉格朗日中值定理，存在 $\\eta\\in(a,\\xi)$，使 $f(\\xi)-f(a)=f'(\\eta)(\\xi-a)$。因 $f(a)=0$，故 $f'(\\eta)=\\dfrac{f(\\xi)}{\\xi-a}$。于是 $f'(\\eta)(b^2-a^2)=\\dfrac{f(\\xi)}{\\xi-a}(b^2-a^2)=\\dfrac{2\\xi}{\\xi-a}\\cdot\\dfrac{(b^2-a^2)f(\\xi)}{2\\xi}=\\dfrac{2\\xi}{\\xi-a}\\displaystyle\\int_a^b f(x)\\,dx$。且 $\\eta\\in(a,\\xi)$，故 $\\eta\\neq\\xi$，命题得证。"
+  }
+ ]
+}

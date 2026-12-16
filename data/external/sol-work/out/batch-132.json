@@ -1,0 +1,60 @@
+{
+ "batch": "132",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1918,
+   "a": "\\frac{3}{4}",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数 令 $F(x)=\\displaystyle\\int_0^x t f(2x-t)\\,dt$。作代换 $u=2x-t$，则 $t=2x-u$，$dt=-du$，且 $t=0$ 对应 $u=2x$，$t=x$ 对应 $u=x$，故 $F(x)=\\displaystyle\\int_x^{2x}(2x-u)f(u)\\,du$。由积分上限函数的求导公式，$F'(x)=2\\displaystyle\\int_x^{2x}f(u)\\,du-xf(x)$。另一方面，$\\dfrac12\\arctan x^2$ 的导数为 $\\dfrac{x}{1+x^4}$，因此 $2\\displaystyle\\int_x^{2x}f(u)\\,du-xf(x)=\\dfrac{x}{1+x^4}$。令 $x=1$，得 $2\\displaystyle\\int_1^2f(u)\\,du-f(1)=\\dfrac12$。由 $f(1)=1$，得 $2\\displaystyle\\int_1^2f(u)\\,du=1+\\dfrac12=\\dfrac32$，所以 $\\displaystyle\\int_1^2f(x)\\,dx=\\dfrac34$。"
+  },
+  {
+   "i": 1919,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒） (1) 令 $\\varphi(x)=f(x)-x$，则 $\\varphi(x)$ 在 $[0,1]$ 上连续且 $\\varphi\\left(\\dfrac12\\right)=1-\\dfrac12=\\dfrac12>0$，$\\varphi(1)=0-1=-1<0$。由闭区间上连续函数的零点定理，存在 $\\eta\\in\\left(\\dfrac12,1\\right)$，使 $\\varphi(\\eta)=0$，即 $f(\\eta)=\\eta$。(2) 对任意实数 $\\lambda$，在 $[0,\\eta]$ 上令 $F(x)=e^{-\\lambda x}[f(x)-x]$。由于 $f(x)$ 在 $[0,1]$ 上连续、在 $(0,1)$ 内可导，且 $\\eta<1$，故 $F(x)$ 在 $[0,\\eta]$ 上连续、在 $(0,\\eta)$ 内可导。又 $F(0)=f(0)-0=0$，$F(\\eta)=e^{-\\lambda\\eta}[f(\\eta)-\\eta]=0$。由罗尔定理，存在 $\\xi\\in(0,\\eta)$，使 $F'(\\xi)=0$。而 $F'(x)=e^{-\\lambda x}\\{f'(x)-1-\\lambda[f(x)-x]\\}$，且 $e^{-\\lambda\\xi}\\neq0$，故 $f'(\\xi)-1-\\lambda[f(\\xi)-\\xi]=0$，即 $f'(\\xi)-\\lambda[f(\\xi)-\\xi]=1$。"
+  },
+  {
+   "i": 90403,
+   "a": "证明见解析",
+   "atoms": [
+    "L6-7",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】二次型及其矩阵的正定性；二次型及其矩阵表示 因为 $A$ 为实矩阵，所以 $(A^TA)^T=A^TA$，从而 $B=\\lambda E+A^TA$ 为实对称矩阵。对任意非零实向量 $x\\in\\mathbb R^n$，有 $x^TBx=x^T(\\lambda E+A^TA)x=\\lambda x^Tx+x^TA^TAx=\\lambda\\|x\\|^2+\\|Ax\\|^2$。因为 $\\lambda>0$，且 $x\\neq0$ 时 $\\|x\\|^2>0$，又 $\\|Ax\\|^2\\ge0$，所以 $x^TBx\\ge\\lambda\\|x\\|^2>0$。根据正定矩阵的定义，$B$ 为正定矩阵。"
+  },
+  {
+   "i": 1922,
+   "a": "联合分布为 $P(U=0,V=0)=\\frac14$，$P(U=0,V=1)=0$，$P(U=1,V=0)=\\frac14$，$P(U=1,V=1)=\\frac12$；$\\rho=\\frac{\\sqrt3}{3}$",
+   "atoms": [
+    "P3-6",
+    "P3-5",
+    "P3-2"
+   ],
+   "sol": "【大纲知识点】两个及两个以上随机变量简单函数的分布；常用二维随机变量的分布（二维均匀、二维正态）；二维离散型随机变量的概率分布、边缘分布和条件分布 矩形 $G$ 的面积为 $2$，故 $(X,Y)$ 的联合密度为 $f(x,y)=\\dfrac12$（$(x,y)\\in G$），其余为 $0$。(1) 由于 $X>2Y$ 时必有 $X>Y$，所以 $P(U=0,V=1)=0$。其余区域按面积计算：$P(U=0,V=0)=P(X\\le Y)=\\dfrac12\\displaystyle\\int_0^1 y\\,dy=\\dfrac14$；$P(U=1,V=1)=P(X>2Y)=\\dfrac12\\displaystyle\\int_0^1(2-2y)\\,dy=\\dfrac12$；$P(U=1,V=0)=1-\\dfrac14-0-\\dfrac12=\\dfrac14$。因此联合分布为 $P(U=0,V=0)=\\frac14$，$P(U=0,V=1)=0$，$P(U=1,V=0)=\\frac14$，$P(U=1,V=1)=\\frac12$。(2) 边缘分布给出 $P(U=1)=\\frac34$，$P(V=1)=\\frac12$，故 $E(U)=\\frac34$，$E(V)=\\frac12$，$E(UV)=P(U=1,V=1)=\\frac12$。于是 $\\operatorname{Cov}(U,V)=E(UV)-E(U)E(V)=\\frac12-\\frac34\\cdot\\frac12=\\frac18$。又 $D(U)=\\frac34\\cdot\\frac14=\\frac3{16}$，$D(V)=\\frac12\\cdot\\frac12=\\frac14$，从而 $\\rho=\\dfrac{\\operatorname{Cov}(U,V)}{\\sqrt{D(U)D(V)}}=\\dfrac{1/8}{\\sqrt{3/16}\\cdot(1/2)}=\\dfrac{1}{\\sqrt3}=\\dfrac{\\sqrt3}{3}$。"
+  },
+  {
+   "i": 1923,
+   "a": "证明见解析",
+   "atoms": [
+    "P6-6",
+    "P6-4",
+    "P6-3"
+   ],
+   "sol": "【大纲知识点】正态总体的常用抽样分布；χ² 分布、t 分布、F 分布；样本均值、样本方差和样本矩 设总体 $X\\sim N(\\mu,\\sigma^2)$，其中 $\\sigma>0$。由于 $X_1,\\dots,X_9$ 为简单随机样本，它们相互独立。由正态样本均值的分布，$Y_1\\sim N\\left(\\mu,\\dfrac{\\sigma^2}{6}\\right)$，$Y_2\\sim N\\left(\\mu,\\dfrac{\\sigma^2}{3}\\right)$，且 $Y_1$ 与 $Y_2$ 独立，所以 $Y_1-Y_2\\sim N\\left(0,\\dfrac{\\sigma^2}{6}+\\dfrac{\\sigma^2}{3}\\right)=N\\left(0,\\dfrac{\\sigma^2}{2}\\right)$。于是 $U=\\dfrac{\\sqrt2(Y_1-Y_2)}{\\sigma}\\sim N(0,1)$。对于后三个样本 $X_7,X_8,X_9$，$Y_2$ 为其样本均值，$S^2=\\dfrac1{2}\\sum_{i=7}^9(X_i-Y_2)^2$ 为其样本方差。由正态总体样本均值与样本方差相互独立，以及 $(n-1)S^2/\\sigma^2\\sim\\chi^2(n-1)$（这里 $n=3$），有 $Q=\\dfrac{2S^2}{\\sigma^2}\\sim\\chi^2(2)$，且 $Q$ 与 $Y_2$ 独立；又 $Y_1$ 与后三个样本独立，故 $Q$ 与 $U$ 独立。因此 $Z=\\dfrac{\\sqrt2(Y_1-Y_2)}{S}=\\dfrac{\\frac{\\sqrt2(Y_1-Y_2)}{\\sigma}}{\\sqrt{\\frac{2S^2}{\\sigma^2}\\big/2}}=\\dfrac{U}{\\sqrt{Q/2}}$。按 $t$ 分布的定义，$Z$ 服从自由度为 $2$ 的 $t$ 分布。"
+  },
+  {
+   "i": 991,
+   "a": "\\frac{\\pi}{4}",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式 被积函数可化为 $\\sqrt{2x-x^2}=\\sqrt{1-(x-1)^2}$。令 $x=1+\\sin t$，则当 $x=0$ 时 $t=-\\dfrac{\\pi}{2}$，当 $x=1$ 时 $t=0$，且 $dx=\\cos t\\,dt$，在 $\\left[-\\dfrac\\pi2,0\\right]$ 上 $\\cos t\\ge0$，故 $\\sqrt{1-(x-1)^2}=\\cos t$。于是 $\\displaystyle\\int_0^1\\sqrt{2x-x^2}\\,dx=\\int_{-\\pi/2}^{0}\\cos^2t\\,dt=\\int_{-\\pi/2}^{0}\\dfrac{1+\\cos2t}{2}\\,dt=\\left[\\dfrac t2+\\dfrac{\\sin2t}{4}\\right]_{-\\pi/2}^{0}=\\dfrac{\\pi}{4}$。也可由 $y=\\sqrt{2x-x^2}$ 表示圆 $(x-1)^2+y^2=1$ 的上半部分，在 $0\\le x\\le1$ 上对应四分之一单位圆面积，得同样结果。"
+  }
+ ]
+}

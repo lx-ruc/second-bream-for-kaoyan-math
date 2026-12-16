@@ -1,0 +1,59 @@
+{
+ "batch": "72",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1796,
+   "a": "f(x)=\\frac{1}{2}\\left(\\mathrm{e}^{x}-\\mathrm{e}^{-x}\\right)=\\sinh x\\quad(x\\ge0)",
+   "atoms": [
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用。设动直线为 $x=t\\ (t>0)$，则 $P_1=(t,f(t))$，$P_2=(t,\\mathrm{e}^{t}-1)$。由 $f(0)=0$ 且 $0\\le f(x)\\le \\mathrm{e}^{x}-1$，曲线 $y=f(x)$、直线 $x=t$ 与 $x$ 轴围成的面积为 $S(t)=\\int_0^t f(u)\\,\\mathrm{d}u$，而线段 $P_1P_2$ 的长度为 $\\mathrm{e}^{t}-1-f(t)$。由题意 $\\int_0^t f(u)\\,\\mathrm{d}u=\\mathrm{e}^{t}-1-f(t)$。两边对 $t$ 求导得 $f(t)=\\mathrm{e}^{t}-f'(t)$，即 $f'(t)+f(t)=\\mathrm{e}^{t}$，且 $f(0)=0$。两边乘以 $\\mathrm{e}^{t}$ 得 $(\\mathrm{e}^{t}f(t))'=\\mathrm{e}^{2t}$，积分并用初值条件得 $\\mathrm{e}^{t}f(t)=\\frac12(\\mathrm{e}^{2t}-1)$，故 $f(t)=\\frac12(\\mathrm{e}^{t}-\\mathrm{e}^{-t})=\\sinh t$。验证：当 $t\\ge0$ 时 $\\sinh t\\ge0$，且 $\\mathrm{e}^{t}-1-\\sinh t=\\cosh t-1\\ge0$，满足题设条件。因此 $f(x)=\\frac12(\\mathrm{e}^{x}-\\mathrm{e}^{-x})=\\sinh x$。"
+  },
+  {
+   "i": 1797,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。因为 $A(0,f(0))$、$B(1,f(1))$、$C(c,f(c))$ 三点共线，故直线 $AC$ 与直线 $CB$ 的斜率相同，即 $\\frac{f(c)-f(0)}{c}=\\frac{f(1)-f(c)}{1-c}$。在 $[0,c]$ 上对 $f(x)$ 应用拉格朗日中值定理，存在 $\\xi_1\\in(0,c)$，使 $f'(\\xi_1)=\\frac{f(c)-f(0)}{c}$；在 $[c,1]$ 上应用拉格朗日中值定理，存在 $\\xi_2\\in(c,1)$，使 $f'(\\xi_2)=\\frac{f(1)-f(c)}{1-c}$。于是 $f'(\\xi_1)=f'(\\xi_2)$。又因 $f(x)$ 在 $(0,1)$ 内二阶可导，$f'(x)$ 在 $[\\xi_1,\\xi_2]$ 上连续、在 $(\\xi_1,\\xi_2)$ 内可导，对 $f'(x)$ 应用罗尔定理，知存在 $\\xi\\in(\\xi_1,\\xi_2)\\subset(0,1)$，使 $f''(\\xi)=0$。命题得证。"
+  },
+  {
+   "i": 1798,
+   "a": "当 $k\\ne-1,4$ 时有唯一解 $\\left(\\dfrac{k(k+2)}{k+1},\\dfrac{k^2+2k+4}{k+1},-\\dfrac{2k}{k+1}\\right)^{\\mathrm{T}}$；当 $k=-1$ 时无解；当 $k=4$ 时有无穷多解 $(-3t,4-t,t)^{\\mathrm{T}}\\ (t\\in\\mathbb{R})$",
+   "atoms": [
+    "L4-3",
+    "L4-6",
+    "L4-1"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组有解的充分必要条件；非齐次线性方程组的通解；线性方程组的克拉默（Cramer）法则。系数矩阵为 $A=\\begin{pmatrix}1&1&k\\\\-1&k&1\\\\1&-1&2\\end{pmatrix}$，其行列式 $|A|=(4-k)(k+1)$。因此当 $k\\ne-1,4$ 时 $|A|\\ne0$，方程组有唯一解。消元可得 $x_2+x_3=\\frac{k^2+4}{k+1}$，$(4-k)x_3=-\\frac{2k(4-k)}{k+1}$，从而 $x_3=-\\frac{2k}{k+1}$，$x_2=\\frac{k^2+2k+4}{k+1}$，$x_1=\\frac{k(k+2)}{k+1}$。当 $k=-1$ 时，第一、二行系数互为相反数，但右端分别为 $4$ 与 $1$，不满足非齐次方程组有解的条件，故无解。当 $k=4$ 时，前两式经消元与第三式化为同一方程 $x_2+x_3=4$，系数矩阵的秩为 $2$，增广矩阵的秩也为 $2$，故有无穷多解；令 $x_3=t$，得 $x_2=4-t$，$x_1=-3t$，即全部解为 $(-3t,4-t,t)^{\\mathrm{T}}$，$t$ 为任意常数。"
+  },
+  {
+   "i": 1799,
+   "a": "\\alpha=0,\\quad \\beta=0",
+   "atoms": [
+    "L6-6",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示。二次型的矩阵为 $A=\\begin{pmatrix}1&\\alpha&1\\\\\\alpha&1&\\beta\\\\1&\\beta&1\\end{pmatrix}$。经正交变换化为 $y_2^2+2y_3^2$，说明 $A$ 的特征值为 $0,1,2$。于是 $A$ 的所有二阶主子式之和等于 $0\\cdot1+0\\cdot2+1\\cdot2=2$。三个二阶主子式分别为 $\\begin{vmatrix}1&\\beta\\\\\\beta&1\\end{vmatrix}=1-\\beta^2$，$\\begin{vmatrix}1&1\\\\1&1\\end{vmatrix}=0$，$\\begin{vmatrix}1&\\alpha\\\\\\alpha&1\\end{vmatrix}=1-\\alpha^2$，故 $2-\\alpha^2-\\beta^2=2$，即 $\\alpha^2+\\beta^2=0$。因 $\\alpha,\\beta$ 为实数，所以 $\\alpha=\\beta=0$。此时 $f=(x_1+x_3)^2+x_2^2$，其特征值确为 $0,1,2$，符合题意。"
+  },
+  {
+   "i": 1800,
+   "a": "a=2^{2/3},\\quad \\mathbb{E}\\left(\\frac1{X^2}\\right)=\\frac34",
+   "atoms": [
+    "P1-10",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】事件的独立性；概率的基本公式（加法、减法、乘法、全概率、贝叶斯）。(1) 记 $p=P(A)=P(B)$。由于 $A,B$ 独立且同分布，$P(A\\cup B)=P(A)+P(B)-P(A)P(B)=2p-p^2=\\frac34$，解得 $p=\\frac12$（$p=\\frac32$ 不合题意）。由 $0<p<1$ 可知 $0<a<2$，于是 $p=P(X>a)=\\int_a^2\\frac38x^2\\,\\mathrm{d}x=1-\\frac{a^3}{8}$。令 $1-\\frac{a^3}{8}=\\frac12$，得 $a^3=4$，故 $a=2^{2/3}$。(2) 由随机变量函数的数学期望公式，$\\mathbb{E}\\left(\\frac1{X^2}\\right)=\\int_{-\\infty}^{+\\infty}\\frac1{x^2}f(x)\\,\\mathrm{d}x=\\int_0^2\\frac1{x^2}\\cdot\\frac38x^2\\,\\mathrm{d}x=\\int_0^2\\frac38\\,\\mathrm{d}x=\\frac34$。"
+  },
+  {
+   "i": 2043,
+   "a": "F_T(t)=\\begin{cases}1-\\mathrm{e}^{-\\lambda t},&t>0\\\\0,&t\\le0\\end{cases}\\quad(T\\sim E(\\lambda));\\qquad Q=\\mathrm{e}^{-8\\lambda}",
+   "atoms": [
+    "P2-5",
+    "P2-2"
+   ],
+   "sol": "【大纲知识点】常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）；随机变量分布函数的概念及其性质。(1) 设 $T$ 为相继两次故障之间的时间间隔。对 $t>0$，$T>t$ 表示在长为 $t$ 的时间区间内未发生故障，故 $P(T>t)=P(N(t)=0)=\\frac{(\\lambda t)^0}{0!}\\mathrm{e}^{-\\lambda t}=\\mathrm{e}^{-\\lambda t}$。因此分布函数为 $F_T(t)=P(T\\le t)=1-\\mathrm{e}^{-\\lambda t}\\ (t>0)$，当 $t\\le0$ 时 $F_T(t)=0$。其密度为 $f_T(t)=\\lambda\\mathrm{e}^{-\\lambda t}\\ (t>0)$，即 $T$ 服从参数为 $\\lambda$ 的指数分布。(2) 由指数分布的无记忆性，或直接计算条件概率，$Q=P(T>16\\mid T>8)=\\frac{P(T>16)}{P(T>8)}=\\frac{\\mathrm{e}^{-16\\lambda}}{\\mathrm{e}^{-8\\lambda}}=\\mathrm{e}^{-8\\lambda}$。"
+  }
+ ]
+}

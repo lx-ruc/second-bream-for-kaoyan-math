@@ -1,0 +1,59 @@
+{
+ "batch": "52",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1757,
+   "a": "证明见解析",
+   "atoms": [
+    "L3-3",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；向量组的极大线性无关组\n\n记 $A=(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\cdots,\\boldsymbol{\\alpha}_n)$，则 $A$ 是以 $\\boldsymbol{\\alpha}_j$ 为第 $j$ 列构成的 $n$ 阶方阵。因为 $A^{\\mathrm T}A$ 的第 $(i,j)$ 个元素为 $\\boldsymbol{\\alpha}_i^{\\mathrm T}\\boldsymbol{\\alpha}_j$，故题设中的行列式恰为 $D=|A^{\\mathrm T}A|$。于是\n$$D=|A^{\\mathrm T}A|=|A^{\\mathrm T}|\\,|A|=|A|^2.$$\n\n（必要性）若 $\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_n$ 线性无关，则齐次方程组 $Ax=\\mathbf 0$ 只有零解（即 $\\boldsymbol{\\alpha}_1x_1+\\cdots+\\boldsymbol{\\alpha}_nx_n=\\mathbf 0$ 只有零解），而 $A$ 是 $n$ 阶方阵，故 $|A|\\neq 0$，从而 $D=|A|^2\\neq 0$。\n\n（充分性）若 $D=|A|^2\\neq 0$，则 $|A|\\neq 0$，方程组 $Ax=\\mathbf 0$ 只有零解，即由 $x_1\\boldsymbol{\\alpha}_1+\\cdots+x_n\\boldsymbol{\\alpha}_n=\\mathbf 0$ 只能推出 $x_1=\\cdots=x_n=0$，故 $\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_n$ 线性无关。\n\n综上，$\\boldsymbol{\\alpha}_1,\\cdots,\\boldsymbol{\\alpha}_n$ 线性无关的充分必要条件是 $D\\neq 0$。证明完毕。"
+  },
+  {
+   "i": 1758,
+   "a": "P\\{X=0\\}=\\dfrac12,\\ P\\{X=1\\}=\\dfrac14,\\ P\\{X=2\\}=\\dfrac18,\\ P\\{X=3\\}=\\dfrac18",
+   "atoms": [
+    "P2-3",
+    "P2-1"
+   ],
+   "sol": "【大纲知识点】离散型随机变量的概率分布；随机变量\n\n每个信号灯为红、绿的概率各为 $\\dfrac12$，且三个路口的信号相互独立。$X$ 表示首次遇到红灯（若始终无红灯则记通过全部三个路口）前已通过的路口个数，故 $X$ 的可能取值为 $0,1,2,3$。\n\n$\\{X=0\\}$：第一个路口遇红灯，$P\\{X=0\\}=\\dfrac12$；\n$\\{X=1\\}$：第一个绿、第二个红，$P\\{X=1\\}=\\dfrac12\\cdot\\dfrac12=\\dfrac14$；\n$\\{X=2\\}$：前两个绿、第三个红，$P\\{X=2\\}=\\left(\\dfrac12\\right)^2\\cdot\\dfrac12=\\dfrac18$；\n$\\{X=3\\}$：三个路口均遇绿灯，$P\\{X=3\\}=\\left(\\dfrac12\\right)^3=\\dfrac18$。\n\n校验：$\\dfrac12+\\dfrac14+\\dfrac18+\\dfrac18=1$，满足分布律的归一性。故 $X$ 的概率分布为\n$$P\\{X=0\\}=\\frac12,\\quad P\\{X=1\\}=\\frac14,\\quad P\\{X=2\\}=\\frac18,\\quad P\\{X=3\\}=\\frac18.$$"
+  },
+  {
+   "i": 1759,
+   "a": "(1) $\\rho=0$；(2) $X$ 与 $Y$ 不独立",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质\n\n设圆域 $D=\\{(x,y):x^2+y^2\\le r^2\\}$，其面积为 $\\pi r^2$，故 $(X,Y)$ 的联合概率密度为\n$$f(x,y)=\\begin{cases}\\dfrac{1}{\\pi r^2},&(x,y)\\in D,\\\\0,&\\text{其他}.\\end{cases}$$\n\n(1) 由区域 $D$ 关于坐标轴的对称性及被积函数的奇性得\n$$E(X)=\\iint_D \\frac{x}{\\pi r^2}\\,dxdy=0,\\qquad E(Y)=0.$$\n又用极坐标 $x=\\rho\\cos\\theta,\\ y=\\rho\\sin\\theta$：\n$$E(X^2)=\\frac{1}{\\pi r^2}\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta\\int_0^r \\rho^3\\,d\\rho=\\frac{1}{\\pi r^2}\\cdot\\pi\\cdot\\frac{r^4}{4}=\\frac{r^2}{4},$$\n同理 $E(Y^2)=\\dfrac{r^2}{4}$，而\n$$E(XY)=\\frac{1}{\\pi r^2}\\int_0^{2\\pi}\\cos\\theta\\sin\\theta\\,d\\theta\\int_0^r\\rho^3\\,d\\rho=0.$$\n于是 $\\mathrm{Cov}(X,Y)=E(XY)-E(X)E(Y)=0$，且 $D(X)=E(X^2)-[E(X)]^2=\\dfrac{r^2}{4}>0$，$D(Y)=\\dfrac{r^2}{4}>0$，故\n$$\\rho=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}=0.$$\n\n(2) $X$ 的边缘密度为\n$$f_X(x)=\\int_{-\\sqrt{r^2-x^2}}^{\\sqrt{r^2-x^2}}\\frac{\\mathrm dy}{\\pi r^2}=\\frac{2\\sqrt{r^2-x^2}}{\\pi r^2},\\quad |x|\\le r,$$\n同理 $f_Y(y)=\\dfrac{2\\sqrt{r^2-y^2}}{\\pi r^2}$，$|y|\\le r$。取点 $(0,0)$，有\n$$f(0,0)=\\frac{1}{\\pi r^2}\\neq \\frac{2r}{\\pi r^2}\\cdot\\frac{2r}{\\pi r^2}=f_X(0)f_Y(0),$$\n即联合密度不恒等于边缘密度之积，故 $X$ 与 $Y$ 不独立（尽管 $\\rho=0$）。\n\n结论：(1) $\\rho=0$；(2) $X$ 与 $Y$ 不独立。"
+  },
+  {
+   "i": 1760,
+   "a": "\\hat{\\lambda}=\\dfrac{n}{\\sum_{i=1}^{n}X_i^{a}}",
+   "atoms": [
+    "P7-4",
+    "P7-1"
+   ],
+   "sol": "【大纲知识点】最大似然估计法；点估计的概念\n\n设 $x_1,x_2,\\cdots,x_n>0$ 为样本观测值，似然函数为\n$$L(\\lambda)=\\prod_{i=1}^{n}\\lambda a x_i^{a-1}\\mathrm e^{-\\lambda x_i^{a}}=\\lambda^{n}a^{n}\\Big(\\prod_{i=1}^{n}x_i\\Big)^{a-1}\\exp\\Big(-\\lambda\\sum_{i=1}^{n}x_i^{a}\\Big).$$\n取对数得对数似然函数\n$$\\ln L(\\lambda)=n\\ln\\lambda+n\\ln a+(a-1)\\sum_{i=1}^{n}\\ln x_i-\\lambda\\sum_{i=1}^{n}x_i^{a}.$$\n令\n$$\\frac{\\mathrm d\\ln L}{\\mathrm d\\lambda}=\\frac{n}{\\lambda}-\\sum_{i=1}^{n}x_i^{a}=0,$$\n解得\n$$\\lambda=\\frac{n}{\\sum_{i=1}^{n}x_i^{a}}.$$\n又 $\\dfrac{\\mathrm d^2\\ln L}{\\mathrm d\\lambda^2}=-\\dfrac{n}{\\lambda^2}<0$，故该驻点确为使似然函数取最大值的点。\n\n以样本替换观测值，得 $\\lambda$ 的最大似然估计量为\n$$\\hat{\\lambda}=\\frac{n}{\\sum_{i=1}^{n}X_i^{a}}.$$"
+  },
+  {
+   "i": 1168,
+   "a": "\\dfrac{\\mathrm dy}{\\mathrm dx}=\\dfrac{y\\sin(xy)-\\mathrm e^{x+y}}{\\mathrm e^{x+y}-x\\sin(xy)}",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数\n\n方程 $\\mathrm e^{x+y}+\\cos(xy)=0$ 两边对 $x$ 求导，注意 $y=y(x)$，由复合函数求导法：\n$$\\mathrm e^{x+y}\\cdot(1+y')-\\sin(xy)\\cdot(y+xy')=0.$$\n整理得\n$$\\mathrm e^{x+y}+y'\\mathrm e^{x+y}-y\\sin(xy)-xy'\\sin(xy)=0,$$\n即\n$$y'\\big(\\mathrm e^{x+y}-x\\sin(xy)\\big)=y\\sin(xy)-\\mathrm e^{x+y},$$\n故\n$$\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{y\\sin(xy)-\\mathrm e^{x+y}}{\\mathrm e^{x+y}-x\\sin(xy)}.$$\n（利用原方程 $\\mathrm e^{x+y}=-\\cos(xy)$，也可写成等价的 $\\dfrac{\\mathrm dy}{\\mathrm dx}=-\\dfrac{y\\sin(xy)+\\cos(xy)}{x\\sin(xy)+\\cos(xy)}$。）"
+  },
+  {
+   "i": 1169,
+   "a": "\\left(\\dfrac{2}{9},\\dfrac{4}{9},-\\dfrac{4}{9}\\right)",
+   "atoms": [
+    "H5-S1-3"
+   ],
+   "sol": "【大纲知识点】方向导数和梯度\n\n由复合函数求导法，\n$$\\frac{\\partial u}{\\partial x}=\\frac{2x}{x^2+y^2+z^2},\\quad \\frac{\\partial u}{\\partial y}=\\frac{2y}{x^2+y^2+z^2},\\quad \\frac{\\partial u}{\\partial z}=\\frac{2z}{x^2+y^2+z^2}.$$\n在点 $M(1,2,-2)$ 处，$x^2+y^2+z^2=1+4+4=9$，于是\n$$\\left.\\frac{\\partial u}{\\partial x}\\right|_M=\\frac{2}{9},\\quad \\left.\\frac{\\partial u}{\\partial y}\\right|_M=\\frac{4}{9},\\quad \\left.\\frac{\\partial u}{\\partial z}\\right|_M=\\frac{-4}{9}.$$\n故\n$$\\left.\\operatorname{\\mathbf{grad}}u\\right|_{M}=\\left(\\frac{2}{9},\\frac{4}{9},-\\frac{4}{9}\\right).$$"
+  }
+ ]
+}

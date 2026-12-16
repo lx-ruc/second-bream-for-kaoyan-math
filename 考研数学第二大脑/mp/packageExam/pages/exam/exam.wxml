@@ -8,7 +8,13 @@
 
     <view class="card">
       <text class="sec">题干</text>
-      <text class="stem" user-select>{{stem}}</text>
+      <text class="stem" user-select>{{stemHead}}</text>
+      <view wx:if="{{stemOptions.length}}" class="ex-opts">
+        <view wx:for="{{stemOptions}}" wx:key="key" class="ex-opt">
+          <text class="ex-opt-k" user-select>{{item.key}}.</text>
+          <text class="ex-opt-t" user-select>{{item.text}}</text>
+        </view>
+      </view>
     </view>
 
     <view wx:if="{{!reveal}}" class="btn" bindtap="reveal">自己想完了，看答案与解析</view>

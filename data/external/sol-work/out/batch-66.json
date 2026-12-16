@@ -1,0 +1,60 @@
+{
+ "batch": "66",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1164,
+   "a": "$2xy''+\\sqrt{1+y'^2}=0$，初值条件 $y(-1)=0,\\ y'(-1)=1$",
+   "atoms": [
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用。\n\n以出发点时刻为 $t=0$。此时 $A$ 在 $(0,1)$，$B$ 在 $(-1,0)$。设 $t$ 时刻 $B$ 的位置为 $(x,y)$，则 $A$ 的位置为 $(0,1+vt)$。\n\n由于 $B$ 的速度方向始终指向 $A$，故其轨迹 $y=y(x)$ 满足\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{(1+vt)-y}{0-x}=\\frac{y-1-vt}{x},$$\n即 $xy'=y-1-vt$。（*）\n\n又 $B$ 的速度大小为 $2v$，即 $\\dfrac{\\mathrm{d}s}{\\mathrm{d}t}=2v$，而 $\\mathrm{d}s=\\sqrt{1+y'^2}\\,\\mathrm{d}x$。由于 $B$ 从 $x=-1$ 出发向 $A$ 运动，$x$ 随 $t$ 增大，故 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}>0$，于是\n$$\\sqrt{1+y'^2}\\,\\frac{\\mathrm{d}x}{\\mathrm{d}t}=2v\\ \\Longrightarrow\\ \\frac{\\mathrm{d}t}{\\mathrm{d}x}=\\frac{\\sqrt{1+y'^2}}{2v}.$$\n\n将（*）式两边对 $x$ 求导（注意 $y$ 与 $t$ 都是 $x$ 的函数）：\n$$y'+xy''=y'-v\\frac{\\mathrm{d}t}{\\mathrm{d}x},$$\n故\n$$xy''=-v\\cdot\\frac{\\sqrt{1+y'^2}}{2v}=-\\frac{1}{2}\\sqrt{1+y'^2},$$\n即所求微分方程为\n$$2xy''+\\sqrt{1+y'^2}=0.$$\n\n初值条件：$t=0$ 时 $B$ 位于 $(-1,0)$，故 $y(-1)=0$；此时 $B$ 指向 $A$，方向斜率为 $\\dfrac{1-0}{0-(-1)}=1$，故 $y'(-1)=1$。"
+  },
+  {
+   "i": 1165,
+   "a": "$\\dfrac{1}{6}$",
+   "atoms": [
+    "P1-9",
+    "P1-8"
+   ],
+   "sol": "【大纲知识点】概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；条件概率。\n\n设 $A_i$ 表示“第 $i$ 次抽到次品”（$i=1,2$）。产品共 $12$ 个，其中次品 $2$ 个。由题意\n$$P(A_1)=\\frac{2}{12}=\\frac16,\\quad P(\\overline{A_1})=\\frac{10}{12}=\\frac56,$$\n抽后不放回，故\n$$P(A_2\\mid A_1)=\\frac{1}{11},\\quad P(A_2\\mid \\overline{A_1})=\\frac{2}{11}.$$\n由全概率公式\n$$P(A_2)=P(A_1)P(A_2\\mid A_1)+P(\\overline{A_1})P(A_2\\mid \\overline{A_1})=\\frac{2}{12}\\cdot\\frac{1}{11}+\\frac{10}{12}\\cdot\\frac{2}{11}=\\frac{2+20}{132}=\\frac{22}{132}=\\frac16.$$\n（这也符合对称性：每个产品在第二次被抽到的机会相同，故为 $\\dfrac{2}{12}=\\dfrac16$。）\n\n故应填 $\\dfrac16$。"
+  },
+  {
+   "i": 1166,
+   "a": "$f_Y(y)=\\dfrac{1}{4\\sqrt{y}},\\quad 0<y<4$",
+   "atoms": [
+    "P2-6",
+    "P2-4",
+    "P2-5"
+   ],
+   "sol": "【大纲知识点】随机变量函数的分布；连续型随机变量的概率密度；常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）。\n\n$X$ 在 $(0,2)$ 上均匀分布，其概率密度为\n$$f_X(x)=\\begin{cases}\\dfrac12,&0<x<2,\\\\ 0,&\\text{其他.}\\end{cases}$$\n\n当 $0<y<4$ 时，$Y=X^2$ 的分布函数为\n$$F_Y(y)=P(X^2\\le y)=P(0<X\\le\\sqrt{y})=\\int_0^{\\sqrt{y}}\\frac12\\,\\mathrm{d}x=\\frac{\\sqrt{y}}{2}.$$\n求导得概率密度\n$$f_Y(y)=\\frac{\\mathrm{d}}{\\mathrm{d}y}\\cdot\\frac{\\sqrt{y}}{2}=\\frac{1}{4\\sqrt{y}},\\qquad 0<y<4.$$\n（亦可用反函数法：$x=\\sqrt y$，$\\left|\\dfrac{\\mathrm{d}x}{\\mathrm{d}y}\\right|=\\dfrac{1}{2\\sqrt y}$，故 $f_Y(y)=\\dfrac12\\cdot\\dfrac{1}{2\\sqrt y}=\\dfrac{1}{4\\sqrt y}$。）\n\n故应填 $\\dfrac{1}{4\\sqrt{y}}\\ (0<y<4)$。"
+  },
+  {
+   "i": 1167,
+   "a": "(1) $E(X)=0,\\ D(X)=2$；(2) $\\mathrm{Cov}(X,|X|)=0$，$X$ 与 $|X|$ 不相关；(3) 不独立",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。\n\n注意 $f(x)=\\dfrac12\\mathrm{e}^{-|x|}$ 是偶函数。\n\n(1) $x f(x)$ 为奇函数，在 $(-\\infty,+\\infty)$ 上可积，故\n$$E(X)=\\int_{-\\infty}^{+\\infty}x\\cdot\\frac12\\mathrm{e}^{-|x|}\\,\\mathrm{d}x=0.$$\n又 $x^2f(x)$ 为偶函数，故\n$$E(X^2)=\\int_{-\\infty}^{+\\infty}x^2\\cdot\\frac12\\mathrm{e}^{-|x|}\\,\\mathrm{d}x=\\int_0^{+\\infty}x^2\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\Gamma(3)=2,$$\n所以\n$$D(X)=E(X^2)-[E(X)]^2=2-0=2.$$\n\n(2) 先求 $E(|X|)$：$|x|f(x)$ 为偶函数，\n$$E(|X|)=\\int_{-\\infty}^{+\\infty}|x|\\cdot\\frac12\\mathrm{e}^{-|x|}\\,\\mathrm{d}x=\\int_0^{+\\infty}x\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\Gamma(2)=1.$$\n再求 $E(X|X|)$：$x|x|$ 为奇函数，$f(x)$ 为偶函数，故 $x|x|f(x)$ 为奇函数，\n$$E(X|X|)=\\int_{-\\infty}^{+\\infty}x|x|\\cdot\\frac12\\mathrm{e}^{-|x|}\\,\\mathrm{d}x=0.$$\n于是\n$$\\mathrm{Cov}(X,|X|)=E(X|X|)-E(X)E(|X|)=0-0\\cdot1=0.$$\n协方差为零（$D(X)>0,\\ D(|X|)>0$，相关系数 $\\rho=0$），故 $X$ 与 $|X|$ **不相关**。\n\n(3) $X$ 与 $|X|$ **不独立**。事实上，考虑事件 $\\{X>1\\}$ 与 $\\{|X|>1\\}$：\n$$P(X>1)=\\int_1^{+\\infty}\\frac12\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\frac{1}{2\\mathrm{e}},$$\n$$P(|X|>1)=\\int_{|x|>1}\\frac12\\mathrm{e}^{-|x|}\\,\\mathrm{d}x=\\int_1^{+\\infty}\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\frac{1}{\\mathrm{e}},$$\n而 $\\{X>1\\}\\subset\\{|X|>1\\}$，故\n$$P(X>1,\\,|X|>1)=P(X>1)=\\frac{1}{2\\mathrm{e}}\\ne\\frac{1}{2\\mathrm{e}}\\cdot\\frac{1}{\\mathrm{e}}=P(X>1)P(|X|>1).$$\n因此 $X$ 与 $|X|$ 不相互独立。（也可由：若独立，则 $P(|X|>1\\mid X>1)=P(|X|>1)=\\mathrm{e}^{-1}<1$，但 $X>1$ 时必有 $|X|>1$，应有 $P(|X|>1\\mid X>1)=1$，矛盾。）"
+  },
+  {
+   "i": 1417,
+   "a": "$0$",
+   "atoms": [
+    "H2-10",
+    "H1-8"
+   ],
+   "sol": "【大纲知识点】洛必达法则；函数的左极限和右极限。\n\n这是 $x\\to0^+$ 时的右极限。当 $x\\to0^+$ 时 $x\\ln x$ 为 $0\\cdot(-\\infty)$ 型未定式，改写为商式：\n$$\\lim_{x\\to0^+}x\\ln x=\\lim_{x\\to0^+}\\frac{\\ln x}{1/x},$$\n此时分子 $\\ln x\\to-\\infty$，分母 $\\dfrac1x\\to+\\infty$，属 $\\dfrac{\\infty}{\\infty}$ 型，满足洛必达法则条件，故\n$$\\lim_{x\\to0^+}\\frac{\\ln x}{1/x}=\\lim_{x\\to0^+}\\frac{1/x}{-1/x^2}=\\lim_{x\\to0^+}(-x)=0.$$\n\n故应填 $0$。"
+  },
+  {
+   "i": 1418,
+   "a": "$\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{y^2-\\mathrm{e}^x-2x\\cos(x^2+y^2)}{2y\\left[\\cos(x^2+y^2)-x\\right]}$",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数。\n\n把 $y$ 看作 $x$ 的函数，对方程 $\\sin(x^2+y^2)+\\mathrm{e}^x-xy^2=0$ 两边关于 $x$ 求导：\n$$\\cos(x^2+y^2)\\cdot(2x+2yy')+\\mathrm{e}^x-y^2-2xyy'=0.$$\n整理，把含 $y'$ 的项归并：\n$$y'\\cdot\\left[2y\\cos(x^2+y^2)-2xy\\right]=-2x\\cos(x^2+y^2)-\\mathrm{e}^x+y^2,$$\n即\n$$y'\\cdot 2y\\left[\\cos(x^2+y^2)-x\\right]=y^2-\\mathrm{e}^x-2x\\cos(x^2+y^2),$$\n故\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y^2-\\mathrm{e}^x-2x\\cos(x^2+y^2)}{2y\\left[\\cos(x^2+y^2)-x\\right]}.$$\n\n故应填 $\\dfrac{y^2-\\mathrm{e}^x-2x\\cos(x^2+y^2)}{2y\\left[\\cos(x^2+y^2)-x\\right]}$。"
+  }
+ ]
+}

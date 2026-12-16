@@ -1,0 +1,60 @@
+{
+ "batch": "113",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1879,
+   "a": "$f(t)=(1+4\\pi t^2)e^{4\\pi t^2}$",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。\n令 $x=r\\cos\\theta,\\ y=r\\sin\\theta$，积分区域化为 $0\\le r\\le 2t,\\ 0\\le\\theta\\le2\\pi$。于是\n$\\iint_{x^2+y^2\\le 4t^2}f\\left(\\frac12\\sqrt{x^2+y^2}\\right)dxdy\n=2\\pi\\int_0^{2t}f\\left(\\frac r2\\right)r\\,dr$。\n令 $r=2u$，则 $r\\,dr=4u\\,du$，上式 $=8\\pi\\int_0^t u f(u)\\,du$。\n故 $f(t)=e^{4\\pi t^2}+8\\pi\\int_0^t uf(u)\\,du$。由 $f$ 连续知右端可导，且 $f(0)=1$。两边求导得\n$f'(t)-8\\pi t f(t)=8\\pi t e^{4\\pi t^2}$。\n乘以积分因子 $e^{-4\\pi t^2}$，得\n$\\left[f(t)e^{-4\\pi t^2}\\right]'=8\\pi t$。\n由 $f(0)=1$ 积分得 $f(t)e^{-4\\pi t^2}=1+4\\pi t^2$，故\n$f(t)=(1+4\\pi t^2)e^{4\\pi t^2}$。"
+  },
+  {
+   "i": 1880,
+   "a": "$PQ$ 的四块依次为 $\\boldsymbol A$、$\\boldsymbol\\alpha$、$\\mathbf0$、$|\\boldsymbol A|(b-\\boldsymbol\\alpha^{\\mathrm T}\\boldsymbol A^{-1}\\boldsymbol\\alpha)$；$Q$ 可逆 $\\iff \\boldsymbol\\alpha^{\\mathrm T}\\boldsymbol A^{-1}\\boldsymbol\\alpha\\ne b$。",
+   "atoms": [
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法。\n记 $A^*$ 为 $A$ 的伴随矩阵。因 $A$ 非奇异，有 $A^*=|A|A^{-1}$，且 $A^*A=|A|E$。按分块矩阵乘法计算 $PQ$ 的四块：\n$(PQ)_{11}=EA+0\\cdot\\alpha^{\\mathrm T}=A$；\n$(PQ)_{12}=E\\alpha+0\\cdot b=\\alpha$；\n$(PQ)_{21}=-\\alpha^{\\mathrm T}A^*A+|A|\\alpha^{\\mathrm T}=-|A|\\alpha^{\\mathrm T}+|A|\\alpha^{\\mathrm T}=0$；\n$(PQ)_{22}=-\\alpha^{\\mathrm T}A^*\\alpha+|A|b=-|A|\\alpha^{\\mathrm T}A^{-1}\\alpha+|A|b=|A|(b-\\alpha^{\\mathrm T}A^{-1}\\alpha)$。\n故 $PQ$ 是分块上三角矩阵，左上块为 $A$，右上块为 $\\alpha$，左下块为 $0$，右下元素为 $|A|(b-\\alpha^{\\mathrm T}A^{-1}\\alpha)$。\n又 $P=\\begin{pmatrix}E&0\\\\-\\alpha^{\\mathrm T}A^*&|A|\\end{pmatrix}$ 为下三角分块矩阵，$|P|=|E|\\cdot|A|=|A|\\ne0$，故 $P$ 可逆。\n由上面的乘积形式，$|PQ|=|A|^2(b-\\alpha^{\\mathrm T}A^{-1}\\alpha)$。而 $|PQ|=|P||Q|=|A||Q|$，所以\n$|Q|=|A|(b-\\alpha^{\\mathrm T}A^{-1}\\alpha)$。\n因为 $|A|\\ne0$，故 $Q$ 可逆 $\\iff |Q|\\ne0\\iff b-\\alpha^{\\mathrm T}A^{-1}\\alpha\\ne0$，即\n$\\alpha^{\\mathrm T}A^{-1}\\alpha\\ne b$。"
+  },
+  {
+   "i": 1881,
+   "a": "属于特征值 $3$ 的特征向量为 $\\boldsymbol\\alpha_3=k(1,0,1)^{\\mathrm T}$（$k\\ne0$）；$\\boldsymbol A=\\begin{pmatrix}\\frac{13}{6}&-\\frac13&\\frac56\\\\-\\frac13&\\frac53&\\frac13\\\\\\frac56&\\frac13&\\frac{13}{6}\\end{pmatrix}$。",
+   "atoms": [
+    "L5-4",
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】实对称矩阵的特征值、特征向量及其相似对角矩阵；矩阵的特征值和特征向量的概念、性质。\n(1) 实对称矩阵属于不同特征值的特征向量必正交。设属于特征值 $3$ 的特征向量为 $x=(x_1,x_2,x_3)^{\\mathrm T}$，则\n$\\alpha_1^{\\mathrm T}x=-x_1-x_2+x_3=0$，\n$\\alpha_2^{\\mathrm T}x=x_1-2x_2-x_3=0$。\n由第一式 $x_3=x_1+x_2$，代入第二式得 $-3x_2=0$，故 $x_2=0,\\ x_3=x_1$。因此属于特征值 $3$ 的全部特征向量为\n$k(1,0,1)^{\\mathrm T}$，其中 $k\\ne0$。\n(2) 取 $\\alpha_3=(1,0,1)^{\\mathrm T}$。三个特征向量两两正交，单位化得\n$q_1=\\frac1{\\sqrt3}(-1,-1,1)^{\\mathrm T},\\quad q_2=\\frac1{\\sqrt6}(1,-2,-1)^{\\mathrm T},\\quad q_3=\\frac1{\\sqrt2}(1,0,1)^{\\mathrm T}$。\n由实对称矩阵的谱分解，\n$A=1q_1q_1^{\\mathrm T}+2q_2q_2^{\\mathrm T}+3q_3q_3^{\\mathrm T}$。\n逐项计算得 $a_{11}=\\frac{13}{6},\\ a_{12}=a_{21}=-\\frac13,\\ a_{13}=a_{31}=\\frac56,\\ a_{22}=\\frac53,\\ a_{23}=a_{32}=\\frac13,\\ a_{33}=\\frac{13}{6}$，即\n$A=\\begin{pmatrix}\\frac{13}{6}&-\\frac13&\\frac56\\\\-\\frac13&\\frac53&\\frac13\\\\\\frac56&\\frac13&\\frac{13}{6}\\end{pmatrix}$。"
+  },
+  {
+   "i": 1882,
+   "a": "$F(x)=\\begin{cases}0,&x<-1,\\\\\\dfrac18+\\dfrac5{16}(x+1),&-1\\le x<1,\\\\1,&x\\ge1.\\end{cases}$",
+   "atoms": [
+    "P2-2",
+    "P2-5",
+    "P2-3"
+   ],
+   "sol": "【大纲知识点】随机变量分布函数的概念及其性质；常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）；离散型随机变量的概率分布。\n先求 $P\\{-1<X<1\\}=1-P\\{X=-1\\}-P\\{X=1\\}=1-\\frac18-\\frac14=\\frac58$。\n在事件 $\\{-1<X<1\\}$ 出现的条件下，$X$ 在 $(-1,1)$ 内任一子区间上取值的条件概率与长度成正比，故条件分布是 $(-1,1)$ 上的均匀分布，条件密度为 $\\frac12$。于是对 $(-1,1)$ 内任一子区间 $I$，\n$P\\{X\\in I\\}=P\\{-1<X<1\\}P\\{X\\in I\\mid -1<X<1\\}=\\frac58\\cdot\\frac{|I|}{2}=\\frac5{16}|I|$，\n即在 $(-1,1)$ 内的无条件密度为 $\\frac5{16}$，同时 $X$ 在 $-1,1$ 处分别有概率 $\\frac18,\\frac14$。\n因此：当 $x<-1$ 时，$F(x)=0$；当 $-1\\le x<1$ 时，\n$F(x)=P\\{X=-1\\}+\\int_{-1}^x\\frac5{16}dt=\\frac18+\\frac5{16}(x+1)$；\n当 $x\\ge1$ 时，$F(x)=1$。故分布函数为上述分段函数。"
+  },
+  {
+   "i": 1883,
+   "a": "$\\dfrac{35}{3}$（分钟）",
+   "atoms": [
+    "P4-2",
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量函数的数学期望；随机变量的数学期望（均值）、方差、标准差及其性质。\n设游客等候时间为 $Y$。电梯在每小时第 $5,25,55$ 分钟起行，且 $X\\sim U[0,60]$。下一班电梯对应的等候时间为\n$Y=g(X)=\\begin{cases}5-X,&0\\le X\\le5,\\\\25-X,&5<X\\le25,\\\\55-X,&25<X\\le55,\\\\65-X,&55<X\\le60.\\end{cases}$\n于是由随机变量函数的数学期望公式，\n$E(Y)=\\frac1{60}\\left[\\int_0^5(5-x)dx+\\int_5^{25}(25-x)dx+\\int_{25}^{55}(55-x)dx+\\int_{55}^{60}(65-x)dx\\right]$。\n分别计算：\n$\\int_0^5(5-x)dx=\\frac{25}{2}$，\n$\\int_5^{25}(25-x)dx=200$，\n$\\int_{25}^{55}(55-x)dx=450$，\n$\\int_{55}^{60}(65-x)dx=\\frac{75}{2}$。\n故 $E(Y)=\\frac1{60}\\left(\\frac{25}{2}+200+450+\\frac{75}{2}\\right)=\\frac{700}{60}=\\frac{35}{3}$（分钟）。"
+  },
+  {
+   "i": 1884,
+   "a": "$f(t)=\\begin{cases}25te^{-5t},&t>0\\\\0,&t\\le 0\\end{cases},\\quad E(T)=\\frac25,\\quad D(T)=\\frac{2}{25}$",
+   "atoms": [
+    "P2-5",
+    "P2-6",
+    "P2-4"
+   ],
+   "sol": "【大纲知识点】常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）；随机变量函数的分布；连续型随机变量的概率密度\n\n设第一台、第二台记录仪的无故障工作时间分别为 $X,Y$。由题意，$X,Y$ 相互独立且都服从参数为 $5$ 的指数分布，其概率密度为\n$$f_X(x)=\\begin{cases}5e^{-5x},&x>0,\\\\0,&x\\le0,\\end{cases}\\qquad f_Y(y)=\\begin{cases}5e^{-5y},&y>0,\\\\0,&y\\le0.\\end{cases}$$\n两台记录仪无故障工作的总时间为 $T=X+Y$。\n\n当 $t>0$ 时，由独立性与和的分布可得\n$$F_T(t)=P(X+Y\\le t)=\\int_0^t 5e^{-5x}\\left[\\int_0^{t-x}5e^{-5y}\\,dy\\right]dx\n=\\int_0^t 5e^{-5x}\\left(1-e^{-5(t-x)}\\right)dx$$\n$$=\\int_0^t\\left(5e^{-5x}-5e^{-5t}\\right)dx\n=1-e^{-5t}-5te^{-5t}.$$\n当 $t\\le0$ 时，$F_T(t)=0$。对分布函数求导，得 $T$ 的概率密度\n$$f(t)=F_T'(t)=\\begin{cases}25te^{-5t},&t>0,\\\\0,&t\\le0.\\end{cases}$$\n（即 $T\\sim \\Gamma(2,5)$。）\n\n由指数分布的期望与方差，$E(X)=E(Y)=\\dfrac15$，$D(X)=D(Y)=\\dfrac1{25}$。由独立性，\n$$E(T)=E(X)+E(Y)=\\frac15+\\frac15=\\frac25,$$\n$$D(T)=D(X)+D(Y)=\\frac1{25}+\\frac1{25}=\\frac2{25}.$$\n\n因此 $f(t)=\\begin{cases}25te^{-5t},&t>0,\\\\0,&t\\le0,\\end{cases}$，$E(T)=\\dfrac25$，$D(T)=\\dfrac2{25}$。"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "179",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 2009,
+   "a": "A",
+   "atoms": [
+    "H1-15",
+    "H1-16",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；初等函数的连续性；函数连续的概念\n函数的无定义点（即可能的间断点）为 $x=0,1,2$。在 $(-1,0)$ 内，$|x|=-x$，故\n$f(x)=-\\dfrac{\\sin(x-2)}{(x-1)(x-2)^2}$，\n这是初等函数，在 $(-1,0)$ 内连续；且 $x\\to0^-$ 时其极限为 $-\\dfrac{\\sin(-2)}{(-1)\\cdot4}$，为有限值，$x\\to-1^+$ 时也有限，故 $f(x)$ 在 $(-1,0)$ 内有界。\n在 $(0,1)$ 内，$x\\to1^-$ 时分子趋于 $\\sin(-1)\\ne0$，而 $x-1\\to0$，故 $f(x)$ 无界；在 $(1,2)$ 内，$x\\to1^+$ 或 $x\\to2^-$ 时均无界（$x\\to2$ 时 $\\sin(x-2)\\sim x-2$，约去一个 $(x-2)$ 后含因子 $1/(x-2)$）；在 $(2,3)$ 内，$x\\to2^+$ 时同样有 $f(x)\\sim\\dfrac{1}{(x-1)(x-2)}\\to\\infty$，无界。\n故选 A。"
+  },
+  {
+   "i": 2010,
+   "a": "D",
+   "atoms": [
+    "H1-14",
+    "H1-15"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；函数间断点的类型\n由 $\\lim_{x\\to\\infty}f(x)=a$ 知 $x\\to+\\infty$ 与 $x\\to-\\infty$ 时均 $f(x)\\to a$。当 $x\\to0^+$ 时 $1/x\\to+\\infty$，当 $x\\to0^-$ 时 $1/x\\to-\\infty$，故均有\n$\\lim_{x\\to0}g(x)=\\lim_{u\\to\\infty}f(u)=a$。\n而 $g(0)=0$。若 $a=0$，则 $\\lim_{x\\to0}g(x)=g(0)$，$x=0$ 为连续点；若 $a\\ne0$，则极限存在但不等于函数值，$x=0$ 为第一类可去间断点。因此 $g(x)$ 在 $x=0$ 处的连续性与 $a$ 的取值有关。\n故选 D。"
+  },
+  {
+   "i": 90401,
+   "a": "B",
+   "atoms": [
+    "H7-1",
+    "H7-3",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】常数项级数的收敛与发散的概念；级数的基本性质与收敛的必要条件；正项级数收敛性的判别法（比较、比值、根值、积分判别法）\n逐条判断：\n① 错误。取 $u_{2n-1}=1,\\ u_{2n}=-1$，则 $u_{2n-1}+u_{2n}=0$，$\\sum(u_{2n-1}+u_{2n})$ 收敛，但 $\\sum u_n=1-1+1-1+\\cdots$ 的部分和在 $1,0$ 间振荡，不收敛。\n② 正确。$\\sum_{n=1}^{\\infty}u_{n+100}$ 只是去掉原级数前 $100$ 项，收敛级数去掉有限项仍收敛。\n③ 正确。设 $\\lim_{n\\to\\infty}\\dfrac{u_{n+1}}{u_n}=q>1$，则存在 $r>1$ 及 $N$，当 $n>N$ 时 $u_{n+1}/u_n>r>1$，从而 $|u_n|$ 递增且不趋于 $0$，级数收敛的必要条件不满足，故发散。\n④ 错误。取 $u_n=\\dfrac1n,\\ v_n=-\\dfrac1n$，则 $\\sum(u_n+v_n)=\\sum0$ 收敛，但 $\\sum u_n$ 与 $\\sum v_n$ 都发散。\n正确的是②③。故选 B。"
+  },
+  {
+   "i": 2011,
+   "a": "D",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n由 $f'(a)=\\lim_{x\\to a^+}\\dfrac{f(x)-f(a)}{x-a}>0$，按极限保号性，存在 $x_0\\in(a,b)$ 且靠近 $a$，使 $f(x_0)>f(a)$，故 A 正确。类似地，$f'(b)=\\lim_{x\\to b^-}\\dfrac{f(x)-f(b)}{x-b}<0$，而 $x-b<0$，故在 $b$ 左侧附近有 $f(x)>f(b)$，B 正确。又 $f'(x)$ 在 $[a,b]$ 上连续，且 $f'(a)>0>f'(b)$，由连续函数的介值定理，存在 $x_0\\in(a,b)$ 使 $f'(x_0)=0$，C 正确。\nD 不一定成立。反例：在 $[0,1]$ 上取 $f(x)=100-\\left(x-\\dfrac12\\right)^2$，则 $f'(x)=1-2x$，$f'(0)=1>0,\\ f'(1)=-1<0$，但 $f(x)\\ge 99.75>0$，在 $(0,1)$ 内没有零点。\n故选 D。"
+  },
+  {
+   "i": 2012,
+   "a": "D",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩\n矩阵 $\\boldsymbol A$ 与 $\\boldsymbol B$ 等价，当且仅当存在可逆矩阵 $\\boldsymbol P,\\boldsymbol Q$ 使 $\\boldsymbol B=\\boldsymbol P\\boldsymbol A\\boldsymbol Q$，等价地，$r(\\boldsymbol A)=r(\\boldsymbol B)$。\n若 $|\\boldsymbol A|=0$，则 $r(\\boldsymbol A)<n$，于是 $r(\\boldsymbol B)=r(\\boldsymbol A)<n$，故 $|\\boldsymbol B|=0$，D 正确。若 $|\\boldsymbol A|=a\\ne0$，则 $r(\\boldsymbol A)=n$，从而 $r(\\boldsymbol B)=n$，$|\\boldsymbol B|\\ne0$，但 $|\\boldsymbol B|=|\\boldsymbol P||\\boldsymbol A||\\boldsymbol Q|$ 不一定等于 $a$ 或 $-a$，故 A、B 错；此时 $|\\boldsymbol B|\\ne0$，C 也错。\n故选 D。"
+  },
+  {
+   "i": 2013,
+   "a": "B",
+   "atoms": [
+    "L4-4",
+    "L4-5",
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】线性方程组解的性质和解的结构；齐次线性方程组的基础解系和通解；齐次线性方程组有非零解的充分必要条件\n由 $\\boldsymbol A^*\\ne\\boldsymbol O$ 知 $\\boldsymbol A$ 至少有一个 $n-1$ 阶代数余子式不为零，故 $r(\\boldsymbol A)\\ge n-1$（若 $r(\\boldsymbol A)\\le n-2$，则所有 $n-1$ 阶子式均为零，$\\boldsymbol A^*=\\boldsymbol O$）。另一方面，$\\boldsymbol A\\boldsymbol x=\\boldsymbol b$ 有四个互不相同的解，取其中两个不同解 $\\boldsymbol\\xi_1,\\boldsymbol\\xi_2$，则 $\\boldsymbol\\xi_1-\\boldsymbol\\xi_2\\ne\\boldsymbol0$ 是 $\\boldsymbol A\\boldsymbol x=\\boldsymbol0$ 的非零解，故 $r(\\boldsymbol A)<n$（由齐次方程组有非零解的充要条件）。于是 $r(\\boldsymbol A)=n-1$，齐次解空间的维数为 $n-r(\\boldsymbol A)=1$，其基础解系仅含一个非零解向量。\n故选 B。"
+  }
+ ]
+}

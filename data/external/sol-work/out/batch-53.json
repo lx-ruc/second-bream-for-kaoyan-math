@@ -1,0 +1,57 @@
+{
+ "batch": "53",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1170,
+   "a": "\\frac{\\pi^{2}}{2}",
+   "atoms": [
+    "H7-S1-3",
+    "H7-S1-2"
+   ],
+   "sol": "【大纲知识点】狄利克雷收敛定理；函数的傅里叶系数与傅里叶级数。将 $f(x)$ 以 $2\\pi$ 为周期延拓。在 $x=\\pi$ 处，$f$ 的左极限为 $f(\\pi^-)=1+\\pi^2$，而由周期性，右极限对应于 $x=-\\pi^+$ 的极限，故 $f(\\pi^+)=-1$。由狄利克雷收敛定理，傅里叶级数在该间断点收敛于左右极限的平均值，即 $\\dfrac{(1+\\pi^2)+(-1)}2=\\dfrac{\\pi^2}{2}$。故收敛于 $\\boxed{\\dfrac{\\pi^{2}}{2}}$。"
+  },
+  {
+   "i": 1171,
+   "a": "y=(x+C)\\cos x",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。方程为一阶线性微分方程 $y'+P(x)y=Q(x)$，其中 $P(x)=\\tan x$，$Q(x)=\\cos x$。积分因子为 $\\mathrm e^{\\int\\tan x\\,\\mathrm dx}=\\mathrm e^{-\\ln|\\cos x|}=\\sec x$（在相应连续区间内取正）。方程两边乘积分因子得 $(y\\sec x)'=\\cos x\\cdot\\sec x=1$，积分得 $y\\sec x=x+C$，故通解为 $\\boxed{y=(x+C)\\cos x}$。"
+  },
+  {
+   "i": 1172,
+   "a": "1",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩。令列向量 $\\boldsymbol a=(a_1,a_2,\\cdots,a_n)^{\\mathrm T}$，行向量 $\\boldsymbol b=(b_1,b_2,\\cdots,b_n)$，则 $\\boldsymbol A=\\boldsymbol a\\boldsymbol b$，其每个元素为 $a_ib_j$。由于 $\\boldsymbol A$ 的每一行都是行向量 $(b_1,b_2,\\cdots,b_n)$ 的倍数，故 $r(\\boldsymbol A)\\leqslant 1$；又因 $a_ib_i\\neq0$，例如 $a_1b_1\\neq0$，所以 $\\boldsymbol A\\neq\\boldsymbol O$，从而 $r(\\boldsymbol A)\\geqslant1$。因此 $r(\\boldsymbol A)=1$，故填 $\\boxed{1}$。"
+  },
+  {
+   "i": 1173,
+   "a": "D",
+   "atoms": [
+    "H1-8",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】函数的左极限和右极限；极限的四则运算。当 $x\\neq1$ 时，$\\dfrac{x^2-1}{x-1}=x+1$，故原式为 $(x+1)\\mathrm e^{\\frac1{x-1}}$。当 $x\\to1^-$ 时，$\\dfrac1{x-1}\\to-\\infty$，$\\mathrm e^{\\frac1{x-1}}\\to0$，所以左极限为 $2\\cdot0=0$；当 $x\\to1^+$ 时，$\\dfrac1{x-1}\\to+\\infty$，$\\mathrm e^{\\frac1{x-1}}\\to+\\infty$，所以右极限为 $+\\infty$。左右极限不相等，故极限不存在；又因不是两侧都趋于无穷大，故不能说极限为 $\\infty$。故选 D。"
+  },
+  {
+   "i": 1174,
+   "a": "C",
+   "atoms": [
+    "H7-7",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；正项级数收敛性的判别法（比较、比值、根值、积分判别法）。记 $u_n=(-1)^n\\left(1-\\cos\\dfrac{\\alpha}{n}\\right)$，则 $|u_n|=1-\\cos\\dfrac{\\alpha}{n}=2\\sin^2\\dfrac{\\alpha}{2n}$。由 $|\\sin t|\\leqslant|t|$，得 $|u_n|\\leqslant 2\\left(\\dfrac{\\alpha}{2n}\\right)^2=\\dfrac{\\alpha^2}{2n^2}$。而 $\\sum_{n=1}^{\\infty}\\dfrac1{n^2}$ 收敛，由正项级数的比较判别法，$\\sum|u_n|$ 收敛，所以原级数绝对收敛，且与 $\\alpha>0$ 的具体取值无关。故选 C。"
+  },
+  {
+   "i": 1175,
+   "a": "B",
+   "atoms": [
+    "H5-S1-5"
+   ],
+   "sol": "【大纲知识点】曲面的切平面和法线。曲线 $x=t,\\ y=-t^2,\\ z=t^3$ 在参数 $t$ 处的切向量为 $\\boldsymbol T(t)=(1,-2t,3t^2)$。平面 $x+2y+z=4$ 的法向量为 $\\boldsymbol n=(1,2,1)$。切线与平面平行当且仅当切向量与法向量垂直，即 $\\boldsymbol T(t)\\cdot\\boldsymbol n=0$，于是 $1+2(-2t)+3t^2=0$，即 $3t^2-4t+1=0$，解得 $t=1$ 或 $t=\\dfrac13$。切向量第一分量恒为 $1$，不为零向量，故对应两条不同的切线。因此只有 $2$ 条，故选 B。"
+  }
+ ]
+}

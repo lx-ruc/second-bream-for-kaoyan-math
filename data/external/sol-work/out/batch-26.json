@@ -1,0 +1,61 @@
+{
+ "batch": "26",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1354,
+   "a": "e^{2}",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。令 $u=2\\sin x+\\cos x-1$，当 $x\\to0$ 时 $u\\to0$。由重要极限 $\\lim_{u\\to0}(1+u)^{\\frac1u}=e$，有 $(2\\sin x+\\cos x)^{\\frac1x}=(1+u)^{\\frac1x}=\\left[(1+u)^{\\frac1u}\\right]^{\\frac{u}{x}}$。又 $\\lim_{x\\to0}\\dfrac{u}{x}=\\lim_{x\\to0}\\dfrac{2\\sin x+\\cos x-1}{x}=2\\cdot1+0=2$，故原极限 $=e^{2}$。"
+  },
+  {
+   "i": 1355,
+   "a": "\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac1{2t},\\quad \\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=-\\dfrac{1+t^2}{4t^3}",
+   "atoms": [
+    "H2-S2-3",
+    "H2-7",
+    "H2-6"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；高阶导数；复合函数、反函数、隐函数的微分法。由参数方程求导公式，先求 $\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{2t}{1+t^2}$，$\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}=\\dfrac1{1+t^2}$，故 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=\\dfrac{\\mathrm{d}y/\\mathrm{d}t}{\\mathrm{d}x/\\mathrm{d}t}=\\dfrac{1/(1+t^2)}{2t/(1+t^2)}=\\dfrac1{2t}$。再求二阶导数：$\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\dfrac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}\\right)\\Big/\\dfrac{\\mathrm{d}x}{\\mathrm{d}t}=\\dfrac{-\\frac1{2t^2}}{\\frac{2t}{1+t^2}}=-\\dfrac{1+t^2}{4t^3}$。"
+  },
+  {
+   "i": 1361,
+   "a": "0",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。令 $u=2x$，则 $x=\\dfrac u2$，$\\mathrm{d}x=\\dfrac{\\mathrm{d}u}{2}$，积分化为 $\\displaystyle\\int_0^1x^2f''(2x)\\,\\mathrm{d}x=\\frac18\\int_0^2u^2f''(u)\\,\\mathrm{d}u$。分部积分得 $\\displaystyle\\int_0^2u^2f''(u)\\,\\mathrm{d}u=\\big[u^2f'(u)\\big]_0^2-2\\int_0^2uf'(u)\\,\\mathrm{d}u=4f'(2)-2\\Big(\\big[uf(u)\\big]_0^2-\\int_0^2f(u)\\,\\mathrm{d}u\\Big)$。代入 $f(2)=\\dfrac12$，$f'(2)=0$，$\\displaystyle\\int_0^2f(x)\\,\\mathrm{d}x=1$，得 $4\\cdot0-2\\left(2\\cdot\\dfrac12-1\\right)=0$。故原积分 $=0$。"
+  },
+  {
+   "i": 1347,
+   "a": "B",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质。设 $P(x)=x^5+2ax^3+3bx+4c$，则 $P'(x)=5x^4+6ax^2+3b$。令 $t=x^2\\ge0$，二次式 $5t^2+6at+3b$ 的判别式为 $\\Delta=36a^2-60b=12(3a^2-5b)<0$，且首项系数 $5>0$，故对一切 $t$ 都有 $5t^2+6at+3b>0$，从而 $P'(x)>0$，$P(x)$ 在 $(-\\infty,+\\infty)$ 上严格单调递增。又 $P(x)$ 是五次多项式，$x\\to-\\infty$ 时 $P(x)\\to-\\infty$，$x\\to+\\infty$ 时 $P(x)\\to+\\infty$，由连续函数的介值定理及严格单调性，方程 $P(x)=0$ 有且仅有一个实根。故选 B。"
+  },
+  {
+   "i": 1348,
+   "a": "C",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。曲线 $y=\\cos x$ 在 $-\\dfrac\\pi2\\le x\\le\\dfrac\\pi2$ 上满足 $y\\ge0$，与 $x$ 轴所围图形绕 $x$ 轴旋转的体积为 $V=\\pi\\int_{-\\pi/2}^{\\pi/2}y^2\\,\\mathrm{d}x=\\pi\\int_{-\\pi/2}^{\\pi/2}\\cos^2x\\,\\mathrm{d}x$。由 $\\cos^2x=\\dfrac{1+\\cos2x}{2}$，得 $\\int_{-\\pi/2}^{\\pi/2}\\cos^2x\\,\\mathrm{d}x=\\dfrac\\pi2$，故 $V=\\pi\\cdot\\dfrac\\pi2=\\dfrac{\\pi^2}{2}$。故选 C。"
+  },
+  {
+   "i": 1349,
+   "a": "D",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别。不妨设 $a=0$。若 $f(x)=g(x)=1-x^2$，二者均在 $x=0$ 取极大值，而 $F(x)=(1-x^2)^2$ 在 $x=0$ 取极大值；若 $f(x)=g(x)=-x^2$，二者也均在 $x=0$ 取极大值，而 $F(x)=x^4$ 在 $x=0$ 取极小值。更进一步，取 $f(0)=1$，$x\\ne0$ 时 $f(x)=1-x^2\\left(1+\\dfrac12\\sin\\dfrac1x\\right)$，$g(x)=-1-x^2$，则 $f,g$ 均在 $0$ 处取极大值，且 $F(0)=-1$，而 $F(x)-F(0)$ 中含有主项 $\\dfrac12x^2\\sin\\dfrac1x$，在 $0$ 的任意邻域内正负交替，故 $F$ 在 $0$ 处不取极值。因此 $F(x)$ 在 $x=a$ 处是否取极值不能确定。故选 D。"
+  }
+ ]
+}

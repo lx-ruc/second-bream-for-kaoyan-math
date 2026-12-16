@@ -1,0 +1,63 @@
+{
+ "batch": "80",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1803,
+   "a": "-\\dfrac{\\sin x+y\\mathrm{e}^{xy}}{x\\mathrm{e}^{xy}+2y}",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数 将方程 $\\mathrm{e}^{xy}+y^2=\\cos x$ 两边对 $x$ 求导，注意 $y=y(x)$，得 $\\mathrm{e}^{xy}(y+xy')+2yy'=-\\sin x$。整理得 $y'(x\\mathrm{e}^{xy}+2y)=-(\\sin x+y\\mathrm{e}^{xy})$，故 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}=-\\dfrac{\\sin x+y\\mathrm{e}^{xy}}{x\\mathrm{e}^{xy}+2y}$。"
+  },
+  {
+   "i": 1804,
+   "a": "\\left(\\begin{array}{ccccc}0&0&\\cdots&0&\\dfrac1{a_n}\\\\ \\dfrac1{a_1}&0&\\cdots&0&0\\\\ 0&\\dfrac1{a_2}&\\cdots&0&0\\\\ \\vdots&\\vdots&\\ddots&\\vdots&\\vdots\\\\ 0&0&\\cdots&\\dfrac1{a_{n-1}}&0\\end{array}\\right)",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件 令 $\\boldsymbol y=\\boldsymbol A\\boldsymbol x$。由矩阵 $\\boldsymbol A$ 的结构，有 $y_i=a_i x_{i+1}\\ (i=1,2,\\cdots,n-1)$，$y_n=a_n x_1$。因 $a_i\\ne0$，解得 $x_1=\\dfrac{y_n}{a_n}$，$x_{i+1}=\\dfrac{y_i}{a_i}\\ (i=1,2,\\cdots,n-1)$。因此 $\\boldsymbol A^{-1}$ 的第 $1$ 行第 $n$ 列为 $\\dfrac1{a_n}$，第 $i+1$ 行第 $i$ 列为 $\\dfrac1{a_i}\\ (i=1,2,\\cdots,n-1)$，其余元素为 $0$，即 $\\boldsymbol A^{-1}=\\left(\\begin{array}{ccccc}0&0&\\cdots&0&\\dfrac1{a_n}\\\\ \\dfrac1{a_1}&0&\\cdots&0&0\\\\ 0&\\dfrac1{a_2}&\\cdots&0&0\\\\ \\vdots&\\vdots&\\ddots&\\vdots&\\vdots\\\\ 0&0&\\cdots&\\dfrac1{a_{n-1}}&0\\end{array}\\right)$。直接验证 $\\boldsymbol A\\boldsymbol A^{-1}=\\boldsymbol A^{-1}\\boldsymbol A=\\boldsymbol E$。"
+  },
+  {
+   "i": 1805,
+   "a": "\\dfrac{9}{64}",
+   "atoms": [
+    "P2-4",
+    "P2-5"
+   ],
+   "sol": "【大纲知识点】连续型随机变量的概率密度；常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数） 先求一次观察中事件 $\\{X\\le\\frac12\\}$ 的概率：$p=P\\{X\\le\\frac12\\}=\\int_0^{1/2}2x\\,\\mathrm{d}x=\\left.x^2\\right|_0^{1/2}=\\dfrac14$。由于三次观察相互独立，故 $Y$ 表示三次独立重复试验中该事件出现的次数，于是 $Y\\sim B\\left(3,\\dfrac14\\right)$。因此 $P\\{Y=2\\}=\\mathrm{C}_3^2\\left(\\dfrac14\\right)^2\\left(\\dfrac34\\right)=3\\cdot\\dfrac1{16}\\cdot\\dfrac34=\\dfrac9{64}$。"
+  },
+  {
+   "i": 1806,
+   "a": "C",
+   "atoms": [
+    "L2-12",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系 因为 $\\boldsymbol C$ 为 $n$ 阶可逆矩阵，右乘可逆矩阵相当于进行若干次初等列变换，而初等列变换不改变矩阵的秩，所以 $r_1=r(\\boldsymbol A\\boldsymbol C)=r(\\boldsymbol A)=r$。也可由齐次方程组 $\\boldsymbol A\\boldsymbol C\\boldsymbol x=\\boldsymbol0\\iff\\boldsymbol A(\\boldsymbol C\\boldsymbol x)=\\boldsymbol0$，且 $\\boldsymbol x\\mapsto\\boldsymbol C\\boldsymbol x$ 为双射，得 $\\dim\\ker(\\boldsymbol A\\boldsymbol C)=\\dim\\ker\\boldsymbol A$，从而秩相等。故选 C。"
+  },
+  {
+   "i": 1807,
+   "a": "D",
+   "atoms": [
+    "P1-10",
+    "P1-8",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】事件的独立性；条件概率；概率的基本公式（加法、减法、乘法、全概率、贝叶斯） 由条件概率的性质，$P(A\\mid\\bar B)+P(\\bar A\\mid\\bar B)=1$，所以已知条件等价于 $P(A\\mid B)=1-P(\\bar A\\mid\\bar B)=P(A\\mid\\bar B)$。记此公共值为 $c$，则 $P(A)=P(A\\mid B)P(B)+P(A\\mid\\bar B)P(\\bar B)=c[P(B)+P(\\bar B)]=c$，故 $P(A\\mid B)=P(A)$。于是 $P(AB)=P(A\\mid B)P(B)=P(A)P(B)$，即事件 $A$ 与 $B$ 相互独立。故选 D。"
+  },
+  {
+   "i": 1808,
+   "a": "B",
+   "atoms": [
+    "P6-6",
+    "P6-4",
+    "P6-3"
+   ],
+   "sol": "【大纲知识点】正态总体的常用抽样分布；χ² 分布、t 分布、F 分布；样本均值、样本方差和样本矩 对正态总体，$\\bar X\\sim N\\left(\\mu,\\dfrac{\\sigma^2}{n}\\right)$，且 $\\bar X$ 与 $S_1^2$ 相互独立，$\\dfrac{(n-1)S_1^2}{\\sigma^2}\\sim\\chi^2(n-1)$。由 $t$ 分布的定义，$T=\\dfrac{\\frac{\\bar X-\\mu}{\\sigma/\\sqrt n}}{\\sqrt{\\frac{(n-1)S_1^2/\\sigma^2}{n-1}}}=\\dfrac{\\bar X-\\mu}{S_1/\\sqrt n}\\sim t(n-1)$。又 $S_2^2=\\dfrac1n\\sum_{i=1}^n(X_i-\\bar X)^2=\\dfrac{n-1}{n}S_1^2$，故 $\\dfrac{S_2}{\\sqrt{n-1}}=\\dfrac{S_1\\sqrt{(n-1)/n}}{\\sqrt{n-1}}=\\dfrac{S_1}{\\sqrt n}$，所以选项 B 中的统计量恰为 $\\dfrac{\\bar X-\\mu}{S_1/\\sqrt n}\\sim t(n-1)$。故选 B。"
+  }
+ ]
+}

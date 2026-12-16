@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>考研数学 2027 三层预测报告</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f6f8;color:#1f2329;line-height:1.7;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px 80px}
+header{background:linear-gradient(135deg,#1a3a5c,#2d5a87);color:#fff;padding:44px 0 38px;margin-bottom:32px}
+header .wrap{padding-bottom:0}
+h1{font-size:26px;font-weight:700;letter-spacing:-.3px}
+.sub{color:#b8d0e6;font-size:14px;margin-top:8px}
+.meta{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap;font-size:13px;color:#9fc0dd}
+.meta b{color:#fff;font-weight:600}
+h2{font-size:19px;margin:38px 0 16px;padding-left:11px;border-left:4px solid #2d5a87;line-height:1.3}
+h3{font-size:17px;margin:30px 0 14px}
+h4{font-size:15px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+p{margin:10px 0}
+.card{background:#fff;border-radius:10px;padding:22px 24px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.volcard{background:#fff;border-radius:10px;padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.years{font-size:12px;font-weight:400;color:#8a9099;background:#f0f2f5;padding:2px 8px;border-radius:10px}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:6px}
+@media(max-width:760px){.layers{grid-template-columns:1fr}}
+.layer{background:#fafbfc;border:1px solid #eceef1;border-radius:8px;padding:12px 14px}
+.lname{font-size:12px;color:#5c6470;margin-bottom:8px;font-weight:600}
+.metrics{display:flex;gap:16px}
+.m{display:flex;flex-direction:column}
+.m b{font-size:22px;font-weight:700;line-height:1.2}
+.m i{font-size:11px;color:#8a9099;font-style:normal}
+b.hi{color:#1a7f4b} b.mid{color:#c07a12} b.lo{color:#b3541e} b.vl{color:#a83232}
+.volblk{margin-top:34px}
+.block{background:#fff;border-radius:10px;padding:20px 22px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:14px}
+.bhead{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;margin-bottom:14px;flex-wrap:wrap}
+.bhead em{font-style:normal;font-size:12px;color:#8a9099;font-weight:400;margin-left:auto}
+.badge{font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;color:#fff}
+.b1{background:#2d5a87} .b2{background:#c07a12} .b3{background:#6b7a8f}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+table.tbl th{text-align:left;font-size:11.5px;color:#8a9099;font-weight:600;padding:6px 8px;border-bottom:1px solid #eceef1;white-space:nowrap}
+table.tbl td{padding:7px 8px;border-bottom:1px solid #f3f5f7;vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:none}
+td.rk{width:32px;color:#a8aeb8;font-variant-numeric:tabular-nums}
+td.num{width:66px;text-align:right;color:#5c6470;font-variant-numeric:tabular-nums;font-size:12.5px}
+td.ch{font-weight:500}
+td.kp{font-size:13px}
+.cumb{width:110px}
+.cbar{display:inline-block;width:62px;height:5px;background:#eceef1;border-radius:3px;overflow:hidden;vertical-align:middle}
+.cbar span{display:block;height:100%;background:#2d5a87;border-radius:3px}
+.cumb em{font-style:normal;font-size:11.5px;color:#8a9099;margin-left:6px;font-variant-numeric:tabular-nums}
+.sbar{display:inline-block;width:80px;height:5px;background:#eceef1;border-radius:3px;overflow:hidden}
+.sbar span{display:block;height:100%;background:#6b7a8f;border-radius:3px}
+.kpwrap{display:flex;flex-direction:column;gap:7px}
+.kptag{display:inline-block;padding:6px 11px;background:#f5f7f9;border:1px solid #e6e9ed;border-radius:6px;font-size:13px;line-height:1.5}
+.kptag.hot{background:#fff8ec;border-color:#f0d9b0;color:#8a5a12;font-weight:500}
+.none{color:#a8aeb8;font-size:13px}
+.sub2{font-size:12px;color:#8a9099;margin:14px 0 8px}
+.note{font-size:12.5px;color:#8a9099;margin-top:10px;padding-top:10px;border-top:1px dashed #eceef1}
+.warn{background:#fffbf2;border:1px solid #f2dfb8;border-radius:10px;padding:18px 22px;margin:16px 0}
+.warn h4{color:#8a5a12;margin-bottom:8px}
+.warn ul{margin-left:18px;font-size:13.5px;color:#6b5320}
+.warn li{margin:6px 0}
+.rule{background:#f8fafc;border-left:3px solid #2d5a87;padding:14px 18px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
+@media(max-width:760px){.how{grid-template-columns:1fr}}
+.how div{background:#fafbfc;border:1px solid #eceef1;border-radius:8px;padding:14px 16px;font-size:13.5px}
+.how b{display:block;margin-bottom:6px;font-size:13px}
+footer{text-align:center;color:#a8aeb8;font-size:12.5px;margin-top:50px;line-height:1.9}
+code{background:#f0f2f5;padding:1px 5px;border-radius:3px;font-size:12.5px;font-family:ui-monospace,Menlo,monospace}
+</style></head><body>
+
+<header><div class="wrap">
+  <h1>考研数学 2027 三层预测</h1>
+  <div class="sub">按真题统计校准，逐层标注历史置信度 · 不预测具体题目</div>
+  <div class="meta">
+    <span>目标年份 <b>2027</b></span>
+    <span>训练窗口 <b>2008-2026</b></span>
+    <span>回测区间 <b>2009-2026</b></span>
+    <span>三卷独立建模</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+  <h2>这份报告怎么读</h2>
+  <div class="card">
+    <p>考研数学的「预测」不是一个准确率数字能概括的事。<b>押得准</b>和<b>覆盖得全</b>是反向的：只押 3 个考点可以很准但会漏，列 60 个考点能覆盖 95% 但等于没筛。所以这里拆成三层，每层给一个历史实测的置信度，你自己按需要选用。</p>
+    <div class="rule">
+      <b>L1 章节层</b> — 「这周该复习哪几章」。覆盖率高、可执行性最强。<br>
+      <b>L2 必考集</b> — 「哪几个考点几乎必考」。精准率最高，但数量极少（1–3 个）。<br>
+      <b>L3 概率排序</b> — 「按概率排的考点清单」。参考用，不是断言。<br>
+      <b>不做的第四层</b> — 预测具体题目。数据上不可达，任何声称能做到的都不可信。
+    </div>
+  </div>
+
+  <h2>一、每层能信多少（2009–2026 逐年滚动回测）</h2>
+  <p style="color:#5c6470;font-size:14px">做法：站在每年年初，只用此前全部真题预测当年，再与实际卷面对比。18 个年份平均。</p>
+  
+        <div class="volcard">
+          <h4>数学一<span class="years">18 个回测年</span></h4>
+          <div class="layers">
+            <div class="layer">
+              <div class="lname">L1 章节覆盖</div>
+              <div class="metrics">
+                <span class="m"><b class="mid">71%</b><i>Top-10 章</i></span>
+                <span class="m"><b class="mid">78%</b><i>Top-12 章</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L2 连续 5 年必考</div>
+              <div class="metrics">
+                <span class="m"><b class="mid">76%</b><i>次年仍考</i></span>
+                <span class="m"><b>1.9</b><i>候选数</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L3 考点排序 Top-15</div>
+              <div class="metrics">
+                <span class="m"><b class="lo">48%</b><i>预测命中率</i></span>
+                <span class="m"><b class="lo">50%</b><i>实际覆盖</i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="volcard">
+          <h4>数学二<span class="years">18 个回测年</span></h4>
+          <div class="layers">
+            <div class="layer">
+              <div class="lname">L1 章节覆盖</div>
+              <div class="metrics">
+                <span class="m"><b class="hi">95%</b><i>Top-10 章</i></span>
+                <span class="m"><b class="hi">95%</b><i>Top-12 章</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L2 连续 5 年必考</div>
+              <div class="metrics">
+                <span class="m"><b class="hi">88%</b><i>次年仍考</i></span>
+                <span class="m"><b>1.3</b><i>候选数</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L3 考点排序 Top-15</div>
+              <div class="metrics">
+                <span class="m"><b class="vl">24%</b><i>预测命中率</i></span>
+                <span class="m"><b class="lo">64%</b><i>实际覆盖</i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="volcard">
+          <h4>数学三<span class="years">18 个回测年</span></h4>
+          <div class="layers">
+            <div class="layer">
+              <div class="lname">L1 章节覆盖</div>
+              <div class="metrics">
+                <span class="m"><b class="mid">66%</b><i>Top-10 章</i></span>
+                <span class="m"><b class="mid">71%</b><i>Top-12 章</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L2 连续 5 年必考</div>
+              <div class="metrics">
+                <span class="m"><b class="hi">88%</b><i>次年仍考</i></span>
+                <span class="m"><b>1.2</b><i>候选数</i></span>
+              </div>
+            </div>
+            <div class="layer">
+              <div class="lname">L3 考点排序 Top-15</div>
+              <div class="metrics">
+                <span class="m"><b class="vl">31%</b><i>预测命中率</i></span>
+                <span class="m"><b class="lo">51%</b><i>实际覆盖</i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+  <div class="warn">
+    <h4>三个必须知道的上限</h4>
+    <ul>
+      <li><b>数学二覆盖率天花板 95%</b>。即使把全部 12 章都列上也只有 95%，因为每年有约 5%–12% 的内容属于「历史上没出现过、当年首次考」。任何基于历史的模型都预测不到这部分。</li>
+      <li><b>考点级精准率上限约 57%</b>（数学一 Top-10）。这是「预测 10 个考点、约 6 个真考」的水平，已接近该数据集的极限。再往上要靠更细的语料，不是靠调模型。</li>
+      <li><b>L2 候选只有 1–2 个不是缺陷</b>。它筛的是「连续 5 年每年都考」的考点，条件极严，剩下的一定少。要更宽的覆盖请用 L3。</li>
+    </ul>
+  </div>
+
+  <h2>二、2027 三层预测</h2>
+  
+    <section class="volblk">
+      <h3>数学一 · 2027 预测</h3>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b1">L1</span>必考章节
+          <em>历史覆盖 78%（Top-12 章）</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>章节</th><th>出现年数</th><th>近5年</th><th>连续</th><th>累计覆盖</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="ch">一、函数、极限、连续</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:16%"></span></div><em>16%</em></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="ch">二、一元函数微分学</td>
+          <td class="num">18/2026</td>
+          <td class="num">5</td>
+          <td class="num">10</td>
+          <td class="cumb"><div class="cbar"><span style="width:29%"></span></div><em>29%</em></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="ch">三、多维随机变量及其分布</td>
+          <td class="num">18/2026</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="cumb"><div class="cbar"><span style="width:40%"></span></div><em>40%</em></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="ch">五、矩阵的特征值和特征向量</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:51%"></span></div><em>52%</em></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="ch">六、多元函数积分学</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:60%"></span></div><em>60%</em></td>
+        </tr><tr>
+          <td class="rk">6</td>
+          <td class="ch">七、无穷级数</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:66%"></span></div><em>66%</em></td>
+        </tr><tr>
+          <td class="rk">7</td>
+          <td class="ch">三、一元函数积分学</td>
+          <td class="num">13/2026</td>
+          <td class="num">3</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:70%"></span></div><em>71%</em></td>
+        </tr><tr>
+          <td class="rk">8</td>
+          <td class="ch">六、二次型</td>
+          <td class="num">16/2026</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:75%"></span></div><em>75%</em></td>
+        </tr><tr>
+          <td class="rk">9</td>
+          <td class="ch">四、随机变量的数字特征</td>
+          <td class="num">13/2026</td>
+          <td class="num">3</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:79%"></span></div><em>79%</em></td>
+        </tr><tr>
+          <td class="rk">10</td>
+          <td class="ch">八、常微分方程</td>
+          <td class="num">15/2026</td>
+          <td class="num">3</td>
+          <td class="num">0</td>
+          <td class="cumb"><div class="cbar"><span style="width:82%"></span></div><em>83%</em></td>
+        </tr><tr>
+          <td class="rk">11</td>
+          <td class="ch">七、参数估计</td>
+          <td class="num">12/2026</td>
+          <td class="num">5</td>
+          <td class="num">6</td>
+          <td class="cumb"><div class="cbar"><span style="width:86%"></span></div><em>86%</em></td>
+        </tr></tbody>
+        </table>
+        <p class="note">其余 9 章累计贡献不到 12%，属次要章节。</p>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b2">L2</span>铁定必考核心考点
+          <em>连续 5 年精准率 76%</em></div>
+        <div class="kpwrap"><span class="kptag hot">复合函数、反函数、分段函数和隐函数</span></div>
+        <div class="sub2">连续 3 年（精准率 68%，覆盖略宽）</div>
+        <div class="kpwrap"><span class="kptag ">复合函数、反函数、分段函数和隐函数</span><span class="kptag ">复合函数、反函数、隐函数以及参数方程所确定的函数的微分法</span><span class="kptag ">实对称矩阵的特征值、特征向量及其相似对角矩阵</span><span class="kptag ">矩阵的特征值和特征向量的概念、性质</span></div>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b3">L3</span>概率排序 Top-15
+          <em>Top-15 预测命中 48%，覆盖 50%</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>考点</th><th>出现年数</th><th>近5年</th><th>连续</th><th>相对强度</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="kp">复合函数、反函数、分段函数和隐函数</td>
+          <td class="num">18</td>
+          <td class="num">5</td>
+          <td class="num">7</td>
+          <td class="sc"><div class="sbar"><span style="width:100%"></span></div></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="kp">复合函数、反函数、隐函数以及参数方程所确定的函数的微分法</td>
+          <td class="num">17</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="sc"><div class="sbar"><span style="width:97%"></span></div></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="kp">矩阵可相似对角化的充分必要条件及相似对角矩阵</td>
+          <td class="num">14</td>
+          <td class="num">4</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:40%"></span></div></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="kp">二维连续型随机变量的概率密度、边缘概率密度和条件密度</td>
+          <td class="num">14</td>
+          <td class="num">3</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:40%"></span></div></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="kp">实对称矩阵的特征值、特征向量及其相似对角矩阵</td>
+          <td class="num">12</td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="sc"><div class="sbar"><span style="width:39%"></span></div></td>
+        </tr><tr>
+          <td class="rk">6</td>
+          <td class="kp">二维离散型随机变量的概率分布、边缘分布和条件分布</td>
+          <td class="num">11</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:34%"></span></div></td>
+        </tr><tr>
+          <td class="rk">7</td>
+          <td class="kp">矩阵的特征值和特征向量的概念、性质</td>
+          <td class="num">9</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="sc"><div class="sbar"><span style="width:28%"></span></div></td>
+        </tr><tr>
+          <td class="rk">8</td>
+          <td class="kp">随机变量的数学期望（均值）、方差、标准差及其性质</td>
+          <td class="num">10</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:25%"></span></div></td>
+        </tr><tr>
+          <td class="rk">9</td>
+          <td class="kp">用正交变换和配方法化二次型为标准形</td>
+          <td class="num">9</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:23%"></span></div></td>
+        </tr><tr>
+          <td class="rk">10</td>
+          <td class="kp">二重积分与三重积分的概念、性质、计算和应用</td>
+          <td class="num">8</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:19%"></span></div></td>
+        </tr><tr>
+          <td class="rk">11</td>
+          <td class="kp">两类曲线积分的概念、性质及计算</td>
+          <td class="num">7</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:18%"></span></div></td>
+        </tr><tr>
+          <td class="rk">12</td>
+          <td class="kp">向量组的线性相关与线性无关</td>
+          <td class="num">8</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:18%"></span></div></td>
+        </tr><tr>
+          <td class="rk">13</td>
+          <td class="kp">幂级数及其收敛半径、收敛区间（指开区间）和收敛域</td>
+          <td class="num">7</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:18%"></span></div></td>
+        </tr><tr>
+          <td class="rk">14</td>
+          <td class="kp">数列极限与函数极限的定义及其性质</td>
+          <td class="num">9</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:17%"></span></div></td>
+        </tr><tr>
+          <td class="rk">15</td>
+          <td class="kp">两类曲面积分的概念、性质及计算</td>
+          <td class="num">7</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:17%"></span></div></td>
+        </tr></tbody>
+        </table>
+        <p class="note">这一层是概率排序，不是断言。历史命中率约 48%，意味着 15 个里平均约 7 个真会考。</p>
+      </div>
+    </section>
+    <section class="volblk">
+      <h3>数学二 · 2027 预测</h3>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b1">L1</span>必考章节
+          <em>历史覆盖 95%（Top-12 章）</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>章节</th><th>出现年数</th><th>近5年</th><th>连续</th><th>累计覆盖</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="ch">一、函数、极限、连续</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:33%"></span></div><em>34%</em></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="ch">二、一元函数微分学</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:55%"></span></div><em>56%</em></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="ch">三、一元函数积分学</td>
+          <td class="num">16/2026</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:69%"></span></div><em>70%</em></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="ch">五、常微分方程</td>
+          <td class="num">14/2026</td>
+          <td class="num">4</td>
+          <td class="num">3</td>
+          <td class="cumb"><div class="cbar"><span style="width:78%"></span></div><em>78%</em></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="ch">五、矩阵的特征值和特征向量</td>
+          <td class="num">5/2026</td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="cumb"><div class="cbar"><span style="width:84%"></span></div><em>84%</em></td>
+        </tr></tbody>
+        </table>
+        <p class="note">其余 6 章累计贡献不到 12%，属次要章节。</p>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b2">L2</span>铁定必考核心考点
+          <em>连续 5 年精准率 88%</em></div>
+        <div class="kpwrap"><span class="kptag hot">复合函数、反函数、分段函数和隐函数</span><span class="kptag hot">复合函数、反函数、隐函数以及参数方程所确定的函数的微分法</span></div>
+        <div class="sub2">连续 3 年（精准率 81%，覆盖略宽）</div>
+        <div class="kpwrap"><span class="kptag ">复合函数、反函数、分段函数和隐函数</span><span class="kptag ">复合函数、反函数、隐函数以及参数方程所确定的函数的微分法</span><span class="kptag ">矩阵可相似对角化的充分必要条件及相似对角矩阵</span></div>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b3">L3</span>概率排序 Top-15
+          <em>Top-15 预测命中 24%，覆盖 64%</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>考点</th><th>出现年数</th><th>近5年</th><th>连续</th><th>相对强度</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="kp">复合函数、反函数、分段函数和隐函数</td>
+          <td class="num">18</td>
+          <td class="num">5</td>
+          <td class="num">9</td>
+          <td class="sc"><div class="sbar"><span style="width:100%"></span></div></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="kp">复合函数、反函数、隐函数以及参数方程所确定的函数的微分法</td>
+          <td class="num">16</td>
+          <td class="num">5</td>
+          <td class="num">8</td>
+          <td class="sc"><div class="sbar"><span style="width:61%"></span></div></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="kp">平面曲线的切线和法线</td>
+          <td class="num">8</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:17%"></span></div></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="kp">矩阵可相似对角化的充分必要条件及相似对角矩阵</td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="sc"><div class="sbar"><span style="width:14%"></span></div></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="kp">不定积分和定积分的换元积分法与分部积分法</td>
+          <td class="num">6</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:14%"></span></div></td>
+        </tr><tr>
+          <td class="rk">6</td>
+          <td class="kp">无穷小量的性质及无穷小量的比较</td>
+          <td class="num">6</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:11%"></span></div></td>
+        </tr><tr>
+          <td class="rk">7</td>
+          <td class="kp">曲率圆与曲率半径</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:9%"></span></div></td>
+        </tr><tr>
+          <td class="rk">8</td>
+          <td class="kp">实对称矩阵的特征值、特征向量及其相似对角矩阵</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:8%"></span></div></td>
+        </tr><tr>
+          <td class="rk">9</td>
+          <td class="kp">原函数和不定积分的概念</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:7%"></span></div></td>
+        </tr><tr>
+          <td class="rk">10</td>
+          <td class="kp">二次型的标准形和规范形</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:7%"></span></div></td>
+        </tr><tr>
+          <td class="rk">11</td>
+          <td class="kp">向量组的线性相关与线性无关</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:7%"></span></div></td>
+        </tr><tr>
+          <td class="rk">12</td>
+          <td class="kp">简单的二阶常系数非齐次线性微分方程</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:6%"></span></div></td>
+        </tr><tr>
+          <td class="rk">13</td>
+          <td class="kp">极限存在的两个准则：单调有界准则和夹逼准则</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:6%"></span></div></td>
+        </tr><tr>
+          <td class="rk">14</td>
+          <td class="kp">数列极限与函数极限的定义及其性质</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:6%"></span></div></td>
+        </tr><tr>
+          <td class="rk">15</td>
+          <td class="kp">函数的最大值与最小值</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:4%"></span></div></td>
+        </tr></tbody>
+        </table>
+        <p class="note">这一层是概率排序，不是断言。历史命中率约 24%，意味着 15 个里平均约 4 个真会考。</p>
+      </div>
+    </section>
+    <section class="volblk">
+      <h3>数学三 · 2027 预测</h3>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b1">L1</span>必考章节
+          <em>历史覆盖 71%（Top-12 章）</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>章节</th><th>出现年数</th><th>近5年</th><th>连续</th><th>累计覆盖</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="ch">一、函数、极限、连续</td>
+          <td class="num">19/2026</td>
+          <td class="num">5</td>
+          <td class="num">19</td>
+          <td class="cumb"><div class="cbar"><span style="width:29%"></span></div><em>30%</em></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="ch">二、一元函数微分学</td>
+          <td class="num">18/2026</td>
+          <td class="num">5</td>
+          <td class="num">11</td>
+          <td class="cumb"><div class="cbar"><span style="width:39%"></span></div><em>40%</em></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="ch">五、矩阵的特征值和特征向量</td>
+          <td class="num">13/2026</td>
+          <td class="num">5</td>
+          <td class="num">7</td>
+          <td class="cumb"><div class="cbar"><span style="width:48%"></span></div><em>49%</em></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="ch">三、一元函数积分学</td>
+          <td class="num">12/2026</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="cumb"><div class="cbar"><span style="width:55%"></span></div><em>55%</em></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="ch">多元函数积分学（原文无编号）</td>
+          <td class="num">16/2026</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="cumb"><div class="cbar"><span style="width:61%"></span></div><em>62%</em></td>
+        </tr><tr>
+          <td class="rk">6</td>
+          <td class="ch">二、矩阵</td>
+          <td class="num">8/2026</td>
+          <td class="num">4</td>
+          <td class="num">1</td>
+          <td class="cumb"><div class="cbar"><span style="width:67%"></span></div><em>67%</em></td>
+        </tr><tr>
+          <td class="rk">7</td>
+          <td class="ch">五、无穷级数</td>
+          <td class="num">11/2026</td>
+          <td class="num">3</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:71%"></span></div><em>72%</em></td>
+        </tr><tr>
+          <td class="rk">8</td>
+          <td class="ch">四、随机变量的数字特征</td>
+          <td class="num">7/2026</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:75%"></span></div><em>76%</em></td>
+        </tr><tr>
+          <td class="rk">9</td>
+          <td class="ch">六、常微分方程与差分方程</td>
+          <td class="num">8/2026</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:79%"></span></div><em>80%</em></td>
+        </tr><tr>
+          <td class="rk">10</td>
+          <td class="ch">六、二次型</td>
+          <td class="num">7/2026</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="cumb"><div class="cbar"><span style="width:83%"></span></div><em>83%</em></td>
+        </tr><tr>
+          <td class="rk">11</td>
+          <td class="ch">二、随机变量及其分布</td>
+          <td class="num">6/2026</td>
+          <td class="num">4</td>
+          <td class="num">4</td>
+          <td class="cumb"><div class="cbar"><span style="width:86%"></span></div><em>86%</em></td>
+        </tr></tbody>
+        </table>
+        <p class="note">其余 11 章累计贡献不到 12%，属次要章节。</p>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b2">L2</span>铁定必考核心考点
+          <em>连续 5 年精准率 88%</em></div>
+        <div class="kpwrap"><span class="kptag hot">复合函数、反函数、分段函数和隐函数</span><span class="kptag hot">矩阵可相似对角化的充分必要条件及相似对角矩阵</span></div>
+        <div class="sub2">连续 3 年（精准率 72%，覆盖略宽）</div>
+        <div class="kpwrap"><span class="kptag ">复合函数、反函数、分段函数和隐函数</span><span class="kptag ">实对称矩阵的特征值和特征向量及相似对角矩阵</span><span class="kptag ">矩阵可相似对角化的充分必要条件及相似对角矩阵</span></div>
+      </div>
+
+      <div class="block">
+        <div class="bhead"><span class="badge b3">L3</span>概率排序 Top-15
+          <em>Top-15 预测命中 31%，覆盖 51%</em></div>
+        <table class="tbl">
+          <thead><tr><th>#</th><th>考点</th><th>出现年数</th><th>近5年</th><th>连续</th><th>相对强度</th></tr></thead>
+          <tbody><tr>
+          <td class="rk">1</td>
+          <td class="kp">复合函数、反函数、分段函数和隐函数</td>
+          <td class="num">18</td>
+          <td class="num">5</td>
+          <td class="num">9</td>
+          <td class="sc"><div class="sbar"><span style="width:100%"></span></div></td>
+        </tr><tr>
+          <td class="rk">2</td>
+          <td class="kp">实对称矩阵的特征值和特征向量及相似对角矩阵</td>
+          <td class="num">8</td>
+          <td class="num">3</td>
+          <td class="num">3</td>
+          <td class="sc"><div class="sbar"><span style="width:27%"></span></div></td>
+        </tr><tr>
+          <td class="rk">3</td>
+          <td class="kp">矩阵可相似对角化的充分必要条件及相似对角矩阵</td>
+          <td class="num">9</td>
+          <td class="num">5</td>
+          <td class="num">6</td>
+          <td class="sc"><div class="sbar"><span style="width:26%"></span></div></td>
+        </tr><tr>
+          <td class="rk">4</td>
+          <td class="kp">复合函数、反函数和隐函数的微分法</td>
+          <td class="num">12</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:21%"></span></div></td>
+        </tr><tr>
+          <td class="rk">5</td>
+          <td class="kp">无穷小量的性质及无穷小量的比较</td>
+          <td class="num">7</td>
+          <td class="num">3</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:20%"></span></div></td>
+        </tr><tr>
+          <td class="rk">6</td>
+          <td class="kp">随机变量的数学期望（均值）、方差、标准差及其性质</td>
+          <td class="num">7</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="sc"><div class="sbar"><span style="width:20%"></span></div></td>
+        </tr><tr>
+          <td class="rk">7</td>
+          <td class="kp">二阶常系数齐次线性微分方程及简单的非齐次线性微分方程</td>
+          <td class="num">5</td>
+          <td class="num">2</td>
+          <td class="num">2</td>
+          <td class="sc"><div class="sbar"><span style="width:16%"></span></div></td>
+        </tr><tr>
+          <td class="rk">8</td>
+          <td class="kp">幂级数及其收敛半径、收敛区间（指开区间）和收敛域</td>
+          <td class="num">7</td>
+          <td class="num">1</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:15%"></span></div></td>
+        </tr><tr>
+          <td class="rk">9</td>
+          <td class="kp">矩阵的线性运算</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:14%"></span></div></td>
+        </tr><tr>
+          <td class="rk">10</td>
+          <td class="kp">伴随矩阵</td>
+          <td class="num">4</td>
+          <td class="num">3</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:13%"></span></div></td>
+        </tr><tr>
+          <td class="rk">11</td>
+          <td class="kp">函数的最大值与最小值</td>
+          <td class="num">4</td>
+          <td class="num">2</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:13%"></span></div></td>
+        </tr><tr>
+          <td class="rk">12</td>
+          <td class="kp">概率的概念</td>
+          <td class="num">5</td>
+          <td class="num">1</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:13%"></span></div></td>
+        </tr><tr>
+          <td class="rk">13</td>
+          <td class="kp">函数连续的概念</td>
+          <td class="num">4</td>
+          <td class="num">3</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:12%"></span></div></td>
+        </tr><tr>
+          <td class="rk">14</td>
+          <td class="kp">连续型随机变量的概率密度</td>
+          <td class="num">3</td>
+          <td class="num">2</td>
+          <td class="num">1</td>
+          <td class="sc"><div class="sbar"><span style="width:10%"></span></div></td>
+        </tr><tr>
+          <td class="rk">15</td>
+          <td class="kp">数列极限与函数极限的定义及其性质</td>
+          <td class="num">6</td>
+          <td class="num">0</td>
+          <td class="num">0</td>
+          <td class="sc"><div class="sbar"><span style="width:9%"></span></div></td>
+        </tr></tbody>
+        </table>
+        <p class="note">这一层是概率排序，不是断言。历史命中率约 31%，意味着 15 个里平均约 5 个真会考。</p>
+      </div>
+    </section>
+
+  <h2>三、方法说明与已知局限</h2>
+  <div class="card">
+    <h4>模型选择是实测出来的，不是拍脑袋</h4>
+    <p>对比过 5 种评分公式（近 5 年出场率 / 全期出场率 / 近因加权频率 / 两者混合 / 加连续年数），在三卷各 18 个回测年上，「<b>近因加权频率（半衰期 6 年）</b>」的 Top-15 精准率全部最优。加「出场率」「连续年数」这些特征反而稀释信号。章节层对模型不敏感，三种模型只差 1–2 个百分点。</p>
+
+    <h4 style="margin-top:18px">为什么不分题型预测</h4>
+    <p>早期版本按「选择/填空/解答」分 9 条线建模，实测精准率只有 25% 左右。原因不是模型差，是<b>样本被切碎</b>：一条线每年只剩 6–10 道题，统计噪声压过信号。合并到全卷后样本量足够，精准率升到 50%+。<b>分题型是错的</b>。</p>
+
+    <h4 style="margin-top:18px">为什么不用 1987–2007 的数据</h4>
+    <p>那 21 年有判断题、题量是现在的 3 倍、考法完全不同（纯证明、老式计算）。混进训练集会污染统计。它们可以拿来读，但不该拿来算。</p>
+  </div>
+
+  <div class="warn">
+    <h4>已知数据缺陷（如实列出，未掩盖）</h4>
+    <ul>
+      <li><b>兜底桶错标</b>：<code>函数的概念及表示法</code> 等 4 个兜底桶共约 588 条，其中大量实际是积分/极限题被错标。本报告在 L1 层用题干符号（<code>\int</code>、<code>\lim</code>、<code>\partial</code> 等）做归属推断，归位了 <b>348</b> 条；L2/L3 层直接剔除兜底桶，宁缺毋滥。</li>
+      <li><b>仍有余留</b>：数一「一元函数积分学」原始标注 2012–2026 有 12 年为 0 题，归位后恢复到每年 0–4 题，但仍偏低——说明还有积分题被标成了非兜底桶的其他考点，仅靠符号推断救不回来。要彻底修需要用题干全文重新标注。</li>
+      <li><b>题量缺口</b>：2010–2023 三卷合计每年只有 45–53 题，而现行卷面应为 66 题，<b>缺 15%–20%</b>。补全这块数据，所有层级的指标会同步上升。</li>
+      <li><b>章名不规范</b>：「多元函数积分学」「多元函数微分学」原文缺章节序号，报告中已标注「原文无编号」，不影响分组统计。</li>
+    </ul>
+  </div>
+
+  <h2>四、怎么用</h2>
+  <div class="how">
+    <div><b>还剩 1 个月以上</b>按 L1 顺序从第 1 章往后过，走到累计覆盖 86% 那一章为止。L3 当练习优先级参考。</div>
+    <div><b>还剩 2 周</b>只保 L1 前 6 章（各卷累计 60%–66%），其余放过。这是投入产出比最高的区间。</div>
+    <div><b>还剩 3 天</b>只看 L2 那一两个考点 + 把 L1 前 3 章公式过一遍。别再开新题。</div>
+    <div><b>不要做的事</b>不要按 L3 的 15 个考点逐个死磕。它一半会落空，那是设计如此。</div>
+  </div>
+
+  <footer>
+    数据源：1987–2026 三卷真题 2185 道（本地 all_questions.json）<br>
+    复现：<code>python3 forecast_three_layer.py</code> → 生成 forecast_2027.json → <code>python3 gen_forecast_report.py</code><br>
+    本报告不含任何主观权重，所有排序均由真题统计得出
+  </footer>
+</div></body></html>

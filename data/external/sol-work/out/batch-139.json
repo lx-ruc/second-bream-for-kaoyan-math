@@ -1,0 +1,57 @@
+{
+ "batch": "139",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1560,
+   "a": "$f'(x)=-\\dfrac{\\mathrm{e}^{-x}}{x+1}$；当 $x\\ge0$ 时 $\\mathrm{e}^{-x}\\le f(x)\\le1$。",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n令 $F(x)=\\displaystyle\\int_0^x f(t)\\,\\mathrm{d}t$，则 $F'(x)=f(x)$。原式化为\n$$f'(x)+f(x)=\\frac{F(x)}{x+1},\\quad 即\\quad (x+1)(f'(x)+f(x))=F(x).$$\n由 $x=0$ 时 $F(0)=0$，得 $f'(0)+f(0)=0$，故 $f'(0)=-1$。\n对上式两边关于 $x$ 求导，得\n$$f'(x)+f(x)+(x+1)(f''(x)+f'(x))=f(x),$$\n整理得\n$$(x+1)f''(x)+(x+2)f'(x)=0.$$\n视 $f'(x)$ 为未知函数，有\n$$\\frac{\\mathrm{d}f'}{f'}=-\\frac{x+2}{x+1}\\,\\mathrm{d}x=-\\left(1+\\frac1{x+1}\\right)\\mathrm{d}x,$$\n积分得\n$$f'(x)=C\\frac{\\mathrm{e}^{-x}}{x+1}.$$\n由 $f'(0)=-1$，得 $C=-1$，故\n$$f'(x)=-\\frac{\\mathrm{e}^{-x}}{x+1}.$$\n于是\n$$f(x)=f(0)+\\int_0^x f'(t)\\,\\mathrm{d}t=1-\\int_0^x\\frac{\\mathrm{e}^{-t}}{t+1}\\,\\mathrm{d}t.$$\n因为 $f'(x)<0$，所以 $f(x)$ 在 $[0,+\\infty)$ 上单调递减，从而 $f(x)\\le f(0)=1$。\n又因为 $0<\\dfrac1{t+1}\\le1$，所以\n$$\\int_0^x\\frac{\\mathrm{e}^{-t}}{t+1}\\,\\mathrm{d}t\\le\\int_0^x\\mathrm{e}^{-t}\\,\\mathrm{d}t=1-\\mathrm{e}^{-x},$$\n从而\n$$f(x)=1-\\int_0^x\\frac{\\mathrm{e}^{-t}}{t+1}\\,\\mathrm{d}t\\ge1-(1-\\mathrm{e}^{-x})=\\mathrm{e}^{-x}.$$\n故当 $x\\ge0$ 时，$\\mathrm{e}^{-x}\\le f(x)\\le1$。"
+  },
+  {
+   "i": 1561,
+   "a": "$\\boldsymbol{x}=c(1,2,1)^{\\mathrm{T}}+(0,0,-\\frac12)^{\\mathrm{T}},\\quad c\\in\\mathbb{R}$。",
+   "atoms": [
+    "L4-6",
+    "L4-5"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组的通解；齐次线性方程组的基础解系和通解\n由 $\\boldsymbol{B}=\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\alpha}=1\\cdot1+\\frac12\\cdot2+0\\cdot1=2$，且\n$$\\boldsymbol{A}=\\boldsymbol{\\alpha}\\boldsymbol{\\beta}^{\\mathrm{T}},\\qquad\n\\boldsymbol{A}^2=\\boldsymbol{\\alpha}(\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\alpha})\\boldsymbol{\\beta}^{\\mathrm{T}}=2\\boldsymbol{A},$$\n故 $\\boldsymbol{A}^4=8\\boldsymbol{A}$，$\\boldsymbol{B}^2=4$，$\\boldsymbol{B}^4=16$。原方程化为\n$$2\\cdot4\\cdot2\\boldsymbol{A}\\boldsymbol{x}=8\\boldsymbol{A}\\boldsymbol{x}+16\\boldsymbol{x}+\\boldsymbol{\\gamma},$$\n即\n$$16\\boldsymbol{A}\\boldsymbol{x}=8\\boldsymbol{A}\\boldsymbol{x}+16\\boldsymbol{x}+\\boldsymbol{\\gamma},\\qquad\n8(\\boldsymbol{A}-2\\boldsymbol{E})\\boldsymbol{x}=\\boldsymbol{\\gamma}.$$\n由于 $\\boldsymbol{\\gamma}=(0,0,8)^{\\mathrm{T}}$，所以\n$$(\\boldsymbol{A}-2\\boldsymbol{E})\\boldsymbol{x}=(0,0,1)^{\\mathrm{T}}.$$\n计算得 $\\boldsymbol{A}-2\\boldsymbol{E}$ 的三行为 $(-1,\\frac12,0)$，$(2,-1,0)$，$(1,\\frac12,-2)$。设 $\\boldsymbol{x}=(x_1,x_2,x_3)^{\\mathrm{T}}$，则\n$$\\begin{cases}\n-x_1+\\dfrac12x_2=0,\\\\\n2x_1-x_2=0,\\\\\nx_1+\\dfrac12x_2-2x_3=1.\n\\end{cases}$$\n前两式等价于 $x_2=2x_1$，代入第三式得 $2x_1-2x_3=1$，即 $x_3=x_1-\\dfrac12$。令 $x_1=c$，得\n$$\\boldsymbol{x}=\\begin{pmatrix}c\\\\2c\\\\c-\\frac12\\end{pmatrix}\n=c\\begin{pmatrix}1\\\\2\\\\1\\end{pmatrix}+\\begin{pmatrix}0\\\\0\\\\-\\frac12\\end{pmatrix}.$$\n其中 $(1,2,1)^{\\mathrm{T}}$ 是对应齐次方程组的非零解，构成基础解系。"
+  },
+  {
+   "i": 1562,
+   "a": "$a=15,\\ b=5$。",
+   "atoms": [
+    "L3-2",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量的线性组合与线性表示；向量组的极大线性无关组\n先考察 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$。直接验证\n$$\\boldsymbol{\\alpha}_3=3\\boldsymbol{\\alpha}_1+2\\boldsymbol{\\alpha}_2,$$\n而 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性无关，故该向量组的秩为 $2$，且 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 是其一个极大线性无关组。\n因为 $\\boldsymbol{\\beta}_3$ 可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性表示，而 $\\boldsymbol{\\alpha}_3$ 又可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性表示，所以 $\\boldsymbol{\\beta}_3$ 可由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性表示。设\n$$\\boldsymbol{\\beta}_3=x\\boldsymbol{\\alpha}_1+y\\boldsymbol{\\alpha}_2,$$\n即\n$$\\begin{pmatrix}b\\\\1\\\\0\\end{pmatrix}=x\\begin{pmatrix}1\\\\2\\\\-3\\end{pmatrix}+y\\begin{pmatrix}3\\\\0\\\\1\\end{pmatrix}.$$\n比较分量得\n$$\\begin{cases}\nx+3y=b,\\\\2x=1,\\\\-3x+y=0,\n\\end{cases}$$\n解得 $x=\\dfrac12$，$y=\\dfrac32$，$b=5$。\n又两向量组有相同的秩，故 $\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3$ 的秩也为 $2$。由于\n$$\\boldsymbol{\\beta}_1=\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix},\\quad\n\\boldsymbol{\\beta}_3=\\begin{pmatrix}5\\\\1\\\\0\\end{pmatrix}$$\n线性无关，所以 $\\boldsymbol{\\beta}_2$ 可由它们线性表示。设\n$$\\boldsymbol{\\beta}_2=u\\boldsymbol{\\beta}_1+v\\boldsymbol{\\beta}_3,$$\n即\n$$\\begin{pmatrix}a\\\\2\\\\1\\end{pmatrix}=u\\begin{pmatrix}0\\\\1\\\\-1\\end{pmatrix}+v\\begin{pmatrix}5\\\\1\\\\0\\end{pmatrix}.$$\n比较分量得\n$$\\begin{cases}\na=5v,\\\\2=u+v,\\\\1=-u.\n\\end{cases}$$\n于是 $u=-1$，$v=3$，从而 $a=15$。故 $a=15,\\ b=5$。"
+  },
+  {
+   "i": 1924,
+   "a": "$y f_1'(xy,\\frac{x}{y})+\\frac1y f_2'(xy,\\frac{x}{y})-\\frac{y}{x^2}g'(\\frac{y}{x})$。",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分\n令\n$$u=xy,\\qquad v=\\frac{x}{y},\\qquad w=\\frac{y}{x}.$$\n则\n$$\\frac{\\partial u}{\\partial x}=y,\\qquad\n\\frac{\\partial v}{\\partial x}=\\frac1y,\\qquad\n\\frac{\\partial w}{\\partial x}=-\\frac{y}{x^2}.$$\n由多元复合函数求导法，\n$$\\frac{\\partial z}{\\partial x}\n=\\frac{\\partial f}{\\partial u}\\frac{\\partial u}{\\partial x}\n+\\frac{\\partial f}{\\partial v}\\frac{\\partial v}{\\partial x}\n+g'(w)\\frac{\\partial w}{\\partial x}.$$\n因此\n$$\\frac{\\partial z}{\\partial x}\n=y f_1'\\left(xy,\\frac{x}{y}\\right)\n+\\frac1y f_2'\\left(xy,\\frac{x}{y}\\right)\n-\\frac{y}{x^2}g'\\left(\\frac{y}{x}\\right).$$\n其中 $f_1'$、$f_2'$ 分别表示 $f$ 对第一、第二个变量的偏导数。"
+  },
+  {
+   "i": 1925,
+   "a": "$\\dfrac{\\pi}{4\\mathrm{e}}$。",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分\n注意\n$$\\mathrm{e}^x+\\mathrm{e}^{2-x}=\\mathrm{e}\\left(\\mathrm{e}^{x-1}+\\mathrm{e}^{-(x-1)}\\right).$$\n令 $u=x-1$，则 $x\\in[1,+\\infty)$ 时 $u\\in[0,+\\infty)$，且 $\\mathrm{d}x=\\mathrm{d}u$，于是\n$$\\int_1^{+\\infty}\\frac{\\mathrm{d}x}{\\mathrm{e}^x+\\mathrm{e}^{2-x}}\n=\\frac1{\\mathrm{e}}\\int_0^{+\\infty}\\frac{\\mathrm{d}u}{\\mathrm{e}^u+\\mathrm{e}^{-u}}.$$\n再令 $t=\\mathrm{e}^u$，则 $\\mathrm{d}u=\\dfrac{\\mathrm{d}t}{t}$，$u=0$ 对应 $t=1$，$u\\to+\\infty$ 对应 $t\\to+\\infty$，且\n$$\\mathrm{e}^u+\\mathrm{e}^{-u}=t+\\frac1t=\\frac{t^2+1}{t}.$$\n故\n$$\\int_0^{+\\infty}\\frac{\\mathrm{d}u}{\\mathrm{e}^u+\\mathrm{e}^{-u}}\n=\\int_1^{+\\infty}\\frac{1}{\\frac{t^2+1}{t}}\\cdot\\frac{\\mathrm{d}t}{t}\n=\\int_1^{+\\infty}\\frac{\\mathrm{d}t}{t^2+1}\n=\\left[\\arctan t\\right]_1^{+\\infty}\n=\\frac{\\pi}{2}-\\frac{\\pi}{4}=\\frac{\\pi}{4}.$$\n所以原反常积分等于\n$$\\frac1{\\mathrm{e}}\\cdot\\frac{\\pi}{4}=\\frac{\\pi}{4\\mathrm{e}}.$$"
+  },
+  {
+   "i": 1926,
+   "a": "$24$。",
+   "atoms": [
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】相似变换、相似矩阵的概念及性质\n相似矩阵有相同的特征值，所以 $\\boldsymbol{B}$ 的特征值也是\n$$\\frac12,\\ \\frac13,\\ \\frac14,\\ \\frac15.$$\n这些特征值均不为零，故 $\\boldsymbol{B}$ 可逆，且 $\\boldsymbol{B}^{-1}$ 的特征值为对应特征值的倒数，即\n$$2,\\ 3,\\ 4,\\ 5.$$\n于是 $\\boldsymbol{B}^{-1}-\\boldsymbol{E}$ 的特征值为\n$$2-1=1,\\quad 3-1=2,\\quad 4-1=3,\\quad 5-1=4.$$\n矩阵的行列式等于其特征值之积，因此\n$$\\left|\\boldsymbol{B}^{-1}-\\boldsymbol{E}\\right|=1\\cdot2\\cdot3\\cdot4=24.$$"
+  }
+ ]
+}

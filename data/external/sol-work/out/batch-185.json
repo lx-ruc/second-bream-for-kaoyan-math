@@ -1,0 +1,60 @@
+{
+ "batch": "185",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 902,
+   "a": "(1) \\(D(Y_i)=\\frac{n-1}{n}\\)；(2) \\(\\operatorname{Cov}(Y_1,Y_n)=-\\frac{1}{n}\\)",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。因为 \\(X_1,\\cdots ,X_n\\) 相互独立且均服从 \\(N(0,1)\\)，所以 \\(D(X_i)=1\\)，且当 \\(i\\ne j\\) 时 \\(\\operatorname{Cov}(X_i,X_j)=0\\)。又 \\(\\bar X=\\frac1n\\sum_{j=1}^nX_j\\)，故 \\(D(\\bar X)=\\frac1n\\)，\\(\\operatorname{Cov}(X_i,\\bar X)=\\frac1n\\)。由方差与协方差的性质，(1) \\(D(Y_i)=D(X_i-\\bar X)=D(X_i)+D(\\bar X)-2\\operatorname{Cov}(X_i,\\bar X)=1+\\frac1n-\\frac2n=\\frac{n-1}{n}\\)；(2) \\(\\operatorname{Cov}(Y_1,Y_n)=\\operatorname{Cov}(X_1-\\bar X,X_n-\\bar X)=\\operatorname{Cov}(X_1,X_n)-\\operatorname{Cov}(X_1,\\bar X)-\\operatorname{Cov}(\\bar X,X_n)+D(\\bar X)=0-\\frac1n-\\frac1n+\\frac1n=-\\frac1n\\)。因此 (1) \\(D(Y_i)=\\frac{n-1}{n}\\)；(2) \\(\\operatorname{Cov}(Y_1,Y_n)=-\\frac{1}{n}\\)。"
+  },
+  {
+   "i": 1632,
+   "a": "\\(-\\pi\\mathrm{d}x\\)",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数。将幂指函数写成 \\(\\ln y=x\\ln(1+\\sin x)\\)，两边对 \\(x\\) 求导，得 \\(\\frac{y'}y=\\ln(1+\\sin x)+x\\frac{\\cos x}{1+\\sin x}\\)。当 \\(x=\\pi\\) 时，\\(y=(1+\\sin\\pi)^\\pi=1\\)，\\(\\ln(1+\\sin\\pi)=0\\)，\\(\\cos\\pi=-1\\)，故 \\(\\left.y'\\right|_{x=\\pi}=1\\cdot\\left(0+\\pi\\cdot\\frac{-1}{1}\\right)=-\\pi\\)。由微分定义 \\(\\mathrm{d}y=y'\\mathrm{d}x\\)，所以 \\(\\left.\\mathrm{d}y\\right|_{x=\\pi}=-\\pi\\mathrm{d}x\\)。"
+  },
+  {
+   "i": 1633,
+   "a": "\\(y=x+\\frac{3}{2}\\)",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。曲线定义域为 \\(x>0\\)。设斜渐近线为 \\(y=ax+b\\)。由于 \\(y=\\frac{(1+x)^{3/2}}{\\sqrt x}=x\\left(1+\\frac1x\\right)^{3/2}\\)，故 \\(a=\\lim_{x\\to+\\infty}\\frac yx=\\lim_{x\\to+\\infty}\\left(1+\\frac1x\\right)^{3/2}=1\\)。又 \\(b=\\lim_{x\\to+\\infty}(y-x)=\\lim_{x\\to+\\infty}x\\left[\\left(1+\\frac1x\\right)^{3/2}-1\\right]=\\lim_{x\\to+\\infty}x\\cdot\\frac32\\cdot\\frac1x=\\frac32\\)。所以斜渐近线方程为 \\(y=x+\\frac32\\)。"
+  },
+  {
+   "i": 1634,
+   "a": "\\(\\frac{\\pi}{4}\\)",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分；牛顿-莱布尼茨公式。令 \\(u=\\sqrt{1-x^2}\\)，则 \\(u^2=1-x^2\\)，\\(x\\mathrm{d}x=-u\\mathrm{d}u\\)，且 \\(2-x^2=1+u^2\\)。当 \\(x=0\\) 时 \\(u=1\\)，当 \\(x=1\\) 时 \\(u=0\\)。于是 \\(\\int_0^1\\frac{x\\mathrm{d}x}{(2-x^2)\\sqrt{1-x^2}}=\\int_1^0\\frac{-u\\mathrm{d}u}{(1+u^2)u}=\\int_0^1\\frac{\\mathrm{d}u}{1+u^2}=\\left.\\arctan u\\right|_0^1=\\frac{\\pi}{4}\\)。故所填结果为 \\(\\frac{\\pi}{4}\\)。"
+  },
+  {
+   "i": 1635,
+   "a": "\\(\\frac{3}{4}\\)",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。当 \\(x\\to0\\) 时，\\(x\\arcsin x=x(x+O(x^3))=x^2+O(x^4)\\)，故 \\(\\sqrt{1+x\\arcsin x}=1+\\frac12x^2+O(x^4)\\)。又 \\(\\cos x=1-\\frac{x^2}{2}+O(x^4)\\)，故 \\(\\sqrt{\\cos x}=1-\\frac{x^2}{4}+O(x^4)\\)。因此 \\(\\beta(x)=\\sqrt{1+x\\arcsin x}-\\sqrt{\\cos x}=\\frac34x^2+O(x^4)\\)，即 \\(\\beta(x)\\sim\\frac34x^2\\)。由 \\(\\alpha(x)=kx^2\\) 与 \\(\\beta(x)\\) 是等价无穷小，得 \\(\\lim_{x\\to0}\\frac{\\beta(x)}{kx^2}=\\frac{3}{4k}=1\\)，所以 \\(k=\\frac34\\)。"
+  },
+  {
+   "i": 1636,
+   "a": "A",
+   "atoms": [
+    "H2-S2-3",
+    "H2-3",
+    "H2-S2-1"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；平面曲线的切线与法线；导数的几何意义和物理意义。由 \\(x=t^2+2t=3\\) 得 \\(t=1\\) 或 \\(t=-3\\)。因 \\(y=\\ln(1+t)\\) 要求 \\(t>-1\\)，故只能取 \\(t=1\\)，此时对应点为 \\((3,\\ln2)\\)。由参数方程求导，\\(\\frac{\\mathrm{d}x}{\\mathrm{d}t}=2t+2=2(t+1)\\)，\\(\\frac{\\mathrm{d}y}{\\mathrm{d}t}=\\frac1{1+t}\\)，所以 \\(\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{1}{2(1+t)^2}\\)。在 \\(t=1\\) 处切线斜率为 \\(\\frac18\\)，故法线斜率为 \\(-8\\)。法线方程为 \\(y-\\ln2=-8(x-3)\\)。令 \\(y=0\\)，得 \\(x=3+\\frac{\\ln2}{8}\\)，即 \\(\\frac18\\ln2+3\\)。故选 A。"
+  }
+ ]
+}

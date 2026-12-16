@@ -1,14 +1,47 @@
 <view class="page">
   <view class="head">
     <text class="kicker">考点地图</text>
-    <text class="h1">{{totalCount}} 个考点，{{hotCount}} 个近六年还在考</text>
-    <text class="lede">按近六年出场次数排序。冷热一眼看出来，别把时间花在已经停考的考点上。</text>
+    <text class="h1">{{totalCount}} 个考点，{{hotCount}} 个近六年高频</text>
+    <text class="lede">逐考点三个口径并列：近6年（2021-2026）看现在考不考，09-26（2009-2026）看现行大纲下累计考了多少，87-26（1987-2026）看四十年累计——其中 1987-2008 那 22 年是按题面逐题判定补上的，可信度弱一档。{{goneCount}} 个考点近六年已停考，{{totalCount - arcCovered}} 个四十年一次没考。</text>
+  </view>
+
+  <view class="fx-entry" bindtap="goFormula">
+    <view class="fx-entry-l">
+      <text class="fx-entry-k">公式随身看</text>
+      <text class="fx-entry-t">翻卡背记 · 只背你那张卷</text>
+    </view>
+    <text class="fx-entry-a">去背 →</text>
   </view>
 
   <view class="seg">
     <view wx:for="{{vols}}" wx:key="k" class="item {{vol === item.k ? 'on' : ''}}"
           data-v="{{item.k}}" bindtap="onVol">{{item.n}}</view>
   </view>
+
+  <!-- 40 年真题库：陈述年份、题量，以及两段数据的来源差别 -->
+  <block wx:if="{{decade}}">
+    <view class="dcd">
+      <view class="dcd-head" bindtap="toggleDecade">
+        <view class="dcd-l">
+          <text class="dcd-k">{{decade.from}}–{{decade.to}} 真题库</text>
+          <text class="dcd-t">{{decade.span}} 年 · 全库 {{decade.questions}} 题 · 本卷 {{decadeVolSeats}} 题次</text>
+        </view>
+        <text class="dcd-a">{{decadeOpen ? '收起' : '看时间轴'}}</text>
+      </view>
+
+      <view wx:if="{{decadeOpen}}" class="dcd-body">
+        <view class="dcd-line">
+          <view class="dl-seg dl-off" style="width:{{decadeLine.archivePct}}%"></view>
+          <view class="dl-seg dl-on" style="width:{{decadeLine.mainPct}}%"></view>
+        </view>
+        <view class="dcd-lab">
+          <text class="dl-a">{{decadeLine.archiveFrom}}-{{decadeLine.archiveTo}} · {{decadeLine.archiveYears}} 年 · {{decade.archiveQuestions}} 题</text>
+          <text class="dl-b">{{decadeLine.mainFrom}}-{{decadeLine.mainTo}} · {{decadeLine.mainYears}} 年 · {{decade.mainQuestions}} 题</text>
+        </view>
+        <text class="note">本卷每年 {{decadeRange.min}}-{{decadeRange.max}} 题，40 年题量本来就是平的，所以别拿题量当热度看。浅色段（{{decade.from}}-{{decadeLine.archiveTo}}）的逐题考点是按题面判定补上的，{{decade.arcLabeled}}/{{decade.archiveQuestions}} 题判出，可信度弱一档；深色段是原题标注。</text>
+      </view>
+    </view>
+  </block>
 
   <view class="filters">
     <text class="f {{filter === 'all' ? 'on' : ''}}" data-f="all" bindtap="setFilter">全部</text>
@@ -17,15 +50,31 @@
     <text class="f {{filter === 'jj' ? 'on' : ''}}" data-f="jj" bindtap="setFilter">有精讲</text>
   </view>
 
+  <view class="sorter">
+    <text class="so-k">排序</text>
+    <text wx:for="{{sorts}}" wx:key="k" class="so {{sort === item.k ? 'on' : ''}}"
+          data-s="{{item.k}}" bindtap="setSort">{{item.n}} 出场</text>
+  </view>
+
   <view wx:for="{{list}}" wx:key="id" class="row {{open === item.id ? 'open' : ''}}">
     <view class="row-main" data-id="{{item.id}}" bindtap="tapKp">
       <view class="row-l">
         <text class="row-name">{{item.name}}</text>
-        <text class="row-sub">{{item.total}} 题 · 18 年{{item.fams ? ' · ' + item.fams + ' 条思路' : ''}}</text>
+        <text class="row-sub">{{item.years}} 年考过 · {{item.span}}{{item.fams ? ' · ' + item.fams + ' 条思路' : ''}}</text>
       </view>
       <view class="row-r">
-        <text class="row-n {{item.n6 >= 3 ? 'hot' : ''}}">{{item.n6}}</text>
-        <text class="row-u">近六年</text>
+        <view class="rw">
+          <text class="row-n {{item.n6 >= 3 ? 'hot' : ''}}">{{item.n6}}</text>
+          <text class="row-u">近6年</text>
+        </view>
+        <view class="rw">
+          <text class="row-n o {{item.total >= 6 ? 'warm' : ''}}">{{item.total}}</text>
+          <text class="row-u">09-26</text>
+        </view>
+        <view class="rw">
+          <text class="row-n a {{item.all >= 10 ? 'warm' : ''}}">{{item.all}}</text>
+          <text class="row-u">87-26</text>
+        </view>
       </view>
     </view>
 
@@ -33,13 +82,40 @@
       <block wx:if="{{detail}}">
         <text class="d-chap">{{detail.chap}}</text>
 
-        <view class="bars">
-          <view wx:for="{{detail.bars}}" wx:key="y" class="bar-col">
-            <view class="bar-v" style="height:{{item.h}}%"></view>
-            <text class="bar-y {{item.recent ? 'recent' : ''}}">{{item.y}}</text>
+        <view class="dstat">
+          <view class="ds">
+            <text class="ds-n">{{detail.all}}</text>
+            <text class="ds-u">87-26 出场</text>
+          </view>
+          <view class="ds">
+            <text class="ds-n a">{{detail.arc}}</text>
+            <text class="ds-u">87-08 出场</text>
+          </view>
+          <view class="ds">
+            <text class="ds-n">{{detail.total}}</text>
+            <text class="ds-u">09-26 出场</text>
+          </view>
+          <view class="ds">
+            <text class="ds-n">{{detail.old}}</text>
+            <text class="ds-u">09-20 出场</text>
+          </view>
+          <view class="ds">
+            <text class="ds-n">{{detail.n6}}</text>
+            <text class="ds-u">近六年出场</text>
+          </view>
+          <view class="ds">
+            <text class="ds-n">{{detail.years}}/18</text>
+            <text class="ds-u">09-26 考过年数</text>
           </view>
         </view>
-        <text class="note">灰底是 2016 之前的年份。2021 年题型调整后权重更高，别按 2012 年的频次判断今天。</text>
+
+        <view class="bars">
+          <view wx:for="{{detail.bars}}" wx:key="y" class="bar-col">
+            <view class="bar-v {{item.era}}" style="height:{{item.h}}%"></view>
+            <text class="bar-y {{item.era}}">{{item.lab ? item.y : ''}}</text>
+          </view>
+        </view>
+        <text class="note">柱状图是 1987-2026 全部 40 年：浅灰 1987-2008 是题面逐题判定来的（可信度弱一档），深色 2009-2020 与标红 2021 起是原题标注。零次就是零次，没有插值。</text>
 
         <view class="d-sec">
           <text class="d-t">出场记录 {{detail.qs.length}} 次</text>

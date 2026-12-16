@@ -1,0 +1,62 @@
+{
+ "batch": "47",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 90404,
+   "a": "D",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。函数定义域为 $x\\ne 0$。当 $x\\to\\pm\\infty$ 时，$\\mathrm e^{-x^2}\\to0$，故 $y\\to1$，从而有水平渐近线 $y=1$。当 $x\\to0$ 时，$1-\\mathrm e^{-x^2}\\sim x^2\\to0^+$，而分子 $1+\\mathrm e^{-x^2}\\to2$，故 $y\\to+\\infty$，从而有铅直渐近线 $x=0$。因此该曲线既有水平渐近线又有铅直渐近线。故选 D。"
+  },
+  {
+   "i": 1389,
+   "a": "A",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。依据题干与常见图形，取细杆在 $x$ 轴上占区间 $[-l,0]$，杆的右端为原点，质点位于 $x=a$ 处。取微元 $[x,x+\\mathrm dx]$（$-l\\le x\\le0$），其质量为 $\\mathrm dm=\\mu\\,\\mathrm dx$，到质点的距离为 $a-x$，故该微元对质点的引力大小为 $\\mathrm dF=\\dfrac{km\\mu\\,\\mathrm dx}{(a-x)^2}$。积分得总引力大小 $F=\\displaystyle\\int_{-l}^0\\frac{km\\mu\\,\\mathrm dx}{(a-x)^2}$。故选 A。"
+  },
+  {
+   "i": 1390,
+   "a": "$\\dfrac{2+t^2}{(\\cos t-t\\sin t)^3}$",
+   "atoms": [
+    "H2-S2-3",
+    "H2-4",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；导数和微分的四则运算；高阶导数。由参数方程得 $\\dfrac{\\mathrm dx}{\\mathrm dt}=\\cos t-t\\sin t$，$\\dfrac{\\mathrm dy}{\\mathrm dt}=\\sin t+t\\cos t$，所以 $\\dfrac{\\mathrm dy}{\\mathrm dx}=\\dfrac{\\sin t+t\\cos t}{\\cos t-t\\sin t}$。令 $u=\\sin t+t\\cos t$，$v=\\cos t-t\\sin t$，则 $u'=2\\cos t-t\\sin t$，$v'=-2\\sin t-t\\cos t$。于是 $\\dfrac{\\mathrm d}{\\mathrm dt}\\left(\\dfrac{\\mathrm dy}{\\mathrm dx}\\right)=\\dfrac{u'v-uv'}{v^2}=\\dfrac{(2\\cos t-t\\sin t)(\\cos t-t\\sin t)+(\\sin t+t\\cos t)(2\\sin t+t\\cos t)}{(\\cos t-t\\sin t)^2}$。展开化简得分子为 $2+t^2$，故 $\\dfrac{\\mathrm d}{\\mathrm dt}\\left(\\dfrac{\\mathrm dy}{\\mathrm dx}\\right)=\\dfrac{2+t^2}{(\\cos t-t\\sin t)^2}$。再由 $\\dfrac{\\mathrm d^2y}{\\mathrm dx^2}=\\dfrac{\\frac{\\mathrm d}{\\mathrm dt}(\\frac{\\mathrm dy}{\\mathrm dx})}{\\mathrm dx/\\mathrm dt}$，得 $\\dfrac{\\mathrm d^2y}{\\mathrm dx^2}=\\dfrac{2+t^2}{(\\cos t-t\\sin t)^3}$。"
+  },
+  {
+   "i": 1391,
+   "a": "$2\\ln\\dfrac{4}{3}$",
+   "atoms": [
+    "H3-8",
+    "H3-7",
+    "H3-S2-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式；有理函数、三角函数有理式和简单无理函数的积分。令 $t=\\sqrt x$，则 $x=t^2$，$\\mathrm dx=2t\\,\\mathrm dt$。当 $x=1$ 时 $t=1$；当 $x=4$ 时 $t=2$。原积分化为 $\\displaystyle\\int_1^2\\frac{2t\\,\\mathrm dt}{t^2(1+t)}=2\\int_1^2\\frac{\\mathrm dt}{t(1+t)}=2\\int_1^2\\left(\\frac1t-\\frac1{1+t}\\right)\\mathrm dt$。由牛顿-莱布尼茨公式得 $2\\left[\\ln t-\\ln(1+t)\\right]_1^2=2\\left[(\\ln2-\\ln3)-(\\ln1-\\ln2)\\right]=2\\ln\\dfrac43$。"
+  },
+  {
+   "i": 1392,
+   "a": "$\\dfrac16$",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算。将原式写成 $\\dfrac{x-\\sin x}{x^2(\\mathrm e^x-1)}=\\dfrac{x-\\sin x}{x^3}\\cdot\\dfrac{x}{\\mathrm e^x-1}$。其中由洛必达法则，$\\lim\\limits_{x\\to0}\\dfrac{x-\\sin x}{x^3}=\\lim\\limits_{x\\to0}\\dfrac{1-\\cos x}{3x^2}=\\lim\\limits_{x\\to0}\\dfrac{\\sin x}{6x}=\\lim\\limits_{x\\to0}\\dfrac{\\cos x}{6}=\\dfrac16$；又 $\\lim\\limits_{x\\to0}\\dfrac{x}{\\mathrm e^x-1}=\\lim\\limits_{x\\to0}\\dfrac1{\\mathrm e^x}=1$。由极限四则运算，原极限为 $\\dfrac16\\cdot1=\\dfrac16$。"
+  },
+  {
+   "i": 1393,
+   "a": "$\\dfrac{x^2}{4}-\\dfrac{x}{4}\\sin2x-\\dfrac18\\cos2x+C$",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分；基本积分公式。由 $\\sin^2x=\\dfrac{1-\\cos2x}{2}$，得 $\\displaystyle\\int x\\sin^2x\\,\\mathrm dx=\\frac12\\int x\\,\\mathrm dx-\\frac12\\int x\\cos2x\\,\\mathrm dx$。对后一积分分部积分：$\\displaystyle\\int x\\cos2x\\,\\mathrm dx=\\frac{x}{2}\\sin2x-\\frac12\\int\\sin2x\\,\\mathrm dx=\\frac{x}{2}\\sin2x+\\frac14\\cos2x$。因此 $\\displaystyle\\int x\\sin^2x\\,\\mathrm dx=\\frac{x^2}{4}-\\frac12\\left(\\frac{x}{2}\\sin2x+\\frac14\\cos2x\\right)+C=\\frac{x^2}{4}-\\frac{x}{4}\\sin2x-\\frac18\\cos2x+C$。"
+  }
+ ]
+}

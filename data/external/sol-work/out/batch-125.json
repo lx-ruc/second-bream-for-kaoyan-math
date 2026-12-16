@@ -1,0 +1,61 @@
+{
+ "batch": "125",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1019,
+   "a": "C",
+   "atoms": [
+    "H7-S1-3",
+    "H7-S1-2",
+    "H7-S1-4"
+   ],
+   "sol": "【大纲知识点】狄利克雷收敛定理；函数的傅里叶系数与傅里叶级数；[-l,l] 上展开为傅里叶级数、[0,l] 上展开为正弦级数与余弦级数。由系数公式可知，所给级数是 $f(x)$ 在 $[0,1]$ 上作偶延拓、再以 $2$ 为周期延拓后的傅里叶余弦级数，因此 $S(x)$ 是 $f$ 的偶、$2$ 周期延拓的傅里叶级数收敛和。于是 $S\\left(-\\dfrac52\\right)=S\\left(-\\dfrac12\\right)=S\\left(\\dfrac12\\right)$。在 $x=\\dfrac12$ 处，左极限 $f\\left(\\dfrac12-\\right)=\\dfrac12$，右极限 $f\\left(\\dfrac12+\\right)=\\lim_{x\\to\\frac12+}(2-2x)=1$，左右极限不相等。由狄利克雷收敛定理，傅里叶级数在间断点处收敛于左右极限的平均值，即 $S\\left(\\dfrac12\\right)=\\dfrac12\\left(\\dfrac12+1\\right)=\\dfrac34$。故 $S\\left(-\\dfrac52\\right)=\\dfrac34$，故选 C。"
+  },
+  {
+   "i": 1020,
+   "a": "B",
+   "atoms": [
+    "L2-12",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系。由于 $A$ 为 $m\\times n$ 矩阵、$B$ 为 $n\\times m$ 矩阵，所以 $AB$ 为 $m\\times m$ 方阵。由秩的性质 $r(AB)\\leqslant r(A)\\leqslant \\min\\{m,n\\}$。当 $m>n$ 时，$r(AB)\\leqslant n<m$，故 $m$ 阶方阵 $AB$ 必不满秩，从而必有 $|AB|=0$，B 正确而 A 错误。当 $n>m$ 时，$AB$ 可能非奇异也可能奇异，例如 $m=1,n=2$，取 $A=(1,1)$，$B=\\begin{pmatrix}1\\\\0\\end{pmatrix}$，则 $AB=1\\ne0$；取 $B=0$ 又有 $AB=0$，故 C、D 均不成立。故选 B。"
+  },
+  {
+   "i": 1021,
+   "a": "B",
+   "atoms": [
+    "P2-5",
+    "P2-6"
+   ],
+   "sol": "【大纲知识点】常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）；随机变量函数的分布。由于 $X\\sim N(0,1)$、$Y\\sim N(1,1)$ 且相互独立，故 $X+Y\\sim N(1,2)$。因此 $P\\{X+Y\\leqslant1\\}=\\Phi\\left(\\dfrac{1-1}{\\sqrt2}\\right)=\\Phi(0)=\\dfrac12$，B 正确。又 $P\\{X+Y\\leqslant0\\}=\\Phi\\left(-\\dfrac1{\\sqrt2}\\right)\\ne\\dfrac12$。而 $X-Y\\sim N(-1,2)$，故 $P\\{X-Y\\leqslant0\\}=\\Phi\\left(\\dfrac{1}{\\sqrt2}\\right)\\ne\\dfrac12$，$P\\{X-Y\\leqslant1\\}=\\Phi(\\sqrt2)\\ne\\dfrac12$。故选 B。"
+  },
+  {
+   "i": 1022,
+   "a": "\\dfrac{[f(x+y)+xf'(x+y)]F_y-xf'(x+y)F_x}{F_y+xf'(x+y)F_z}",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分。记 $u=x+y$，并简记 $f=f(u)$、$f'=f'(u)$，$F_x,F_y,F_z$ 均在点 $(x,y,z)$ 处取值。对 $z=xf(x+y)$ 关于 $x$ 求全导数，得 $z'=f+xf'(1+y')$，即 $z'-xf'y'=f+xf'$。对 $F(x,y,z)=0$ 关于 $x$ 求全导数，得 $F_x+F_yy'+F_zz'=0$，即 $F_yy'+F_zz'=-F_x$。在隐函数存在条件 $F_y+xf'F_z\\ne0$ 下，由以上两式解关于 $y',z'$ 的线性方程组，得 $z'=\\dfrac{[f+xf']F_y-xf'F_x}{F_y+xf'F_z}$。因此 $\\dfrac{\\mathrm dz}{\\mathrm dx}=\\dfrac{[f(x+y)+xf'(x+y)]F_y-xf'(x+y)F_x}{F_y+xf'(x+y)F_z}$。"
+  },
+  {
+   "i": 1023,
+   "a": "a^2\\left[2b+\\dfrac{\\pi}{2}(b-a)\\right]",
+   "atoms": [
+    "H6-4",
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】格林公式；两类曲线积分的概念、性质及计算。曲线 $y=\\sqrt{2ax-x^2}$ 即 $(x-a)^2+y^2=a^2$ 的上半圆周。记 $P=\\mathrm e^x\\sin y-b(x+y)$，$Q=\\mathrm e^x\\cos y-ax$，则 $P_y=\\mathrm e^x\\cos y-b$，$Q_x=\\mathrm e^x\\cos y-a$，故 $Q_x-P_y=b-a$。添加从 $O(0,0)$ 沿 $x$ 轴到 $A(2a,0)$ 的有向线段 $L_1$，则 $L+L_1$ 为正向闭曲线，所围区域为上半圆盘 $D$。由格林公式，$\\oint_{L+L_1}P\\,\\mathrm dx+Q\\,\\mathrm dy=\\iint_D(Q_x-P_y)\\,\\mathrm dx\\mathrm dy=(b-a)\\cdot\\dfrac{\\pi a^2}{2}$。在 $L_1$ 上 $y=0,\\mathrm dy=0$，且 $P(x,0)=-bx$，所以 $\\int_{L_1}P\\,\\mathrm dx+Q\\,\\mathrm dy=\\int_0^{2a}(-bx)\\,\\mathrm dx=-2ba^2$。于是 $I+( -2ba^2)=\\dfrac{(b-a)\\pi a^2}{2}$，从而 $I=\\dfrac{(b-a)\\pi a^2}{2}+2ba^2=a^2\\left[2b+\\dfrac{\\pi}{2}(b-a)\\right]$。"
+  },
+  {
+   "i": 1024,
+   "a": "y=\\mathrm{e}^{x}",
+   "atoms": [
+    "H8-8",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用；变量可分离的微分方程。由 $y'(x)>0$ 及 $y(0)=1$，可知在 $x\\geqslant0$ 上 $y(x)\\geqslant1>0$。曲线在 $P(x,y)$ 处的切线为 $Y-y=y'(X-x)$，它与 $x$ 轴交于 $\\left(x-\\dfrac{y}{y'},0\\right)$；过 $P$ 的竖线与 $x$ 轴交于 $(x,0)$。故所作三角形以 $\\dfrac{y}{y'}$ 为底、以 $y$ 为高，面积 $S_1=\\dfrac12\\cdot\\dfrac{y}{y'}\\cdot y=\\dfrac{y^2}{2y'}$。曲边梯形面积 $S_2=\\int_0^xy(t)\\,\\mathrm dt$。条件 $2S_1-S_2=1$ 化为 $\\dfrac{y^2}{y'}-\\int_0^xy(t)\\,\\mathrm dt=1$。令 $x=0$，由 $y(0)=1$ 得 $\\dfrac1{y'(0)}=1$，即 $y'(0)=1$。将上式对 $x$ 求导，得 $2y-\\dfrac{y^2y''}{(y')^2}-y=0$，即 $yy''=(y')^2$。令 $p=y'>0$，则 $y''=p\\dfrac{\\mathrm dp}{\\mathrm dy}$，代入得 $yp\\dfrac{\\mathrm dp}{\\mathrm dy}=p^2$，从而 $\\dfrac{\\mathrm dp}{p}=\\dfrac{\\mathrm dy}{y}$，积分得 $p=Cy$。由 $p(0)=y'(0)=1$、$y(0)=1$ 得 $C=1$，故 $y'=y$。解 $\\dfrac{\\mathrm dy}{\\mathrm dx}=y$ 并利用 $y(0)=1$，得 $y=\\mathrm e^x$。检验可知 $\\dfrac{y^2}{y'}-\\int_0^xy(t)\\,\\mathrm dt=\\mathrm e^x-(\\mathrm e^x-1)=1$，满足题设。因此曲线方程为 $y=\\mathrm e^x\\ (x\\geqslant0)$。"
+  }
+ ]
+}

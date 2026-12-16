@@ -1,0 +1,60 @@
+{
+ "batch": "68",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1425,
+   "a": "C",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系\n\n由 $f(x)=-f(-x)$ 知 $f$ 为奇函数，且已知在 $(0,+\\infty)$ 内可导。对任意 $x<0$，令 $t=-x>0$，则 $f(x)=-f(-x)=-f(t)$。\n\n两边对 $x$ 求导（$t=-x$）：\n$$f'(x)=-f'(-x)\\cdot(-1)=f'(-x)=f'(t)>0,$$\n故在 $(-\\infty,0)$ 内 $f'(x)>0$。\n\n再求导：\n$$f''(x)=-f''(-x)=-f''(t)<0,$$\n故在 $(-\\infty,0)$ 内 $f''(x)<0$。\n\n因此 $f'(x)>0,\\ f''(x)<0$，故选 C。"
+  },
+  {
+   "i": 1426,
+   "a": "$2\\cos[f(x^2)]f'(x^2)-4x^2\\sin[f(x^2)][f'(x^2)]^2+4x^2\\cos[f(x^2)]f''(x^2)$",
+   "atoms": [
+    "H2-6",
+    "H2-7",
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；高阶导数；导数和微分的四则运算\n\n由复合函数求导法（先对 $\\sin$，再对 $f$，再对 $x^2$）：\n$$\\frac{\\mathrm dy}{\\mathrm dx}=\\cos[f(x^2)]\\cdot f'(x^2)\\cdot 2x=2x\\cos[f(x^2)]f'(x^2).$$\n\n再对 $x$ 求导，用乘积法则：\n$$\\frac{\\mathrm d^2y}{\\mathrm dx^2}=2\\cos[f(x^2)]f'(x^2)+2x\\Big\\{\\big(\\cos[f(x^2)]\\big)'f'(x^2)+\\cos[f(x^2)]\\big(f'(x^2)\\big)'\\Big\\}.$$\n其中\n$$\\big(\\cos[f(x^2)]\\big)'=-\\sin[f(x^2)]\\cdot f'(x^2)\\cdot 2x,$$\n$$\\big(f'(x^2)\\big)'=f''(x^2)\\cdot 2x.$$\n\n代入得\n$$\\frac{\\mathrm d^2y}{\\mathrm dx^2}=2\\cos[f(x^2)]f'(x^2)+2x\\Big\\{-2x\\sin[f(x^2)][f'(x^2)]^2+2x\\cos[f(x^2)]f''(x^2)\\Big\\}$$\n$$=2\\cos[f(x^2)]f'(x^2)-4x^2\\sin[f(x^2)][f'(x^2)]^2+4x^2\\cos[f(x^2)]f''(x^2).$$"
+  },
+  {
+   "i": 1427,
+   "a": "$-50$",
+   "atoms": [
+    "H1-11",
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】极限的四则运算；数列极限与函数极限的定义及其性质\n\n先有理化分子：对 $x\\to-\\infty$，\n$$x\\big(\\sqrt{x^2+100}+x\\big)=x\\cdot\\frac{(x^2+100)-x^2}{\\sqrt{x^2+100}-x}=\\frac{100x}{\\sqrt{x^2+100}-x}.$$\n\n分子分母同除以 $x$（注意 $x<0$，故 $\\sqrt{x^2+100}\\big/x=-\\sqrt{x^2+100}\\big/|x|$）：\n$$\\frac{100x}{\\sqrt{x^2+100}-x}=\\frac{100}{\\dfrac{\\sqrt{x^2+100}}{x}-1}.$$\n当 $x\\to-\\infty$ 时，$|x|=-x$，\n$$\\frac{\\sqrt{x^2+100}}{x}=-\\frac{\\sqrt{x^2+100}}{|x|}=-\\sqrt{1+\\frac{100}{x^2}}\\to-1.$$\n故原式 $=\\dfrac{100}{-1-1}=-50$。"
+  },
+  {
+   "i": 1428,
+   "a": "$\\dfrac{\\pi}{8}-\\dfrac{1}{4}\\ln 2$",
+   "atoms": [
+    "H3-8",
+    "H3-7",
+    "H3-S2-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式；有理函数、三角函数有理式和简单无理函数的积分\n\n由 $1+\\cos 2x=2\\cos^2x$，得\n$$\\int_0^{\\frac\\pi4}\\frac{x}{1+\\cos 2x}\\,\\mathrm dx=\\frac12\\int_0^{\\frac\\pi4}x\\sec^2x\\,\\mathrm dx.$$\n\n用分部积分（取 $u=x,\\ \\mathrm dv=\\sec^2x\\,\\mathrm dx$，则 $v=\\tan x$）：\n$$\\frac12\\int_0^{\\frac\\pi4}x\\sec^2x\\,\\mathrm dx=\\frac12\\Big[x\\tan x\\Big]_0^{\\frac\\pi4}-\\frac12\\int_0^{\\frac\\pi4}\\tan x\\,\\mathrm dx.$$\n\n因 $\\displaystyle\\int\\tan x\\,\\mathrm dx=-\\ln|\\cos x|$，故\n$$=\\frac12\\cdot\\frac\\pi4\\cdot 1+\\frac12\\big[\\ln|\\cos x|\\big]_0^{\\frac\\pi4}=\\frac\\pi8+\\frac12\\Big(\\ln\\frac{\\sqrt2}{2}-\\ln 1\\Big).$$\n\n由 $\\ln\\dfrac{\\sqrt2}{2}=-\\dfrac12\\ln 2$，得\n$$\\int_0^{\\frac\\pi4}\\frac{x}{1+\\cos 2x}\\,\\mathrm dx=\\frac\\pi8-\\frac14\\ln 2.$$"
+  },
+  {
+   "i": 1429,
+   "a": "$\\dfrac{1}{2}$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分\n\n令 $t=1+x$，则 $x=t-1$，$\\mathrm dx=\\mathrm dt$；$x=0$ 对应 $t=1$，$x\\to+\\infty$ 对应 $t\\to+\\infty$。于是\n$$\\int_0^{+\\infty}\\frac{x}{(1+x)^3}\\,\\mathrm dx=\\int_1^{+\\infty}\\frac{t-1}{t^3}\\,\\mathrm dt=\\int_1^{+\\infty}\\Big(\\frac1{t^2}-\\frac1{t^3}\\Big)\\,\\mathrm dt.$$\n\n按定义取极限：\n$$\\lim_{b\\to+\\infty}\\Big[-\\frac1t+\\frac1{2t^2}\\Big]_1^b=\\lim_{b\\to+\\infty}\\Big(-\\frac1b+\\frac1{2b^2}\\Big)-\\Big(-1+\\frac12\\Big)=0-\\Big(-\\frac12\\Big)=\\frac12.$$\n\n该反常积分收敛，值为 $\\dfrac12$。"
+  },
+  {
+   "i": 1430,
+   "a": "$y=\\dfrac{1-\\sin x}{1-x^2}$（即 $(x^2-1)y=\\sin x-1$）",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程\n\n将方程改写为\n$$(x^2-1)\\frac{\\mathrm dy}{\\mathrm dx}+2xy=\\cos x,$$\n即为一阶线性方程。注意到 $(x^2-1)'=2x$，左边恰为乘积的导数：\n$$\\big[(x^2-1)y\\big]'=(x^2-1)y'+2xy=\\cos x.$$\n\n两边对 $x$ 积分得\n$$(x^2-1)y=\\sin x+C.$$\n\n代入初始条件 $y(0)=1$：$(-1)\\cdot 1=\\sin 0+C$，得 $C=-1$。\n\n故特解为\n$$(x^2-1)y=\\sin x-1,\\qquad\\text{即}\\quad y=\\frac{\\sin x-1}{x^2-1}=\\frac{1-\\sin x}{1-x^2}.$$"
+  }
+ ]
+}

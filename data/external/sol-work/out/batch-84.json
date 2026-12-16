@@ -1,0 +1,60 @@
+{
+ "batch": "84",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1109,
+   "a": "C",
+   "atoms": [
+    "H7-6",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】交错级数与莱布尼茨定理；正项级数收敛性的判别法（比较、比值、根值、积分判别法）。令 $b_n=\\ln\\left(1+\\frac1{\\sqrt n}\\right)$，则 $b_n>0$，且 $b_n$ 单调减少并趋于 $0$。由于 $u_n=(-1)^n b_n$，由莱布尼茨定理知 $\\sum_{n=1}^{\\infty}u_n$ 收敛。又 $u_n^2=\\ln^2\\left(1+\\frac1{\\sqrt n}\\right)$，当 $n\\to\\infty$ 时 $\\ln\\left(1+\\frac1{\\sqrt n}\\right)\\sim\\frac1{\\sqrt n}$，故 $u_n^2\\sim\\frac1n$。因 $\\sum_{n=1}^{\\infty}\\frac1n$ 发散，由比较判别法的极限形式知 $\\sum_{n=1}^{\\infty}u_n^2$ 发散。故选 C。"
+  },
+  {
+   "i": 1110,
+   "a": "C",
+   "atoms": [
+    "L2-11",
+    "L2-10",
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】初等矩阵；矩阵的初等变换；矩阵的乘法。$\\boldsymbol P_1$ 左乘矩阵时交换其第 $1,2$ 行，$\\boldsymbol P_2$ 左乘矩阵时把第 $1$ 行加到第 $3$ 行。先作 $\\boldsymbol P_2\\boldsymbol A$，其各行依次为原 $\\boldsymbol A$ 的第 $1$ 行、第 $2$ 行、第 $3$ 行加第 $1$ 行；再左乘 $\\boldsymbol P_1$ 交换前两行，所得矩阵的第 $1$ 行是原 $\\boldsymbol A$ 第 $2$ 行，第 $2$ 行是原 $\\boldsymbol A$ 第 $1$ 行，第 $3$ 行是原 $\\boldsymbol A$ 第 $3$ 行加第 $1$ 行，恰为 $\\boldsymbol B$。故 $\\boldsymbol B=\\boldsymbol P_1\\boldsymbol P_2\\boldsymbol A$。故选 C。"
+  },
+  {
+   "i": 1111,
+   "a": "\\frac{\\mathrm du}{\\mathrm dx}=f_x+f_y\\cos x-\\frac{f_z}{\\varphi_3}(2x\\varphi_1+\\mathrm e^{\\sin x}\\cos x\\,\\varphi_2)",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分。由 $\\varphi(x^2,\\mathrm e^y,z)=0$ 及 $y=\\sin x$，令 $F(x,z)=\\varphi(x^2,\\mathrm e^{\\sin x},z)=0$。因 $\\varphi_z\\ne0$，该方程确定 $z=z(x)$。记 $\\varphi_1,\\varphi_2,\\varphi_3$ 分别为 $\\varphi$ 对第 $1,2,3$ 个变量的偏导数，对 $x$ 求导得 $2x\\varphi_1+\\mathrm e^{\\sin x}\\cos x\\,\\varphi_2+\\varphi_3 z'=0$，故 $z'=-\\frac{2x\\varphi_1+\\mathrm e^{\\sin x}\\cos x\\,\\varphi_2}{\\varphi_3}$。又 $u=f(x,\\sin x,z(x))$，由多元复合函数求导法得 $\\frac{\\mathrm du}{\\mathrm dx}=f_x+f_y\\cos x+f_z z'=f_x+f_y\\cos x-\\frac{f_z}{\\varphi_3}(2x\\varphi_1+\\mathrm e^{\\sin x}\\cos x\\,\\varphi_2)$，其中各偏导数均在相应点取值。"
+  },
+  {
+   "i": 1112,
+   "a": "\\frac{A^2}{2}",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。令 $D=\\{(x,y)\\mid 0\\le x\\le1,\\ x\\le y\\le1\\}$，则原积分 $I=\\iint_D f(x)f(y)\\,\\mathrm dx\\mathrm dy$。区域 $D$ 与 $D'=\\{(x,y)\\mid 0\\le y\\le x\\le1\\}$ 关于直线 $y=x$ 对称，且被积函数 $f(x)f(y)$ 关于 $x,y$ 对称，故两区域上积分相等。又 $D\\cup D'=[0,1]\\times[0,1]$，所以 $2I=\\int_0^1\\int_0^1 f(x)f(y)\\,\\mathrm dx\\mathrm dy=\\left(\\int_0^1 f(x)\\mathrm dx\\right)^2=A^2$，从而 $I=\\frac{A^2}{2}$。"
+  },
+  {
+   "i": 1113,
+   "a": "\\frac{32\\sqrt2}{9}",
+   "atoms": [
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】两类曲面积分的概念、性质及计算。曲面 $\\Sigma$ 为 $z=\\sqrt{x^2+y^2}$，其投影区域为 $D:x^2+y^2\\le2x$，即极坐标下 $-\\frac{\\pi}{2}\\le\\theta\\le\\frac{\\pi}{2}$，$0\\le r\\le2\\cos\\theta$。由 $z_x=\\frac{x}{z}$，$z_y=\\frac{y}{z}$，得 $\\mathrm dS=\\sqrt{1+z_x^2+z_y^2}\\,\\mathrm dx\\mathrm dy=\\sqrt{1+\\frac{x^2+y^2}{z^2}}\\,\\mathrm dx\\mathrm dy=\\sqrt2\\,\\mathrm dx\\mathrm dy$。于是 $\\iint_\\Sigma z\\,\\mathrm dS=\\sqrt2\\iint_D\\sqrt{x^2+y^2}\\,\\mathrm dx\\mathrm dy=\\sqrt2\\int_{-\\pi/2}^{\\pi/2}\\mathrm d\\theta\\int_0^{2\\cos\\theta}r^2\\mathrm dr=\\sqrt2\\int_{-\\pi/2}^{\\pi/2}\\frac{8}{3}\\cos^3\\theta\\,\\mathrm d\\theta=\\frac{8\\sqrt2}{3}\\cdot\\frac43=\\frac{32\\sqrt2}{9}$。"
+  },
+  {
+   "i": 1114,
+   "a": "x-1=-\\frac{8}{\\pi^2}\\sum_{m=1}^{\\infty}\\frac{\\cos\\frac{(2m-1)\\pi x}{2}}{(2m-1)^2},\\quad 0\\le x\\le2",
+   "atoms": [
+    "H7-S1-4",
+    "H7-S1-2",
+    "H7-S1-3"
+   ],
+   "sol": "【大纲知识点】[-l,l] 上展开为傅里叶级数、[0,l] 上展开为正弦级数与余弦级数；函数的傅里叶系数与傅里叶级数；狄利克雷收敛定理。周期为 $4$，故 $l=2$。展开余弦级数须将 $f(x)=x-1$ 在 $[0,2]$ 上偶延拓到 $[-2,2]$。傅里叶系数为 $a_0=\\frac{2}{l}\\int_0^l f(x)\\mathrm dx=\\int_0^2(x-1)\\mathrm dx=0$；当 $n\\ge1$ 时，$a_n=\\frac{2}{l}\\int_0^l f(x)\\cos\\frac{n\\pi x}{l}\\mathrm dx=\\int_0^2(x-1)\\cos\\frac{n\\pi x}{2}\\mathrm dx$。计算得 $a_n=\\frac{4[(-1)^n-1]}{n^2\\pi^2}$，故 $n$ 为偶数时 $a_n=0$，$n$ 为奇数时 $a_n=-\\frac{8}{n^2\\pi^2}$。因此 $f(x)=x-1=-\\frac{8}{\\pi^2}\\sum_{m=1}^{\\infty}\\frac{\\cos\\frac{(2m-1)\\pi x}{2}}{(2m-1)^2}$，$0\\le x\\le2$。偶延拓后的函数分段光滑且连续，由狄利克雷收敛定理，上述级数在 $[0,2]$ 上收敛于 $x-1$（端点 $x=0,2$ 也成立）。"
+  }
+ ]
+}

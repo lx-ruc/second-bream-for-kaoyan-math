@@ -1,0 +1,58 @@
+{
+ "batch": "58",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1410,
+   "a": "$\\left.\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{x=0}=2\\mathrm{e}^2$",
+   "atoms": [
+    "H2-6",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；高阶导数\n由 $y-x\\mathrm{e}^y=1$ 令 $x=0$，得 $y=1$。方程两边对 $x$ 求导（注意 $y$ 是 $x$ 的隐函数）：\n$$y'-\\mathrm{e}^y-x\\mathrm{e}^y y'=0,$$\n即 $y'(1-x\\mathrm{e}^y)=\\mathrm{e}^y$。代入 $x=0,\\ y=1$ 得 $y'(0)=\\mathrm{e}$。\n对上式再关于 $x$ 求导：\n$$y''-\\mathrm{e}^y y'-\\Big(\\mathrm{e}^y y'+x\\mathrm{e}^y y'^2+x\\mathrm{e}^y y''\\Big)=0.$$\n代入 $x=0,\\ y=1,\\ y'=\\mathrm{e}$：\n$$y''-\\mathrm{e}\\cdot\\mathrm{e}-\\mathrm{e}\\cdot\\mathrm{e}-0-0=0\\ \\Longrightarrow\\ y''(0)=2\\mathrm{e}^2.$$\n故 $\\left.\\dfrac{\\mathrm{d}^2y}{\\mathrm{d}x^2}\\right|_{x=0}=2\\mathrm{e}^2$。"
+  },
+  {
+   "i": 1411,
+   "a": "$\\dfrac{1}{3}(x^2-2)\\sqrt{1+x^2}+C$",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式\n令 $t=1+x^2$，则 $x^2=t-1$，$x\\,\\mathrm{d}x=\\dfrac{1}{2}\\mathrm{d}t$，于是 $x^3\\mathrm{d}x=x^2\\cdot x\\mathrm{d}x=\\dfrac{t-1}{2}\\mathrm{d}t$：\n$$\\int\\frac{x^3}{\\sqrt{1+x^2}}\\mathrm{d}x=\\frac{1}{2}\\int\\frac{t-1}{\\sqrt{t}}\\mathrm{d}t=\\frac{1}{2}\\int\\left(t^{\\frac12}-t^{-\\frac12}\\right)\\mathrm{d}t.$$\n由基本积分公式 $\\displaystyle\\int t^{n}\\mathrm{d}t=\\frac{t^{n+1}}{n+1}+C$：\n$$=\\frac{1}{2}\\left(\\frac{2}{3}t^{\\frac32}-2t^{\\frac12}\\right)+C=\\frac{1}{3}t^{\\frac32}-t^{\\frac12}+C.$$\n回代 $t=1+x^2$：\n$$=\\frac{1}{3}(1+x^2)\\sqrt{1+x^2}-\\sqrt{1+x^2}+C=\\frac{1}{3}(x^2-2)\\sqrt{1+x^2}+C.$$\n故所求为 $\\dfrac{1}{3}(x^2-2)\\sqrt{1+x^2}+C$。"
+  },
+  {
+   "i": 1412,
+   "a": "$4\\sqrt{2}-4$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式\n利用 $1=\\sin^2\\dfrac{x}{2}+\\cos^2\\dfrac{x}{2}$，$\\sin x=2\\sin\\dfrac{x}{2}\\cos\\dfrac{x}{2}$，得\n$$1-\\sin x=\\left(\\sin\\frac{x}{2}-\\cos\\frac{x}{2}\\right)^2,$$\n故 $\\sqrt{1-\\sin x}=\\left|\\sin\\dfrac{x}{2}-\\cos\\dfrac{x}{2}\\right|$。在 $[0,\\pi]$ 上令 $\\sin\\frac x2=\\cos\\frac x2$ 得 $x=\\frac{\\pi}{2}$，于是\n$$\\sqrt{1-\\sin x}=\\begin{cases}\\cos\\frac x2-\\sin\\frac x2,&0\\le x\\le\\frac{\\pi}{2},\\\\ \\sin\\frac x2-\\cos\\frac x2,&\\frac{\\pi}{2}\\le x\\le\\pi.\\end{cases}$$\n分割积分区间，由牛顿-莱布尼茨公式：\n$$\\int_0^{\\pi}\\sqrt{1-\\sin x}\\,\\mathrm{d}x=\\int_0^{\\frac\\pi2}\\left(\\cos\\frac x2-\\sin\\frac x2\\right)\\mathrm{d}x+\\int_{\\frac\\pi2}^{\\pi}\\left(\\sin\\frac x2-\\cos\\frac x2\\right)\\mathrm{d}x$$\n$$=\\left[2\\sin\\frac x2+2\\cos\\frac x2\\right]_0^{\\frac\\pi2}+\\left[-2\\cos\\frac x2-2\\sin\\frac x2\\right]_{\\frac\\pi2}^{\\pi}$$\n$$=\\big(2\\sqrt2-2\\big)+\\big(-2+2\\sqrt2\\big)=4\\sqrt2-4.$$\n故所求为 $4\\sqrt{2}-4$。"
+  },
+  {
+   "i": 1413,
+   "a": "$y=C\\sqrt{x}-\\dfrac{1}{5}x^3$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程\n将方程 $(y-x^3)\\mathrm{d}x-2x\\,\\mathrm{d}y=0$ 化为标准形式（把 $x$ 视为自变量，$x\\neq 0$）：\n$$2x\\,y'=y-x^3\\ \\Longrightarrow\\ y'-\\frac{1}{2x}y=-\\frac{x^2}{2},$$\n这是以 $y$ 为未知函数的一阶线性微分方程，其中 $P(x)=-\\dfrac{1}{2x}$，$Q(x)=-\\dfrac{x^2}{2}$。积分因子为\n$$\\mu(x)=\\mathrm{e}^{\\int P(x)\\mathrm{d}x}=\\mathrm{e}^{-\\frac12\\ln|x|}=|x|^{-\\frac12},$$\n在 $x>0$ 上取 $\\mu=x^{-\\frac12}$，方程两边乘以 $x^{-\\frac12}$ 得\n$$\\left(x^{-\\frac12}y\\right)'=-\\frac12 x^{\\frac32}.$$\n积分得\n$$x^{-\\frac12}y=-\\frac12\\cdot\\frac{2}{5}x^{\\frac52}+C=-\\frac{1}{5}x^{\\frac52}+C,$$\n于是\n$$y=C\\sqrt{x}-\\frac{1}{5}x^3.$$\n验证：$y'=\\dfrac{C}{2\\sqrt x}-\\dfrac35x^2$，则 $2xy'=C\\sqrt x-\\dfrac65x^3=y-x^3$，满足原方程。（一般情形可写成 $y=C\\sqrt{|x|}-\\dfrac{x^3}{5}$。）\n故通解为 $y=C\\sqrt{x}-\\dfrac{1}{5}x^3$。"
+  },
+  {
+   "i": 1414,
+   "a": "$y=C_1\\mathrm{e}^x+C_2\\mathrm{e}^{2x}-\\left(\\dfrac{1}{2}x^2+x\\right)\\mathrm{e}^x$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程\n先解对应的齐次方程 $y''-3y'+2y=0$，特征方程为\n$$r^2-3r+2=0\\ \\Longrightarrow\\ r_1=1,\\ r_2=2,$$\n故齐次通解为 $Y=C_1\\mathrm{e}^x+C_2\\mathrm{e}^{2x}$。\n自由项 $f(x)=x\\mathrm{e}^x$ 形如 $P_1(x)\\mathrm{e}^{\\lambda x}$，其中 $\\lambda=1$ 恰是特征方程的单根，故设特解\n$$y^*=x(Ax+B)\\mathrm{e}^x=(Ax^2+Bx)\\mathrm{e}^x.$$\n求导：\n$$(y^*)'=\\big[Ax^2+(2A+B)x+B\\big]\\mathrm{e}^x,$$\n$$(y^*)''=\\big[Ax^2+(4A+B)x+(2A+2B)\\big]\\mathrm{e}^x.$$\n代入原方程并比较系数：\n$$(y^*)''-3(y^*)'+2y^*=\\big[x^2\\text{项}:0,\\ x\\text{项}:-2A,\\ \\text{常数项}:2A-B\\big]\\mathrm{e}^x=x\\mathrm{e}^x.$$\n于是 $-2A=1$，$2A-B=0$，解得 $A=-\\dfrac12$，$B=-1$，即\n$$y^*=\\left(-\\frac12x^2-x\\right)\\mathrm{e}^x.$$\n由解的结构知通解为\n$$y=C_1\\mathrm{e}^x+C_2\\mathrm{e}^{2x}-\\left(\\frac12x^2+x\\right)\\mathrm{e}^x,$$\n其中 $C_1,C_2$ 为任意常数。"
+  },
+  {
+   "i": 1415,
+   "a": "$\\ln 3-\\dfrac{1}{2}$",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用\n（本题无图，依据题干所给曲线与区间作答。）由弧长公式\n$$s=\\int_0^{\\frac12}\\sqrt{1+y'^2}\\,\\mathrm{d}x.$$\n由 $y=\\ln(1-x^2)$ 得\n$$y'=\\frac{-2x}{1-x^2},$$\n于是\n$$1+y'^2=1+\\frac{4x^2}{(1-x^2)^2}=\\frac{(1-x^2)^2+4x^2}{(1-x^2)^2}=\\frac{1+2x^2+x^4}{(1-x^2)^2}=\\left(\\frac{1+x^2}{1-x^2}\\right)^2.$$\n当 $0\\le x\\le\\dfrac12$ 时 $\\dfrac{1+x^2}{1-x^2}>0$，故 $\\sqrt{1+y'^2}=\\dfrac{1+x^2}{1-x^2}=-1+\\dfrac{2}{1-x^2}$。因此\n$$s=\\int_0^{\\frac12}\\left(-1+\\frac{2}{1-x^2}\\right)\\mathrm{d}x=\\left[-x+\\ln\\frac{1+x}{1-x}\\right]_0^{\\frac12}$$\n$$=-\\frac12+\\ln\\frac{1+\\frac12}{1-\\frac12}-0=-\\frac12+\\ln 3.$$\n故该段弧长为 $\\ln 3-\\dfrac{1}{2}$。"
+  }
+ ]
+}

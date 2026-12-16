@@ -1,0 +1,58 @@
+{
+ "batch": "61",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1772,
+   "a": "\\(-\\mathrm e^{-x}\\operatorname{arccot}\\mathrm e^x+\\dfrac12\\ln(1+\\mathrm e^{-2x})+C\\)",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式。\n令 \\(u=\\operatorname{arccot}\\mathrm e^x,\\ \\mathrm dv=\\mathrm e^{-x}\\mathrm dx\\)，则 \\(\\mathrm du=-\\frac{\\mathrm e^x}{1+\\mathrm e^{2x}}\\mathrm dx,\\ v=-\\mathrm e^{-x}\\)。分部积分得\n\\[I=-\\mathrm e^{-x}\\operatorname{arccot}\\mathrm e^x-\\int\\frac{1}{1+\\mathrm e^{2x}}\\mathrm dx.\\]\n又由基本积分公式与换元，\n\\[\\int\\frac{\\mathrm dx}{1+\\mathrm e^{2x}}=x-\\frac12\\ln(1+\\mathrm e^{2x})+C,\\]\n故\n\\[I=-\\mathrm e^{-x}\\operatorname{arccot}\\mathrm e^x+\\frac12\\ln(1+\\mathrm e^{-2x})+C.\\]\n求导可验证结果正确。"
+  },
+  {
+   "i": 1773,
+   "a": "\\(\\dfrac{\\partial^2 z}{\\partial x\\partial y}=\\cos(xy)-xy\\sin(xy)-\\dfrac1{y^2}\\varphi_2-\\dfrac{x}{y^2}\\varphi_{12}-\\dfrac{x}{y^3}\\varphi_{22}\\)",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数。\n记 \\(\\varphi_i,\\varphi_{ij}\\) 表示 \\(\\varphi\\) 对其第 \\(i,j\\) 个变量的偏导数，均在 \\((x,x/y)\\) 处取值。对 \\(z=\\sin(xy)+\\varphi(x,x/y)\\)，先对 \\(y\\) 求偏导：\n\\[\\frac{\\partial z}{\\partial y}=x\\cos(xy)-\\frac{x}{y^2}\\varphi_2.\\]\n再对 \\(x\\) 求偏导。第一项\n\\[\\frac{\\partial}{\\partial x}\\bigl[x\\cos(xy)\\bigr]=\\cos(xy)-xy\\sin(xy).\\]\n第二项中 \\(\\varphi_2\\) 对 \\(x\\) 的偏导为 \\(\\varphi_{12}+\\frac1y\\varphi_{22}\\)，故\n\\[\\frac{\\partial}{\\partial x}\\left(-\\frac{x}{y^2}\\varphi_2\\right)=-\\frac1{y^2}\\varphi_2-\\frac{x}{y^2}\\varphi_{12}-\\frac{x}{y^3}\\varphi_{22}.\\]\n合并得\n\\[\\frac{\\partial^2 z}{\\partial x\\partial y}=\\cos(xy)-xy\\sin(xy)-\\frac1{y^2}\\varphi_2-\\frac{x}{y^2}\\varphi_{12}-\\frac{x}{y^3}\\varphi_{22}.\\]"
+  },
+  {
+   "i": 1774,
+   "a": "\\(f(x)=x-\\dfrac12+\\dfrac12\\mathrm e^{-2x}\\)",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。\n由 \\(f(x)+2\\int_0^x f(t)\\mathrm dt=x^2\\)。令 \\(x=0\\)，得 \\(f(0)=0\\)。两端对 \\(x\\) 求导，由积分上限函数求导公式得\n\\[f'(x)+2f(x)=2x.\\]\n这是一阶线性方程，解得\n\\[f(x)=C\\mathrm e^{-2x}+x-\\frac12.\\]\n代入 \\(f(0)=0\\)，得 \\(C=\\frac12\\)。因此\n\\[f(x)=x-\\frac12+\\frac12\\mathrm e^{-2x}.\\]\n代回原式可验证满足等式。"
+  },
+  {
+   "i": 1775,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。\n令\n\\[F(x)=\\arctan x-\\frac12\\arccos\\frac{2x}{1+x^2},\\qquad x\\ge1.\\]\n当 \\(x>1\\) 时，令 \\(u=\\frac{2x}{1+x^2}\\)，则\n\\[u'=\\frac{2(1-x^2)}{(1+x^2)^2},\\qquad\n\\sqrt{1-u^2}=\\frac{x^2-1}{1+x^2}.\\]\n从而\n\\[\\left(\\frac12\\arccos u\\right)'=-\\frac{u'}{2\\sqrt{1-u^2}}=\\frac1{1+x^2}.\\]\n又 \\((\\arctan x)'=\\frac1{1+x^2}\\)，所以当 \\(x>1\\) 时 \\(F'(x)=0\\)。\n对任意 \\(x>1\\)，函数 \\(F\\) 在 \\([1,x]\\) 上连续、在 \\((1,x)\\) 内可导，且 \\(F'(t)=0\\ (1<t<x)\\)。由拉格朗日中值定理，存在 \\(\\xi\\in(1,x)\\)，使\n\\[F(x)-F(1)=F'(\\xi)(x-1)=0.\\]\n故 \\(F(x)=F(1)\\)。而\n\\[F(1)=\\arctan1-\\frac12\\arccos1=\\frac{\\pi}{4}-0=\\frac{\\pi}{4}.\\]\n于是当 \\(x\\ge1\\) 时，\n\\[\\arctan x-\\frac12\\arccos\\frac{2x}{1+x^2}=\\frac{\\pi}{4}.\\]\n证毕。"
+  },
+  {
+   "i": 1776,
+   "a": "(1) \\(V(\\xi)=\\dfrac{\\pi}{2}(1-\\mathrm e^{-2\\xi}),\\ a=\\dfrac{\\ln2}{2}\\)；(2) 切点 \\((1,\\mathrm e^{-1})\\)，最大面积 \\(\\dfrac{2}{\\mathrm e}\\)",
+   "atoms": [
+    "H3-S3-1",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】平面图形的面积、旋转体的体积、函数的平均值；定积分的应用。\n(1) 绕 \\(x\\) 轴旋转时，截面半径为 \\(\\mathrm e^{-x}\\)，故\n\\[V(\\xi)=\\pi\\int_0^\\xi \\mathrm e^{-2x}\\mathrm dx\n=\\frac{\\pi}{2}(1-\\mathrm e^{-2\\xi}).\\]\n于是\n\\[\\lim_{\\xi\\to+\\infty}V(\\xi)=\\frac{\\pi}{2}.\\]\n由 \\(V(a)=\\frac12\\lim_{\\xi\\to+\\infty}V(\\xi)=\\frac{\\pi}{4}\\)，得\n\\[\\frac{\\pi}{2}(1-\\mathrm e^{-2a})=\\frac{\\pi}{4}\\ \\Longrightarrow\\ \\mathrm e^{-2a}=\\frac12\\ \\Longrightarrow\\ a=\\frac{\\ln2}{2}.\\]\n(2) 设切点为 \\((t,\\mathrm e^{-t})\\ (t\\ge0)\\)。曲线斜率为 \\(y'=-\\mathrm e^{-x}\\)，故切线为\n\\[y-\\mathrm e^{-t}=-\\mathrm e^{-t}(x-t),\\qquad\n y=\\mathrm e^{-t}(t+1-x).\\]\n切线与两坐标轴的交点分别为 \\((t+1,0)\\)、\\((0,(t+1)\\mathrm e^{-t})\\)，所夹三角形面积为\n\\[S(t)=\\frac12(t+1)^2\\mathrm e^{-t}.\\]\n求导：\n\\[S'(t)=\\frac12\\mathrm e^{-t}(t+1)(1-t).\\]\n在 \\(0<t<1\\) 时 \\(S'(t)>0\\)，在 \\(t>1\\) 时 \\(S'(t)<0\\)，故 \\(t=1\\) 时面积最大。此时切点为 \\((1,\\mathrm e^{-1})\\)，最大面积为\n\\[S(1)=\\frac12\\cdot 2^2\\cdot\\mathrm e^{-1}=\\frac{2}{\\mathrm e}.\\]"
+  },
+  {
+   "i": 1777,
+   "a": "\\(x=0,\\ y=-2,\\ \\boldsymbol P=\\begin{pmatrix}0&0&1\\\\-2&1&0\\\\1&1&-1\\end{pmatrix}\\)",
+   "atoms": [
+    "L5-3",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】矩阵可相似对角化的充分必要条件及相似对角矩阵；相似变换、相似矩阵的概念及性质。\n(1) \\(\\boldsymbol A\\) 为下分块三角矩阵，其特征值由 \\(-2\\) 与矩阵 \\(\\begin{pmatrix}x&2\\\\1&1\\end{pmatrix}\\) 的特征值组成。因 \\(\\boldsymbol A\\sim\\boldsymbol B\\)，特征值相同。\\(\\boldsymbol B\\) 的特征值为 \\(-1,2,y\\)，故必有 \\(y=-2\\)。又 \\(\\begin{pmatrix}x&2\\\\1&1\\end{pmatrix}\\) 的特征值为 \\(-1,2\\)，其迹为 \\(x+1=(-1)+2=1\\)，得 \\(x=0\\)（行列式 \\(x-2=-2\\) 也一致）。故 \\(x=0,\\ y=-2\\)。\n此时\n\\[\\boldsymbol A=\\begin{pmatrix}-2&0&0\\\\2&0&2\\\\3&1&1\\end{pmatrix}.\\]\n(2) 分别求对应于 \\(\\lambda=-1,2,-2\\) 的特征向量。\n解 \\((\\boldsymbol A+\\boldsymbol I)\\boldsymbol X=0\\)，可取 \\(\\boldsymbol p_1=(0,-2,1)^{\\mathrm T}\\)；\n解 \\((\\boldsymbol A-2\\boldsymbol I)\\boldsymbol X=0\\)，可取 \\(\\boldsymbol p_2=(0,1,1)^{\\mathrm T}\\)；\n解 \\((\\boldsymbol A+2\\boldsymbol I)\\boldsymbol X=0\\)，可取 \\(\\boldsymbol p_3=(1,0,-1)^{\\mathrm T}\\)。\n令\n\\[\\boldsymbol P=(\\boldsymbol p_1,\\boldsymbol p_2,\\boldsymbol p_3)\n=\\begin{pmatrix}0&0&1\\\\-2&1&0\\\\1&1&-1\\end{pmatrix},\\]\n则 \\(\\det\\boldsymbol P=-3\\ne0\\)，且列向量依次为 \\(\\lambda=-1,2,-2\\) 的特征向量，故\n\\[\\boldsymbol P^{-1}\\boldsymbol A\\boldsymbol P=\\operatorname{diag}(-1,2,-2)=\\boldsymbol B.\\]"
+  }
+ ]
+}

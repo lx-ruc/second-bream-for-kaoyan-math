@@ -1,0 +1,59 @@
+{
+ "batch": "83",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1103,
+   "a": "4",
+   "atoms": [
+    "H4-4",
+    "H4-3"
+   ],
+   "sol": "【大纲知识点】向量的混合积；向量的数量积和向量积。记 $[\\boldsymbol u,\\boldsymbol v,\\boldsymbol w]=(\\boldsymbol u\\times\\boldsymbol v)\\cdot\\boldsymbol w$。由向量积的分配律，\\[ (\\boldsymbol a+\\boldsymbol b)\\times(\\boldsymbol b+\\boldsymbol c)=\\boldsymbol a\\times\\boldsymbol b+\\boldsymbol a\\times\\boldsymbol c+\\boldsymbol b\\times\\boldsymbol c. \\] 再与 $\\boldsymbol c+\\boldsymbol a$ 作数量积，含相同向量重复出现的混合积均为 $0$，故原式\\[ =[\\boldsymbol a,\\boldsymbol b,\\boldsymbol c]+[\\boldsymbol b,\\boldsymbol c,\\boldsymbol a]. \\] 由混合积的轮换不变性，$[\\boldsymbol b,\\boldsymbol c,\\boldsymbol a]=[\\boldsymbol a,\\boldsymbol b,\\boldsymbol c]=2$。因此原式 $=2+2=4$。"
+  },
+  {
+   "i": 1104,
+   "a": "\\sqrt{3}",
+   "atoms": [
+    "H7-8"
+   ],
+   "sol": "【大纲知识点】幂级数及其收敛半径、收敛区间（指开区间）和收敛域。记通项为 $u_n=\\dfrac{n}{2^n+(-3)^n}x^{2n-1}$。由于 $|2^n+(-3)^n|\\sim 3^n$，有\\[ \\left|\\frac{u_{n+1}}{u_n}\\right|=\\frac{n+1}{n}\\cdot\\frac{|2^n+(-3)^n|}{|2^{n+1}+(-3)^{n+1}|}|x|^2\\longrightarrow \\frac{|x|^2}{3}. \\] 比值判别法表明：当 $|x|^2<3$，即 $|x|<\\sqrt3$ 时级数绝对收敛；当 $|x|>\\sqrt3$ 时发散。故收敛半径 $R=\\sqrt3$。"
+  },
+  {
+   "i": 1105,
+   "a": "\\begin{pmatrix}3&0&0\\\\0&2&0\\\\0&0&1\\end{pmatrix}",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件。由 $\\boldsymbol A^{-1}\\boldsymbol B\\boldsymbol A=6\\boldsymbol A+\\boldsymbol B\\boldsymbol A$，右乘 $\\boldsymbol A^{-1}$ 得\\[ \\boldsymbol A^{-1}\\boldsymbol B=6\\boldsymbol I+\\boldsymbol B. \\] 再左乘 $\\boldsymbol A$，得 $\\boldsymbol B=6\\boldsymbol A+\\boldsymbol A\\boldsymbol B$，即\\[ (\\boldsymbol I-\\boldsymbol A)\\boldsymbol B=6\\boldsymbol A. \\] 因 $\\boldsymbol A=\\operatorname{diag}(\\frac13,\\frac14,\\frac17)$，故 $\\boldsymbol I-\\boldsymbol A=\\operatorname{diag}(\\frac23,\\frac34,\\frac67)$ 可逆，于是\\[ \\boldsymbol B=6(\\boldsymbol I-\\boldsymbol A)^{-1}\\boldsymbol A=\\operatorname{diag}\\left(\\frac{6\\cdot\\frac13}{1-\\frac13},\\frac{6\\cdot\\frac14}{1-\\frac14},\\frac{6\\cdot\\frac17}{1-\\frac17}\\right)=\\operatorname{diag}(3,2,1). \\] 即 $\\boldsymbol B=\\begin{pmatrix}3&0&0\\\\0&2&0\\\\0&0&1\\end{pmatrix}$。"
+  },
+  {
+   "i": 1106,
+   "a": "C",
+   "atoms": [
+    "H4-13",
+    "H4-12",
+    "H4-11"
+   ],
+   "sol": "【大纲知识点】平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件；直线方程；平面方程。两平面 $x+3y+2z+1=0$ 与 $2x-y-10z+3=0$ 的法向量分别为\\[ \\boldsymbol n_1=(1,3,2),\\qquad \\boldsymbol n_2=(2,-1,-10). \\] 直线 $L$ 的方向向量可取为\\[ \\boldsymbol s=\\boldsymbol n_1\\times\\boldsymbol n_2=(-28,14,-7)=-7(4,-2,1). \\] 平面 $\\pi$ 的法向量为 $\\boldsymbol n=(4,-2,1)$，故 $\\boldsymbol s\\parallel \\boldsymbol n$。因此直线 $L$ 垂直于平面 $\\pi$。故选 C。"
+  },
+  {
+   "i": 1107,
+   "a": "B",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。由 $f''(x)>0$ 知 $f'(x)$ 在 $[0,1]$ 上严格单调增加，因此 $f'(0)<f'(1)$。对 $f$ 在 $[0,1]$ 上应用拉格朗日中值定理，存在 $\\xi\\in(0,1)$，使\\[ f(1)-f(0)=f'(\\xi). \\] 因 $0<\\xi<1$ 且 $f'$ 严格单调增加，故\\[ f'(0)<f'(\\xi)<f'(1), \\] 即\\[ f'(1)>f(1)-f(0)>f'(0). \\] 故选 B。"
+  },
+  {
+   "i": 1108,
+   "a": "A",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系。令 $h(x)=f(x)|\\sin x|$，则 $F(x)=f(x)+h(x)$。由于 $f(x)$ 可导，$F(x)$ 在 $0$ 处可导等价于 $h(x)$ 在 $0$ 处可导。注意 $h(0)=0$，考察差商\\[ \\frac{h(x)-h(0)}{x}=f(x)\\frac{|\\sin x|}{x}. \\] 由 $f$ 在 $0$ 处可导可知 $f$ 在 $0$ 处连续，故 $f(x)\\to f(0)$。当 $x\\to0^+$ 时，$\\frac{|\\sin x|}{x}\\to1$；当 $x\\to0^-$ 时，$\\frac{|\\sin x|}{x}\\to-1$。于是右导数为 $f(0)$，左导数为 $-f(0)$。$h$ 在 $0$ 处可导当且仅当 $f(0)=-f(0)$，即 $f(0)=0$。因此 $f(0)=0$ 是 $F(x)$ 在 $x=0$ 处可导的充分必要条件。故选 A。"
+  }
+ ]
+}

@@ -1,0 +1,55 @@
+{
+ "batch": "159",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1965,
+   "a": "-0.02",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质\n由联合分布表得 $P(X=0)=0.07+0.18+0.15=0.40$，$P(X=1)=0.08+0.32+0.20=0.60$，且 $X$ 只取 $0,1$，故 $X^2=X$。于是\n$$E(X^2)=E(X)=0\\times0.40+1\\times0.60=0.60。$$\n$Y^2$ 在 $Y=\\pm1$ 时为 $1$，在 $Y=0$ 时为 $0$，故\n$$E(Y^2)=P(Y=-1)+P(Y=1)=0.15+0.35=0.50。$$\n又 $X^2Y^2=1$ 仅当 $X=1$ 且 $Y=\\pm1$，故\n$$E(X^2Y^2)=P(X=1,Y=-1)+P(X=1,Y=1)=0.08+0.20=0.28。$$\n由协方差公式\n$$\\operatorname{Cov}(X^2,Y^2)=E(X^2Y^2)-E(X^2)E(Y^2)=0.28-0.60\\times0.50=-0.02。$$\n因此 $\\operatorname{Cov}(X^2,Y^2)=-0.02$。"
+  },
+  {
+   "i": 1966,
+   "a": "\\bar X-1",
+   "atoms": [
+    "P7-3"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）\n先求总体一阶原点矩。令 $u=x-\\theta$，则\n$$E(X)=\\int_{\\theta}^{\\infty}x\\mathrm e^{-(x-\\theta)}\\,\\mathrm dx=\\int_0^{\\infty}(u+\\theta)\\mathrm e^{-u}\\,\\mathrm du=\\theta+1。$$\n由矩估计法，用样本一阶原点矩 $\\bar X=\\frac1n\\sum_{i=1}^nX_i$ 代替 $E(X)$，得\n$$\\bar X=\\theta+1，$$\n从而未知参数 $\\theta$ 的矩估计量为\n$$\\hat\\theta=\\bar X-1。$$"
+  },
+  {
+   "i": 1967,
+   "a": "B",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n题设只给出 $f(x)$ 在 $[a,b]$ 上有定义、在 $(a,b)$ 内可导，并未给出 $f$ 在 $[a,b]$ 上连续。因此罗尔定理、拉格朗日中值定理以及闭区间上连续函数的零点定理均不能直接使用。\n对任意 $\\xi\\in(a,b)$，由于 $f$ 在 $\\xi$ 处可导，故在 $\\xi$ 处连续，从而\n$$\\lim_{x\\to\\xi}[f(x)-f(\\xi)]=0。$$\n所以 B 必成立。A 需要介值定理或零点定理，C 需要罗尔定理中闭区间连续的条件，D 需要拉格朗日中值定理中闭区间连续的条件，题设均不具备，故不一定成立。故选 B。"
+  },
+  {
+   "i": 1968,
+   "a": "A",
+   "atoms": [
+    "H7-8"
+   ],
+   "sol": "【大纲知识点】幂级数及其收敛半径、收敛区间（指开区间）和收敛域\n由柯西—阿达马公式，收敛半径 $R$ 满足\n$$\\limsup_{n\\to\\infty}|c_n|^{1/n}=\\frac1R。$$\n已知 $\\sum a_nx^n$ 的收敛半径为 $\\dfrac{\\sqrt5}{3}$，故\n$$\\limsup_{n\\to\\infty}|a_n|^{1/n}=\\frac{3}{\\sqrt5}；$$\n$\\sum b_nx^n$ 的收敛半径为 $\\dfrac13$，故\n$$\\limsup_{n\\to\\infty}|b_n|^{1/n}=3。$$\n对于系数 $c_n=\\dfrac{a_n^2}{b_n^2}$，有\n$$\\limsup_{n\\to\\infty}|c_n|^{1/n}\n=\\left(\\frac{3/\\sqrt5}{3}\\right)^2=\\frac15。$$\n因此幂级数 $\\sum\\dfrac{a_n^2}{b_n^2}x^n$ 的收敛半径为\n$$R=\\frac{1}{1/5}=5。$$\n故选 A。"
+  },
+  {
+   "i": 1969,
+   "a": "D",
+   "atoms": [
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件\n$AB$ 是 $m\\times m$ 矩阵。齐次线性方程组 $(AB)x=0$ 有非零解的充分必要条件是系数矩阵 $AB$ 的秩小于未知数个数 $m$，即 $r(AB)<m$。\n当 $m>n$ 时，由秩的不等式\n$$r(AB)\\le r(B)\\le n<m，$$\n故 $r(AB)<m$，于是 $(AB)x=0$ 必有非零解，D 正确。\n当 $n>m$ 时，$AB$ 未必奇异，例如取 $A=[I_m\\ \\ 0]$、$B=\\begin{bmatrix}I_m\\\\0\\end{bmatrix}$，则 $AB=I_m$，方程组仅有零解，故 A、B 均不一定成立；C 与 D 相反，显然不成立。故选 D。"
+  },
+  {
+   "i": 1970,
+   "a": "B",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵\n因为 $A$ 是实对称矩阵，故 $A^{\\mathrm T}=A$。记\n$$M=(P^{-1}AP)^{\\mathrm T}。$$\n由转置运算性质，\n$$M=(P^{-1}AP)^{\\mathrm T}=P^{\\mathrm T}A^{\\mathrm T}(P^{-1})^{\\mathrm T}\n=P^{\\mathrm T}A(P^{\\mathrm T})^{-1}。$$\n已知 $A\\alpha=\\lambda\\alpha$，于是\n$$M(P^{\\mathrm T}\\alpha)=P^{\\mathrm T}A(P^{\\mathrm T})^{-1}(P^{\\mathrm T}\\alpha)\n=P^{\\mathrm T}A\\alpha=\\lambda P^{\\mathrm T}\\alpha。$$\n又 $P$ 可逆，故 $P^{\\mathrm T}$ 可逆，而 $\\alpha\\ne0$，从而 $P^{\\mathrm T}\\alpha\\ne0$。因此 $P^{\\mathrm T}\\alpha$ 是矩阵 $(P^{-1}AP)^{\\mathrm T}$ 的属于特征值 $\\lambda$ 的特征向量。故选 B。"
+  }
+ ]
+}

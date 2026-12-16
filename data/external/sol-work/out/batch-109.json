@@ -1,0 +1,60 @@
+{
+ "batch": "109",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1505,
+   "a": "$e^{2x}\\tan x+C$",
+   "atoms": [
+    "H3-8",
+    "H3-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；原函数和不定积分的概念\n因为 $(\\tan x+1)^2=\\tan^2x+2\\tan x+1=\\sec^2x+2\\tan x$，所以原式 $=\\int e^{2x}\\sec^2x\\,dx+2\\int e^{2x}\\tan x\\,dx$。对第一项分部积分：$\\int e^{2x}\\sec^2x\\,dx=\\int e^{2x}\\,d(\\tan x)=e^{2x}\\tan x-\\int \\tan x\\cdot2e^{2x}\\,dx=e^{2x}\\tan x-2\\int e^{2x}\\tan x\\,dx$。代回得原式 $=e^{2x}\\tan x+C$。也可直接验证 $(e^{2x}\\tan x)'=e^{2x}(2\\tan x+\\sec^2x)=e^{2x}(\\tan x+1)^2$。"
+  },
+  {
+   "i": 1506,
+   "a": "$x^3+x^2y-xy^2=C$",
+   "atoms": [
+    "H8-3",
+    "H8-1"
+   ],
+   "sol": "【大纲知识点】齐次微分方程；常微分方程的基本概念\n原方程为一阶齐次方程。令 $y=ux$，则 $dy=u\\,dx+x\\,du$。代入并约去 $x^2$，得 $\\left(3+2u-u^2+u(1-2u)\\right)dx+x(1-2u)\\,du=0$，即 $3(1+u-u^2)\\,dx+x(1-2u)\\,du=0$。分离变量：$\\frac{3}{x}dx+\\frac{1-2u}{1+u-u^2}du=0$。注意 $d(1+u-u^2)=(1-2u)du$，积分得 $3\\ln|x|+\\ln|1+u-u^2|=C_1$，即 $x^3(1+u-u^2)=C$。回代 $u=\\frac yx$，得通解 $x^3+x^2y-xy^2=C$。"
+  },
+  {
+   "i": 1507,
+   "a": "$y''-y'-2y=(1-2x)e^x$",
+   "atoms": [
+    "H8-5"
+   ],
+   "sol": "【大纲知识点】线性微分方程解的性质及解的结构定理\n同一非齐次线性微分方程的两个解之差是对应齐次方程的解。由 $y_1-y_3=e^{-x}$，$y_1-y_2=e^{2x}-e^{-x}$，可知 $e^{-x}$ 与 $e^{2x}$ 是齐次方程的两个线性无关的解。因此齐次方程的特征根为 $r_1=-1,r_2=2$，特征方程为 $r^2-r-2=0$，对应的齐次方程为 $y''-y'-2y=0$。又 $y_1=xe^x+e^{2x}$，而 $e^{2x}$ 是齐次解，故 $xe^x$ 是非齐次方程的一个特解。设非齐次方程为 $y''-y'-2y=f(x)$，代入 $y=xe^x$：$y'=(x+1)e^x$，$y''=(x+2)e^x$，于是 $f(x)=(x+2)e^x-(x+1)e^x-2xe^x=(1-2x)e^x$。故所求微分方程为 $y''-y'-2y=(1-2x)e^x$。"
+  },
+  {
+   "i": 1508,
+   "a": "\\begin{pmatrix}0&2&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件\n由 $\\boldsymbol A^2-\\boldsymbol A\\boldsymbol B=\\boldsymbol E$ 得 $\\boldsymbol A(\\boldsymbol A-\\boldsymbol B)=\\boldsymbol E$。由于 $\\boldsymbol A$ 为上三角矩阵，$\\det\\boldsymbol A=1\\cdot1\\cdot(-1)=-1\\ne0$，故 $\\boldsymbol A$ 可逆，且 $\\boldsymbol A-\\boldsymbol B=\\boldsymbol A^{-1}$，即 $\\boldsymbol B=\\boldsymbol A-\\boldsymbol A^{-1}$。由 $\\boldsymbol A\\boldsymbol A^{-1}=\\boldsymbol E$ 逐列求得\n$\\boldsymbol A^{-1}=\\begin{pmatrix}1&-1&-2\\\\0&1&1\\\\0&0&-1\\end{pmatrix}$。\n于是\n$\\boldsymbol B=\\boldsymbol A-\\boldsymbol A^{-1}=\\begin{pmatrix}1&1&-1\\\\0&1&1\\\\0&0&-1\\end{pmatrix}-\\begin{pmatrix}1&-1&-2\\\\0&1&1\\\\0&0&-1\\end{pmatrix}=\\begin{pmatrix}0&2&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$。\n故 $\\boldsymbol B=\\begin{pmatrix}0&2&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$。"
+  },
+  {
+   "i": 1509,
+   "a": "\\lambda=-\\frac45\\text{ 时无解；}\\lambda=1\\text{ 时有无穷多解，通解为 }(1,-1,0)^T+t(0,1,1)^T\\ (t\\in\\mathbb R)\\text{；}\\lambda\\ne1,-\\frac45\\text{ 时有唯一解}",
+   "atoms": [
+    "L4-3",
+    "L4-6",
+    "L4-1"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组有解的充分必要条件；非齐次线性方程组的通解；线性方程组的克拉默（Cramer）法则\n系数矩阵记为 $\\boldsymbol A$，则\n$|\\boldsymbol A|=\\begin{vmatrix}2&\\lambda&-1\\\\\\lambda&-1&1\\\\4&5&-5\\end{vmatrix}=2(5-5)-\\lambda(-5\\lambda-4)-(5\\lambda+4)=(5\\lambda+4)(\\lambda-1)$。\n当 $\\lambda\\ne1$ 且 $\\lambda\\ne-\\frac45$ 时，$|\\boldsymbol A|\\ne0$，由克拉默法则，方程组有唯一解。\n当 $\\lambda=1$ 时，对增广矩阵作初等行变换：\n$\\left(\\begin{array}{ccc|c}2&1&-1&1\\\\1&-1&1&2\\\\4&5&-5&-1\\end{array}\\right)\\sim\\left(\\begin{array}{ccc|c}1&-1&1&2\\\\0&1&-1&-1\\\\0&0&0&0\\end{array}\\right)$，\n故 $r(\\boldsymbol A)=r(\\overline{\\boldsymbol A})=2<3$，方程组有无穷多个解。由 $x_2-x_3=-1$、$x_1-x_2+x_3=2$，令 $x_3=t$，得 $x_2=t-1$，$x_1=1$，通解为\n$(x_1,x_2,x_3)^T=(1,-1,0)^T+t(0,1,1)^T$，其中 $t$ 为任意常数。\n当 $\\lambda=-\\frac45$ 时，第二个方程为 $-\\frac45x_1-x_2+x_3=2$，两边乘以 $-5$ 得 $4x_1+5x_2-5x_3=-10$，而第三个方程要求 $4x_1+5x_2-5x_3=-1$，二者矛盾，故方程组无解。\n综上，$\\lambda=-\\frac45$ 时无解；$\\lambda=1$ 时有无穷多解，通解为 $(1,-1,0)^T+t(0,1,1)^T$；$\\lambda\\ne1$ 且 $\\lambda\\ne-\\frac45$ 时有唯一解。"
+  },
+  {
+   "i": 1510,
+   "a": "$r=\\sec\\left(\\theta\\pm\\dfrac{\\pi}{3}\\right)$",
+   "atoms": [
+    "H8-8",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用；变量可分离的微分方程。设 $M$ 的极角为 $\\theta$，由 $M_0(2,0)$ 起算，则 $r(0)=2$。极径 $OM_0,OM$ 与曲线围成的曲边扇形面积为\n$$S=\\frac12\\left|\\int_0^{\\theta}r^2(t)\\,dt\\right|,$$\n而 $M_0$ 到 $M$ 的弧长为\n$$s=\\left|\\int_0^{\\theta}\\sqrt{r^2(t)+r'^2(t)}\\,dt\\right|.$$\n由题意 $S=\\frac{s}{2}$，故\n$$\\left|\\int_0^{\\theta}r^2(t)\\,dt\\right|=\\left|\\int_0^{\\theta}\\sqrt{r^2(t)+r'^2(t)}\\,dt\\right|.$$\n对 $\\theta$ 求导，得\n$$r^2=\\sqrt{r^2+r'^2}.$$\n两边平方并整理得\n$$r'^2=r^2(r^2-1),\\qquad r\\ge1.$$\n这是变量可分离的微分方程，分离变量为\n$$\\frac{dr}{r\\sqrt{r^2-1}}=\\pm d\\theta.$$\n积分得\n$$\\arccos\\frac1r=\\pm\\theta+C.$$\n由 $r(0)=2$ 得 $C=\\arccos\\frac12=\\frac{\\pi}{3}$。于是\n$$\\arccos\\frac1r=\\frac{\\pi}{3}\\pm\\theta,$$\n即\n$$\\frac1r=\\cos\\left(\\frac{\\pi}{3}\\pm\\theta\\right),$$\n所以曲线 $L$ 的方程为\n$$\\boxed{r=\\sec\\left(\\theta\\pm\\frac{\\pi}{3}\\right)}.$$"
+  }
+ ]
+}

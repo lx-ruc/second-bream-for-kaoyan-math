@@ -1,0 +1,55 @@
+{
+ "batch": "12",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1262,
+   "a": "$\\frac{3}{2}$",
+   "atoms": [
+    "H7-S1-3",
+    "H7-S1-2"
+   ],
+   "sol": "【大纲知识点】狄利克雷收敛定理；函数的傅里叶系数与傅里叶级数。由 $f(x)$ 的周期为 $2$，点 $x=1$ 与 $x=-1$ 属于同一周期对应点。计算 $x=1$ 处的左右极限：左极限 $f(1^-)=\\lim_{x\\to1^-}x^3=1$；右极限利用周期性，$f(1^+)=\\lim_{x\\to(-1)^+}f(x)=2$。由狄利克雷收敛定理，傅里叶级数在 $x=1$ 处收敛于左右极限的平均值：$\\frac{1}{2}[f(1^-)+f(1^+)]=\\frac{1+2}{2}=\\frac{3}{2}$。故填 $\\frac{3}{2}$。"
+  },
+  {
+   "i": 1263,
+   "a": "$\\frac{1}{12}$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。对等式 $\\int_{0}^{x^3-1}f(t)\\mathrm{d}t=x$ 两边关于 $x$ 求导，由积分上限函数求导公式得 $f(x^3-1)\\cdot 3x^2=1$。令 $x^3-1=7$，得 $x^3=8$，即 $x=2$。代入得 $f(7)=\\frac{1}{3\\cdot 2^2}=\\frac{1}{12}$。故填 $\\frac{1}{12}$。"
+  },
+  {
+   "i": 1264,
+   "a": "40",
+   "atoms": [
+    "L1-1"
+   ],
+   "sol": "【大纲知识点】行列式的概念和基本性质。由矩阵按列表示，$\\boldsymbol{A}+\\boldsymbol{B}=(\\boldsymbol{\\alpha}+\\boldsymbol{\\beta},2\\boldsymbol{\\gamma}_2,2\\boldsymbol{\\gamma}_3,2\\boldsymbol{\\gamma}_4)$。利用行列式对列的线性性质，提出后三列的公因子 $2$，得 $|\\boldsymbol{A}+\\boldsymbol{B}|=2^3|\\boldsymbol{\\alpha}+\\boldsymbol{\\beta},\\boldsymbol{\\gamma}_2,\\boldsymbol{\\gamma}_3,\\boldsymbol{\\gamma}_4|$ $=8\\big(|\\boldsymbol{\\alpha},\\boldsymbol{\\gamma}_2,\\boldsymbol{\\gamma}_3,\\boldsymbol{\\gamma}_4|+|\\boldsymbol{\\beta},\\boldsymbol{\\gamma}_2,\\boldsymbol{\\gamma}_3,\\boldsymbol{\\gamma}_4|\\big)=8(|\\boldsymbol{A}|+|\\boldsymbol{B}|)=8(4+1)=40$。故填 $40$。"
+  },
+  {
+   "i": 1265,
+   "a": "B",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念。由微分定义，$\\mathrm{d}y=f'(x_0)\\Delta x=\\frac{1}{2}\\Delta x$。当 $\\Delta x\\to0$ 时，$\\frac{\\mathrm{d}y}{\\Delta x}=\\frac{1}{2}$ 为非零常数，故 $\\mathrm{d}y$ 与 $\\Delta x$ 是同阶无穷小；又比值不等于 $1$，所以不是等价无穷小。故选 B。"
+  },
+  {
+   "i": 1266,
+   "a": "A",
+   "atoms": [
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的极值。因 $f(x)$ 是微分方程 $y''-2y'+4y=0$ 的解，在 $x=x_0$ 处有 $f''(x_0)-2f'(x_0)+4f(x_0)=0$。已知 $f'(x_0)=0$，故 $f''(x_0)=-4f(x_0)$。又 $f(x_0)>0$，于是 $f''(x_0)<0$。由极值的第二判别法，$f(x)$ 在 $x=x_0$ 处取得极大值。故选 A。"
+  },
+  {
+   "i": 1267,
+   "a": "C",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。$\\Omega_1$ 为上半球，关于 $yOz$ 平面和 $xOz$ 平面对称，而被积函数 $x$、$y$ 分别为关于 $x$、$y$ 的奇函数，故 $\\iiint_{\\Omega_1}x\\,\\mathrm{d}v=0$，$\\iiint_{\\Omega_1}y\\,\\mathrm{d}v=0$；而 $\\Omega_2$ 中 $x,y\\ge0$，相应积分非零，故 A、B 不成立。对 $z$，上半球可按 $x,y$ 的符号分成四个卦限，每一卦限与第一卦限区域 $\\Omega_2$ 对称且被积函数 $z$ 不变，因此 $\\iiint_{\\Omega_1}z\\,\\mathrm{d}v=4\\iiint_{\\Omega_2}z\\,\\mathrm{d}v$，C 成立。对 $xyz$，$\\Omega_1$ 关于 $yOz$ 平面对称，$xyz$ 关于 $x$ 为奇函数，故 $\\iiint_{\\Omega_1}xyz\\,\\mathrm{d}v=0$，而 $\\Omega_2$ 上 $xyz>0$，积分非零，故 D 不成立。故选 C。"
+  }
+ ]
+}

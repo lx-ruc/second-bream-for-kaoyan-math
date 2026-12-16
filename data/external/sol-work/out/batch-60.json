@@ -1,0 +1,61 @@
+{
+ "batch": "60",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1766,
+   "a": "B",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。因为 $f(x)$ 为连续函数，所以积分上限的函数 $\\Phi(x)=\\int_a^x f(t)\\,\\mathrm{d}t$ 可导，且 $\\Phi'(x)=f(x)$。注意到 $\\Phi(a)=0$，故 $\\lim_{x\\to a}\\frac{\\Phi(x)}{x-a}=\\lim_{x\\to a}\\frac{\\Phi(x)-\\Phi(a)}{x-a}=\\Phi'(a)=f(a)$。于是 $$\\lim_{x\\to a}F(x)=\\lim_{x\\to a}\\frac{x^2}{x-a}\\int_a^x f(t)\\,\\mathrm{d}t=\\lim_{x\\to a}x^2\\cdot\\frac{1}{x-a}\\int_a^x f(t)\\,\\mathrm{d}t=a^2 f(a).$$ 故选 B。"
+  },
+  {
+   "i": 1767,
+   "a": "D",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系。当 $x\\to 0$ 时：\n$x^2$ 是二阶无穷小；\n$1-\\cos x=\\frac{x^2}{2}+o(x^2)$ 是二阶无穷小；\n$\\sqrt{1-x^2}-1=\\frac{-x^2}{2}+o(x^2)$（利用 $(1-x^2)^{1/2}-1\\sim -\\frac{x^2}{2}$）是二阶无穷小；\n而 $x-\\tan x=x-\\left(x+\\frac{x^3}{3}+o(x^3)\\right)=-\\frac{x^3}{3}+o(x^3)$ 是三阶无穷小。\n故 $x-\\tan x$ 比其余三个都高阶。故选 D。"
+  },
+  {
+   "i": 1768,
+   "a": "A",
+   "atoms": [
+    "L4-2",
+    "L4-1"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件；线性方程组的克拉默（Cramer）法则。设 $\\boldsymbol A$ 为 $m\\times n$ 矩阵，$\\boldsymbol x$ 为 $n$ 维未知向量。齐次方程组 $\\boldsymbol A\\boldsymbol x=\\boldsymbol 0$ 仅有零解 $\\Leftrightarrow$ $\\boldsymbol A$ 的 $n$ 个列向量线性无关（等价于 $r(\\boldsymbol A)=n$）。因此「$\\boldsymbol A$ 的列向量组线性无关」是仅有零解的充分条件（实际上是充分必要条件）。行向量组是否线性相关只与 $r(\\boldsymbol A)$ 是否等于 $m$ 有关，不能保证 $r(\\boldsymbol A)=n$。故选 A。"
+  },
+  {
+   "i": 1769,
+   "a": "B",
+   "atoms": [
+    "P1-2",
+    "P1-5",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；概率的基本性质；概率的基本公式（加法、减法、乘法、全概率、贝叶斯）。由「$A$ 与 $B$ 同时发生时 $C$ 必发生」得事件包含关系 $AB\\subset C$，由概率的单调性 $P(C)\\geqslant P(AB)$。又由加法公式与 $P(A\\cup B)\\leqslant 1$，有 $$P(AB)=P(A)+P(B)-P(A\\cup B)\\geqslant P(A)+P(B)-1.$$ 故 $P(C)\\geqslant P(A)+P(B)-1$，即 B 正确。一般地 $P(C)$ 与 $P(AB)$、$P(A\\cup B)$ 并不相等，故 C、D 不成立；A 中的不等号方向相反。故选 B。"
+  },
+  {
+   "i": 1770,
+   "a": "C",
+   "atoms": [
+    "P7-1",
+    "P7-2",
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】点估计的概念；估计量与估计值；最大似然估计法。$S^2=\\frac1{n-1}\\sum_{i=1}^n(X_i-\\bar X)^2$ 是 $D(X_1)=\\sigma^2$ 的无偏估计，但 $E(S)\\ne\\sigma$（因 $\\sqrt{\\cdot}$ 非线性，$E\\sqrt{S^2}<\\sqrt{E S^2}=\\sigma$），故 A 错；最大似然估计须依赖总体分布，在任意独立同分布下并无「$S$ 是 $\\sigma$ 的最大似然估计」的结论（对正态总体 $\\sigma$ 的最大似然估计为 $\\sqrt{\\frac1n\\sum(X_i-\\bar X)^2}$，也不是 $S$），故 B 错；$S$ 与 $\\bar X$ 的独立性仅在正态总体下成立（$\\sigma^2$ 已知时 $\\bar X$ 与 $S^2$ 独立），一般情形不成立，故 D 错；由大数定律及 $S^2$ 是 $\\sigma^2$ 的无偏、相合估计，$S^2\\xrightarrow{P}\\sigma^2$，再由函数 $\\sqrt{\\ }$ 的连续性得 $S\\xrightarrow{P}\\sigma$，即 $S$ 是 $\\sigma$ 的一致（相合）估计量。故选 C。"
+  },
+  {
+   "i": 1771,
+   "a": "$f(1)=-\\dfrac{4}{\\pi^2}$",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；初等函数的连续性。令 $t=x-1$，则 $x\\to1$ 时 $t\\to0$，且 $x=1+t$。\n分子：$\\ln\\cos(x-1)=\\ln\\cos t$，由 $\\cos t=1-\\frac{t^2}{2}+o(t^2)$ 得 $\\ln\\cos t=-\\frac{t^2}{2}+o(t^2)$。\n分母：$1-\\sin\\frac{\\pi}{2}x=1-\\sin\\left(\\frac{\\pi}{2}+\\frac{\\pi}{2}t\\right)=1-\\cos\\frac{\\pi t}{2}=\\frac{\\pi^2 t^2}{8}+o(t^2)$。\n故 $$\\lim_{x\\to1}\\frac{\\ln\\cos(x-1)}{1-\\sin\\frac{\\pi}{2}x}=\\lim_{t\\to0}\\frac{-\\frac{t^2}{2}+o(t^2)}{\\frac{\\pi^2t^2}{8}+o(t^2)}=-\\frac{4}{\\pi^2}.$$\n因为极限存在但 $f(1)=1\\ne -\\frac{4}{\\pi^2}$，所以 $f(x)$ 在 $x=1$ 处不连续（$x=1$ 是可去间断点）。\n修改定义为 $f(1)=-\\dfrac{4}{\\pi^2}$ 后，$\\lim_{x\\to1}f(x)=f(1)$，函数在 $x=1$ 处连续。"
+  }
+ ]
+}

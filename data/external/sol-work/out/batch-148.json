@@ -1,0 +1,58 @@
+{
+ "batch": "148",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1575,
+   "a": "$f(x)=(x+1)\\mathrm{e}^{x}-1$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。由反函数的定义，对 $x\\ge 0$ 有 $g(f(x))=x$。对等式 $\\int_0^{f(x)}g(t)\\,\\mathrm{d}t=x^2\\mathrm{e}^x$ 两边关于 $x$ 求导：左边由积分上限函数求导公式得 $g(f(x))f'(x)=xf'(x)$；右边得 $2x\\mathrm{e}^x+x^2\\mathrm{e}^x=x(x+2)\\mathrm{e}^x$。当 $x>0$ 时 $x\\neq 0$，约去 $x$ 得 $f'(x)=(x+2)\\mathrm{e}^x$；令 $x\\to 0^+$ 得 $f'(0^+)=2$，由 $f$ 在 $[0,+\\infty)$ 可导，$f'(0)=2$。于是由 $f(0)=0$ 及积分计算，$f(x)=\\int_0^x (t+2)\\mathrm{e}^t\\,\\mathrm{d}t=\\big[(t+2)\\mathrm{e}^t-\\mathrm{e}^t\\big]_0^x=\\big[(t+1)\\mathrm{e}^t\\big]_0^x=(x+1)\\mathrm{e}^x-1$。检验：$f(0)=0$，$f'(x)=(x+2)\\mathrm{e}^x>0$，故 $f$ 严格单调、存在反函数，且由反函数求导可得 $g(f(x))=x$，原积分等式两边导数一致，确为所求。最终结果：$f(x)=(x+1)\\mathrm{e}^{x}-1$。"
+  },
+  {
+   "i": 1576,
+   "a": "$\\dfrac{\\mathrm{e}^{\\pi}+1}{1+\\pi}$",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法。由 $f'(x)=g(x)$ 得 $f''(x)=g'(x)=2\\mathrm{e}^x-f(x)$，即 $f''+f=2\\mathrm{e}^x$。齐次方程的特征方程为 $r^2+1=0$，$r=\\pm\\mathrm{i}$，齐次通解为 $C_1\\cos x+C_2\\sin x$；因 $1$ 不是特征根，设特解 $f^*=a\\mathrm{e}^x$，代入得 $2a\\mathrm{e}^x=2\\mathrm{e}^x$，$a=1$。故 $f(x)=\\mathrm{e}^x+C_1\\cos x+C_2\\sin x$，$f'(x)=\\mathrm{e}^x-C_1\\sin x+C_2\\cos x$。由 $f(0)=0$ 得 $1+C_1=0$，$C_1=-1$；由 $f'(0)=g(0)=2$ 得 $1+C_2=2$，$C_2=1$。所以 $f(x)=\\mathrm{e}^x-\\cos x+\\sin x$，$g(x)=f'(x)=\\mathrm{e}^x+\\sin x+\\cos x$。注意到 $\\left(\\dfrac{f(x)}{1+x}\\right)'=\\dfrac{f'(x)}{1+x}-\\dfrac{f(x)}{(1+x)^2}=\\dfrac{g(x)}{1+x}-\\dfrac{f(x)}{(1+x)^2}$，即被积函数恰是 $\\dfrac{f(x)}{1+x}$ 的导数。用牛顿-莱布尼茨公式：$\\int_0^{\\pi}\\left[\\dfrac{g(x)}{1+x}-\\dfrac{f(x)}{(1+x)^2}\\right]\\mathrm{d}x=\\left[\\dfrac{f(x)}{1+x}\\right]_0^{\\pi}=\\dfrac{f(\\pi)}{1+\\pi}-\\dfrac{f(0)}{1}=\\dfrac{\\mathrm{e}^{\\pi}-\\cos\\pi+\\sin\\pi}{1+\\pi}-0=\\dfrac{\\mathrm{e}^{\\pi}+1}{1+\\pi}$。最终结果：$\\dfrac{\\mathrm{e}^{\\pi}+1}{1+\\pi}$。"
+  },
+  {
+   "i": 1577,
+   "a": "$L:\\ y=\\dfrac14-x^2$；所求切线为 $y=\\dfrac13-\\dfrac{x}{\\sqrt3}$（即 $\\dfrac{x}{\\sqrt3}+y=\\dfrac13$）",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用。（图形依据：曲线 $L$ 为过点 $\\left(\\frac12,0\\right)$ 的第一象限单调下降曲线，切线与两坐标轴及曲线围成封闭图形。）\n(1) 设 $P(x,y)$（$x>0$）处切线为 $Y-y=y'(X-x)$，令 $X=0$ 得它在 $y$ 轴上的截距为 $y-xy'$。由题意 $\\sqrt{x^2+y^2}=y-xy'$，即 $y'=\\dfrac{y-\\sqrt{x^2+y^2}}{x}$，此为齐次方程。令 $y=ux$，则 $u+xu'=u-\\sqrt{1+u^2}$，分离变量：$\\dfrac{\\mathrm{d}u}{\\sqrt{1+u^2}}=-\\dfrac{\\mathrm{d}x}{x}$。积分得 $\\ln\\left(u+\\sqrt{1+u^2}\\right)=-\\ln x+\\ln C$（$C>0$，因 $u+\\sqrt{1+u^2}>0$ 且 $x>0$），即 $u+\\sqrt{1+u^2}=\\dfrac{C}{x}$，于是 $\\sqrt{1+u^2}-u=\\dfrac{x}{C}$，相减得 $u=\\dfrac12\\left(\\dfrac{C}{x}-\\dfrac{x}{C}\\right)$，故 $y=\\dfrac12\\left(C-\\dfrac{x^2}{C}\\right)$。由 $L$ 过 $\\left(\\dfrac12,0\\right)$：$0=\\dfrac12\\left(C-\\dfrac{1}{4C}\\right)$，得 $C=\\dfrac12$（$C>0$）。故 $L:\\ y=\\dfrac14-x^2\\ (x>0)$。验证：$y-xy'=\\dfrac14-x^2+2x^2=\\dfrac14+x^2=\\sqrt{x^2+\\left(\\frac14-x^2\\right)^2}$，满足条件。\n(2) $L$ 在第一象限的部分为 $0<x<\\dfrac12$。设切点 $\\left(t,\\dfrac14-t^2\\right)$，$0<t<\\dfrac12$，斜率 $y'=-2t$，切线为 $y=\\dfrac14-t^2-2t(x-t)=\\dfrac14+t^2-2tx$，其在 $y$ 轴、$x$ 轴上的截距分别为 $b=\\dfrac14+t^2$，$a=\\dfrac{\\frac14+t^2}{2t}$。该切线与 $L$ 及两坐标轴所围图形面积＝切线、两坐标轴所成三角形面积减去曲线下方图形面积：$S(t)=\\dfrac{1}{2}ab-\\int_0^{1/2}\\left(\\dfrac14-x^2\\right)\\mathrm{d}x=\\dfrac{\\left(\\frac14+t^2\\right)^2}{4t}-\\dfrac{1}{12}$。求导：$S'(t)=\\dfrac14\\left(3t^2+\\dfrac12-\\dfrac{1}{16t^2}\\right)$，令 $S'(t)=0$ 得 $48t^4+8t^2-1=0$，解得 $t^2=\\dfrac{1}{12}$，$t=\\dfrac{1}{2\\sqrt3}$（$\\approx0.289<\\frac12$，唯一驻点）。又 $S''(t)=\\dfrac14\\left(6t+\\dfrac{1}{8t^3}\\right)>0$，故该点为极小值点即最小值点。此时切线为 $y=\\dfrac14+\\dfrac1{12}-\\dfrac{2}{2\\sqrt3}x=\\dfrac13-\\dfrac{x}{\\sqrt3}$，即 $\\dfrac{x}{\\sqrt3}+y=\\dfrac13$（对应最小面积 $S=\\dfrac{\\sqrt3}{18}-\\dfrac1{12}$）。最终结果：$L:\\ y=\\dfrac14-x^2$；所求切线为 $y=\\dfrac13-\\dfrac{x}{\\sqrt3}$。"
+  },
+  {
+   "i": 1578,
+   "a": "6 小时",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用。设 $t$ 时刻雪堆半径为 $r=r(t)$，则体积 $V=\\dfrac23\\pi r^3$，半球面面积 $S=2\\pi r^2$。由题意体积融化速率 $\\dfrac{\\mathrm{d}V}{\\mathrm{d}t}=-kS$（$k>0$），即 $2\\pi r^2\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}=-2\\pi k r^2$，约去 $2\\pi r^2$ 得 $\\dfrac{\\mathrm{d}r}{\\mathrm{d}t}=-k$，这是变量可分离方程，积分得 $r=r_0-kt$。开始 3 小时内融化了体积的 $\\dfrac78$，即剩余体积为原来的 $\\dfrac18$，故 $\\dfrac23\\pi r(3)^3=\\dfrac18\\cdot\\dfrac23\\pi r_0^3$，得 $r(3)=\\dfrac{r_0}{2}$。代入 $r_0-3k=\\dfrac{r_0}{2}$ 得 $k=\\dfrac{r_0}{6}$。雪堆全部融化即 $r=0$，由 $r_0-kt=0$ 得 $t=\\dfrac{r_0}{k}=6$（小时）。最终结果：全部融化需要 $6$ 小时。"
+  },
+  {
+   "i": 1579,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。\n(1) 因 $f$ 在 $[-a,a]$ 上具有二阶连续导数，故对任意 $x\\in[-a,a]$，由带拉格朗日余项的泰勒公式（在 $x_0=0$ 处展开），存在 $\\xi$ 介于 $0$ 与 $x$ 之间，使 $f(x)=f(0)+f'(0)x+\\dfrac{f''(\\xi)}{2!}x^2$。由 $f(0)=0$ 得麦克劳林公式：$f(x)=f'(0)x+\\dfrac{1}{2}f''(\\xi)x^2$，$\\xi$ 介于 $0$ 与 $x$ 之间。\n(2) 对每个 $x\\in[-a,a]$，存在 $\\xi_x$ 介于 $0$ 与 $x$ 之间，使 $f(x)=f'(0)x+\\dfrac12 f''(\\xi_x)x^2$。在 $[-a,a]$ 上积分，利用 $f'(0)x$ 为奇函数：$\\int_{-a}^{a}f(x)\\,\\mathrm{d}x=f'(0)\\int_{-a}^{a}x\\,\\mathrm{d}x+\\dfrac12\\int_{-a}^{a}f''(\\xi_x)x^2\\,\\mathrm{d}x=\\dfrac12\\int_{-a}^{a}f''(\\xi_x)x^2\\,\\mathrm{d}x$。设 $m=\\min_{[-a,a]}f''$，$M=\\max_{[-a,a]}f''$（因 $f''$ 连续，最值存在），由 $m\\le f''(\\xi_x)\\le M$ 及 $x^2\\ge0$ 得 $\\dfrac m2\\int_{-a}^{a}x^2\\,\\mathrm{d}x\\le\\int_{-a}^{a}f(x)\\,\\mathrm{d}x\\le\\dfrac M2\\int_{-a}^{a}x^2\\,\\mathrm{d}x$。又 $\\int_{-a}^{a}x^2\\,\\mathrm{d}x=\\dfrac{2a^3}{3}$，故 $m\\le\\dfrac{3}{a^3}\\int_{-a}^{a}f(x)\\,\\mathrm{d}x\\le M$。由 $f''$ 在闭区间 $[-a,a]$ 上连续及介值定理，存在 $\\eta\\in[-a,a]$，使 $f''(\\eta)=\\dfrac{3}{a^3}\\int_{-a}^{a}f(x)\\,\\mathrm{d}x$，即 $a^3f''(\\eta)=3\\int_{-a}^{a}f(x)\\,\\mathrm{d}x$。证毕。"
+  },
+  {
+   "i": 1580,
+   "a": "$X=\\begin{pmatrix}1&2&5\\\\0&1&2\\\\0&0&1\\end{pmatrix}$",
+   "atoms": [
+    "L2-3",
+    "L2-4"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法；方阵的幂。把已知等式移项：$AXA-AXB-BXA+BXB=E$，即 $AX(A-B)-BX(A-B)=E$，即 $(A-B)X(A-B)=E$。故 $A-B$ 可逆且 $X=\\big[(A-B)^{-1}\\big]^2$。计算 $C=A-B=\\begin{pmatrix}1&-1&-1\\\\0&1&-1\\\\0&0&1\\end{pmatrix}$。写 $C=E_3+N$，其中 $N=\\begin{pmatrix}0&-1&-1\\\\0&0&-1\\\\0&0&0\\end{pmatrix}$，由矩阵乘法得 $N^2=\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}$，$N^3=O$。于是 $C^{-1}=E_3-N+N^2=\\begin{pmatrix}1&1&1\\\\0&1&1\\\\0&0&1\\end{pmatrix}+\\begin{pmatrix}0&0&1\\\\0&0&0\\\\0&0&0\\end{pmatrix}=\\begin{pmatrix}1&1&2\\\\0&1&1\\\\0&0&1\\end{pmatrix}$。再由矩阵乘法求幂：$X=(C^{-1})^2=\\begin{pmatrix}1&1&2\\\\0&1&1\\\\0&0&1\\end{pmatrix}\\begin{pmatrix}1&1&2\\\\0&1&1\\\\0&0&1\\end{pmatrix}=\\begin{pmatrix}1&2&5\\\\0&1&2\\\\0&0&1\\end{pmatrix}$。检验：$(A-B)X(A-B)=E_3$，所得 $X$ 满足原等式。最终结果：$X=\\begin{pmatrix}1&2&5\\\\0&1&2\\\\0&0&1\\end{pmatrix}$。"
+  }
+ ]
+}

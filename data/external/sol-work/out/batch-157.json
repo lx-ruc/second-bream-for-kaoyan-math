@@ -1,0 +1,59 @@
+{
+ "batch": "157",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1590,
+   "a": "切线: $y=x+\\dfrac{5-3\\sqrt3}{4}$（即 $4x-4y+5-3\\sqrt3=0$）；法线: $y=-x+\\dfrac{\\sqrt3-1}{4}$（即 $4x+4y+1-\\sqrt3=0$）",
+   "atoms": [
+    "H2-3",
+    "H2-S2-3"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；参数方程所确定的函数的微分法\n曲线 $r=1-\\cos\\theta$ 的参数方程为 $x=(1-\\cos\\theta)\\cos\\theta,\\ y=(1-\\cos\\theta)\\sin\\theta$。\n当 $\\theta=\\dfrac{\\pi}{6}$ 时，$r=1-\\dfrac{\\sqrt3}{2}$，故切点\n$$x_0=\\left(1-\\frac{\\sqrt3}{2}\\right)\\frac{\\sqrt3}{2}=\\frac{\\sqrt3}{2}-\\frac34,\\qquad y_0=\\left(1-\\frac{\\sqrt3}{2}\\right)\\cdot\\frac12=\\frac12-\\frac{\\sqrt3}{4}.$$\n由 $r=1-\\cos\\theta$ 得 $r'=\\sin\\theta$，于是\n$$\\frac{dx}{d\\theta}=r'\\cos\\theta-r\\sin\\theta=\\sin\\theta\\cos\\theta-(1-\\cos\\theta)\\sin\\theta=\\sin\\theta(2\\cos\\theta-1),$$\n$$\\frac{dy}{d\\theta}=r'\\sin\\theta+r\\cos\\theta=\\sin^2\\theta+(1-\\cos\\theta)\\cos\\theta=1+\\cos\\theta-2\\cos^2\\theta=(1-\\cos\\theta)(1+2\\cos\\theta).$$\n代入 $\\theta=\\dfrac{\\pi}{6}$：$\\dfrac{dx}{d\\theta}=\\dfrac12(\\sqrt3-1)=\\dfrac{\\sqrt3-1}{2}$，$\\dfrac{dy}{d\\theta}=\\left(1-\\dfrac{\\sqrt3}{2}\\right)(1+\\sqrt3)=\\dfrac{\\sqrt3-1}{2}$，故\n$$\\frac{dy}{dx}=\\frac{dy/d\\theta}{dx/d\\theta}=1.$$\n切线：$y-y_0=1\\cdot(x-x_0)$，而 $y_0-x_0=\\dfrac12-\\dfrac{\\sqrt3}{4}-\\dfrac{\\sqrt3}{2}+\\dfrac34=\\dfrac{5-3\\sqrt3}{4}$，即\n$$y=x+\\frac{5-3\\sqrt3}{4}\\quad(\\text{即 }4x-4y+5-3\\sqrt3=0).$$\n法线：$y-y_0=-(x-x_0)$，而 $x_0+y_0=\\dfrac{\\sqrt3}{2}-\\dfrac34+\\dfrac12-\\dfrac{\\sqrt3}{4}=\\dfrac{\\sqrt3-1}{4}$，即\n$$y=-x+\\frac{\\sqrt3-1}{4}\\quad(\\text{即 }4x+4y+1-\\sqrt3=0).$$"
+  },
+  {
+   "i": 1591,
+   "a": "$F(x)=\\begin{cases}x^{2}+\\dfrac{x^{3}}{2}-\\dfrac12, & -1\\le x<0,\\\\ x-\\dfrac{x}{\\mathrm e^{x}+1}-\\ln(\\mathrm e^{x}+1)+\\ln 2-\\dfrac12, & 0\\le x\\le 1.\\end{cases}$",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法\n当 $-1\\le x<0$ 时，由牛顿-莱布尼茨公式\n$$F(x)=\\int_{-1}^{x}\\left(2t+\\frac32t^2\\right)\\mathrm dt=\\left[t^2+\\frac12t^3\\right]_{-1}^{x}=x^2+\\frac{x^3}{2}-\\frac12.$$\n令 $x\\to0^-$ 得 $F(0)=-\\dfrac12$。因 $f$ 在 $x=0$ 处连续（左极限 $0$，右极限 $\\dfrac{0}{4}=0$），故 $F(x)$ 在 $x=0$ 连续，且 $F(0)=-\\dfrac12$。\n当 $0\\le x\\le 1$ 时，由积分对区间的可加性\n$$F(x)=F(0)+\\int_0^x\\frac{t\\mathrm e^t}{(\\mathrm e^t+1)^2}\\mathrm dt .$$\n注意 $\\dfrac{\\mathrm e^t}{(\\mathrm e^t+1)^2}=-\\left(\\dfrac{1}{\\mathrm e^t+1}\\right)'$，用分部积分法\n$$\\int_0^x\\frac{t\\mathrm e^t}{(\\mathrm e^t+1)^2}\\mathrm dt=\\left[-\\frac{t}{\\mathrm e^t+1}\\right]_0^x+\\int_0^x\\frac{\\mathrm dt}{\\mathrm e^t+1}=-\\frac{x}{\\mathrm e^x+1}+\\int_0^x\\left(1-\\frac{\\mathrm e^t}{\\mathrm e^t+1}\\right)\\mathrm dt$$\n$$=-\\frac{x}{\\mathrm e^x+1}+\\Big[t-\\ln(\\mathrm e^t+1)\\Big]_0^x=-\\frac{x}{\\mathrm e^x+1}+x-\\ln(\\mathrm e^x+1)+\\ln 2.$$\n所以\n$$F(x)=-\\frac12-\\frac{x}{\\mathrm e^x+1}+x-\\ln(\\mathrm e^x+1)+\\ln2,\\quad 0\\le x\\le 1.$$\n综上即得 $F(x)$ 的分段表达式（在 $x=0$ 处两式均等于 $-\\dfrac12$，结果连续）。"
+  },
+  {
+   "i": 1592,
+   "a": "$f(x)=\\mathrm e^{-\\frac1x}$",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用\n记 $g(x)=\\ln f(x)$，由 $f$ 在 $(0,+\\infty)$ 可导且 $f(x)>0$ 知 $g$ 可导。取对数：\n$$\\ln\\left[\\frac{f(x+hx)}{f(x)}\\right]^{\\frac1h}=\\frac{g(x+xh)-g(x)}{h}=x\\cdot\\frac{g(x+xh)-g(x)}{xh}\\xrightarrow[h\\to0]{}x g'(x).$$\n故题设极限为 $\\mathrm e^{x g'(x)}$，由 $\\mathrm e^{x g'(x)}=\\mathrm e^{1/x}$ 得 $x g'(x)=\\dfrac1x$，即\n$$g'(x)=\\frac1{x^2}\\quad\\Longrightarrow\\quad g(x)=-\\frac1x+C,$$\n所以 $f(x)=C\\mathrm e^{-1/x}$。由 $\\lim\\limits_{x\\to+\\infty}f(x)=1$ 及 $\\lim\\limits_{x\\to+\\infty}\\mathrm e^{-1/x}=1$，得 $C=1$。\n因此\n$$f(x)=\\mathrm e^{-\\frac1x}\\quad (x>0),$$\n它满足 $f(x)>0$ 与 $\\lim\\limits_{x\\to+\\infty}f(x)=1$，符合题意。"
+  },
+  {
+   "i": 1593,
+   "a": "$y=x-\\dfrac{75}{124}x^{2}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程\n将方程 $x\\,\\mathrm dy+(x-2y)\\,\\mathrm dx=0$ 化为标准形（在 $[1,2]$ 上 $x\\neq0$）：\n$$\\frac{\\mathrm dy}{\\mathrm dx}-\\frac2x y=-1.$$\n这是一阶线性非齐次方程，积分因子 $\\mathrm e^{\\int(-2/x)\\mathrm dx}=x^{-2}$，故\n$$\\left(x^{-2}y\\right)'=-x^{-2}\\ \\Longrightarrow\\ x^{-2}y=x^{-1}+C,$$\n通解为\n$$y=x+Cx^2 .$$\n曲线 $y=x+Cx^2$ 与 $x=1,\\ x=2$ 及 $x$ 轴所围图形绕 $x$ 轴旋转的体积\n$$V(C)=\\pi\\int_1^2\\left(x+Cx^2\\right)^2\\mathrm dx=\\pi\\int_1^2\\left(x^2+2Cx^3+C^2x^4\\right)\\mathrm dx=\\pi\\left[\\frac73+\\frac{15}{2}C+\\frac{31}{5}C^2\\right].$$\n由 $V'(C)=\\pi\\left(\\dfrac{15}{2}+\\dfrac{62}{5}C\\right)=0$ 得 $C=-\\dfrac{75}{124}$；又 $V''(C)=\\dfrac{62}{5}\\pi>0$，故此 $C$ 使体积取最小值。\n所求特解为\n$$y=x-\\frac{75}{124}x^2 .$$"
+  },
+  {
+   "i": 1594,
+   "a": "$h=2$ 米",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值\n依据题图（直线 $l$ 为对称轴，矩形宽 $AB=2$ m，下部抛物线顶点距 $AB$ 为 $1$ m）：取 $l$ 为 $y$ 轴、$AB$ 所在直线为 $x$ 轴，则 $A(-1,0),\\ B(1,0)$，下部抛物线为 $x^2=y+1$（顶点 $(0,-1)$）。水面与闸门上端 $y=h$ 相平，故深度为 $h-y$，设水的密度为 $\\rho$，重力加速度为 $g$。\n矩形部分（宽 $2$，$0\\le y\\le h$）承受的水压力：\n$$P_1=\\int_0^h 2\\cdot\\rho g(h-y)\\,\\mathrm dy=2\\rho g\\cdot\\frac{h^2}{2}=\\rho g h^2 .$$\n下部（$-1\\le y\\le 0$，宽度 $2\\sqrt{y+1}$）承受的水压力，令 $u=y+1$：\n$$P_2=\\int_{-1}^0 2\\sqrt{y+1}\\cdot\\rho g(h-y)\\,\\mathrm dy=2\\rho g\\int_0^1(h+1-u)\\sqrt u\\,\\mathrm du$$\n$$=2\\rho g\\left[(h+1)\\cdot\\frac23-\\frac25\\right]=\\rho g\\left(\\frac43h+\\frac{8}{15}\\right).$$\n由 $P_1:P_2=5:4$：\n$$\\frac{h^2}{\\frac43h+\\frac{8}{15}}=\\frac54\\ \\Longrightarrow\\ 4h^2=\\frac{20}{3}h+\\frac83\\ \\Longrightarrow\\ 3h^2-5h-2=0,$$\n即 $(3h+1)(h-2)=0$，因 $h>0$，得 $h=2$。\n故闸门矩形部分的高应为 $2$ 米。"
+  },
+  {
+   "i": 1595,
+   "a": "极限存在，且 $\\lim\\limits_{n\\to\\infty}x_n=\\dfrac32$",
+   "atoms": [
+    "H1-12",
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】极限存在的两个准则（单调有界准则、夹逼准则）；数列极限与函数极限的定义及其性质\n证明：（1）有界性。由 $0<x_1<3$ 及递推式，若 $0<x_n<3$，则 $x_{n+1}^2=x_n(3-x_n)>0$，且\n$$x_{n+1}^2=x_n(3-x_n)=\\frac94-\\left(x_n-\\frac32\\right)^2\\le\\frac94,$$\n故 $0<x_{n+1}\\le\\dfrac32<3$。由数学归纳法，对一切 $n\\ge2$ 有 $0<x_n\\le\\dfrac32$，即数列有上界 $\\dfrac32$（也有下界 $0$）。\n（2）单调性。对 $n\\ge2$，由 $0<x_n\\le\\dfrac32$ 得 $3-2x_n\\ge0$，于是\n$$x_{n+1}^2-x_n^2=x_n(3-x_n)-x_n^2=x_n(3-2x_n)\\ge0,$$\n即 $x_{n+1}\\ge x_n\\ (n\\ge2)$，故数列 $\\{x_n\\}$ 从第 $2$ 项起单调不减。\n（3）由单调有界准则，$\\lim\\limits_{n\\to\\infty}x_n$ 存在，记为 $a$。由 $x_n>0$ 及保号性 $a\\ge0$；又 $x_n\\ge x_2>0$，故 $a>0$。在 $x_{n+1}=\\sqrt{x_n(3-x_n)}$ 两边取极限（$x_{n+1}^2=x_n(3-x_n)$）得\n$$a^2=3a-a^2\\ \\Longrightarrow\\ 2a^2-3a=0\\ \\Longrightarrow\\ a=0\\ \\text{或}\\ a=\\frac32 .$$\n由 $a>0$ 知 $a=\\dfrac32$。\n结论：数列 $\\{x_n\\}$ 的极限存在，且 $\\lim\\limits_{n\\to\\infty}x_n=\\dfrac32$。"
+  }
+ ]
+}

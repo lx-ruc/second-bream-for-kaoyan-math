@@ -1,0 +1,140 @@
+<view class="page">
+  <!-- 首次进入：先选卷 -->
+  <block wx:if="{{picking}}">
+    <view class="head">
+      <text class="kicker">公式随身看</text>
+      <text class="h1">你考哪张卷？</text>
+      <text class="lede">三张卷的公式范围差很多：数学二没有概率，数学三不考区间估计与假设检验。选错会背到不考的东西。</text>
+    </view>
+    <view class="picker">
+      <view wx:for="{{papers}}" wx:key="k" class="pick" data-k="{{item.k}}" bindtap="pickPaper">
+        <text class="pick-n">{{item.n}}</text>
+        <text class="pick-d">只看这一张卷会考的公式</text>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <!-- 顶栏：卷别 + 模式 + 跨卷开关 -->
+    <view class="topbar">
+      <text class="tp-paper" bindtap="changePaper">{{paperName}} ▾</text>
+      <view class="tp-modes">
+        <text wx:for="{{modes}}" wx:key="k" class="tp-m {{mode === item.k ? 'on' : ''}}"
+              data-m="{{item.k}}" bindtap="setMode">{{item.n}}</text>
+      </view>
+      <text class="tp-other" bindtap="toggleOther">{{showOther ? '只看本卷' : '看其它卷'}}</text>
+    </view>
+
+    <!-- ---------------- 背记：翻卡 ---------------- -->
+    <block wx:if="{{mode === 'review'}}">
+      <view wx:if="{{stats}}" class="statline">
+        <text class="st"><text class="st-n">{{stats.dueToday}}</text> 今日到期</text>
+        <text class="st"><text class="st-n">{{stats.fresh}}</text> 新卡</text>
+        <text class="st"><text class="st-n">{{stats.graded}}</text> 已背</text>
+      </view>
+
+      <block wx:if="{{current}}">
+        <view class="stage">
+          <view class="flip {{flipped ? 'on' : ''}}" bindtap="toggleFlip">
+            <view class="face front">
+              <text class="pos">{{qIndex + 1}} / {{queue.length}}</text>
+              <text class="ftitle">{{current.title}}</text>
+              <text wx:if="{{current.kp}}" class="chip dim">{{current.kp}}</text>
+              <text wx:if="{{current.paperLabel}}" class="chip dim">{{current.paperLabel}}</text>
+              <text class="fhint">先自己回忆一遍 · 点卡片看公式</text>
+            </view>
+            <scroll-view class="face back" scroll-y>
+              <image class="fimg" src="{{current.img}}" mode="widthFix" />
+              <text wx:if="{{current.note}}" class="fnote">{{current.note}}</text>
+              <text class="fhint bt">点卡片翻回正面</text>
+            </scroll-view>
+          </view>
+        </view>
+
+        <view wx:if="{{flipped}}" class="grades">
+          <view class="grade forgot" data-k="forgot" bindtap="grade">
+            <text class="g-n">忘了</text>
+            <text class="g-h">明天再来</text>
+          </view>
+          <view class="grade vague" data-k="vague" bindtap="grade">
+            <text class="g-n">模糊</text>
+            <text class="g-h">近期再问</text>
+          </view>
+          <view class="grade known" data-k="known" bindtap="grade">
+            <text class="g-n">记得</text>
+            <text class="g-h">往后推</text>
+          </view>
+        </view>
+        <view wx:else class="grades idle">
+          <text class="idle-t">翻面后在这里自评</text>
+        </view>
+      </block>
+
+      <view wx:else class="empty">
+        <text class="empty-t">{{emptyText}}</text>
+        <text class="empty-a" data-m="list" bindtap="setMode">去清单随便翻翻</text>
+      </view>
+    </block>
+
+    <!-- ---------------- 快翻：同一张卡，不评分 ---------------- -->
+    <block wx:if="{{mode === 'quick'}}">
+      <block wx:if="{{quickOrder.length}}">
+        <view class="statline">
+          <text class="st"><text class="st-n">{{quickIndex + 1}}</text> / {{quickOrder.length}}</text>
+          <text class="st switch" bindtap="toggleShuffle">{{shuffle ? '按章节顺序' : '洗牌'}}</text>
+        </view>
+
+        <view class="stage" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+          <view class="flip {{flipped ? 'on' : ''}}" bindtap="toggleFlip">
+            <view class="face front">
+              <text class="pos">{{quickIndex + 1}} / {{quickOrder.length}}</text>
+              <text class="ftitle">{{current.title}}</text>
+              <text wx:if="{{current.kp}}" class="chip dim">{{current.kp}}</text>
+              <text class="fhint">点卡片看公式 · 左右滑翻页</text>
+            </view>
+            <scroll-view class="face back" scroll-y>
+              <image class="fimg" src="{{current.img}}" mode="widthFix" />
+              <text wx:if="{{current.note}}" class="fnote">{{current.note}}</text>
+            </scroll-view>
+          </view>
+        </view>
+
+        <view class="flipbar">
+          <text class="fb {{quickIndex <= 0 ? 'off' : ''}}" bindtap="quickPrev">← 上一张</text>
+          <text class="fb {{quickIndex >= quickOrder.length - 1 ? 'off' : ''}}" bindtap="quickNext">下一张 →</text>
+        </view>
+      </block>
+      <view wx:else class="empty">这张卷没有可翻的公式。</view>
+    </block>
+
+    <!-- ---------------- 清单：按章折叠 + 搜索 ---------------- -->
+    <block wx:if="{{mode === 'list'}}">
+      <view class="tools">
+        <input class="in grow" placeholder="搜公式 / 结论 / 注解…" value="{{kw}}" bindinput="onKw" />
+        <text wx:if="{{kw}}" class="clear" bindtap="clearKw">清空</text>
+      </view>
+
+      <view wx:if="{{!groups.length}}" class="empty">没有匹配的公式。</view>
+
+      <block wx:for="{{groups}}" wx:for-item="g" wx:key="part">
+        <text class="part">{{g.part}}</text>
+        <view wx:for="{{g.chapters}}" wx:for-item="c" wx:key="key" class="chapter">
+          <view class="ch-head" data-k="{{c.key}}" bindtap="toggleChapter">
+            <text class="ch-name">{{c.chapter}}</text>
+            <text class="ch-count">{{c.count}}</text>
+          </view>
+          <view wx:if="{{c.open}}" class="cards">
+            <view wx:for="{{c.entries}}" wx:for-item="e" wx:key="id" class="card lc">
+              <view class="lc-head">
+                <text class="lc-title">{{e.title}}</text>
+                <text wx:if="{{e.paperLabel}}" class="chip dim">{{e.paperLabel}}</text>
+              </view>
+              <image class="lc-img" src="{{e.img}}" mode="widthFix" lazy-load="{{true}}" />
+              <text wx:if="{{e.note}}" class="lc-note">{{e.note}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </block>
+</view>

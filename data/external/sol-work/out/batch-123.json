@@ -1,0 +1,60 @@
+{
+ "batch": "123",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1900,
+   "a": "微分方程为 $x^2y'=3y^2-2xy$，满足条件的解为 $y=\\dfrac{x}{1+x^3}$",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】[数学三] 变量可分离的微分方程；[数学三] 微分方程的简单应用\n\n由旋转体体积公式（平面区域绕 $x$ 轴旋转）：\n$$V(t)=\\pi\\int_1^t f^2(x)\\,dx.$$\n另一方面已知 $V(t)=\\dfrac{\\pi}{3}\\left[t^2f(t)-f(1)\\right]$，两端对 $t$ 求导（被积函数连续，故变限积分可导）：\n$$\\pi f^2(t)=\\frac{\\pi}{3}\\left[2tf(t)+t^2f'(t)\\right],$$\n即 $3y^2=2xy+x^2y'$，于是 $y=f(x)$ 满足微分方程\n$$x^2y'=3y^2-2xy,\\quad 即\\ y'=3\\left(\\frac{y}{x}\\right)^2-2\\cdot\\frac{y}{x}.$$\n这是齐次方程，令 $y=ux$，则 $y'=u+xu'$，代入得\n$$u+xu'=3u^2-2u\\ \\Rightarrow\\ xu'=3u(u-1),$$\n分离变量：$\\dfrac{du}{u(u-1)}=\\dfrac{3\\,dx}{x}$，即 $\\left(\\dfrac{1}{u-1}-\\dfrac{1}{u}\\right)du=\\dfrac{3\\,dx}{x}$，积分得\n$$\\ln\\left|\\frac{u-1}{u}\\right|=3\\ln x+\\ln|C|\\ \\Rightarrow\\ \\frac{u-1}{u}=Cx^3.$$\n回代 $u=y/x$：$\\dfrac{y-x}{y}=Cx^3$，即 $y=\\dfrac{x}{1-Cx^3}$。\n\n由 $y(2)=\\dfrac{2}{9}$ 得 $\\dfrac{2}{1-8C}=\\dfrac{2}{9}$，故 $1-8C=9$，$C=-1$。\n\n所求特解为\n$$y=\\frac{x}{1+x^3},$$\n验证：$y(2)=\\frac{2}{9}$，且满足 $x^2y'=3y^2-2xy$。"
+  },
+  {
+   "i": 1901,
+   "a": "(1) $\\boldsymbol{A}^2=\\boldsymbol{O}$；(2) $\\boldsymbol{A}$ 的特征值全为 $0$，属于特征值 $0$ 的全部特征向量为满足 $\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{x}=b_1x_1+\\cdots+b_nx_n=0$ 的非零列向量 $\\boldsymbol{x}$",
+   "atoms": [
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】[数学三] 矩阵的特征值和特征向量的概念、性质\n\n(1) 由 $\\boldsymbol{A}=\\boldsymbol{\\alpha}\\boldsymbol{\\beta}^{\\mathrm{T}}$ 及 $\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\alpha}=\\boldsymbol{\\alpha}^{\\mathrm{T}}\\boldsymbol{\\beta}=0$：\n$$\\boldsymbol{A}^2=\\boldsymbol{\\alpha}\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\alpha}\\boldsymbol{\\beta}^{\\mathrm{T}}=\\boldsymbol{\\alpha}(\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{\\alpha})\\boldsymbol{\\beta}^{\\mathrm{T}}=0\\cdot\\boldsymbol{\\alpha}\\boldsymbol{\\beta}^{\\mathrm{T}}=\\boldsymbol{O}.$$\n\n(2) 设 $\\lambda$ 为 $\\boldsymbol{A}$ 的任一特征值，则 $\\lambda^2$ 为 $\\boldsymbol{A}^2=\\boldsymbol{O}$ 的特征值，由 $\\lambda^2=0$ 得 $\\lambda=0$。故 $\\boldsymbol{A}$ 的 $n$ 个特征值全为 $0$。\n\n求属于 $0$ 的特征向量：$\\boldsymbol{Ax}=\\boldsymbol{O}$ 即 $\\boldsymbol{\\alpha}(\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{x})=\\boldsymbol{0}$。因 $\\boldsymbol{\\alpha}\\ne\\boldsymbol{0}$，故等价于\n$$\\boldsymbol{\\beta}^{\\mathrm{T}}\\boldsymbol{x}=b_1x_1+b_2x_2+\\cdots+b_nx_n=0.$$\n由于 $\\boldsymbol{\\beta}\\ne\\boldsymbol{0}$，该齐次方程系数矩阵的秩为 $1$，解空间维数为 $n-1$。因此属于特征值 $0$ 的全部特征向量是满足 $b_1x_1+\\cdots+b_nx_n=0$ 的一切非零列向量 $\\boldsymbol{x}=(x_1,\\cdots,x_n)^{\\mathrm{T}}\\ne\\boldsymbol{0}$（可由 $n-1$ 个线性无关基础解系的任意非零线性组合给出）。"
+  },
+  {
+   "i": 1902,
+   "a": "$\\boldsymbol{\\Lambda}=\\mathrm{diag}\\left((k+2)^2,(k+2)^2,k^2\\right)$；当 $k\\ne0$ 且 $k\\ne-2$ 时 $\\boldsymbol{B}$ 为正定矩阵",
+   "atoms": [
+    "L5-4",
+    "L5-3"
+   ],
+   "sol": "【大纲知识点】[数学三] 实对称矩阵的特征值、特征向量及其相似对角矩阵；[数学三] 矩阵可相似对角化的充分必要条件及相似对角矩阵\n\n$\\boldsymbol{A}$ 为实对称矩阵。计算其特征多项式：\n$$|\\boldsymbol{A}-\\lambda\\boldsymbol{E}|=\\begin{vmatrix}1-\\lambda&0&1\\\\0&2-\\lambda&0\\\\1&0&1-\\lambda\\end{vmatrix}=(2-\\lambda)\\left[(1-\\lambda)^2-1\\right]=(2-\\lambda)\\lambda(\\lambda-2),$$\n故 $\\boldsymbol{A}$ 的特征值为 $2,2,0$。\n\n设 $\\boldsymbol{P}$ 为正交矩阵使 $\\boldsymbol{P}^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{P}=\\mathrm{diag}(2,2,0)$，则\n$$\\boldsymbol{P}^{\\mathrm{T}}(k\\boldsymbol{E}+\\boldsymbol{A})^2\\boldsymbol{P}=\\left(\\boldsymbol{P}^{\\mathrm{T}}(k\\boldsymbol{E}+\\boldsymbol{A})\\boldsymbol{P}\\right)^2=\\mathrm{diag}\\left((k+2)^2,(k+2)^2,k^2\\right).$$\n取\n$$\\boldsymbol{\\Lambda}=\\begin{pmatrix}(k+2)^2&0&0\\\\0&(k+2)^2&0\\\\0&0&k^2\\end{pmatrix},$$\n则 $\\boldsymbol{B}\\sim\\boldsymbol{\\Lambda}$（$\\boldsymbol{B}=(k\\boldsymbol{E}+\\boldsymbol{A})^2$ 也是实对称矩阵，其特征值即为 $(k+2)^2,(k+2)^2,k^2$）。\n\n$\\boldsymbol{B}$ 实对称，正定当且仅当全部特征值大于零：\n$$(k+2)^2>0\\ \\text{且}\\ k^2>0\\iff k\\ne-2\\ \\text{且}\\ k\\ne0.$$\n故当 $k\\ne-2$ 且 $k\\ne0$ 时 $\\boldsymbol{B}$ 为正定矩阵。"
+  },
+  {
+   "i": 1903,
+   "a": "$\\dfrac{42500}{3}$ 元（约 $14166.67$ 元）",
+   "atoms": [
+    "P4-2",
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】[数学三] 随机变量函数的数学期望；[数学三] 随机变量的数学期望（均值）、方差、标准差及其性质\n\n$(X,Y)$ 的联合密度为 $f(x,y)=\\dfrac{1}{100}$，$(x,y)\\in[10,20]^2$，其余为 $0$。设周利润为 $Z$，则\n$$Z=\\begin{cases}1000Y,&Y\\le X,\\\\ 1000X+500(Y-X)=500X+500Y,&Y>X,\\end{cases}$$\n即 $Z=1000\\min\\{X,Y\\}+500(Y-X)^{+}$。\n\n作变换 $u=X-10,\\ v=Y-10$，则 $(u,v)$ 在 $[0,10]^2$ 上均匀分布，密度仍为 $\\dfrac{1}{100}$。由对称性\n$$E[\\min\\{X,Y\\}]=10+E[\\min\\{u,v\\}]=10+\\frac{1}{100}\\int_0^{10}\\!\\!\\int_0^u v\\,dv\\,du+\\frac{1}{100}\\int_0^{10}\\!\\!\\int_u^{10} u\\,dv\\,du=10+\\frac{10}{3}=\\frac{40}{3}.$$\n而\n$$E\\big[(Y-X)^{+}\\big]=\\frac{1}{100}\\int_0^{10}\\!\\!\\int_u^{10}(v-u)\\,dv\\,du=\\frac{1}{100}\\int_0^{10}\\frac{(10-u)^2}{2}\\,du=\\frac{1}{100}\\cdot\\frac{1000}{6}=\\frac{5}{3}.$$\n于是\n$$E[Z]=1000\\cdot\\frac{40}{3}+500\\cdot\\frac{5}{3}=\\frac{40000}{3}+\\frac{2500}{3}=\\frac{42500}{3}\\ (\\text{元})\\approx14166.67\\ \\text{元}.$$"
+  },
+  {
+   "i": 1904,
+   "a": "(1) $p=\\dfrac{29}{90}$；(2) $q=\\dfrac{20}{61}$",
+   "atoms": [
+    "P1-9",
+    "P1-8"
+   ],
+   "sol": "【大纲知识点】[数学三] 概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；[数学三] 条件概率\n\n设 $A_i$ 表示\"抽到第 $i$ 个地区\"，$i=1,2,3$，$P(A_i)=\\dfrac13$；$A$ 表示\"先抽到的一份是女生表\"，$B$ 表示\"后抽到的一份是男生表\"。三个地区的（总数，女生，男生）分别为 $(10,3,7)$、$(15,7,8)$、$(25,5,20)$。\n\n(1) 由全概率公式（先后抽取对边缘概率无影响）：\n$$p=P(A)=\\sum_{i=1}^3P(A_i)P(A\\mid A_i)=\\frac13\\left(\\frac{3}{10}+\\frac{7}{15}+\\frac{5}{25}\\right)=\\frac13\\cdot\\frac{9+14+6}{30}=\\frac13\\cdot\\frac{29}{30}=\\frac{29}{90}.$$\n\n(2) 由全概率公式\n$$P(B)=\\frac13\\left(\\frac{7}{10}+\\frac{8}{15}+\\frac{20}{25}\\right)=\\frac13\\cdot\\frac{21+16+24}{30}=\\frac13\\cdot\\frac{61}{30}=\\frac{61}{90}.$$\n而先女后男（无放回）\n$$P(AB)=\\frac13\\left(\\frac{3}{10}\\cdot\\frac{7}{9}+\\frac{7}{15}\\cdot\\frac{8}{14}+\\frac{5}{25}\\cdot\\frac{20}{24}\\right)=\\frac13\\left(\\frac{7}{30}+\\frac{4}{15}+\\frac16\\right)=\\frac13\\cdot\\frac{20}{30}=\\frac{2}{9}.$$\n故由条件概率（贝叶斯）公式\n$$q=P(A\\mid B)=\\frac{P(AB)}{P(B)}=\\frac{2/9}{61/90}=\\frac{20}{61}.$$\n即 $p=\\dfrac{29}{90}$，$q=\\dfrac{20}{61}$。"
+  },
+  {
+   "i": 1012,
+   "a": "$\\dfrac{1}{3}$",
+   "atoms": [
+    "H2-10",
+    "H1-11",
+    "H1-13"
+   ],
+   "sol": "【大纲知识点】[数学一] 洛必达法则；[数学一] 极限的四则运算；[数学一] 两个重要极限\n\n通分：\n$$\\lim_{x\\to0}\\left(\\frac{1}{x^2}-\\frac{1}{x\\tan x}\\right)=\\lim_{x\\to0}\\frac{\\tan x-x}{x^2\\tan x}=\\lim_{x\\to0}\\frac{\\tan x-x}{x^3}\\cdot\\frac{x}{\\tan x}.$$\n由重要极限（$x\\to0$ 时 $\\tan x\\sim x$）知 $\\lim_{x\\to0}\\dfrac{x}{\\tan x}=1$。对前者用洛必达法则（$\\frac00$ 型）：\n$$\\lim_{x\\to0}\\frac{\\tan x-x}{x^3}=\\lim_{x\\to0}\\frac{\\sec^2x-1}{3x^2}=\\lim_{x\\to0}\\frac{\\tan^2x}{3x^2}=\\frac13\\lim_{x\\to0}\\left(\\frac{\\tan x}{x}\\right)^2=\\frac13.$$\n故由极限的乘法运算\n$$\\lim_{x\\to0}\\left(\\frac{1}{x^2}-\\frac{1}{x\\tan x}\\right)=\\frac13\\cdot1=\\frac13.$$"
+  }
+ ]
+}

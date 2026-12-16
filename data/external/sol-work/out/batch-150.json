@@ -1,0 +1,58 @@
+{
+ "batch": "150",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1948,
+   "a": "B",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别\n由 $\\displaystyle\\lim_{x\\to a}\\frac{f'(x)}{x-a}=-1<0$ 及极限的保号性，存在 $\\delta>0$，当 $0<|x-a|<\\delta$ 时 $\\frac{f'(x)}{x-a}<0$：于是当 $a<x<a+\\delta$ 时 $f'(x)<0$，$f$ 单调减少；当 $a-\\delta<x<a$ 时 $f'(x)>0$，$f$ 单调增加。又 $f'(x)$ 在 $x=a$ 处连续，故\n$$f'(a)=\\lim_{x\\to a}f'(x)=\\lim_{x\\to a}(x-a)\\cdot\\frac{f'(x)}{x-a}=0\\cdot(-1)=0.$$\n导数在 $x=a$ 左正右负，故 $f(a)$ 为极大值，$x=a$ 是极大值点（而非极点以外的其他情形）。故选 B。"
+  },
+  {
+   "i": 1949,
+   "a": "D",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n$f(x)$ 在 $[0,1)$ 与 $[1,2)$ 上分别连续，在 $x=1$ 处有跳跃间断点（左极限 $\\frac12(1+1)=1$，右值 $\\frac13(1-1)=0$），故 $f$ 在 $[0,2]$ 上有界且可积。于是 $g(x)=\\int_0^x f(u)\\,\\mathrm{d}u$ 在 $[0,2]$ 上连续（积分上限函数对可积的被积函数仍连续）；当 $x\\neq 1$ 时 $g'(x)=f(x)\\ge 0$，故 $g$ 单调不减。所以在 $(0,2)$ 内 $g$ 连续、有界且单调不减，A、B、C 均不成立。故选 D。"
+  },
+  {
+   "i": 1950,
+   "a": "C",
+   "atoms": [
+    "L2-11",
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】初等矩阵；矩阵的乘法\n$\\boldsymbol P_1$ 是把单位阵第 $1$、$4$ 列互换（也即互换第 $1$、$4$ 行）的初等矩阵，$\\boldsymbol P_2$ 是互换第 $2$、$3$ 列的初等矩阵；二者对应互不相交的列对换，故可交换。计算得\n$$\\boldsymbol P_1\\boldsymbol P_2=\\boldsymbol P_2\\boldsymbol P_1=\\begin{pmatrix}0&0&0&1\\\\0&0&1&0\\\\0&1&0&0\\\\1&0&0&0\\end{pmatrix}=\\boldsymbol R,$$\n即 $\\boldsymbol R$ 是把列序 $1,2,3,4$ 反转为 $4,3,2,1$ 的矩阵，且 $\\boldsymbol R^{-1}=\\boldsymbol R$。由 $\\boldsymbol B$ 恰为把 $\\boldsymbol A$ 的列按 $4,3,2,1$ 重排所得，故\n$$\\boldsymbol B=\\boldsymbol A\\boldsymbol R=\\boldsymbol A\\boldsymbol P_1\\boldsymbol P_2.$$\n因 $\\boldsymbol A$ 可逆，\n$$\\boldsymbol B^{-1}=(\\boldsymbol A\\boldsymbol P_1\\boldsymbol P_2)^{-1}=\\boldsymbol P_2^{-1}\\boldsymbol P_1^{-1}\\boldsymbol A^{-1}=\\boldsymbol P_2\\boldsymbol P_1\\boldsymbol A^{-1}=\\boldsymbol P_1\\boldsymbol P_2\\boldsymbol A^{-1}.$$\n故选 C。"
+  },
+  {
+   "i": 1951,
+   "a": "D",
+   "atoms": [
+    "L4-2",
+    "L4-3"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件；非齐次线性方程组有解的充分必要条件\n记 $\\boldsymbol M=\\begin{pmatrix}\\boldsymbol A&\\boldsymbol\\alpha\\\\\\boldsymbol\\alpha^{\\mathrm T}&0\\end{pmatrix}$，它是 $n+1$ 阶方阵，未知量个数为 $n+1$。由条件 $r(\\boldsymbol M)=r(\\boldsymbol A)\\le n<n+1$，故 $\\boldsymbol M$ 不满秩，$|\\boldsymbol M|=0$，齐次方程组\n$$\\boldsymbol M\\begin{pmatrix}\\boldsymbol x\\\\y\\end{pmatrix}=\\boldsymbol 0$$\n的系数矩阵秩小于未知量个数，必有非零解，故 C 错、D 对。\n再补证 A、B 不成立：$\\boldsymbol M$ 的前 $n$ 行构成 $\\boldsymbol A$ 的增广矩阵 $(\\boldsymbol A,\\boldsymbol\\alpha)$，故 $r(\\boldsymbol A,\\boldsymbol\\alpha)\\ge r(\\boldsymbol A)$；同时 $r(\\boldsymbol A,\\boldsymbol\\alpha)\\le r(\\boldsymbol M)=r(\\boldsymbol A)$，从而 $r(\\boldsymbol A,\\boldsymbol\\alpha)=r(\\boldsymbol A)$，$\\boldsymbol{Ax}=\\boldsymbol\\alpha$ 一定有解，但当 $\\boldsymbol A$ 可逆时解唯一、当 $\\boldsymbol A$ 奇异时解不唯一，故「必有无穷多解」「必有唯一解」均不对。故选 D。"
+  },
+  {
+   "i": 1952,
+   "a": "\\frac{\\partial f}{\\partial x}-\\frac{y}{x}\\frac{\\partial f}{\\partial y}+\\left[1-\\frac{\\mathrm{e}^{x}(x-z)}{\\sin (x-z)}\\right]\\frac{\\partial f}{\\partial z}",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分\n由复合关系 $u=f\\bigl(x,y(x),z(x)\\bigr)$（$f$ 有连续一阶偏导数，$y,z$ 可导）得\n$$\\frac{\\mathrm{d}u}{\\mathrm{d}x}=\\frac{\\partial f}{\\partial x}+\\frac{\\partial f}{\\partial y}y'+\\frac{\\partial f}{\\partial z}z'.$$\n（1）对 $\\mathrm{e}^{xy}-xy=2$ 两边关于 $x$ 求导：\n$$\\mathrm{e}^{xy}(y+xy')-(y+xy')=0\\ \\Longrightarrow\\ (\\mathrm{e}^{xy}-1)(y+xy')=0.$$\n若 $\\mathrm{e}^{xy}=1$，则由 $\\mathrm{e}^{xy}-xy=2$ 得 $xy=-1$，进而 $\\mathrm{e}^{-1}=1$，矛盾，故 $\\mathrm{e}^{xy}\\neq1$，从而 $y+xy'=0$，即\n$$y'=-\\frac{y}{x}.$$\n（2）对 $\\mathrm{e}^{x}=\\int_0^{x-z}\\frac{\\sin t}{t}\\,\\mathrm{d}t$ 两边关于 $x$ 求导（积分上限函数求导，上限为 $x-z(x)$）：\n$$\\mathrm{e}^{x}=\\frac{\\sin(x-z)}{x-z}\\cdot(1-z')\\ \\Longrightarrow\\ 1-z'=\\frac{\\mathrm{e}^{x}(x-z)}{\\sin(x-z)},$$\n即\n$$z'=1-\\frac{\\mathrm{e}^{x}(x-z)}{\\sin(x-z)}.$$\n代入得\n$$\\frac{\\mathrm{d}u}{\\mathrm{d}x}=\\frac{\\partial f}{\\partial x}-\\frac{y}{x}\\,\\frac{\\partial f}{\\partial y}+\\left[1-\\frac{\\mathrm{e}^{x}(x-z)}{\\sin(x-z)}\\right]\\frac{\\partial f}{\\partial z}.$$"
+  },
+  {
+   "i": 1953,
+   "a": "\\frac{1}{2}",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较\n先求左端极限。当 $x\\to\\infty$ 时 $\\frac{2c}{x-c}\\to0$ 为无穷小量，且\n$$\\left(\\frac{x+c}{x-c}\\right)^{x}=\\left(1+\\frac{2c}{x-c}\\right)^{x}=\\left[\\left(1+\\frac{2c}{x-c}\\right)^{\\frac{x-c}{2c}}\\right]^{\\frac{2cx}{x-c}}.$$\n由 $\\ln\\left(1+\\frac{2c}{x-c}\\right)\\sim\\frac{2c}{x-c}$（$\\frac{2c}{x-c}$ 为无穷小量）及 $\\lim_{x\\to\\infty}x\\ln\\left(1+\\frac{2c}{x-c}\\right)=\\lim_{x\\to\\infty}x\\cdot\\frac{2c}{x-c}=2c$，得\n$$\\lim_{x\\to\\infty}\\left(\\frac{x+c}{x-c}\\right)^{x}=\\mathrm{e}^{2c}.$$\n（$c=0$ 时该极限为 $1=\\mathrm{e}^{0}$，结论同样成立。）\n再求右端极限。$f$ 在 $(-\\infty,+\\infty)$ 内可导，故在 $[x-1,x]$ 上满足拉格朗日中值定理条件：存在 $\\xi_x\\in(x-1,x)$ 使\n$$f(x)-f(x-1)=f'(\\xi_x).$$\n当 $x\\to\\infty$ 时 $\\xi_x\\to\\infty$，又 $\\lim_{t\\to\\infty}f'(t)=\\mathrm{e}$，故\n$$\\lim_{x\\to\\infty}[f(x)-f(x-1)]=\\lim_{x\\to\\infty}f'(\\xi_x)=\\mathrm{e}.$$\n由题设两端极限相等，得 $\\mathrm{e}^{2c}=\\mathrm{e}$，即 $2c=1$，故\n$$c=\\frac{1}{2}.$$"
+  }
+ ]
+}

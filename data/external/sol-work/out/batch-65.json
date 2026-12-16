@@ -1,0 +1,59 @@
+{
+ "batch": "65",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1158,
+   "a": "\\dfrac{\\pi}{2}",
+   "atoms": [
+    "H6-9",
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】高斯公式；两类曲面积分的概念、性质及计算。设 $P=2xz,\\ Q=yz,\\ R=-z^{2}$，则 $\\dfrac{\\partial P}{\\partial x}+\\dfrac{\\partial Q}{\\partial y}+\\dfrac{\\partial R}{\\partial z}=2z+z-2z=z$。曲面 $\\Sigma$ 是由 $z=\\sqrt{x^{2}+y^{2}}$ 与 $z=\\sqrt{2-x^{2}-y^{2}}$ 所围立体表面的外侧，满足高斯公式条件，故原积分 $=\\iiint_{\\Omega}z\\,\\mathrm{d}V$。两曲面交线满足 $x^{2}+y^{2}=z^{2}=1$。采用柱坐标，区域为 $0\\le \\theta\\le 2\\pi$，$0\\le r\\le 1$，$r\\le z\\le \\sqrt{2-r^{2}}$（图形依据：上方为球面、下方为圆锥面所围区域）。于是 $\\iiint_{\\Omega}z\\,\\mathrm{d}V=\\int_{0}^{2\\pi}\\mathrm{d}\\theta\\int_{0}^{1}r\\,\\mathrm{d}r\\int_{r}^{\\sqrt{2-r^{2}}}z\\,\\mathrm{d}z=2\\pi\\int_{0}^{1}r\\cdot\\dfrac{(2-r^{2})-r^{2}}{2}\\,\\mathrm{d}r=2\\pi\\int_{0}^{1}r(1-r^{2})\\,\\mathrm{d}r=2\\pi\\left(\\dfrac12-\\dfrac14\\right)=\\dfrac{\\pi}{2}$。故原积分为 $\\dfrac{\\pi}{2}$。"
+  },
+  {
+   "i": 1159,
+   "a": "\\dfrac{22}{27}",
+   "atoms": [
+    "H7-9",
+    "H7-11"
+   ],
+   "sol": "【大纲知识点】幂级数的和函数；简单幂级数的和函数的求法。令 $S(x)=\\sum_{n=0}^{\\infty}(n^{2}-n+1)x^{n}$，其收敛半径可由系数多项式型判断为 $1$，故 $x=-\\dfrac12$ 时收敛。利用 $\\sum_{n=0}^{\\infty}x^{n}=\\dfrac{1}{1-x}$，逐项求导得 $\\sum_{n=0}^{\\infty}nx^{n}=\\dfrac{x}{(1-x)^{2}}$，$\\sum_{n=0}^{\\infty}n^{2}x^{n}=\\dfrac{x(1+x)}{(1-x)^{3}}$。因此 $S(x)=\\dfrac{x(1+x)}{(1-x)^{3}}-\\dfrac{x}{(1-x)^{2}}+\\dfrac{1}{1-x}=\\dfrac{1-2x+3x^{2}}{(1-x)^{3}}$。原级数为 $S\\left(-\\dfrac12\\right)$，代入得 $S\\left(-\\dfrac12\\right)=\\dfrac{1+1+\\dfrac34}{\\left(1+\\dfrac12\\right)^{3}}=\\dfrac{\\dfrac{11}{4}}{\\dfrac{27}{8}}=\\dfrac{22}{27}$。故级数的和为 $\\dfrac{22}{27}$。"
+  },
+  {
+   "i": 1160,
+   "a": "证明见解析",
+   "atoms": [
+    "H1-17",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】闭区间上连续函数的性质；函数单调性的判别。由 $f^{\\prime}(x)\\geqslant k>0$，知 $f$ 在 $[0,+\\infty)$ 上严格单调增加，因此方程 $f(x)=0$ 至多有一个零点。又 $f(0)<0$，取 $x_{0}>-\\dfrac{f(0)}{k}>0$，由拉格朗日中值定理，存在 $\\xi\\in(0,x_{0})$，使 $f(x_{0})-f(0)=f^{\\prime}(\\xi)x_{0}\\geqslant kx_{0}$，故 $f(x_{0})\\geqslant f(0)+kx_{0}>0$。函数 $f$ 在闭区间 $[0,x_{0}]$ 上连续，且 $f(0)<0,\\ f(x_{0})>0$，由闭区间上连续函数的零点定理，存在 $c\\in(0,x_{0})$ 使 $f(c)=0$。再结合 $f$ 的严格单调性，零点唯一。因此 $f(x)$ 在 $(0,+\\infty)$ 内有且仅有一个零点。"
+  },
+  {
+   "i": 1161,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。因 $b>a>\\mathrm{e}>0$，要证 $a^{b}>b^{a}$，只需证 $b\\ln a>a\\ln b$，即 $\\dfrac{\\ln a}{a}>\\dfrac{\\ln b}{b}$。令 $\\varphi(x)=\\dfrac{\\ln x}{x}$，$x\\geqslant \\mathrm{e}$，则 $\\varphi^{\\prime}(x)=\\dfrac{1-\\ln x}{x^{2}}$。当 $x>\\mathrm{e}$ 时 $\\ln x>1$，故 $\\varphi^{\\prime}(x)<0$，$\\varphi(x)$ 在 $(\\mathrm{e},+\\infty)$ 上严格单调减少。由 $b>a>\\mathrm{e}$，得 $\\varphi(a)>\\varphi(b)$，即 $\\dfrac{\\ln a}{a}>\\dfrac{\\ln b}{b}$，从而 $b\\ln a>a\\ln b$。两边取指数得 $a^{b}>b^{a}$。证毕。"
+  },
+  {
+   "i": 1162,
+   "a": "a=2,\\quad Q=\\begin{pmatrix}0&1&0\\\\ \\dfrac{1}{\\sqrt{2}}&0&\\dfrac{1}{\\sqrt{2}}\\\\ -\\dfrac{1}{\\sqrt{2}}&0&\\dfrac{1}{\\sqrt{2}}\\end{pmatrix}",
+   "atoms": [
+    "L6-6",
+    "L6-1",
+    "L6-5"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示；二次型的标准形和规范形。二次型的矩阵为 $A=\\begin{pmatrix}2&0&0\\\\0&3&a\\\\0&a&3\\end{pmatrix}$。正交变换化二次型为标准形时，标准形中平方项的系数就是 $A$ 的特征值，因此 $A$ 的特征值为 $1,2,5$。矩阵 $A$ 的第一行、第一列只含对角元 $2$，故 $2$ 是一个特征值；子块 $\\begin{pmatrix}3&a\\\\a&3\\end{pmatrix}$ 的特征值为 $3+a$ 与 $3-a$。于是特征值集合为 $\\{2,3+a,3-a\\}$。因 $a>0$，有 $3+a>3$，故只能 $3+a=5$，$3-a=1$，解得 $a=2$。此时 $A=\\begin{pmatrix}2&0&0\\\\0&3&2\\\\0&2&3\\end{pmatrix}$。对应特征值 $1$ 的单位特征向量可取 $\\xi_{1}=\\left(0,\\dfrac{1}{\\sqrt{2}},-\\dfrac{1}{\\sqrt{2}}\\right)^{\\mathrm T}$；对应特征值 $2$ 的单位特征向量可取 $\\xi_{2}=(1,0,0)^{\\mathrm T}$；对应特征值 $5$ 的单位特征向量可取 $\\xi_{3}=\\left(0,\\dfrac{1}{\\sqrt{2}},\\dfrac{1}{\\sqrt{2}}\\right)^{\\mathrm T}$。三者两两正交且均为单位向量，按标准形系数 $1,2,5$ 的顺序组成正交矩阵 $Q=(\\xi_{1},\\xi_{2},\\xi_{3})=\\begin{pmatrix}0&1&0\\\\ \\dfrac{1}{\\sqrt{2}}&0&\\dfrac{1}{\\sqrt{2}}\\\\ -\\dfrac{1}{\\sqrt{2}}&0&\\dfrac{1}{\\sqrt{2}}\\end{pmatrix}$。令 $x=Qy$，则 $f=y_{1}^{2}+2y_{2}^{2}+5y_{3}^{2}$。故 $a=2$，所用正交变换矩阵可取上述 $Q$。"
+  },
+  {
+   "i": 1163,
+   "a": "证明见解析",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关。设 $B$ 的列向量组为 $\\beta_{1},\\beta_{2},\\cdots,\\beta_{n}$。若存在数 $k_{1},k_{2},\\cdots,k_{n}$，使 $k_{1}\\beta_{1}+k_{2}\\beta_{2}+\\cdots+k_{n}\\beta_{n}=\\mathbf{0}$，令 $x=(k_{1},k_{2},\\cdots,k_{n})^{\\mathrm T}$，则 $Bx=\\mathbf{0}$。由 $AB=E$，两边左乘 $A$，得 $x=E x=A Bx=A\\mathbf{0}=\\mathbf{0}$，故 $k_{1}=k_{2}=\\cdots=k_{n}=0$。因此 $B$ 的列向量组线性无关。证毕。"
+  }
+ ]
+}

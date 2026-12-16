@@ -1,0 +1,59 @@
+{
+ "batch": "35",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1234,
+   "a": "$f_X(x)=\\begin{cases}2x,&0<x<1\\\\0,&\\text{其他}\\end{cases}$，$D(Z)=\\dfrac{2}{9}$",
+   "atoms": [
+    "P3-3",
+    "P3-1"
+   ],
+   "sol": "【大纲知识点】二维连续型随机变量的概率密度、边缘概率密度和条件密度；多维随机变量及其分布（函数）\n区域 $D=\\{(x,y)\\mid 0<x<1,\\ |y|<x\\}$ 的面积为 $$\\iint_D \\mathrm{d}x\\mathrm{d}y=\\int_0^1\\int_{-x}^{x}\\mathrm{d}y\\mathrm{d}x=\\int_0^1 2x\\,\\mathrm{d}x=1.$$ 因此 $(X,Y)$ 的联合概率密度为 $f(x,y)=1$（$(x,y)\\in D$），其他处为 $0$。\n关于 $X$ 的边缘概率密度为 $$f_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}y= \\begin{cases}\\displaystyle\\int_{-x}^{x}1\\,\\mathrm{d}y=2x,&0<x<1,\\\\[2mm]0,&\\text{其他}.\\end{cases}$$\n再由 $$E(X)=\\int_0^1 x\\cdot 2x\\,\\mathrm{d}x=\\frac{2}{3},\\qquad E(X^2)=\\int_0^1 x^2\\cdot 2x\\,\\mathrm{d}x=\\frac{1}{2},$$ 得 $$D(X)=E(X^2)-[E(X)]^2=\\frac12-\\frac49=\\frac1{18}.$$ 因 $Z=2X+1$，故 $$D(Z)=D(2X+1)=4D(X)=4\\cdot\\frac1{18}=\\frac29.$$ 最终结果：$f_X(x)=\\begin{cases}2x,&0<x<1,\\\\0,&\\text{其他},\\end{cases}$，$D(Z)=\\dfrac29$。"
+  },
+  {
+   "i": 1362,
+   "a": "$y=\\sqrt{3}x-1$",
+   "atoms": [
+    "H2-3",
+    "H2-S2-3"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；参数方程所确定的函数的微分法\n由参数方程 $x=\\cos^3 t,\\ y=\\sin^3 t$，得 $$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-3\\cos^2t\\sin t,\\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=3\\sin^2t\\cos t,$$ 故切线斜率为 $$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\mathrm{d}y/\\mathrm{d}t}{\\mathrm{d}x/\\mathrm{d}t}=-\\tan t.$$ 当 $t=\\dfrac{\\pi}{6}$ 时，对应点为 $$x_0=\\cos^3\\frac{\\pi}{6}=\\left(\\frac{\\sqrt3}{2}\\right)^3=\\frac{3\\sqrt3}{8},\\qquad y_0=\\sin^3\\frac{\\pi}{6}=\\left(\\frac12\\right)^3=\\frac18.$$ 切线斜率为 $$k=-\\tan\\frac{\\pi}{6}=-\\frac{\\sqrt3}{3},$$ 所以法线斜率为 $k_{\\text{法}}=\\sqrt3$。法线方程为 $$y-\\frac18=\\sqrt3\\left(x-\\frac{3\\sqrt3}{8}\\right),$$ 化简得 $$y=\\sqrt3 x-1,$$ 即 $\\sqrt3 x-y-1=0$。最终结果：$y=\\sqrt3 x-1$。"
+  },
+  {
+   "i": 1363,
+   "a": "$y'=-\\dfrac{\\mathrm{e}^{\\tan(1/x)}}{x^2}\\left[\\sec^2\\dfrac1x\\cdot\\sin\\dfrac1x+\\cos\\dfrac1x\\right]$",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数\n令 $u=\\dfrac1x$，则 $u'=-\\dfrac1{x^2}$。对 $y=\\mathrm{e}^{\\tan u}\\sin u$ 使用乘积法则和复合函数求导法：\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}u}=\\mathrm{e}^{\\tan u}\\sec^2u\\cdot\\sin u+\\mathrm{e}^{\\tan u}\\cos u.$$ 因此 $$y'=\\frac{\\mathrm{d}y}{\\mathrm{d}u}\\cdot u'= -\\frac1{x^2}\\mathrm{e}^{\\tan(1/x)}\\left[\\sec^2\\frac1x\\sin\\frac1x+\\cos\\frac1x\\right].$$ 最终结果：$$y'=-\\frac{\\mathrm{e}^{\\tan(1/x)}}{x^2}\\left[\\sec^2\\frac1x\\sin\\frac1x+\\cos\\frac1x\\right].$$"
+  },
+  {
+   "i": 1364,
+   "a": "$\\dfrac{4}{15}$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式\n令 $u=1-x$，则 $x=1-u$，$\\mathrm{d}x=-\\mathrm{d}u$，且当 $x=0$ 时 $u=1$，当 $x=1$ 时 $u=0$。于是 $$\\int_0^1 x\\sqrt{1-x}\\,\\mathrm{d}x=\\int_1^0(1-u)\\sqrt u\\,(-\\mathrm{d}u)=\\int_0^1\\left(u^{1/2}-u^{3/2}\\right)\\mathrm{d}u.$$ 由牛顿-莱布尼茨公式，$$\\int_0^1\\left(u^{1/2}-u^{3/2}\\right)\\mathrm{d}u=\\left[\\frac{2}{3}u^{3/2}-\\frac{2}{5}u^{5/2}\\right]_0^1=\\frac23-\\frac25=\\frac{4}{15}.$$ 最终结果：$\\dfrac{4}{15}$。"
+  },
+  {
+   "i": 1365,
+   "a": "$>$",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质\n当 $-2<x<-1$ 时，$x^3<0$，从而 $-x^3>0$，所以 $$\\mathrm{e}^{-x^3}>1,\\qquad \\mathrm{e}^{x^3}<1,$$ 即在积分区间上恒有 $\\mathrm{e}^{-x^3}>\\mathrm{e}^{x^3}$。由定积分的比较性质，且区间长度为正，得 $$\\int_{-2}^{-1}\\mathrm{e}^{-x^3}\\,\\mathrm{d}x>\\int_{-2}^{-1}\\mathrm{e}^{x^3}\\,\\mathrm{d}x.$$ 故应填 $>$。"
+  },
+  {
+   "i": 1366,
+   "a": "C",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较\n对 $\\dfrac{x^2}{x+1}$ 作多项式除法：$$\\frac{x^2}{x+1}=x-1+\\frac1{x+1}.$$ 于是 $$\\frac{x^2}{x+1}-ax-b=(1-a)x-(1+b)+\\frac1{x+1}.$$ 当 $x\\to\\infty$ 时，$\\dfrac1{x+1}\\to0$。要使整个表达式趋于 $0$，一次项和常数项都必须为零，即 $$1-a=0,\\qquad -(1+b)=0,$$ 解得 $a=1,\\ b=-1$。对照选项，应选 C。故选 C。"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "15",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1320,
+   "a": "1",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；初等函数的连续性。函数在 $(-\\infty,+\\infty)$ 内连续，特别要求在分段点 $x=0$ 处连续，因此左、右极限与函数值相等。当 $x\\leqslant 0$ 时，$f(x)=2x+a$，故 $f(0)=a$，且 $\\lim\\limits_{x\\to0^-}f(x)=a$；当 $x>0$ 时，$f(x)=\\mathrm{e}^x(\\sin x+\\cos x)$ 为初等函数，故 $\\lim\\limits_{x\\to0^+}f(x)=\\mathrm{e}^0(\\sin0+\\cos0)=1$。由连续性得 $a=1$。最终结果：$a=1$。"
+  },
+  {
+   "i": 1322,
+   "a": "1",
+   "atoms": [
+    "H1-8",
+    "H2-10",
+    "H1-13"
+   ],
+   "sol": "【大纲知识点】函数的左极限和右极限；洛必达法则；两个重要极限。令 $y=\\left(\\dfrac1{\\sqrt{x}}\\right)^{\\tan x}$，取对数得 $\\ln y=-\\dfrac12\\tan x\\ln x$。当 $x\\to0^+$ 时，由 $\\lim\\limits_{x\\to0}\\dfrac{\\sin x}{x}=1$ 可得 $\\dfrac{\\tan x}{x}\\to1$。又 $\\lim\\limits_{x\\to0^+}x\\ln x=\\lim\\limits_{x\\to0^+}\\dfrac{\\ln x}{1/x}\\xlongequal{洛必达}\\lim\\limits_{x\\to0^+}\\dfrac{1/x}{-1/x^2}=\\lim\\limits_{x\\to0^+}(-x)=0$。于是 $\\tan x\\ln x=\\dfrac{\\tan x}{x}\\cdot x\\ln x\\to0$，从而 $\\ln y\\to0$，故 $\\lim\\limits_{x\\to0^+}y=\\mathrm{e}^0=1$。最终结果：$1$。"
+  },
+  {
+   "i": 1323,
+   "a": "2(\\mathrm{e}^2+1)",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分；牛顿-莱布尼茨公式。令 $t=\\sqrt{x}$，则 $x=t^2$，$\\mathrm{d}x=2t\\,\\mathrm{d}t$；当 $x=0$ 时 $t=0$，当 $x=4$ 时 $t=2$。于是 $\\int_0^4\\mathrm{e}^{\\sqrt{x}}\\,\\mathrm{d}x=2\\int_0^2t\\mathrm{e}^t\\,\\mathrm{d}t$。分部积分得 $\\int t\\mathrm{e}^t\\,\\mathrm{d}t=(t-1)\\mathrm{e}^t$，故 $2\\int_0^2t\\mathrm{e}^t\\,\\mathrm{d}t=2\\big[(t-1)\\mathrm{e}^t\\big]_0^2=2\\big(\\mathrm{e}^2-(-1)\\big)=2(\\mathrm{e}^2+1)$。最终结果：$2(\\mathrm{e}^2+1)$。"
+  },
+  {
+   "i": 1338,
+   "a": "A",
+   "atoms": [
+    "H2-3",
+    "H2-S2-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和物理意义。由 $f(x)=\\dfrac13x^3+\\dfrac12x^2+6x+1$ 得 $f'(x)=x^2+x+6$，所以在点 $(0,1)$ 处切线的斜率为 $k=f'(0)=6$。切线方程为 $y-1=6(x-0)$，即 $y=6x+1$。令 $y=0$，得 $6x+1=0$，故 $x=-\\dfrac16$，切线与 $x$ 轴的交点为 $\\left(-\\dfrac16,0\\right)$。故选 A。"
+  },
+  {
+   "i": 1326,
+   "a": "C",
+   "atoms": [
+    "H1-2"
+   ],
+   "sol": "【大纲知识点】函数的有界性、单调性、周期性和奇偶性。题设 $f(x)<g(x)$ 对任意 $x\\in(-\\infty,+\\infty)$ 成立。对 A，将 $x$ 换为 $-x$ 得 $f(-x)<g(-x)$，故 A 的结论恰好相反，不成立。对 B，导数大小关系不能由函数值大小推出，例如取 $f(x)=0,g(x)=1$，则 $f'(x)=g'(x)=0$，不满足 $f'(x)<g'(x)$。对 D，当 $x<0$ 时积分方向反向，例如 $f(x)=0,g(x)=1$，取 $x=-1$ 得 $\\int_0^{-1}0\\,\\mathrm{d}t=0$，$\\int_0^{-1}1\\,\\mathrm{d}t=-1$，不满足所给不等式；且 $x=0$ 时两边均为 $0$。对 C，因 $f,g$ 处处可导，故在 $x_0$ 处连续，于是 $\\lim\\limits_{x\\to x_0}f(x)=f(x_0)$，$\\lim\\limits_{x\\to x_0}g(x)=g(x_0)$，而题设 $f(x_0)<g(x_0)$，所以 $\\lim\\limits_{x\\to x_0}f(x)<\\lim\\limits_{x\\to x_0}g(x)$ 必成立。故选 C。"
+  },
+  {
+   "i": 1328,
+   "a": "B",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值。曲线 $y=\\sin^{\\frac32}x$ 在 $0\\leqslant x\\leqslant\\pi$ 上非负，与 $x$ 轴围成的平面图形绕 $x$ 轴旋转，旋转体体积为 $V=\\pi\\int_0^\\pi y^2\\,\\mathrm{d}x=\\pi\\int_0^\\pi\\sin^3x\\,\\mathrm{d}x$。利用对称性，$\\int_0^\\pi\\sin^3x\\,\\mathrm{d}x=2\\int_0^{\\frac{\\pi}{2}}\\sin^3x\\,\\mathrm{d}x$。由点火公式（或直接积分）得 $\\int_0^{\\frac{\\pi}{2}}\\sin^3x\\,\\mathrm{d}x=\\dfrac23$，故 $\\int_0^\\pi\\sin^3x\\,\\mathrm{d}x=\\dfrac43$，于是 $V=\\dfrac43\\pi$。故选 B。"
+  }
+ ]
+}

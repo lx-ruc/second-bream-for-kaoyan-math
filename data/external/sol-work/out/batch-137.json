@@ -1,0 +1,60 @@
+{
+ "batch": "137",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1548,
+   "a": "$\\begin{pmatrix}1&0&0&0\\\\-1&2&0&0\\\\0&-2&3&0\\\\0&0&-3&4\\end{pmatrix}$",
+   "atoms": [
+    "L2-3",
+    "L2-10"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法；矩阵的初等变换。\n\n由 $\\boldsymbol B=(\\boldsymbol E+\\boldsymbol A)^{-1}(\\boldsymbol E-\\boldsymbol A)$，按矩阵乘法分配律（左乘 $\\boldsymbol E+\\boldsymbol A$）：\n$$(\\boldsymbol E+\\boldsymbol A)\\boldsymbol B=\\boldsymbol E-\\boldsymbol A,$$\n于是\n$$\\boldsymbol E+\\boldsymbol B=(\\boldsymbol E+\\boldsymbol A)^{-1}(\\boldsymbol E+\\boldsymbol A)+(\\boldsymbol E+\\boldsymbol A)^{-1}(\\boldsymbol E-\\boldsymbol A)=(\\boldsymbol E+\\boldsymbol A)^{-1}\\big[(\\boldsymbol E+\\boldsymbol A)+(\\boldsymbol E-\\boldsymbol A)\\big]=2(\\boldsymbol E+\\boldsymbol A)^{-1}.$$\n两边取逆（$\\boldsymbol E+\\boldsymbol A$ 为对角元 $2,4,6,8\\neq0$ 的下三角阵，必可逆）：\n$$(\\boldsymbol E+\\boldsymbol B)^{-1}=\\frac12(\\boldsymbol E+\\boldsymbol A).$$\n计算\n$$\\boldsymbol E+\\boldsymbol A=\\begin{pmatrix}2&0&0&0\\\\-2&4&0&0\\\\0&-4&6&0\\\\0&0&-6&8\\end{pmatrix},$$\n故\n$$(\\boldsymbol E+\\boldsymbol B)^{-1}=\\frac12\\begin{pmatrix}2&0&0&0\\\\-2&4&0&0\\\\0&-4&6&0\\\\0&0&-6&8\\end{pmatrix}=\\begin{pmatrix}1&0&0&0\\\\-1&2&0&0\\\\0&-2&3&0\\\\0&0&-3&4\\end{pmatrix}.$$"
+  },
+  {
+   "i": 1549,
+   "a": "D",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；初等函数的连续性。\n\n$f(x)=\\dfrac{x}{a+e^{bx}}$ 为初等函数，要使其在 $(-\\infty,+\\infty)$ 内连续，必须分母处处不为零，即 $a+e^{bx}\\neq0$ 对一切 $x$ 成立。因 $e^{bx}>0$（$b\\neq0$ 时 $e^{bx}$ 取遍 $(0,+\\infty)$；$b=0$ 时 $e^{bx}\\equiv1$），故需 $a\\geqslant 0$。\n\n再看极限 $\\lim_{x\\to-\\infty}f(x)=0$：\n\n若 $b>0$，则 $x\\to-\\infty$ 时 $e^{bx}\\to0$，分母 $\\to a$。当 $a>0$ 时 $f(x)\\sim x/a\\to-\\infty$；当 $a=0$ 时 $f(x)=xe^{-bx}\\to-\\infty$（因 $x\\to-\\infty$ 且 $e^{-bx}\\to+\\infty$）。都不满足极限为 $0$。\n\n若 $b<0$，则 $x\\to-\\infty$ 时 $bx\\to+\\infty$，$e^{bx}\\to+\\infty$，分母 $\\to+\\infty$，由 $f(x)=\\dfrac{x}{a+e^{bx}}$ 得 $\\lim_{x\\to-\\infty}f(x)=0$（分母为无穷大量、分子为一次量），满足要求；此时只需 $a\\geqslant0$ 即可保证连续。\n\n若 $b=0$，$f(x)=\\dfrac{x}{a+1}$，$x\\to-\\infty$ 时 $f\\to\\infty\\neq0$，不合。\n\n综上 $a\\geqslant0,\\ b<0$，故选 D。"
+  },
+  {
+   "i": 1550,
+   "a": "C",
+   "atoms": [
+    "H2-13",
+    "H2-14"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线；函数图形的描绘。\n\n把 $x=0$ 代入关系式 $f''(x)+[f'(x)]^2=x$，由 $f'(0)=0$ 得 $f''(0)=0$。\n\n对关系式两边求导得 $f'''(x)+2f'(x)f''(x)=1$。令 $x=0$ 得 $f'''(0)=1>0$。\n\n因 $f''(0)=0$ 且 $f'''(0)=1>0$，故在 $x=0$ 的充分小邻域内：当 $x<0$ 时 $f''(x)<0$，当 $x>0$ 时 $f''(x)>0$，即 $f''$ 在 $x=0$ 两侧变号，所以点 $(0,f(0))$ 是曲线 $y=f(x)$ 的拐点。\n\n又因 $f'(0)=0$，且 $x<0$ 时 $f''<0$ 说明 $f'$ 在此递减从而 $f'(x)>f'(0)=0$；$x>0$ 时 $f''>0$ 说明 $f'$ 递增从而 $f'(x)>f'(0)=0$。即 $f$ 在 $0$ 两侧都单调递增，$f(0)$ 不是极值。\n\n故选 C。"
+  },
+  {
+   "i": 1551,
+   "a": "C",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。\n\n由 $\\lim_{t\\to0}\\dfrac{\\sin t}{t}=1$（重要极限）及 $\\sin t=t-\\dfrac{t^3}{6}+o(t^3)$，取 $t=6x$ 得\n$$\\sin6x=6x-\\frac{(6x)^3}{6}+o(x^3)=6x-36x^3+o(x^3).$$\n于是\n$$\\sin6x+xf(x)=x\\big(6+f(x)\\big)-36x^3+o(x^3).$$\n两边除以 $x^3$：\n$$\\frac{\\sin6x+xf(x)}{x^3}=\\frac{6+f(x)}{x^2}-36+o(1).$$\n已知左端极限为 $0$，由极限的四则运算\n$$\\lim_{x\\to0}\\frac{6+f(x)}{x^2}=36+0=36.$$\n故选 C。"
+  },
+  {
+   "i": 1552,
+   "a": "B",
+   "atoms": [
+    "H8-S2-2",
+    "H8-6"
+   ],
+   "sol": "【大纲知识点】高于二阶的某些常系数齐次线性微分方程；二阶常系数齐次线性微分方程。\n\n三阶常系数齐次线性微分方程的通解由特征方程的根决定。由特解 $y_1=e^{-x}$ 与 $y_2=2xe^{-x}$ 可知 $r=-1$ 是特征方程的二重根（出现 $xe^{-x}$ 形式）；由 $y_3=3e^{x}$ 知 $r=1$ 是特征根。\n\n故特征方程为\n$$(r+1)^2(r-1)=r^3+r^2-r-1=0.$$\n对应的三阶常系数齐次线性微分方程为\n$$y'''+y''-y'-y=0.$$\n检验：$y'''+y''-y'-y=0$ 的特征方程为 $r^3+r^2-r-1=(r+1)^2(r-1)=0$，与所求根吻合（而 A 的特征方程为 $r^3-r^2-r+1=(r-1)^2(r+1)$，C 为 $(r-1)(r-2)(r-3)$，D 为 $(r-2)(r-1)(r+1)$，均不符）。\n\n故选 B。"
+  },
+  {
+   "i": 1553,
+   "a": "$x-(1+e^{-x})\\ln(1+e^x)+C$",
+   "atoms": [
+    "H3-8",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式。\n\n令 $t=\\ln x$，则 $x=e^{t}$，代入 $f(\\ln x)=\\dfrac{\\ln(1+x)}{x}$ 得\n$$f(t)=\\frac{\\ln(1+e^{t})}{e^{t}}=e^{-t}\\ln(1+e^{t}),$$\n即 $f(x)=e^{-x}\\ln(1+e^{x})$。\n\n于是\n$$\\int f(x)\\,dx=\\int e^{-x}\\ln(1+e^{x})\\,dx.$$\n用分部积分法，取 $u=\\ln(1+e^{x})$，$dv=e^{-x}dx$，则 $v=-e^{-x}$，$du=\\dfrac{e^{x}}{1+e^{x}}dx$：\n$$\\int e^{-x}\\ln(1+e^{x})\\,dx=-e^{-x}\\ln(1+e^{x})+\\int e^{-x}\\cdot\\frac{e^{x}}{1+e^{x}}dx=-e^{-x}\\ln(1+e^{x})+\\int\\frac{dx}{1+e^{x}}.$$\n而\n$$\\int\\frac{dx}{1+e^{x}}=\\int\\frac{1+e^{x}-e^{x}}{1+e^{x}}dx=\\int\\left(1-\\frac{e^{x}}{1+e^{x}}\\right)dx=x-\\ln(1+e^{x})+C.$$\n故\n$$\\int f(x)\\,dx=-e^{-x}\\ln(1+e^{x})+x-\\ln(1+e^{x})+C=x-(1+e^{-x})\\ln(1+e^{x})+C.$$\n（验证：求导得 $1+e^{-x}\\ln(1+e^{x})-(1+e^{-x})\\dfrac{e^{x}}{1+e^{x}}=1+e^{-x}\\ln(1+e^{x})-1=e^{-x}\\ln(1+e^{x})=f(x)$，正确。）"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "batch": "110",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1511,
+   "a": "$f(x)=\\frac{3a}{2}x^2+(4-a)x$，且当 $a=-5$ 时旋转体体积最小",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。由 $x f'(x)=f(x)+\\frac{3a}{2}x^2$，在 $0<x<1$ 上有 $\\left(\\frac{f(x)}{x}\\right)'=\\frac{x f'(x)-f(x)}{x^2}=\\frac{3a}{2}$，故 $\\frac{f(x)}{x}=\\frac{3a}{2}x+C$，即 $f(x)=\\frac{3a}{2}x^2+Cx$。又 $f$ 在 $[0,1]$ 上连续，故 $f(0)=0$。区域面积 $S=\\int_0^1 f(x)\\,dx=\\frac a2+\\frac C2=2$，得 $C=4-a$，于是 $f(x)=\\frac{3a}{2}x^2+(4-a)x$。由 $f(x)>0\\ (0<x<1)$ 可得 $-8\\le a\\le 4$。旋转体体积 $V=\\pi\\int_0^1 f^2(x)\\,dx=\\pi\\left(\\frac{16}{3}+\\frac a3+\\frac{a^2}{30}\\right)$，对 $a$ 求导：$V'=\\pi\\left(\\frac13+\\frac a{15}\\right)$，令其为零得 $a=-5$，且 $a=-5$ 在可行范围内，此时 $f(x)=9x-\\frac{15}{2}x^2$。故 $a=-5$ 时体积最小。"
+  },
+  {
+   "i": 1512,
+   "a": "$x\\ne0$ 时 $\\varphi'(x)=\\frac{x f(x)-\\int_0^x f(u)\\,du}{x^2}$，$\\varphi'(0)=\\frac A2$；$\\varphi'(x)$ 在 $x=0$ 处连续",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。由 $\\lim_{x\\to0}\\frac{f(x)}x=A$ 及 $f$ 连续得 $f(0)=0$，故 $\\varphi(0)=\\int_0^1 f(0)\\,dt=0$。当 $x\\ne0$ 时，令 $u=xt$，有 $\\varphi(x)=\\frac1x\\int_0^x f(u)\\,du$，于是 $\\varphi'(x)=\\frac{x f(x)-\\int_0^x f(u)\\,du}{x^2}$。在 $x=0$ 处，$\\varphi'(0)=\\lim_{h\\to0}\\frac{\\varphi(h)-\\varphi(0)}h=\\lim_{h\\to0}\\frac{\\int_0^h f(u)\\,du}{h^2}$。由 $f(u)\\sim Au\\ (u\\to0)$，$\\int_0^h f(u)\\,du\\sim\\frac A2h^2$，故 $\\varphi'(0)=\\frac A2$。再考察连续性：$\\lim_{x\\to0}\\varphi'(x)=\\lim_{x\\to0}\\left(\\frac{f(x)}x-\\frac{\\int_0^x f(u)\\,du}{x^2}\\right)=A-\\frac A2=\\frac A2=\\varphi'(0)$，故 $\\varphi'(x)$ 在 $x=0$ 处连续。"
+  },
+  {
+   "i": 1513,
+   "a": "记 $m=\\arccos\\frac2\\pi-\\frac{\\sqrt{\\pi^2-4}}2$。当 $m<k<0$ 时有 $2$ 个根；当 $k=m$ 时有 $1$ 个根；当 $k<m$ 或 $k\\ge0$ 时无根",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质。令 $g(x)=x-\\frac\\pi2\\sin x$，$x\\in\\left(0,\\frac\\pi2\\right)$，则 $g'(x)=1-\\frac\\pi2\\cos x$。令 $g'(x)=0$ 得唯一驻点 $x_0=\\arccos\\frac2\\pi\\in\\left(0,\\frac\\pi2\\right)$。当 $0<x<x_0$ 时 $g'(x)<0$，$g$ 单调递减；当 $x_0<x<\\frac\\pi2$ 时 $g'(x)>0$，$g$ 单调递增。故 $x_0$ 为唯一极小值点，极小值 $m=g(x_0)=\\arccos\\frac2\\pi-\\frac\\pi2\\sqrt{1-\\frac4{\\pi^2}}=\\arccos\\frac2\\pi-\\frac{\\sqrt{\\pi^2-4}}2<0$。又 $\\lim_{x\\to0^+}g(x)=0$，$\\lim_{x\\to(\\pi/2)^-}g(x)=0$。由连续函数介值定理及上述单调性：当 $m<k<0$ 时，水平线 $y=k$ 与曲线在极小点两侧各交一次，共 $2$ 个根；当 $k=m$ 时恰在 $x_0$ 处有 $1$ 个根；当 $k<m$ 时无根；当 $k\\ge0$ 时，由于开区间内恒有 $g(x)<0$，也无根。"
+  },
+  {
+   "i": 1863,
+   "a": "$\\mathrm dy=\\mathrm e^{f(x)}\\left[\\frac1x f'(\\ln x)+f(\\ln x)f'(x)\\right]\\mathrm dx$",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数。由乘积微分法及复合函数微分法，$y=f(\\ln x)\\mathrm e^{f(x)}$，故 $\\frac{\\mathrm dy}{\\mathrm dx}=f'(\\ln x)\\cdot(\\ln x)'\\cdot\\mathrm e^{f(x)}+f(\\ln x)\\cdot\\mathrm e^{f(x)}\\cdot f'(x)$。因 $(\\ln x)'=\\frac1x$，$(\\mathrm e^{f(x)})'=\\mathrm e^{f(x)}f'(x)$，所以 $\\mathrm dy=\\mathrm e^{f(x)}\\left[\\frac1x f'(\\ln x)+f(\\ln x)f'(x)\\right]\\mathrm dx$。"
+  },
+  {
+   "i": 1864,
+   "a": "$\\frac{\\pi}{4-\\pi}$",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法。令 $I=\\int_0^1 f(x)\\,dx$，则 $f(x)=\\frac1{1+x^2}+I\\sqrt{1-x^2}$。两边在 $[0,1]$ 上积分：$I=\\int_0^1\\frac{\\mathrm dx}{1+x^2}+I\\int_0^1\\sqrt{1-x^2}\\,dx$。由牛顿-莱布尼茨公式，$\\int_0^1\\frac{\\mathrm dx}{1+x^2}=[\\arctan x]_0^1=\\frac\\pi4$；由定积分的几何意义（或三角换元），$\\int_0^1\\sqrt{1-x^2}\\,dx=\\frac\\pi4$。因此 $I=\\frac\\pi4+\\frac\\pi4I$，解得 $I=\\frac{\\pi/4}{1-\\pi/4}=\\frac{\\pi}{4-\\pi}$。"
+  },
+  {
+   "i": 1865,
+   "a": "$y_t=C+(t-2)2^t$（$C$ 为任意常数）",
+   "atoms": [
+    "H8-S3-3",
+    "H8-S3-2"
+   ],
+   "sol": "【大纲知识点】一阶常系数线性差分方程（H9）；差分方程的通解与特解。对应齐次差分方程 $y_{t+1}-y_t=0$ 的特征根为 $1$，其通解为 $C$（$C$ 为任意常数）。对非齐次右端 $t2^t$，令特解 $y_t^*=(At+B)2^t$，则 $y_{t+1}^*-y_t^*=\\left[(A(t+1)+B)2^{t+1}-(At+B)2^t\\right]=2^t(At+2A+B)$。令其等于 $t2^t$，得 $A=1$，$2A+B=0$，故 $B=-2$，特解为 $y_t^*=(t-2)2^t$。于是通解为 $y_t=C+(t-2)2^t$。"
+  }
+ ]
+}

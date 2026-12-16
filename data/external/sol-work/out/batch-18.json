@@ -1,0 +1,60 @@
+{
+ "batch": "18",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1679,
+   "a": "错误",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质。令 $t=a-x$，则 $x=a-t$，$\\mathrm{d}x=-\\mathrm{d}t$，且 $x:0\\to a$ 对应 $t:a\\to0$。于是 $\\int_0^a f(a-x)\\mathrm{d}x=\\int_a^0 f(t)(-\\mathrm{d}t)=\\int_0^a f(t)\\mathrm{d}t=\\int_0^a f(x)\\mathrm{d}x$。因此题中右端为 $-\\int_0^a f(x)\\mathrm{d}x$。原等式等价于 $\\int_0^a f(x)\\mathrm{d}x=-\\int_0^a f(x)\\mathrm{d}x$，即 $\\int_0^a f(x)\\mathrm{d}x=0$，这对任意 $f$ 和任意 $a$ 并不成立（如取 $f(x)=1,a=1$，左端为 $1$，右端为 $-1$）。故原命题错误。"
+  },
+  {
+   "i": 1680,
+   "a": "正确",
+   "atoms": [
+    "L2-12",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系。由 $\\boldsymbol{AB}=\\boldsymbol{O}$，可视为 $\\boldsymbol B$ 的每一列都是齐次线性方程组 $\\boldsymbol{Ax}=\\boldsymbol 0$ 的解，因此 $\\boldsymbol B$ 的列向量组包含于 $\\boldsymbol A$ 的零空间中，从而 $r(\\boldsymbol A)+r(\\boldsymbol B)\\le n$。又因 $\\boldsymbol B$ 为非零矩阵，故 $r(\\boldsymbol B)\\ge1$，于是 $r(\\boldsymbol A)\\le n-1<n$。故命题正确。"
+  },
+  {
+   "i": 1681,
+   "a": "错误",
+   "atoms": [
+    "P1-2",
+    "P1-1"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；随机事件与样本空间。事件的并运算不满足消去律。取样本空间 $\\Omega=\\{1,2\\}$，令 $A=\\{1\\}$，$B=C=\\{2\\}$，则 $A\\cup B=\\{1,2\\}=A\\cup C$，但 $A\\ne B$。因此由 $A\\cup B=A\\cup C$ 不能推出 $A=B$，命题错误。"
+  },
+  {
+   "i": 1682,
+   "a": "1",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算。当 $x\\to1$ 时，$x^x-1\\to0$，$x\\ln x\\to0$，为 $\\frac00$ 型未定式。因 $x^x=\\mathrm{e}^{x\\ln x}$，故 $(x^x)'=x^x(\\ln x+1)$，$(x\\ln x)'=\\ln x+1$。由洛必达法则，$\\lim_{x\\to1}\\frac{x^x-1}{x\\ln x}=\\lim_{x\\to1}\\frac{x^x(\\ln x+1)}{\\ln x+1}=\\lim_{x\\to1}x^x=1$。故极限为 $1$。"
+  },
+  {
+   "i": 1683,
+   "a": "$\\dfrac{1+(2-u)\\mathrm{e}^u}{(1+\\mathrm{e}^u)^3}$",
+   "atoms": [
+    "H5-6",
+    "H5-7",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数；多元函数的偏导数和全微分。方程 $u+\\mathrm{e}^u=xy$ 两边对 $x$ 求偏导，得 $u_x+\\mathrm{e}^u u_x=y$，故 $u_x=\\dfrac{y}{1+\\mathrm{e}^u}$；同理，对 $y$ 求偏导得 $u_y=\\dfrac{x}{1+\\mathrm{e}^u}$。再对 $y$ 求偏导：$u_{xy}=\\dfrac{\\partial}{\\partial y}\\left(\\dfrac{y}{1+\\mathrm{e}^u}\\right)=\\dfrac{(1+\\mathrm{e}^u)-y\\mathrm{e}^u u_y}{(1+\\mathrm{e}^u)^2}=\\dfrac1{1+\\mathrm{e}^u}-\\dfrac{xy\\mathrm{e}^u}{(1+\\mathrm{e}^u)^3}$。由原方程 $xy=u+\\mathrm{e}^u$，代入化简得 $u_{xy}=\\dfrac{(1+\\mathrm{e}^u)^2-\\mathrm{e}^u(u+\\mathrm{e}^u)}{(1+\\mathrm{e}^u)^3}=\\dfrac{1+(2-u)\\mathrm{e}^u}{(1+\\mathrm{e}^u)^3}$。故 $\\dfrac{\\partial^2u}{\\partial x\\partial y}=\\dfrac{1+(2-u)\\mathrm{e}^u}{(1+\\mathrm{e}^u)^3}$。"
+  },
+  {
+   "i": 1684,
+   "a": "$\\dfrac{2\\pi}{3}$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。令 $t=\\sqrt{x}$，则 $x=t^2$，$\\mathrm{d}x=2t\\,\\mathrm{d}t$；当 $x=0$ 时 $t=0$，当 $x=3$ 时 $t=\\sqrt3$。于是 $\\int_0^3\\dfrac{\\mathrm{d}x}{\\sqrt{x}(1+x)}=\\int_0^{\\sqrt3}\\dfrac{2t\\,\\mathrm{d}t}{t(1+t^2)}=2\\int_0^{\\sqrt3}\\dfrac{\\mathrm{d}t}{1+t^2}=2\\big[\\arctan t\\big]_0^{\\sqrt3}=2\\cdot\\dfrac{\\pi}{3}=\\dfrac{2\\pi}{3}$。故定积分为 $\\dfrac{2\\pi}{3}$。"
+  }
+ ]
+}

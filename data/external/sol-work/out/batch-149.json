@@ -1,0 +1,56 @@
+{
+ "batch": "149",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1581,
+   "a": "$t\\neq\\pm1$",
+   "atoms": [
+    "L4-5",
+    "L4-4"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；线性方程组解的性质和解的结构。由 $\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_4$ 是 $\\boldsymbol{Ax}=\\mathbf0$ 的基础解系，知解空间维数为 $4$，且 $\\boldsymbol{\\alpha}_1,\\dots,\\boldsymbol{\\alpha}_4$ 线性无关。由于各 $\\boldsymbol{\\beta}_i$ 均为 $\\boldsymbol{\\alpha}_j$ 的线性组合，故它们仍是 $\\boldsymbol{Ax}=\\mathbf0$ 的解。它们构成基础解系当且仅当 $\\boldsymbol{\\beta}_1,\\dots,\\boldsymbol{\\beta}_4$ 线性无关。写成矩阵关系：$(\\boldsymbol{\\beta}_1,\\boldsymbol{\\beta}_2,\\boldsymbol{\\beta}_3,\\boldsymbol{\\beta}_4)=(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4)\\boldsymbol C$，其中 $\\boldsymbol C=\\begin{pmatrix}1&0&0&t\\\\t&1&0&0\\\\0&t&1&0\\\\0&0&t&1\\end{pmatrix}$。其行列式 $|\\boldsymbol C|=1-t^4$。因此 $\\boldsymbol{\\beta}_1,\\dots,\\boldsymbol{\\beta}_4$ 线性无关当且仅当 $1-t^4\\neq0$。因 $t$ 为实数，故 $t\\neq\\pm1$。当 $t=\\pm1$ 时 $|\\boldsymbol C|=0$，向量组线性相关，不能构成基础解系。结论：当 $t\\neq\\pm1$ 时，$\\boldsymbol{\\beta}_1,\\dots,\\boldsymbol{\\beta}_4$ 也是 $\\boldsymbol{AX}=\\mathbf0$ 的一个基础解系。"
+  },
+  {
+   "i": 1943,
+   "a": "$-\\dfrac{\\alpha}{\\beta}$",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）。当 $Q=1$ 时，有 $A L^\\alpha K^\\beta=1$。两边取对数得 $\\ln A+\\alpha\\ln L+\\beta\\ln K=0$，微分得 $\\alpha\\dfrac{\\mathrm dL}{L}+\\beta\\dfrac{\\mathrm dK}{K}=0$。按弹性定义，$K$ 关于 $L$ 的弹性为 $E_{LK}=\\dfrac{\\mathrm dK/K}{\\mathrm dL/L}=-\\dfrac{\\alpha}{\\beta}$。也可直接解得 $K=A^{-1/\\beta}L^{-\\alpha/\\beta}$，故 $\\dfrac{\\mathrm d\\ln K}{\\mathrm d\\ln L}=-\\dfrac{\\alpha}{\\beta}$。因此所求弹性为 $-\\dfrac{\\alpha}{\\beta}$。"
+  },
+  {
+   "i": 1944,
+   "a": "$W_t=\\dfrac65W_{t-1}+2$（即 $W_{t+1}=\\dfrac65W_t+2$）",
+   "atoms": [
+    "H8-S3-3"
+   ],
+   "sol": "【大纲知识点】一阶常系数线性差分方程（H9）。第 $t$ 年的工资总额是在第 $t-1$ 年工资总额增加 $20\\%$ 的基础上再追加 $2$ 百万元，因此 $W_t=(1+20\\%)W_{t-1}+2=\\dfrac65W_{t-1}+2$。等价地写成标准形式为 $W_{t+1}=\\dfrac65W_t+2$，或 $W_t-\\dfrac65W_{t-1}=2$。"
+  },
+  {
+   "i": 1945,
+   "a": "$-3$",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩。将 $\\boldsymbol A$ 写成 $\\boldsymbol A=(k-1)\\boldsymbol I_4+\\boldsymbol J$，其中 $\\boldsymbol J$ 为四阶全 $1$ 矩阵。全 $1$ 向量是 $\\boldsymbol J$ 的属于特征值 $4$ 的特征向量；与全 $1$ 向量正交的三维子空间属于特征值 $0$，故 $\\boldsymbol A$ 的特征值为 $k-1+4=k+3$（一重）及 $k-1$（三重）。所以 $\\boldsymbol A$ 可对角化，且 $r(\\boldsymbol A)=3$ 当且仅当恰有一个特征值为 $0$、其余三个非零。若 $k-1=0$，即 $k=1$，则零特征值有三重，$r(\\boldsymbol A)=1$；若 $k+3=0$，即 $k=-3$，则零特征值仅一重，其余特征值为 $-4$，故 $r(\\boldsymbol A)=3$。因此 $k=-3$。"
+  },
+  {
+   "i": 1946,
+   "a": "$\\dfrac1{12}$",
+   "atoms": [
+    "P4-S3-1"
+   ],
+   "sol": "【大纲知识点】切比雪夫不等式（数三原文列于本章，数一列于下一章）。记 $Z=X+Y$。由 $E(X)=-2$，$E(Y)=2$，得 $E(Z)=E(X)+E(Y)=0$。又 $D(X)=1$，$D(Y)=4$，相关系数 $\\rho=-0.5$，故 $\\operatorname{Cov}(X,Y)=\\rho\\sqrt{D(X)D(Y)}=-0.5\\times\\sqrt{1\\times4}=-1$。于是 $D(Z)=D(X)+D(Y)+2\\operatorname{Cov}(X,Y)=1+4+2\\times(-1)=3$。由切比雪夫不等式，对 $\\varepsilon=6$，$P\\{|Z-E(Z)|\\geqslant6\\}\\leqslant\\dfrac{D(Z)}{6^2}=\\dfrac3{36}=\\dfrac1{12}$。因 $E(Z)=0$，即 $P\\{|X+Y|\\geqslant6\\}\\leqslant\\dfrac1{12}$。"
+  },
+  {
+   "i": 1947,
+   "a": "$F$ 分布，参数为 $(10,5)$，即 $F(10,5)$",
+   "atoms": [
+    "P6-4",
+    "P6-6"
+   ],
+   "sol": "【大纲知识点】χ² 分布、t 分布、F 分布；正态总体的常用抽样分布。令 $Z_i=\\dfrac{X_i}{2}$，则 $Z_i\\sim N(0,1)$ 且相互独立。记 $U=\\sum_{i=1}^{10}Z_i^2$，$V=\\sum_{i=11}^{15}Z_i^2$，则 $U\\sim\\chi^2(10)$，$V\\sim\\chi^2(5)$，且 $U,V$ 相互独立。由于 $X_i^2=4Z_i^2$，有 $Y=\\dfrac{\\sum_{i=1}^{10}X_i^2}{2\\sum_{i=11}^{15}X_i^2}=\\dfrac{4U}{2\\cdot4V}=\\dfrac{U}{2V}=\\dfrac{U/10}{V/5}$。由 $F$ 分布的定义，$Y\\sim F(10,5)$。因此 $Y$ 服从 $F$ 分布，第一、第二自由度分别为 $10$ 和 $5$。"
+  }
+ ]
+}

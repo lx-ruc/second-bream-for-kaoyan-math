@@ -1,0 +1,58 @@
+{
+ "batch": "105",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1065,
+   "a": "D",
+   "atoms": [
+    "L4-3",
+    "L4-2"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组有解的充分必要条件；齐次线性方程组有非零解的充分必要条件\n\n三条直线相交于一点，等价于方程组\n$$a_ix+b_iy=-c_i\\quad(i=1,2,3)$$\n有唯一解(公共交点唯一)。记 $A=(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2)$ 为 $3\\times2$ 系数矩阵，$b=-\\boldsymbol{\\alpha}_3$，则增广矩阵为 $(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,-\\boldsymbol{\\alpha}_3)$。由非齐次线性方程组解的判定定理：有解 $\\Leftrightarrow r(A)=r(A,b)$；有唯一解 $\\Leftrightarrow r(A)=r(A,b)=2$（未知数个数为 $2$）。\n\n$r(A)=r(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2)=2\\Leftrightarrow\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性无关；\n$r(A,b)=r(\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3)=2\\Leftrightarrow\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性相关（因前两个已无关，秩为 $2$ 意味着第三个可由它们线性表出，即三者相关）。\n\n故三直线相交于一点的充要条件是 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2$ 线性无关且 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性相关。选项 A、B、C 都不能保证唯一交点（如 A、C 允许 $r(A)=1$，此时直线平行/重合或有无穷多交点）。故选 D。"
+  },
+  {
+   "i": 1066,
+   "a": "D",
+   "atoms": [
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质\n\n由方差的性质：$D(cX)=c^2D(X)$，且当 $X,Y$ 相互独立时 $D(aX+bY)=a^2D(X)+b^2D(Y)$。\n\n这里 $D(X)=4,\\ D(Y)=2$，$X,Y$ 独立，故\n$$D(3X-2Y)=3^2D(X)+(-2)^2D(Y)=9\\times4+4\\times2=36+8=44.$$\n故选 D。"
+  },
+  {
+   "i": 1067,
+   "a": "\\dfrac{1024\\pi}{3}",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用\n\n$yOz$ 面上抛物线 $y^2=2z\\ (x=0)$ 绕 $z$ 轴旋转，得旋转抛物面 $x^2+y^2=2z$。于是 $\\Omega=\\{(x,y,z)\\mid x^2+y^2\\le 2z,\\ 0\\le z\\le 8\\}$。\n\n用柱面坐标 $x=r\\cos\\theta,\\ y=r\\sin\\theta,\\ z=z$，$x^2+y^2=r^2$。区域为 $0\\le\\theta\\le 2\\pi$，$0\\le r\\le 4$（因 $z=8$ 时 $r^2=16$），$\\dfrac{r^2}{2}\\le z\\le 8$。\n\n$$I=\\int_0^{2\\pi}d\\theta\\int_0^4 r^2\\cdot r\\,dr\\int_{r^2/2}^{8}dz=2\\pi\\int_0^4 r^3\\left(8-\\frac{r^2}{2}\\right)dr$$\n$$=2\\pi\\left[2r^4-\\frac{r^6}{12}\\right]_0^4=2\\pi\\left(512-\\frac{4096}{12}\\right)=2\\pi\\cdot\\frac{512}{3}=\\frac{1024\\pi}{3}.$$\n\n故 $I=\\dfrac{1024\\pi}{3}$。"
+  },
+  {
+   "i": 1068,
+   "a": "-2\\pi",
+   "atoms": [
+    "H6-10"
+   ],
+   "sol": "【大纲知识点】斯托克斯公式\n\n记 $\\boldsymbol{F}=(z-y,\\ x-z,\\ x-y)$，则\n$$\\nabla\\times\\boldsymbol{F}=\\left(\\frac{\\partial F_z}{\\partial y}-\\frac{\\partial F_y}{\\partial z},\\ \\frac{\\partial F_x}{\\partial z}-\\frac{\\partial F_z}{\\partial x},\\ \\frac{\\partial F_y}{\\partial x}-\\frac{\\partial F_x}{\\partial y}\\right)=(-1-(-1),\\ 1-1,\\ 1-(-1))=(0,0,2).$$\n\n曲线 $C$ 是平面 $z=2-x+y$ 上被圆柱面 $x^2+y^2=1$ 截出的椭圆，取 $\\Sigma$ 为该平面内由 $C$ 围成的平面区域，其法向量方向与 $C$ 的方向符合右手法则。从 $z$ 轴正向看 $C$ 为顺时针，由右手法则应取向下的法向量，即取投影到 $xOy$ 面上为负向（顺时针）。\n\n曲面的向上单位法向量为 $\\dfrac{(1,-1,1)}{\\sqrt3}$，故向下法向量为 $\\dfrac{(-1,1,-1)}{\\sqrt3}$。由斯托克斯公式\n$$I=\\iint_{\\Sigma}(\\nabla\\times\\boldsymbol F)\\cdot\\boldsymbol n\\,dS=\\iint_{\\Sigma}\\frac{-2}{\\sqrt3}\\,dS.$$\n因 $dS=\\sqrt3\\,dxdy$（投影区域 $D:x^2+y^2\\le1$），得\n$$I=\\iint_D(-2)\\,dxdy=-2\\pi.$$\n\n（校验：可令 $x=\\cos t,\\ y=-\\sin t,\\ z=2-\\cos t-\\sin t$，$t:0\\to2\\pi$，直接代入计算，被积式化为 $-2\\sin t+2\\cos t-3\\cos^2 t+\\sin^2t$，积分得 $-3\\pi+\\pi=-2\\pi$，一致。）\n\n故 $I=-2\\pi$。"
+  },
+  {
+   "i": 1069,
+   "a": "x(t)=\\dfrac{Nx_0e^{Nkt}}{N-x_0+x_0e^{Nkt}}",
+   "atoms": [
+    "H8-2",
+    "H8-8"
+   ],
+   "sol": "【大纲知识点】变量可分离的微分方程；微分方程的简单应用\n\n未掌握新技术人数为 $N-x(t)$，已掌握人数的变化率与 $x(N-x)$ 成正比，故\n$$\\frac{dx}{dt}=kx(N-x),\\qquad x(0)=x_0\\ (0<x_0<N).$$\n\n分离变量得\n$$\\frac{dx}{x(N-x)}=k\\,dt\\ \\Longrightarrow\\ \\frac1N\\left(\\frac1x+\\frac1{N-x}\\right)dx=k\\,dt.$$\n积分：$\\dfrac1N\\ln\\dfrac{x}{N-x}=kt+C$，即 $\\dfrac{x}{N-x}=C_1e^{Nkt}$。\n\n由 $x(0)=x_0$ 得 $C_1=\\dfrac{x_0}{N-x_0}$，于是\n$$\\frac{x}{N-x}=\\frac{x_0}{N-x_0}e^{Nkt}\\ \\Longrightarrow\\ x=\\frac{Nx_0e^{Nkt}}{N-x_0+x_0e^{Nkt}}.$$\n\n故 $x(t)=\\dfrac{Nx_0e^{Nkt}}{N-x_0+x_0e^{Nkt}}$（验证 $t=0$ 时 $x=x_0$，且 $t\\to+\\infty$ 时 $x\\to N$，符合实际）。"
+  },
+  {
+   "i": 1070,
+   "a": "a=-5,\\ b=-2",
+   "atoms": [
+    "H4-11",
+    "H4-13",
+    "H4-12"
+   ],
+   "sol": "【大纲知识点】平面方程；平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件；直线方程\n\n先求曲面 $z=x^2+y^2$ 在点 $(1,-2,5)$ 处的切平面。令 $F(x,y,z)=x^2+y^2-z$，则\n$$F_x=2x=2,\\quad F_y=2y=-4,\\quad F_z=-1.$$\n切平面为 $2(x-1)-4(y+2)-(z-5)=0$，即\n$$\\pi:\\ 2x-4y-z-5=0,\\qquad \\boldsymbol n=(2,-4,-1).$$\n\n直线 $L$ 是两平面 $x+y+b=0$（法向量 $\\boldsymbol n_1=(1,1,0)$）与 $x+ay-z-3=0$（法向量 $\\boldsymbol n_2=(1,a,-1)$）的交线，其方向向量为\n$$\\boldsymbol s=\\boldsymbol n_1\\times\\boldsymbol n_2=\\begin{vmatrix}\\boldsymbol i&\\boldsymbol j&\\boldsymbol k\\\\1&1&0\\\\1&a&-1\\end{vmatrix}=(-1,\\ 1,\\ a-1).$$\n\n$L\\subset\\pi$ 需满足两个条件：\n(1) 方向平行于平面，即 $\\boldsymbol s\\perp\\boldsymbol n$：\n$$2(-1)+(-4)(1)+(-1)(a-1)=0\\ \\Longrightarrow\\ -2-4-a+1=0\\ \\Longrightarrow\\ a=-5.$$\n(2) $L$ 上一点在 $\\pi$ 上。取 $a=-5$，$L:\\ x+y+b=0,\\ x-5y-z-3=0$。令 $y=0$，得 $x=-b,\\ z=x-3=-b-3$，点 $(-b,0,-b-3)\\in\\pi$，代入 $\\pi$：\n$$2(-b)-4\\cdot0-(-b-3)-5=-2b+b+3-5=-b-2=0\\ \\Longrightarrow\\ b=-2.$$\n\n故 $a=-5,\\ b=-2$。"
+  }
+ ]
+}

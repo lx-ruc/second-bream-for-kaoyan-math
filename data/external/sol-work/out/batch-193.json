@@ -1,0 +1,61 @@
+{
+ "batch": "193",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 850,
+   "a": "$0；e^{-1/6}$",
+   "atoms": [
+    "H1-12",
+    "H1-7"
+   ],
+   "sol": "【大纲知识点】极限存在的两个准则（单调有界准则、夹逼准则）；数列极限与函数极限的定义及其性质 (1) 由 $0<x_1<\\pi$ 得 $0<x_2=\\sin x_1\\le 1<\\pi$，归纳可知 $0<x_n<\\pi$。又当 $x>0$ 时 $\\sin x<x$，故 $x_{n+1}=\\sin x_n<x_n$，即数列 $\\{x_n\\}$ 单调递减且有下界 $0$。由单调有界准则，极限 $\\lim_{n\\to\\infty}x_n=A$ 存在。对 $x_{n+1}=\\sin x_n$ 两边取极限得 $A=\\sin A$。在 $[0,\\pi]$ 上，当 $A>0$ 时 $\\sin A<A$，故只能有 $A=0$。因此极限存在且 $\\lim_{n\\to\\infty}x_n=0$。 (2) 因 $x_n\\to0^+$，令 $t=x_n$，则 $\\dfrac{x_{n+1}}{x_n}=\\dfrac{\\sin t}{t}$，所求极限为 $\\lim_{t\\to0^+}\\left(\\dfrac{\\sin t}{t}\\right)^{1/t^2}$。取对数，利用 $\\sin t=t-\\dfrac{t^3}{6}+o(t^3)$，有 $\\dfrac{\\sin t}{t}=1-\\dfrac{t^2}{6}+o(t^2)$，从而 $\\ln\\left(\\dfrac{\\sin t}{t}\\right)=-\\dfrac{t^2}{6}+o(t^2)$，故 $\\lim_{t\\to0^+}\\dfrac{\\ln(\\sin t/t)}{t^2}=-\\dfrac16$。因此原极限为 $e^{-1/6}$。"
+  },
+  {
+   "i": 851,
+   "a": "$f(x)=\\sum_{n=0}^{\\infty}\\left(\\dfrac{1}{3\\cdot 2^n}+\\dfrac{(-1)^{n+1}}{3}\\right)x^n,\\ |x|<1$",
+   "atoms": [
+    "H7-12",
+    "H7-10"
+   ],
+   "sol": "【大纲知识点】初等函数的幂级数展开式；幂级数在其收敛区间内的基本性质 因 $2+x-x^2=(2-x)(1+x)$，设 $\\dfrac{x}{(2-x)(1+x)}=\\dfrac{A}{2-x}+\\dfrac{B}{1+x}$，比较系数得 $A=\\dfrac23,\\ B=-\\dfrac13$。于是 $f(x)=\\dfrac23\\cdot\\dfrac1{2-x}-\\dfrac13\\cdot\\dfrac1{1+x}=\\dfrac13\\cdot\\dfrac1{1-x/2}-\\dfrac13\\cdot\\dfrac1{1+x}$。利用 $\\dfrac1{1-q}=\\sum_{n=0}^{\\infty}q^n$，得 $\\dfrac13\\cdot\\dfrac1{1-x/2}=\\sum_{n=0}^{\\infty}\\dfrac{x^n}{3\\cdot2^n}\\ (|x|<2)$，$-\\dfrac13\\cdot\\dfrac1{1+x}=-\\dfrac13\\sum_{n=0}^{\\infty}(-1)^nx^n\\ (|x|<1)$。在公共收敛区间 $|x|<1$ 内相加，得 $f(x)=\\sum_{n=0}^{\\infty}\\left(\\dfrac1{3\\cdot2^n}+\\dfrac{(-1)^{n+1}}3\\right)x^n$。当 $x=\\pm1$ 时通项不趋于 $0$，故展开式的收敛区间为 $(-1,1)$。"
+  },
+  {
+   "i": 852,
+   "a": "$f(u)=\\ln u$",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数 令 $u=\\sqrt{x^2+y^2}>0$，则 $u_x=\\dfrac{x}{u}$，$u_y=\\dfrac{y}{u}$。由复合函数求导法，$z_x=f'(u)\\dfrac{x}{u}$，$z_y=f'(u)\\dfrac{y}{u}$。再求二阶偏导：$z_{xx}=f''(u)\\dfrac{x^2}{u^2}+f'(u)\\left(\\dfrac1u-\\dfrac{x^2}{u^3}\\right)=f''(u)\\dfrac{x^2}{u^2}+f'(u)\\dfrac{y^2}{u^3}$，同理 $z_{yy}=f''(u)\\dfrac{y^2}{u^2}+f'(u)\\dfrac{x^2}{u^3}$。两式相加得 $z_{xx}+z_{yy}=f''(u)\\dfrac{x^2+y^2}{u^2}+f'(u)\\dfrac{x^2+y^2}{u^3}=f''(u)+\\dfrac{f'(u)}u$。由 $z_{xx}+z_{yy}=0$，即验证 $f''(u)+\\dfrac{f'(u)}u=0$。 (2) 令 $p=f'(u)$，方程化为 $p'+\\dfrac{p}{u}=0$，即 $(up)'=0$，故 $up=C$，$f'(u)=\\dfrac{C}{u}$。由 $f'(1)=1$ 得 $C=1$，于是 $f'(u)=\\dfrac1u$，积分得 $f(u)=\\ln u+C_1$。由 $f(1)=0$ 得 $C_1=0$。因此 $f(u)=\\ln u\\ (u>0)$。"
+  },
+  {
+   "i": 853,
+   "a": "证明见解析",
+   "atoms": [
+    "H6-4",
+    "H6-5"
+   ],
+   "sol": "【大纲知识点】格林公式；平面曲线积分与路径无关的条件。由条件对任意 $t>0$ 有 $f(tx,ty)=t^{-2}f(x,y)$。固定 $(x,y)\\in D$，对 $t$ 求导后令 $t=1$，得 $x f_x(x,y)+y f_y(x,y)=-2f(x,y)$，即 $x f_x+y f_y+2f=0$。令 $P(x,y)=y f(x,y),\\ Q(x,y)=-x f(x,y)$，则 $\\dfrac{\\partial Q}{\\partial x}=-f-x f_x$，$\\dfrac{\\partial P}{\\partial y}=f+y f_y$，从而 $\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}=-2f-x f_x-y f_y=0$。设 $L$ 围成的内部区域为 $E$。由于 $L$ 位于上半平面 $y>0$ 内且为简单闭曲线，其内部 $E$ 也完全位于 $D$ 内；又 $f$ 在 $D$ 内具有连续偏导数，故可在 $E$ 上应用格林公式（若 $L$ 取负向则整体差一符号，不影响结论）：$\\displaystyle\\oint_L y f(x,y)\\,dx-x f(x,y)\\,dy=\\iint_E\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)dxdy=0$。因此对 $D$ 内任意分段光滑的有向简单闭曲线 $L$，所给曲线积分恒为 $0$。证毕。"
+  },
+  {
+   "i": 854,
+   "a": "\\(r(\\boldsymbol A)=2,\\ a=2,\\ b=-3,\\ \\boldsymbol x=(2,-3,0,0)^{\\mathrm T}+k_1(-2,1,1,0)^{\\mathrm T}+k_2(4,-5,0,1)^{\\mathrm T}\\ (k_1,k_2\\in\\mathbb R)\\)",
+   "atoms": [
+    "L4-4",
+    "L4-5",
+    "L4-6"
+   ],
+   "sol": "【大纲知识点】线性方程组解的性质和解的结构；齐次线性方程组的基础解系和通解；非齐次线性方程组的通解。\n\n（1）设所给非齐次方程组的三个线性无关的解为 \\(\\eta_1,\\eta_2,\\eta_3\\)。非齐次方程组的任意两个解之差是其对应齐次方程组的解，故\n\\[\\xi_1=\\eta_1-\\eta_3,\\qquad \\xi_2=\\eta_2-\\eta_3\\]\n都是齐次方程组 \\(\\boldsymbol A\\boldsymbol x=\\boldsymbol 0\\) 的解。若 \\(k_1\\xi_1+k_2\\xi_2=\\boldsymbol 0\\)，则\n\\[k_1\\eta_1+k_2\\eta_2-(k_1+k_2)\\eta_3=\\boldsymbol 0.\\]\n由 \\(\\eta_1,\\eta_2,\\eta_3\\) 线性无关，得 \\(k_1=k_2=0\\)，故 \\(\\xi_1,\\xi_2\\) 线性无关。于是齐次方程组解空间的维数至少为 \\(2\\)。由于未知量个数 \\(n=4\\)，齐次方程组解空间维数为 \\(4-r(\\boldsymbol A)\\)，从而\n\\[4-r(\\boldsymbol A)\\ge 2,\\]\n即 \\(r(\\boldsymbol A)\\le 2\\)。另一方面，\\(\\boldsymbol A\\) 的前两行\n\\[(1,1,1,1),\\qquad (4,3,5,-1)\\]\n对应分量不成比例，故线性无关，于是 \\(r(\\boldsymbol A)\\ge 2\\)。综上，\\(r(\\boldsymbol A)=2\\)。\n\n（2）因为原非齐次方程组有解，且 \\(r(\\boldsymbol A)=2\\)，所以其系数矩阵的第三行可由前两行线性表示。设\n\\[(a,1,3,b)=\\alpha(1,1,1,1)+\\beta(4,3,5,-1).\\]\n比较第2、3分量，得\n\\[\\alpha+3\\beta=1,\\qquad \\alpha+5\\beta=3.\\]\n两式相减得 \\(2\\beta=2\\)，故 \\(\\beta=1\\)，进而 \\(\\alpha=-2\\)。于是\n\\[a=\\alpha+4\\beta=2,\\qquad b=\\alpha-\\beta=-3.\\]\n此时第三方程右端也应满足 \\(1=\\alpha(-1)+\\beta(-1)=2-1=1\\)，与原方程组有解相符，故 \\(a=2,\\ b=-3\\)。\n\n将原方程组的前两个方程化为\n\\[\\begin{cases}\nx_1+x_2+x_3+x_4=-1,\\\\\nx_2-x_3+5x_4=-3.\n\\end{cases}\\]\n取 \\(x_3,x_4\\) 为自由未知量，得\n\\[x_2=-3+x_3-5x_4,\\qquad x_1=2-2x_3+4x_4.\\]\n令 \\(x_3=k_1,\\ x_4=k_2\\)，得通解\n\\[\\boldsymbol x=(2,-3,0,0)^{\\mathrm T}+k_1(-2,1,1,0)^{\\mathrm T}+k_2(4,-5,0,1)^{\\mathrm T},\\]\n其中 \\(k_1,k_2\\) 为任意常数；\\((-2,1,1,0)^{\\mathrm T}\\) 与 \\((4,-5,0,1)^{\\mathrm T}\\) 构成对应齐次方程组的基础解系，\\((2,-3,0,0)^{\\mathrm T}\\) 为非齐次方程组的一个特解。"
+  },
+  {
+   "i": 855,
+   "a": "特征值为 $3,0,0$；对应 $3$ 的特征向量为 $k(1,1,1)^{\\mathrm T}\\ (k\\ne0)$，对应 $0$ 的特征向量为 $k_1(-1,2,-1)^{\\mathrm T}+k_2(0,-1,1)^{\\mathrm T}$（$k_1,k_2$ 不全为零）；可取 $Q=\\begin{pmatrix}-\\frac1{\\sqrt6}&-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\\\ \\frac2{\\sqrt6}&0&\\frac1{\\sqrt3}\\\\ -\\frac1{\\sqrt6}&\\frac1{\\sqrt2}&\\frac1{\\sqrt3}\\end{pmatrix}$，$\\Lambda=\\mathrm{diag}(0,0,3)$；$\\boldsymbol A=\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$，$\\left(\\boldsymbol A-\\frac32\\boldsymbol E\\right)^6=\\frac{729}{64}\\boldsymbol E$。",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵。\n因为 $\\boldsymbol A$ 的各行元素之和均为 $3$，所以 $\\boldsymbol A(1,1,1)^{\\mathrm T}=3(1,1,1)^{\\mathrm T}$，故 $3$ 是 $\\boldsymbol A$ 的特征值，$(1,1,1)^{\\mathrm T}$ 是对应的特征向量。又 $\\boldsymbol A\\boldsymbol\\alpha_1=\\boldsymbol 0,\\ \\boldsymbol A\\boldsymbol\\alpha_2=\\boldsymbol 0$，且 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2$ 线性无关，所以 $0$ 是 $\\boldsymbol A$ 的特征值，且其几何重数至少为 $2$。三阶矩阵已有特征值 $3$ 及至少二重的零特征值，因此特征值为 $3,0,0$。\n对应 $3$ 的特征向量为 $k(1,1,1)^{\\mathrm T}\\ (k\\ne0)$；对应 $0$ 的特征向量为 $k_1\\boldsymbol\\alpha_1+k_2\\boldsymbol\\alpha_2$，其中 $k_1,k_2$ 不全为零。\n对零特征值的特征向量正交化：取 $\\boldsymbol\\beta_1=\\boldsymbol\\alpha_1=(-1,2,-1)^{\\mathrm T}$，$\\boldsymbol\\beta_2=\\boldsymbol\\alpha_2-\\frac{(\\boldsymbol\\alpha_2,\\boldsymbol\\beta_1)}{(\\boldsymbol\\beta_1,\\boldsymbol\\beta_1)}\\boldsymbol\\beta_1$。由 $(\\boldsymbol\\alpha_2,\\boldsymbol\\beta_1)=-3,\\ (\\boldsymbol\\beta_1,\\boldsymbol\\beta_1)=6$，得 $\\boldsymbol\\beta_2=\\boldsymbol\\alpha_2+\\frac12\\boldsymbol\\beta_1=(-\\frac12,0,\\frac12)^{\\mathrm T}$，可取 $(-1,0,1)^{\\mathrm T}$。单位化得 $\\boldsymbol q_1=\\frac1{\\sqrt6}(-1,2,-1)^{\\mathrm T}$，$\\boldsymbol q_2=\\frac1{\\sqrt2}(-1,0,1)^{\\mathrm T}$；对应 $3$ 的单位特征向量为 $\\boldsymbol q_3=\\frac1{\\sqrt3}(1,1,1)^{\\mathrm T}$。实对称矩阵不同特征值的特征向量正交，因此 $\\boldsymbol q_1,\\boldsymbol q_2,\\boldsymbol q_3$ 构成正交单位组。令 $\\boldsymbol Q=(\\boldsymbol q_1,\\boldsymbol q_2,\\boldsymbol q_3)$，则 $\\boldsymbol Q^{\\mathrm T}\\boldsymbol A\\boldsymbol Q=\\mathrm{diag}(0,0,3)=\\boldsymbol\\Lambda$。\n由谱分解，$\\boldsymbol A=3\\boldsymbol q_3\\boldsymbol q_3^{\\mathrm T}=\\begin{pmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{pmatrix}$。$\\boldsymbol A-\\frac32\\boldsymbol E$ 的特征值为 $-\\frac32,-\\frac32,\\frac32$，且可对角化，所以其六次幂的特征值全为 $(\\frac32)^6=\\frac{729}{64}$，从而 $\\left(\\boldsymbol A-\\frac32\\boldsymbol E\\right)^6=\\frac{729}{64}\\boldsymbol E$。"
+  }
+ ]
+}

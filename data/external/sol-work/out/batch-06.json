@@ -1,0 +1,56 @@
+{
+ "batch": "06",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1310,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；函数的极值。(1) 任取 $a<x_1<x_2<b$。由于 $f(x)$ 在 $(a,b)$ 内可导，故在 $[x_1,x_2]$ 上连续、在 $(x_1,x_2)$ 内可导。由拉格朗日中值定理，存在 $\\xi\\in(x_1,x_2)$，使得 $f(x_2)-f(x_1)=f'(\\xi)(x_2-x_1)$。已知 $f'(\\xi)>0$，且 $x_2-x_1>0$，故 $f(x_2)-f(x_1)>0$，即 $f(x_2)>f(x_1)$。因此 $f(x)$ 在 $(a,b)$ 内单调增加。(2) 由 $g'(c)=0$ 及二阶导数定义，$g''(c)=\\lim_{x\\to c}\\dfrac{g'(x)-g'(c)}{x-c}=\\lim_{x\\to c}\\dfrac{g'(x)}{x-c}<0$。由极限的保号性，存在 $\\delta>0$，当 $0<|x-c|<\\delta$ 时，$\\dfrac{g'(x)}{x-c}<0$。于是当 $c-\\delta<x<c$ 时 $x-c<0$，从而 $g'(x)>0$；当 $c<x<c+\\delta$ 时 $x-c>0$，从而 $g'(x)<0$。由(1)可知，$g(x)$ 在 $(c-\\delta,c)$ 内单调增加，在 $(c,c+\\delta)$ 内单调减少。故在 $c$ 的某邻域内，当 $x<c$ 时 $g(x)<g(c)$，当 $x>c$ 时 $g(x)<g(c)$。因此 $g(c)$ 为 $g(x)$ 的一个极大值。"
+  },
+  {
+   "i": 1311,
+   "a": "$\\begin{cases}\\dfrac{1}{ab}\\arctan\\left(\\dfrac{a}{b}\\tan x\\right)+C,& a>0,\\ b>0,\\\\ -\\dfrac{1}{a^2}\\cot x+C,& a>0,\\ b=0,\\\\ \\dfrac{1}{b^2}\\tan x+C,& a=0,\\ b>0.\\end{cases}$",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分。当 $a>0,b>0$ 时，在 $\\tan x$ 连续的各区间上令 $t=\\tan x$，则 $\\mathrm dx=\\dfrac{\\mathrm dt}{1+t^2}$，$\\sin^2x=\\dfrac{t^2}{1+t^2}$，$\\cos^2x=\\dfrac{1}{1+t^2}$。于是 $\\int\\dfrac{\\mathrm dx}{a^2\\sin^2x+b^2\\cos^2x}=\\int\\dfrac{\\mathrm dt}{a^2t^2+b^2}=\\dfrac{1}{ab}\\arctan\\dfrac{at}{b}+C=\\dfrac{1}{ab}\\arctan\\left(\\dfrac{a}{b}\\tan x\\right)+C$。若要求跨过 $\\cos x=0$ 的整体原函数，只需在各连续区间上适当调整常数。当 $a>0,b=0$ 时，原式 $=\\dfrac1{a^2}\\int\\csc^2x\\,\\mathrm dx=-\\dfrac1{a^2}\\cot x+C$。当 $a=0,b>0$ 时，原式 $=\\dfrac1{b^2}\\int\\sec^2x\\,\\mathrm dx=\\dfrac1{b^2}\\tan x+C$。因 $a,b$ 不全为零，上述情况已完备。"
+  },
+  {
+   "i": 1312,
+   "a": "$y=\\dfrac{x}{2}-\\dfrac{1}{x}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。当 $x\\ne0$ 时，方程化为 $\\dfrac{\\mathrm dy}{\\mathrm dx}+\\dfrac1x y=1$，这是一阶线性微分方程。初始条件在 $x=\\sqrt2>0$ 处给出，故在 $x>0$ 的区间上求解，取积分因子 $\\mu(x)=e^{\\int\\frac1x\\mathrm dx}=x$。两边乘以 $x$，得 $(xy)'=x$，积分得 $xy=\\dfrac{x^2}{2}+C$，从而 $y=\\dfrac{x}{2}+\\dfrac{C}{x}$。代入 $y(\\sqrt2)=0$，得 $0=\\dfrac{\\sqrt2}{2}+\\dfrac{C}{\\sqrt2}$，故 $C=-1$。因此所求特解为 $y=\\dfrac{x}{2}-\\dfrac1x$。"
+  },
+  {
+   "i": 1313,
+   "a": "$y=(C_1+C_2x)e^{-x}+\\dfrac14(x-1)e^x$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。对应齐次方程 $y''+2y'+y=0$ 的特征方程为 $r^2+2r+1=(r+1)^2=0$，有二重特征根 $r=-1$，故齐次通解为 $y_h=(C_1+C_2x)e^{-x}$。非齐次项为 $xe^x$，其中 $\\lambda=1$ 不是特征根，故设特解 $y_p=(Ax+B)e^x$。求导得 $y_p'=(Ax+A+B)e^x$，$y_p''=(Ax+2A+B)e^x$。代入原方程得 $e^x[(4A)x+4A+4B]=xe^x$。比较系数得 $4A=1$，$4A+4B=0$，解得 $A=\\dfrac14$，$B=-\\dfrac14$。所以 $y_p=\\dfrac14(x-1)e^x$。原方程通解为 $y=(C_1+C_2x)e^{-x}+\\dfrac14(x-1)e^x$，其中 $C_1,C_2$ 为任意常数。"
+  },
+  {
+   "i": 1314,
+   "a": "D",
+   "atoms": [
+    "H1-2"
+   ],
+   "sol": "【大纲知识点】函数的有界性、单调性、周期性和奇偶性。因 $x$ 与 $\\sin x$ 均为奇函数，故 $x\\sin x$ 为偶函数，从而 $|x\\sin x|$ 为偶函数；又 $\\cos x$ 为偶函数，所以 $e^{\\cos x}$ 为偶函数，故 $f(-x)=|-x\\sin(-x)|e^{\\cos(-x)}=|x\\sin x|e^{\\cos x}=f(x)$，即 $f(x)$ 是偶函数。取 $x_n=2n\\pi+\\dfrac{\\pi}{2}$，则 $f(x_n)=x_n\\to+\\infty$，故 $f(x)$ 无界，不是有界函数；又 $f(0)=0$，$f\\left(\\dfrac{\\pi}{2}\\right)>0$，$f(\\pi)=0$，故不单调；且连续函数若为周期函数则有界，与无界矛盾，故不是周期函数。综上，故选 D。"
+  },
+  {
+   "i": 1315,
+   "a": "C",
+   "atoms": [
+    "H1-2"
+   ],
+   "sol": "【大纲知识点】函数的有界性、单调性、周期性和奇偶性。取 $x_n=2n\\pi+\\dfrac{\\pi}{2}$，则 $x_n\\to+\\infty$，且 $f(x_n)=x_n\\sin x_n=x_n\\to+\\infty$，故 $f(x)=x\\sin x$ 在 $(-\\infty,+\\infty)$ 内无界。另一方面，取 $x_n'=n\\pi$，则 $f(x_n')=n\\pi\\sin n\\pi=0$，故当 $x\\to+\\infty$ 时 $f(x)$ 并不趋于无穷大，也没有有限极限。因此 A、B、D 均不正确，函数在 $(-\\infty,+\\infty)$ 内无界，故选 C。"
+  }
+ ]
+}

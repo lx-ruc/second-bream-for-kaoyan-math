@@ -1,0 +1,59 @@
+{
+ "batch": "172",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 904,
+   "a": "$\\frac{1}{2}\\ln^{2}x$",
+   "atoms": [
+    "H3-8",
+    "H3-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；原函数和不定积分的概念\n\n令 $t=\\mathrm{e}^{x}$，则 $x=\\ln t$，由 $f^{\\prime}(\\mathrm{e}^{x})=x\\mathrm{e}^{-x}$ 得\n$$f^{\\prime}(t)=\\frac{\\ln t}{t}\\quad(t>0).$$\n于是 $f(t)$ 是 $\\dfrac{\\ln t}{t}$ 的一个原函数，作代换 $u=\\ln t$，$\\mathrm{d}u=\\dfrac{\\mathrm{d}t}{t}$，得\n$$f(t)=\\int\\frac{\\ln t}{t}\\mathrm{d}t=\\int u\\,\\mathrm{d}u=\\frac{1}{2}u^{2}+C=\\frac{1}{2}\\ln^{2}t+C.$$\n由 $f(1)=0$ 得 $C=0$，故 $f(x)=\\dfrac{1}{2}\\ln^{2}x$。"
+  },
+  {
+   "i": 905,
+   "a": "$\\dfrac{3\\pi}{2}$",
+   "atoms": [
+    "H6-2",
+    "H6-4"
+   ],
+   "sol": "【大纲知识点】两类曲线积分的概念、性质及计算；格林公式\n\n$L$ 为 $x^{2}+y^{2}=2$ 在第一象限内自点 $(\\sqrt2,0)$ 到点 $(0,\\sqrt2)$ 的圆弧（正向即逆时针方向）。取参数方程\n$$x=\\sqrt2\\cos\\theta,\\quad y=\\sqrt2\\sin\\theta,\\quad 0\\le\\theta\\le\\frac{\\pi}{2},$$\n则 $\\mathrm{d}x=-\\sqrt2\\sin\\theta\\,\\mathrm{d}\\theta$，$\\mathrm{d}y=\\sqrt2\\cos\\theta\\,\\mathrm{d}\\theta$，于是\n$$\\int_{L}x\\,\\mathrm{d}y-2y\\,\\mathrm{d}x=\\int_{0}^{\\frac{\\pi}{2}}\\left[2\\cos^{2}\\theta+4\\sin^{2}\\theta\\right]\\mathrm{d}\\theta=\\int_{0}^{\\frac{\\pi}{2}}(2+2\\sin^{2}\\theta)\\,\\mathrm{d}\\theta.$$\n由 $\\displaystyle\\int_{0}^{\\frac{\\pi}{2}}\\sin^{2}\\theta\\,\\mathrm{d}\\theta=\\frac{\\pi}{4}$ 得\n$$\\int_{L}x\\,\\mathrm{d}y-2y\\,\\mathrm{d}x=2\\cdot\\frac{\\pi}{2}+2\\cdot\\frac{\\pi}{4}=\\frac{3\\pi}{2}.$$\n（也可补上坐标轴上的两段用格林公式验证：补线后所围区域上 $\\dfrac{\\partial Q}{\\partial x}-\\dfrac{\\partial P}{\\partial y}=1-(-2)=3$，面积为 $\\dfrac{\\pi}{2}$，而两坐标轴上补线部分积分均为 $0$，故结果为 $3\\cdot\\dfrac{\\pi}{2}=\\dfrac{3\\pi}{2}$。）"
+  },
+  {
+   "i": 908,
+   "a": "$y=\\dfrac{C_1}{x}+\\dfrac{C_2}{x^{2}}$",
+   "atoms": [
+    "H8-S1-6",
+    "H8-S1-3"
+   ],
+   "sol": "【大纲知识点】欧拉方程；可用简单的变量代换求解的某些微分方程\n\n这是二阶欧拉方程。作变量代换 $x=\\mathrm{e}^{t}$（即 $t=\\ln x$），记 $y$ 对 $t$ 的导数为 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}t}$，则\n$$x\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\mathrm{d}y}{\\mathrm{d}t},\\qquad x^{2}\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}x^{2}}=\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}t^{2}}-\\frac{\\mathrm{d}y}{\\mathrm{d}t}.$$\n代入原方程得\n$$\\frac{\\mathrm{d}^{2}y}{\\mathrm{d}t^{2}}-\\frac{\\mathrm{d}y}{\\mathrm{d}t}+4\\frac{\\mathrm{d}y}{\\mathrm{d}t}+2y=0,\\quad\\text{即}\\quad \\frac{\\mathrm{d}^{2}y}{\\mathrm{d}t^{2}}+3\\frac{\\mathrm{d}y}{\\mathrm{d}t}+2y=0.$$\n特征方程为 $r^{2}+3r+2=(r+1)(r+2)=0$，特征根 $r_1=-1,\\ r_2=-2$，故\n$$y=C_1\\mathrm{e}^{-t}+C_2\\mathrm{e}^{-2t}=\\frac{C_1}{x}+\\frac{C_2}{x^{2}}.$$\n（也可直接设 $y=x^{r}$，得 $r(r-1)+4r+2=r^{2}+3r+2=0$，同样得 $r=-1,-2$。）"
+  },
+  {
+   "i": 909,
+   "a": "$\\dfrac{1}{9}$",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质\n\n由 $\\boldsymbol{ABA}^{*}=2\\boldsymbol{BA}^{*}+\\boldsymbol{E}$ 得\n$$(\\boldsymbol{A}-2\\boldsymbol{E})\\boldsymbol{B}\\boldsymbol{A}^{*}=\\boldsymbol{E}.$$\n计算 $|\\boldsymbol{A}|$：$\\boldsymbol{A}$ 的前两行前两列块行列式为 $2\\times2-1\\times1=3$，第三行第三列为 $1$，故 $|\\boldsymbol{A}|=3$。由伴随矩阵性质 $|\\boldsymbol{A}^{*}|=|\\boldsymbol{A}|^{n-1}=3^{2}=9$（$n=3$）。又\n$$\\boldsymbol{A}-2\\boldsymbol{E}=\\begin{pmatrix}0&1&0\\\\1&0&0\\\\0&0&-1\\end{pmatrix},\\qquad |\\boldsymbol{A}-2\\boldsymbol{E}|=1\\neq0,$$\n故 $\\boldsymbol{A}-2\\boldsymbol{E}$ 与 $\\boldsymbol{A}^{*}$ 均可逆，由 $|\\boldsymbol{A}-2\\boldsymbol{E}|\\cdot|\\boldsymbol{B}|\\cdot|\\boldsymbol{A}^{*}|=|\\boldsymbol{E}|=1$ 得\n$$|\\boldsymbol{B}|=\\frac{1}{|\\boldsymbol{A}-2\\boldsymbol{E}|\\,|\\boldsymbol{A}^{*}|}=\\frac{1}{1\\times9}=\\frac{1}{9}.$$\n（相应地 $\\boldsymbol{B}=(\\boldsymbol{A}-2\\boldsymbol{E})^{-1}(\\boldsymbol{A}^{*})^{-1}$。）"
+  },
+  {
+   "i": 910,
+   "a": "$\\mathrm{e}^{-1}$",
+   "atoms": [
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质\n\n$X\\sim E(\\lambda)$，其密度为 $f(x)=\\lambda\\mathrm{e}^{-\\lambda x}\\ (x>0)$，且\n$$E(X)=\\frac{1}{\\lambda},\\qquad D(X)=\\frac{1}{\\lambda^{2}},\\qquad \\sqrt{D(X)}=\\frac{1}{\\lambda}.$$\n于是\n$$P\\{X>\\sqrt{D(X)}\\}=P\\left\\{X>\\frac{1}{\\lambda}\\right\\}=\\int_{\\frac{1}{\\lambda}}^{+\\infty}\\lambda\\mathrm{e}^{-\\lambda x}\\,\\mathrm{d}x=\\mathrm{e}^{-\\lambda\\cdot\\frac{1}{\\lambda}}=\\mathrm{e}^{-1}.$$"
+  },
+  {
+   "i": 911,
+   "a": "B",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系\n\n当 $x\\to0^{+}$ 时，用等价无穷小估计各变上限积分：\n\n（1）$\\alpha=\\displaystyle\\int_0^{x}\\cos t^{2}\\,\\mathrm{d}t$，因 $\\cos t^{2}\\to1$，故 $\\alpha\\sim x$，即 $\\alpha$ 是 $x$ 的一阶无穷小。\n\n（2）$\\beta=\\displaystyle\\int_0^{x^{2}}\\tan\\sqrt{t}\\,\\mathrm{d}t$，因 $\\tan\\sqrt{t}\\sim\\sqrt{t}$，故\n$$\\beta\\sim\\int_0^{x^{2}}\\sqrt{t}\\,\\mathrm{d}t=\\frac{2}{3}(x^{2})^{3/2}=\\frac{2}{3}x^{3},$$\n即 $\\beta$ 是 $x$ 的三阶无穷小。\n\n（3）$\\gamma=\\displaystyle\\int_0^{\\sqrt{x}}\\sin t^{3}\\,\\mathrm{d}t$，因 $\\sin t^{3}\\sim t^{3}$，故\n$$\\gamma\\sim\\int_0^{\\sqrt{x}}t^{3}\\,\\mathrm{d}t=\\frac{1}{4}(\\sqrt{x})^{4}=\\frac{1}{4}x^{2},$$\n即 $\\gamma$ 是 $x$ 的二阶无穷小。\n\n比较阶数：$\\alpha$ 为 $1$ 阶，$\\gamma$ 为 $2$ 阶，$\\beta$ 为 $3$ 阶。由 $\\lim\\limits_{x\\to0^{+}}\\dfrac{\\gamma}{\\alpha}=\\lim\\dfrac{x^{2}/4}{x}=0$，$\\lim\\limits_{x\\to0^{+}}\\dfrac{\\beta}{\\gamma}=\\lim\\dfrac{\\frac{2}{3}x^{3}}{x^{2}/4}=0$ 知，排在后面的是前一个的高阶无穷小量，故正确次序为 $\\alpha,\\gamma,\\beta$。故选 B。"
+  }
+ ]
+}

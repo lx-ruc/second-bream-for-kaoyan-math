@@ -1,0 +1,56 @@
+{
+ "batch": "114",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1033,
+   "a": "-\\dfrac{1}{4}",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算。当 $x\\to0$ 时，分子、分母均趋于 $0$，属 $\\dfrac00$ 型。令 $N(x)=\\sqrt{1+x}+\\sqrt{1-x}-2$，则 $N'(x)=\\dfrac1{2\\sqrt{1+x}}-\\dfrac1{2\\sqrt{1-x}}$，且 $N'(0)=0$。连续使用洛必达法则：$$\\lim_{x\\to0}\\frac{N(x)}{x^2}=\\lim_{x\\to0}\\frac{N'(x)}{2x}=\\lim_{x\\to0}\\frac{-\\frac14(1+x)^{-3/2}-\\frac14(1-x)^{-3/2}}{2}.$$代入 $x=0$，得 $\\dfrac{-\\frac14-\\frac14}{2}=-\\dfrac14$。故结果为 $-\\dfrac14$。"
+  },
+  {
+   "i": 1034,
+   "a": "y f''(xy)+\\varphi'(x+y)+y\\varphi''(x+y)",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数。先对 $x$ 求偏导：$$\\frac{\\partial z}{\\partial x}=-\\frac{1}{x^2}f(xy)+\\frac{y}{x}f'(xy)+y\\varphi'(x+y).$$再对 $y$ 求偏导：$\\dfrac{\\partial}{\\partial y}\\left[-\\dfrac1{x^2}f(xy)\\right]=-\\dfrac1x f'(xy)$，$\\dfrac{\\partial}{\\partial y}\\left[\\dfrac yx f'(xy)\\right]=\\dfrac1x f'(xy)+y f''(xy)$，$\\dfrac{\\partial}{\\partial y}[y\\varphi'(x+y)]=\\varphi'(x+y)+y\\varphi''(x+y)$。合并时两个 $f'(xy)$ 项相消，得 $$\\frac{\\partial^2z}{\\partial x\\partial y}=y f''(xy)+\\varphi'(x+y)+y\\varphi''(x+y).$$"
+  },
+  {
+   "i": 1035,
+   "a": "12a",
+   "atoms": [
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】两类曲线积分的概念、性质及计算。椭圆 $L$ 关于 $x$ 轴、$y$ 轴均对称，而 $2xy$ 关于 $x$（或 $y$）为奇函数，且弧长微元 $\\mathrm ds$ 在对称变换下不变，故 $$\\oint_L 2xy\\,\\mathrm ds=0.$$又在椭圆上 $$\\frac{x^2}{4}+\\frac{y^2}{3}=1\\quad\\Longrightarrow\\quad 3x^2+4y^2=12.$$因此 $$\\oint_L(2xy+3x^2+4y^2)\\,\\mathrm ds=\\oint_L 12\\,\\mathrm ds=12\\oint_L\\mathrm ds=12a.$$"
+  },
+  {
+   "i": 1036,
+   "a": "1+\\left(\\dfrac{|\\boldsymbol A|}{\\lambda}\\right)^2",
+   "atoms": [
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质。由 $|\\boldsymbol A|\\ne0$ 知 $\\boldsymbol A$ 可逆，故其特征值 $\\lambda\\ne0$。设 $\\boldsymbol A\\boldsymbol\\xi=\\lambda\\boldsymbol\\xi$（$\\boldsymbol\\xi\\ne0$），则 $\\boldsymbol A^{-1}\\boldsymbol\\xi=\\dfrac1\\lambda\\boldsymbol\\xi$。又伴随矩阵满足 $\\boldsymbol A^*=|\\boldsymbol A|\\boldsymbol A^{-1}$，所以 $$\\boldsymbol A^*\\boldsymbol\\xi=\\frac{|\\boldsymbol A|}{\\lambda}\\boldsymbol\\xi.$$于是 $$\\left[(\\boldsymbol A^*)^2+\\boldsymbol E\\right]\\boldsymbol\\xi=\\left[\\left(\\frac{|\\boldsymbol A|}{\\lambda}\\right)^2+1\\right]\\boldsymbol\\xi,$$故 $(\\boldsymbol A^*)^2+\\boldsymbol E$ 必有特征值 $$1+\\left(\\frac{|\\boldsymbol A|}{\\lambda}\\right)^2.$$"
+  },
+  {
+   "i": 1037,
+   "a": "\\dfrac14",
+   "atoms": [
+    "P3-3"
+   ],
+   "sol": "【大纲知识点】二维连续型随机变量的概率密度、边缘概率密度和条件密度。区域 $D=\\{(x,y):1\\le x\\le \\mathrm e^2,\\ 0\\le y\\le 1/x\\}$ 的面积为 $$S_D=\\int_1^{\\mathrm e^2}\\frac1x\\,\\mathrm dx=\\ln x\\Big|_1^{\\mathrm e^2}=2.$$因 $(X,Y)$ 在 $D$ 上服从均匀分布，其联合概率密度为 $$f(x,y)=\\frac12,\\quad (x,y)\\in D.$$关于 $X$ 的边缘概率密度为 $$f_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm dy=\\int_0^{1/x}\\frac12\\,\\mathrm dy=\\frac1{2x},\\quad 1\\le x\\le \\mathrm e^2.$$在 $x=2$ 处，$2\\in[1,\\mathrm e^2]$，故 $$f_X(2)=\\frac1{2\\cdot2}=\\frac14.$$"
+  },
+  {
+   "i": 1038,
+   "a": "A",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。令 $u=x^2-t^2$，则 $\\mathrm du=-2t\\,\\mathrm dt$，且 $t=0$ 时 $u=x^2$，$t=x$ 时 $u=0$。于是 $$\\int_0^x t f(x^2-t^2)\\,\\mathrm dt=\\frac12\\int_0^{x^2}f(u)\\,\\mathrm du.$$由积分上限函数的求导公式及复合函数求导法则，$$\\frac{\\mathrm d}{\\mathrm dx}\\left[\\frac12\\int_0^{x^2}f(u)\\,\\mathrm du\\right]=\\frac12 f(x^2)\\cdot2x=x f(x^2).$$与选项对照，故选 A。"
+  }
+ ]
+}

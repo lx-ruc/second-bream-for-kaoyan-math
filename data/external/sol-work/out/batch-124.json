@@ -1,0 +1,58 @@
+{
+ "batch": "124",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1013,
+   "a": "$\\sin x^{2}$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。\n\n令 $u=x-t$，则 $t=0$ 时 $u=x$，$t=x$ 时 $u=0$，$\\mathrm{d}t=-\\mathrm{d}u$，于是\n$$\\int_{0}^{x}\\sin (x-t)^{2}\\,\\mathrm{d}t=\\int_{x}^{0}\\sin u^{2}\\cdot(-\\mathrm{d}u)=\\int_{0}^{x}\\sin u^{2}\\,\\mathrm{d}u .$$\n由变上限积分求导公式（被积函数 $\\sin u^{2}$ 连续），得\n$$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_{0}^{x}\\sin (x-t)^{2}\\mathrm{d}t=\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_{0}^{x}\\sin u^{2}\\mathrm{d}u=\\sin x^{2}.$$\n故结果为 $\\sin x^{2}$。"
+  },
+  {
+   "i": 1014,
+   "a": "$y=C_{1}\\mathrm{e}^{2x}+C_{2}\\mathrm{e}^{-2x}+\\dfrac{x}{4}\\mathrm{e}^{2x}$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。\n\n对应的齐次方程为 $y''-4y=0$，特征方程为 $r^{2}-4=0$，得 $r_{1}=2,\\ r_{2}=-2$，故齐次通解为\n$$Y=C_{1}\\mathrm{e}^{2x}+C_{2}\\mathrm{e}^{-2x}.$$\n自由项 $f(x)=\\mathrm{e}^{2x}$，其中 $\\lambda=2$ 恰为特征方程的单根，故设特解 $y^{*}=Ax\\mathrm{e}^{2x}$。求导：\n$$(y^{*})'=A\\mathrm{e}^{2x}+2Ax\\mathrm{e}^{2x},\\qquad (y^{*})''=4A\\mathrm{e}^{2x}+4Ax\\mathrm{e}^{2x}.$$\n代入方程：\n$$(y^{*})''-4y^{*}=4A\\mathrm{e}^{2x}=\\mathrm{e}^{2x}\\ \\Rightarrow\\ A=\\frac14 .$$\n所以通解为\n$$y=C_{1}\\mathrm{e}^{2x}+C_{2}\\mathrm{e}^{-2x}+\\frac{x}{4}\\mathrm{e}^{2x}\\quad(C_{1},C_{2}\\text{ 为任意常数}).$$"
+  },
+  {
+   "i": 1015,
+   "a": "$n,0,0,\\cdots,0$",
+   "atoms": [
+    "L5-1",
+    "L5-4"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质；实对称矩阵的特征值、特征向量及其相似对角矩阵。\n\n记 $\\boldsymbol{e}=(1,1,\\cdots,1)^{\\mathrm T}$，则 $\\boldsymbol{A}=\\boldsymbol{e}\\boldsymbol{e}^{\\mathrm T}$。由\n$$\\boldsymbol{A}\\boldsymbol{e}=\\boldsymbol{e}(\\boldsymbol{e}^{\\mathrm T}\\boldsymbol{e})=n\\boldsymbol{e}$$\n知 $\\lambda=n$ 是 $\\boldsymbol{A}$ 的一个特征值（对应特征向量 $\\boldsymbol{e}$）。\n\n又 $\\boldsymbol{A}$ 的元素全为 $1$，故 $r(\\boldsymbol{A})=1$，于是 $n-r(\\boldsymbol{A})=n-1$，即齐次方程组 $\\boldsymbol{A}\\boldsymbol{x}=\\boldsymbol{0}$ 有 $n-1$ 个线性无关的解，它们都是 $\\lambda=0$ 的特征向量，故 $0$ 是 $\\boldsymbol{A}$ 的 $n-1$ 重特征值（也可用 $\\sum\\lambda_{i}=\\mathrm{tr}\\boldsymbol{A}=n$ 直接得到：$n+0+\\cdots+0=n$）。\n\n因此 $\\boldsymbol{A}$ 的 $n$ 个特征值为 $n,0,0,\\cdots,0$。"
+  },
+  {
+   "i": 1016,
+   "a": "$\\dfrac14$",
+   "atoms": [
+    "P1-9",
+    "P1-10"
+   ],
+   "sol": "【大纲知识点】概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；事件的独立性。\n\n设 $P(A)=P(B)=P(C)=p<\\dfrac12$。因 $A,B,C$ 两两独立，故\n$$P(AB)=P(A)P(B)=p^{2},\\quad P(BC)=p^{2},\\quad P(CA)=p^{2}.$$\n又 $ABC=\\varnothing$，故 $P(ABC)=0$。由加法公式\n$$P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(AB)-P(BC)-P(CA)+P(ABC)$$\n$$=3p-3p^{2}+0=3p(1-p).$$\n令 $3p(1-p)=\\dfrac{9}{16}$，得 $p^{2}-p+\\dfrac{3}{16}=0$，即\n$$\\left(p-\\frac14\\right)\\left(p-\\frac34\\right)=0,$$\n解得 $p=\\dfrac14$ 或 $p=\\dfrac34$。由 $p<\\dfrac12$ 舍去 $\\dfrac34$，故 $P(A)=\\dfrac14$。"
+  },
+  {
+   "i": 1017,
+   "a": "A",
+   "atoms": [
+    "H3-1",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】原函数和不定积分的概念；不定积分和定积分的换元积分法与分部积分法。\n\n因 $f$ 连续，其原函数可写成 $F(x)=\\int_{0}^{x}f(t)\\,\\mathrm{d}t+C$，记 $G(x)=\\int_{0}^{x}f(t)\\,\\mathrm{d}t$。\n\nA：若 $f$ 为奇函数，令 $t=-u$ 得\n$$G(-x)=\\int_{0}^{-x}f(t)\\,\\mathrm{d}t=\\int_{0}^{x}f(-u)(-\\mathrm{d}u)=-\\int_{0}^{x}\\bigl(-f(u)\\bigr)\\,\\mathrm{d}u=G(x),$$\n即 $G$ 为偶函数，从而 $F=G+C$ 仍为偶函数。故 A 正确。\n\nB：取 $f(x)=\\cos x$（偶函数），则 $F(x)=\\sin x+C$；当 $C\\neq 0$ 时 $F$ 不是奇函数，故 B 错误。\n\nC：取 $f(x)=1+\\cos x$（周期函数），则 $F(x)=x+\\sin x+C$，显然不是周期函数，故 C 错误。\n\nD：取 $f(x)=x$（单调增），则 $F(x)=\\dfrac{x^{2}}{2}+C$ 在 $(-\\infty,+\\infty)$ 上不单调增，故 D 错误。\n\n故选 A。"
+  },
+  {
+   "i": 1018,
+   "a": "D",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系。\n\n先考察 $x\\to0$ 时的极限。当 $x>0$ 时，由 $0\\le 1-\\cos x\\le\\dfrac{x^{2}}{2}$ 得\n$$0\\le\\frac{1-\\cos x}{\\sqrt{x}}\\le\\frac{x^{2}}{2\\sqrt{x}}=\\frac{x^{3/2}}{2}\\to0\\ (x\\to0^{+});$$\n当 $x\\le0$ 时，$g$ 有界，设 $|g(x)|\\le M$，则 $|x^{2}g(x)|\\le Mx^{2}\\to0\\ (x\\to0^{-})$。\n\n又 $f(0)=0^{2}\\cdot g(0)=0$，故 $\\lim_{x\\to0}f(x)=f(0)=0$，$f$ 在 $x=0$ 处连续。\n\n再看导数。左导数：\n$$f'_{-}(0)=\\lim_{x\\to0^{-}}\\frac{x^{2}g(x)-0}{x}=\\lim_{x\\to0^{-}}xg(x)=0\\quad(\\text{有界量与无穷小之积});$$\n右导数：\n$$f'_{+}(0)=\\lim_{x\\to0^{+}}\\frac{\\dfrac{1-\\cos x}{\\sqrt{x}}-0}{x}=\\lim_{x\\to0^{+}}\\frac{1-\\cos x}{x^{3/2}}=\\lim_{x\\to0^{+}}\\frac{x^{2}/2+o(x^{2})}{x^{3/2}}=0.$$\n由于 $f'_{-}(0)=f'_{+}(0)=0$，故 $f'(0)=0$ 存在，即 $f$ 在 $x=0$ 处可导（且 $f'(0)=0$）。\n\n故选 D。"
+  }
+ ]
+}

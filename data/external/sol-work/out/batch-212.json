@@ -1,0 +1,57 @@
+{
+ "batch": "212",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 784,
+   "a": "\\frac{1}{2}\\ln 3",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。由条件，将右端分子、分母同除以 $x^2$，得 $\\frac{x+x^3}{1+x^4}=\\frac{x+1/x}{(x+1/x)^2-2}$。令 $t=x+\\frac1x$，则当 $t\\ge 2$ 时 $f(t)=\\frac{t}{t^2-2}$。积分区间 $[2,2\\sqrt2]$ 位于 $t\\ge 2$ 的范围内，故 $\\int_2^{2\\sqrt2}f(x)\\,dx=\\int_2^{2\\sqrt2}\\frac{x}{x^2-2}\\,dx=\\frac12\\int_2^{2\\sqrt2}\\frac{d(x^2-2)}{x^2-2}=\\frac12\\bigl[\\ln(x^2-2)\\bigr]_2^{2\\sqrt2}=\\frac12\\ln\\frac{6}{2}=\\frac12\\ln 3$。最终结果为 $\\frac12\\ln 3$。"
+  },
+  {
+   "i": 785,
+   "a": "\\frac{\\pi}{4}",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。积分区域 $D$ 关于 $x$ 轴对称，而被积函数中的 $-y$ 关于 $y$ 为奇函数，故 $\\iint_D y\\,dxdy=0$。于是 $\\iint_D(x^2-y)\\,dxdy=\\iint_Dx^2\\,dxdy$。用极坐标 $x=r\\cos\\theta$，$y=r\\sin\\theta$，$D:0\\le r\\le1,\\ 0\\le\\theta\\le2\\pi$，得 $\\iint_Dx^2\\,dxdy=\\int_0^{2\\pi}\\cos^2\\theta\\,d\\theta\\int_0^1r^3\\,dr=\\pi\\cdot\\frac14=\\frac{\\pi}{4}$。最终结果为 $\\frac{\\pi}{4}$。"
+  },
+  {
+   "i": 786,
+   "a": "3",
+   "atoms": [
+    "L1-1"
+   ],
+   "sol": "【大纲知识点】行列式的概念和基本性质。矩阵 $A$ 的特征值为 $1,2,2$，均不为零，故 $A$ 可逆。若 $\\lambda$ 是 $A$ 的特征值，则 $\\lambda^{-1}$ 是 $A^{-1}$ 的特征值，从而 $4\\lambda^{-1}-1$ 是 $4A^{-1}-E$ 的特征值。对应三个特征值分别得到 $4/1-1=3$，$4/2-1=1$，$4/2-1=1$。由行列式等于全部特征值之积，得 $|4A^{-1}-E|=3\\times1\\times1=3$。最终结果为 $3$。"
+  },
+  {
+   "i": 787,
+   "a": "-\\frac{1}{6}",
+   "atoms": [
+    "H2-10",
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；两个重要极限；极限的四则运算。当 $x\\to0$ 时，由重要极限 $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$，原式为 $\\frac00$ 型。记 $L=\\lim_{x\\to0}\\frac1{x^2}\\ln\\frac{\\sin x}{x}$。由洛必达法则，$L=\\lim_{x\\to0}\\frac{x\\cos x-\\sin x}{2x^2\\sin x}$。该式仍为 $\\frac00$ 型，再用洛必达法则：$L=\\lim_{x\\to0}\\frac{-x\\sin x}{4x\\sin x+2x^2\\cos x}=\\lim_{x\\to0}\\frac{-\\sin x}{4\\sin x+2x\\cos x}$。分子、分母同除以 $x$，并利用 $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ 与 $\\cos x\\to1$，得 $L=\\frac{-1}{4\\cdot1+2\\cdot1}=-\\frac16$。故选最终结果为 $-\\frac16$。"
+  },
+  {
+   "i": 788,
+   "a": "\\mathrm{d}z=\\frac{(2x-\\varphi')\\mathrm{d}x+(2y-\\varphi')\\mathrm{d}y}{1+\\varphi'},\\ \\frac{\\partial u}{\\partial x}=-\\frac{2(1+2x)\\varphi''(x+y+z)}{[1+\\varphi'(x+y+z)]^3}",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。记 $q=x+y+z$，对 $x^2+y^2-z=\\varphi(q)$ 两边分别关于 $x,y$ 求偏导。关于 $x$：$2x-z_x=\\varphi'(q)(1+z_x)$，故 $(1+\\varphi'(q))z_x=2x-\\varphi'(q)$，即 $z_x=\\frac{2x-\\varphi'}{1+\\varphi'}$。关于 $y$ 同理得 $z_y=\\frac{2y-\\varphi'}{1+\\varphi'}$，其中 $\\varphi'=\\varphi'(q)$，且由 $\\varphi'\\ne-1$ 可作上述除法。因此 $\\mathrm dz=z_x\\mathrm dx+z_y\\mathrm dy=\\frac{(2x-\\varphi')\\mathrm dx+(2y-\\varphi')\\mathrm dy}{1+\\varphi'}$。又 $u=\\frac1{x-y}(z_x-z_y)=\\frac1{x-y}\\cdot\\frac{2x-\\varphi'-(2y-\\varphi')}{1+\\varphi'}=\\frac{2}{1+\\varphi'(q)}$。由于 $q=x+y+z(x,y)$，有 $q_x=1+z_x=1+\\frac{2x-\\varphi'}{1+\\varphi'}=\\frac{1+2x}{1+\\varphi'}$。于是 $\\frac{\\partial u}{\\partial x}=2\\cdot\\left(-\\frac{1}{(1+\\varphi')^2}\\right)\\varphi''(q)q_x=-\\frac{2(1+2x)\\varphi''(q)}{(1+\\varphi'(q))^3}$。最终结果为 $\\mathrm dz=\\frac{(2x-\\varphi')\\mathrm dx+(2y-\\varphi')\\mathrm dy}{1+\\varphi'}$，$\\frac{\\partial u}{\\partial x}=-\\frac{2(1+2x)\\varphi''(x+y+z)}{[1+\\varphi'(x+y+z)]^3}$，其中 $\\varphi'=\\varphi'(x+y+z)$。"
+  },
+  {
+   "i": 790,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。(1) 令 $H(t)=\\int_t^{t+2}f(x)\\,dx$。因 $f$ 连续，故 $H(t)$ 可导，由积分上限函数的求导公式得 $H'(t)=f(t+2)-f(t)$。又 $f$ 的周期为 $2$，即 $f(t+2)=f(t)$，故 $H'(t)=0$，于是 $H(t)$ 为常数。取 $t=0$，得 $H(t)=H(0)=\\int_0^2f(x)\\,dx$，即对任意实数 $t$ 有 $\\int_t^{t+2}f(x)\\,dx=\\int_0^2f(x)\\,dx$。(2) 记 $C=\\int_0^2f(x)\\,dx$。由(1)知，对任意 $t$ 有 $\\int_t^{t+2}f(s)\\,ds=C$，故 $G(x)=\\int_0^x[2f(t)-C]\\,dt$。于是 $G(x+2)-G(x)=\\int_x^{x+2}[2f(t)-C]\\,dt=2\\int_x^{x+2}f(t)\\,dt-\\int_x^{x+2}C\\,dt=2C-2C=0$，其中用到区间长度为 $2$ 以及(1)中 $\\int_x^{x+2}f(t)\\,dt=C$。因此 $G(x+2)=G(x)$，即 $G(x)$ 是周期为 $2$ 的周期函数。证毕。"
+  }
+ ]
+}

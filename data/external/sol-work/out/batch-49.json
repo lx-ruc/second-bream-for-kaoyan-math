@@ -1,0 +1,59 @@
+{
+ "batch": "49",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1739,
+   "a": "$\\mathrm{d}z=y\\cos (xy)\\mathrm{e}^{\\sin (xy)}\\mathrm{d}x+x\\cos (xy)\\mathrm{e}^{\\sin (xy)}\\mathrm{d}y$",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】[数学三] 多元函数的偏导数和全微分\n\n设 $u=\\sin(xy)$，则 $z=\\mathrm{e}^{u}$。由复合函数求导法则：\n$$\\frac{\\partial z}{\\partial x}=\\mathrm{e}^{\\sin(xy)}\\cos(xy)\\cdot y,\\qquad \\frac{\\partial z}{\\partial y}=\\mathrm{e}^{\\sin(xy)}\\cos(xy)\\cdot x .$$\n因 $\\dfrac{\\partial z}{\\partial x},\\dfrac{\\partial z}{\\partial y}$ 均连续，故 $z$ 可微，且\n$$\\mathrm{d}z=\\frac{\\partial z}{\\partial x}\\mathrm{d}x+\\frac{\\partial z}{\\partial y}\\mathrm{d}y=y\\cos(xy)\\mathrm{e}^{\\sin(xy)}\\mathrm{d}x+x\\cos(xy)\\mathrm{e}^{\\sin(xy)}\\mathrm{d}y .$$\n结果：$\\mathrm{d}z=y\\cos(xy)\\mathrm{e}^{\\sin(xy)}\\mathrm{d}x+x\\cos(xy)\\mathrm{e}^{\\sin(xy)}\\mathrm{d}y$。"
+  },
+  {
+   "i": 1740,
+   "a": "$a=-1,\\ b=-1,\\ c=1$",
+   "atoms": [
+    "H2-3",
+    "H2-S3-1"
+   ],
+   "sol": "【大纲知识点】[数学三] 平面曲线的切线与法线；[数学三] 导数的几何意义和经济意义（含边际与弹性的概念）\n\n两曲线都过点 $(-1,0)$：\n$$f(-1)=-1-a=0\\ \\Rightarrow\\ a=-1;\\qquad g(-1)=b+c=0\\ \\Rightarrow\\ c=-b .$$\n在 $(-1,0)$ 处有公共切线，即两曲线在该点的切线斜率相等：\n$$f'(x)=3x^2+a,\\ f'(-1)=3+a=2;\\qquad g'(x)=2bx,\\ g'(-1)=-2b .$$\n由 $-2b=2$ 得 $b=-1$，进而 $c=-b=1$。\n（检验：$f(x)=x^3-x$，$g(x)=-x^2+1$，在 $(-1,0)$ 处斜率均为 $2$，切线同为 $y=2(x+1)$，符合题意。）\n故 $a=-1,\\ b=-1,\\ c=1$。"
+  },
+  {
+   "i": 1741,
+   "a": "$x=-(n+1),\\ -\\mathrm{e}^{-(n+1)}$",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】[数学三] 函数的极值；[数学三] 函数单调性的判别\n\n由莱布尼茨公式（或逐次求导归纳）：\n$$f(x)=x\\mathrm{e}^x,\\quad f'(x)=(x+1)\\mathrm{e}^x,\\quad f''(x)=(x+2)\\mathrm{e}^x,\\ \\cdots,\\ f^{(n)}(x)=(x+n)\\mathrm{e}^x .$$\n记 $\\varphi(x)=f^{(n)}(x)=(x+n)\\mathrm{e}^x$，则\n$$\\varphi'(x)=(x+n+1)\\mathrm{e}^x .$$\n当 $x<-(n+1)$ 时 $\\varphi'(x)<0$，$\\varphi$ 单调减少；当 $x>-(n+1)$ 时 $\\varphi'(x)>0$，$\\varphi$ 单调增加。故 $x=-(n+1)$ 为唯一极小值点，极小值为\n$$\\varphi\\big(-(n+1)\\big)=\\big(-(n+1)+n\\big)\\mathrm{e}^{-(n+1)}=-\\mathrm{e}^{-(n+1)} .$$\n故 $f^{(n)}(x)$ 在 $x=-(n+1)$ 处取极小值 $-\\mathrm{e}^{-(n+1)}$。"
+  },
+  {
+   "i": 1742,
+   "a": "$\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\ \\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}$",
+   "atoms": [
+    "L2-3",
+    "L2-4"
+   ],
+   "sol": "【大纲知识点】[数学三] 矩阵的乘法；[数学三] 方阵的幂\n\n设 $\\boldsymbol{Y}=\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\ \\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}$（$\\boldsymbol{A},\\boldsymbol{B}$ 可逆，故 $\\boldsymbol{A}^{-1},\\boldsymbol{B}^{-1}$ 存在）。按分块矩阵的乘法直接计算：\n$$\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{A}\\\\ \\boldsymbol{B}&\\boldsymbol{O}\\end{pmatrix}\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\ \\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{A}\\boldsymbol{A}^{-1}&\\boldsymbol{O}\\\\ \\boldsymbol{O}&\\boldsymbol{B}\\boldsymbol{B}^{-1}\\end{pmatrix}=\\begin{pmatrix}\\boldsymbol{E}&\\boldsymbol{O}\\\\ \\boldsymbol{O}&\\boldsymbol{E}\\end{pmatrix},$$\n同理 $\\boldsymbol{Y}\\boldsymbol{X}=\\boldsymbol{E}_{2n}$。故 $\\boldsymbol{X}$ 可逆，且\n$$\\boldsymbol{X}^{-1}=\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\ \\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}.$$\n结果：$\\boldsymbol{X}^{-1}=\\begin{pmatrix}\\boldsymbol{O}&\\boldsymbol{B}^{-1}\\\\ \\boldsymbol{A}^{-1}&\\boldsymbol{O}\\end{pmatrix}$。"
+  },
+  {
+   "i": 1743,
+   "a": "$P\\{X=-1\\}=0.4,\\ P\\{X=1\\}=0.4,\\ P\\{X=3\\}=0.2$（其余取值的概率为 $0$）",
+   "atoms": [
+    "P2-2",
+    "P2-3"
+   ],
+   "sol": "【大纲知识点】[数学三] 随机变量分布函数的概念及其性质；[数学三] 离散型随机变量的概率分布\n\n由 $F(x)=P\\{X\\leqslant x\\}$，其跳跃点即为 $X$ 的可能取值，跳跃度即相应概率：\n$$P\\{X=-1\\}=F(-1)-F(-1-0)=0.4-0=0.4,$$\n$$P\\{X=1\\}=F(1)-F(1-0)=0.8-0.4=0.4,$$\n$$P\\{X=3\\}=F(3)-F(3-0)=1-0.8=0.2 .$$\n（$F$ 只在 $-1,1,3$ 三处跳跃，说明 $X$ 是离散型随机变量，且上述概率之和 $0.4+0.4+0.2=1$，验证无误。）\n故 $X$ 的概率分布为\n$$P\\{X=-1\\}=0.4,\\quad P\\{X=1\\}=0.4,\\quad P\\{X=3\\}=0.2 .$$"
+  },
+  {
+   "i": 1744,
+   "a": "A",
+   "atoms": [
+    "H1-13",
+    "H1-8"
+   ],
+   "sol": "【大纲知识点】[数学三] 两个重要极限；[数学三] 函数的左极限和右极限\n\n逐项考察：\n对 A、B：当 $x\\to0^+$ 时，记 $t=\\frac{1}{x}\\to+\\infty$，则\n$$x\\ln\\left(1+\\frac1x\\right)=\\frac{\\ln(1+t)}{t}\\to0\\quad(t\\to+\\infty),$$\n故\n$$\\lim_{x\\to0^+}\\left(1+\\frac1x\\right)^x=\\lim_{x\\to0^+}\\mathrm{e}^{x\\ln(1+\\frac1x)}=\\mathrm{e}^0=1 .$$\n所以 A 正确，B 错误。\n对 C：由重要极限 $\\lim\\limits_{x\\to\\infty}\\left(1+\\frac1x\\right)^x=\\mathrm{e}$ 及\n$$x\\ln\\left(1-\\frac1x\\right)=x\\left(-\\frac1x+o\\Big(\\frac1x\\Big)\\right)\\to-1,$$\n得 $\\lim\\limits_{x\\to\\infty}\\left(1-\\frac1x\\right)^x=\\mathrm{e}^{-1}\\ne-\\mathrm{e}$，C 错误。\n对 D：$\\lim\\limits_{x\\to\\infty}\\left(1+\\frac1x\\right)^{-x}=\\left[\\lim\\limits_{x\\to\\infty}\\left(1+\\frac1x\\right)^{x}\\right]^{-1}=\\mathrm{e}^{-1}\\ne\\mathrm{e}$，D 错误。\n故选 A。"
+  }
+ ]
+}

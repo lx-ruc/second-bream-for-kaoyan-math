@@ -1,0 +1,58 @@
+{
+ "batch": "79",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1450,
+   "a": "增区间 $(-\\infty,0)$ 与 $[2,+\\infty)$，减区间 $(0,2]$；极小值 $y(2)=3$（无极大值）；凹区间 $(-\\infty,0)$ 与 $(0,+\\infty)$，无凸区间，无拐点；铅直渐近线 $x=0$，斜渐近线 $y=x$；图形见解析",
+   "atoms": [
+    "H2-13",
+    "H2-14"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线；函数图形的描绘\n\n函数 $y=\\dfrac{x^3+4}{x^2}=x+\\dfrac{4}{x^2}$，定义域为 $x\\neq 0$（在 $x=0$ 处无定义）。\n\n(1) 单调性与极值：$y'=1-\\dfrac{8}{x^3}=\\dfrac{x^3-8}{x^3}$。令 $y'=0$ 得 $x=2$。\n当 $x<0$ 时 $x^3<0$，故 $y'>0$；当 $0<x<2$ 时 $x^3-8<0,\\ x^3>0$，故 $y'<0$；当 $x>2$ 时 $y'>0$。\n所以函数在 $(-\\infty,0)$ 与 $[2,+\\infty)$ 上单调增加，在 $(0,2]$ 上单调减少；$x=2$ 为极小值点，极小值 $y(2)=\\dfrac{8+4}{4}=3$；无极大值。\n\n(2) 凹凸性与拐点：$y''=\\dfrac{24}{x^4}>0\\ (x\\neq0)$，曲线在 $(-\\infty,0)$ 与 $(0,+\\infty)$ 上都是凹的，无凸区间，也无拐点（$x=0$ 不在定义域内）。\n\n(3) 渐近线：$\\lim\\limits_{x\\to 0}y=\\lim\\limits_{x\\to0}\\Big(x+\\dfrac{4}{x^2}\\Big)=+\\infty$，故 $x=0$ 是铅直渐近线；又 $\\lim\\limits_{x\\to\\infty}(y-x)=\\lim\\limits_{x\\to\\infty}\\dfrac{4}{x^2}=0$，故 $y=x$ 是斜渐近线（当 $x\\to\\pm\\infty$ 时曲线均在其上方）。\n\n(4) 作图依据：$x\\to-\\infty$ 时 $y\\to-\\infty$，曲线沿 $y=x$ 上升，$x\\to0^-$ 时 $y\\to+\\infty$；右支在 $(0,2]$ 上由 $+\\infty$ 下降到最低点 $(2,3)$，再沿 $y=x$ 上升至 $+\\infty$；两支均凹且以 $y$ 轴为铅直渐近线。由上述性态即可描绘图形（左支位于第二、三象限并贴近 $y=x$ 与 $y$ 轴，右支位于第一象限，过点 $(2,3)$ 处为最低点）。"
+  },
+  {
+   "i": 1451,
+   "a": "$a\\neq 1$ 时 $y=C_1\\cos ax+C_2\\sin ax+\\dfrac{\\sin x}{a^2-1}$；$a=1$ 时 $y=C_1\\cos x+C_2\\sin x-\\dfrac{x}{2}\\cos x$（$C_1,C_2$ 为任意常数）",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程\n\n对应的齐次方程 $y''+a^2y=0$ 的特征方程为 $r^2+a^2=0$，特征根 $r=\\pm ai$（$a>0$），故齐次通解为 $Y=C_1\\cos ax+C_2\\sin ax$。\n\n非齐次项 $f(x)=\\sin x$ 属于 $e^{\\alpha x}(P\\cos\\beta x+Q\\sin\\beta x)$ 型，其中 $\\alpha=0,\\ \\beta=1$。需看 $\\pm i$ 是否为特征根，即比较 $a$ 与 $1$。\n\n情形一：$a\\neq 1$，此时 $\\pm i$ 不是特征根，设 $y^*=A\\cos x+B\\sin x$。代入得 $(a^2-1)(A\\cos x+B\\sin x)=\\sin x$，故 $A=0,\\ B=\\dfrac{1}{a^2-1}$，即 $y^*=\\dfrac{\\sin x}{a^2-1}$。\n\n情形二：$a=1$，此时 $\\pm i$ 是单特征根，设 $y^*=x(A\\cos x+B\\sin x)$。计算\n$y^{*\\prime}=A\\cos x+B\\sin x+x(-A\\sin x+B\\cos x)$，\n$y^{*\\prime\\prime}=-2A\\sin x+2B\\cos x-x(A\\cos x+B\\sin x)$，\n代入 $y''+y=\\sin x$ 得 $-2A\\sin x+2B\\cos x=\\sin x$，故 $A=-\\dfrac12,\\ B=0$，即 $y^*=-\\dfrac{x}{2}\\cos x$。\n\n综上，原方程通解为：当 $a\\neq1$ 时 $y=C_1\\cos ax+C_2\\sin ax+\\dfrac{\\sin x}{a^2-1}$；当 $a=1$ 时 $y=C_1\\cos x+C_2\\sin x-\\dfrac{x}{2}\\cos x$，其中 $C_1,C_2$ 为任意常数。"
+  },
+  {
+   "i": 1452,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-8",
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；定积分的概念和基本性质\n\n证明：作换元 $x=\\lambda t$（$0<\\lambda<1$，$t\\in[0,1]$），$dx=\\lambda\\,dt$，则\n$$\\int_0^{\\lambda}f(x)\\,dx=\\lambda\\int_0^{1}f(\\lambda t)\\,dt .$$\n因 $0<\\lambda<1$，对任意 $t\\in[0,1]$ 有 $0\\le \\lambda t\\le t\\le 1$；又 $f$ 在 $[0,1]$ 上递减，故\n$$f(\\lambda t)\\ge f(t),\\qquad t\\in[0,1].$$\n由定积分的保序性（比较性质），\n$$\\int_0^{1}f(\\lambda t)\\,dt\\ge \\int_0^{1}f(t)\\,dt .$$\n于是\n$$\\int_0^{\\lambda}f(x)\\,dx=\\lambda\\int_0^{1}f(\\lambda t)\\,dt\\ge \\lambda\\int_0^{1}f(t)\\,dt=\\lambda\\int_0^{1}f(x)\\,dx,$$\n即当 $0<\\lambda<1$ 时 $\\displaystyle\\int_0^{\\lambda}f(x)\\,dx\\ge\\lambda\\int_0^{1}f(x)\\,dx$。证毕。\n\n（另证：令 $F(\\lambda)=\\int_0^{\\lambda}f(x)dx-\\lambda\\int_0^1f(x)dx$，则 $F(0)=F(1)=0$，$F'(\\lambda)=f(\\lambda)-\\int_0^1f(x)dx$。由积分中值定理存在 $\\xi\\in[0,1]$ 使 $\\int_0^1f=f(\\xi)$，故 $\\lambda<\\xi$ 时 $F'(\\lambda)=f(\\lambda)-f(\\xi)\\ge0$，$\\lambda>\\xi$ 时 $F'(\\lambda)\\le0$，即 $F$ 先增后减，从而 $F(\\lambda)\\ge\\min\\{F(0),F(1)\\}=0$。）"
+  },
+  {
+   "i": 1453,
+   "a": "$\\dfrac{448\\pi}{15}$",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用\n\n先写出曲线：当 $|x|\\le 1$ 时 $x^2-1\\le0$，$y=3-(1-x^2)=2+x^2$；当 $|x|\\ge1$ 时 $y=3-(x^2-1)=4-x^2$。令 $y=0$ 得 $x=\\pm2$。故曲线与 $x$ 轴围成的封闭图形位于 $-2\\le x\\le 2$，$0\\le y\\le y(x)$，且关于 $y$ 轴对称。\n\n绕直线 $y=3$ 旋转。对固定的 $x\\in[-2,2]$，图形上纵坐标从 $0$ 到 $y(x)$，绕 $y=3$ 旋转所得截面为圆环：外半径 $R=3-0=3$，内半径 $r=3-y(x)$，故\n$$V=\\pi\\int_{-2}^{2}\\big[3^2-(3-y(x))^2\\big]dx\n=2\\pi\\left[\\int_0^1\\big(9-(1-x^2)^2\\big)dx+\\int_1^2\\big(9-(x^2-1)^2\\big)dx\\right],$$\n其中 $0\\le x\\le1$ 时 $3-y=1-x^2$，$1\\le x\\le2$ 时 $3-y=x^2-1$。\n\n计算：\n$9-(1-x^2)^2=8+2x^2-x^4$，\n$\\displaystyle\\int_0^1(8+2x^2-x^4)dx=8+\\frac23-\\frac15=\\frac{127}{15}$；\n\n$9-(x^2-1)^2=8+2x^2-x^4$，\n$\\displaystyle\\int_1^2(8+2x^2-x^4)dx=\\Big[8x+\\frac{2x^3}{3}-\\frac{x^5}{5}\\Big]_1^2=\\Big(16+\\frac{16}{3}-\\frac{32}{5}\\Big)-\\Big(8+\\frac23-\\frac15\\Big)=\\frac{97}{15}$。\n\n故\n$$V=2\\pi\\left(\\frac{127}{15}+\\frac{97}{15}\\right)=2\\pi\\cdot\\frac{224}{15}=\\frac{448\\pi}{15}.$$\n\n即所求旋转体体积为 $\\dfrac{448\\pi}{15}$。"
+  },
+  {
+   "i": 1801,
+   "a": "$\\ln 3$",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法\n\n被积函数中含 $|x|$，按 $x<0$ 与 $x\\ge0$ 分段：\n当 $-2\\le x\\le 0$ 时 $|x|=-x$，故 $x+|x|=0$，被积函数为 $0$；\n当 $0\\le x\\le 2$ 时 $|x|=x$，故 $x+|x|=2x$。\n\n于是\n$$\\int_{-2}^{2}\\frac{x+|x|}{2+x^2}dx=\\int_0^2\\frac{2x}{2+x^2}dx .$$\n因 $d(2+x^2)=2x\\,dx$，由牛顿-莱布尼茨公式（凑微分）\n$$\\int_0^2\\frac{2x}{2+x^2}dx=\\int_0^2\\frac{d(2+x^2)}{2+x^2}=\\Big[\\ln(2+x^2)\\Big]_0^2=\\ln 6-\\ln 2=\\ln 3 .$$\n\n故应填 $\\ln 3$。"
+  },
+  {
+   "i": 1802,
+   "a": "$1$",
+   "atoms": [
+    "H2-1"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念\n\n由 $f'(x_0)=-1$ 及导数定义（可导必可用增量线性主部表示）：\n$$f(x_0+\\Delta x)-f(x_0)=f'(x_0)\\Delta x+o(\\Delta x).$$\n取 $\\Delta x=-2x$ 与 $\\Delta x=-x$，得\n$$f(x_0-2x)-f(x_0)=-2xf'(x_0)+o(x)=2x+o(x),$$\n$$f(x_0-x)-f(x_0)=-xf'(x_0)+o(x)=x+o(x).$$\n两式相减：\n$$f(x_0-2x)-f(x_0-x)=-xf'(x_0)+o(x)=x+o(x).$$\n因此\n$$\\lim_{x\\to0}\\frac{x}{f(x_0-2x)-f(x_0-x)}=\\lim_{x\\to0}\\frac{x}{x+o(x)}=\\lim_{x\\to0}\\frac{1}{1+o(x)/x}=1 .$$\n\n故应填 $1$。"
+  }
+ ]
+}

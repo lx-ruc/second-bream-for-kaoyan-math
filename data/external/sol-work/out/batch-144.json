@@ -1,0 +1,62 @@
+{
+ "batch": "144",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 979,
+   "a": "A",
+   "atoms": [
+    "L5-4",
+    "L5-3",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】实对称矩阵的特征值、特征向量及其相似对角矩阵；矩阵可相似对角化的充分必要条件及相似对角矩阵；相似变换、相似矩阵的概念及性质。矩阵 $\\boldsymbol A$ 的元素全为 $1$，秩为 $1$，且 $\\boldsymbol A^2=4\\boldsymbol A$。因此 $\\boldsymbol A$ 的特征值只能是 $4$ 或 $0$；又 $\\operatorname{tr}\\boldsymbol A=4$，故特征值为 $4,0,0,0$。由于 $\\boldsymbol A$ 是实对称矩阵，必可正交对角化，即存在正交矩阵 $\\boldsymbol Q$，使 $\\boldsymbol Q^{\\mathrm T}\\boldsymbol A\\boldsymbol Q=\\operatorname{diag}(4,0,0,0)=\\boldsymbol B$。正交变换既是相似变换，也是合同变换，所以 $\\boldsymbol A$ 与 $\\boldsymbol B$ 既相似又合同。故选 A。"
+  },
+  {
+   "i": 980,
+   "a": "A",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。由题意每次投掷非正即反，故 $X+Y=n$，即 $Y=n-X$。于是 $\\operatorname{Cov}(X,Y)=\\operatorname{Cov}(X,n-X)=-\\operatorname{Cov}(X,X)=-D(X)$。又 $D(Y)=D(n-X)=D(X)$，而 $X$ 非退化，$D(X)>0$，所以相关系数 $\\rho_{XY}=\\dfrac{\\operatorname{Cov}(X,Y)}{\\sqrt{D(X)}\\sqrt{D(Y)}}=-1$。故选 A。"
+  },
+  {
+   "i": 981,
+   "a": "$-\\dfrac{1}{2}\\left(e^{-2x}\\arctan e^x+e^{-x}+\\arctan e^x\\right)+C$",
+   "atoms": [
+    "H3-8",
+    "H3-3",
+    "H3-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；基本积分公式；原函数和不定积分的概念。令 $u=\\arctan e^x$，$\\mathrm dv=e^{-2x}\\mathrm dx$，则 $\\mathrm du=\\dfrac{e^x}{1+e^{2x}}\\mathrm dx$，$v=-\\dfrac12 e^{-2x}$。由分部积分法，$I=-\\dfrac12 e^{-2x}\\arctan e^x+\\dfrac12\\int \\dfrac{e^{-x}}{1+e^{2x}}\\mathrm dx$。对后一积分令 $t=e^x$，则 $\\mathrm dx=\\dfrac{\\mathrm dt}{t}$，且 $e^{-x}=1/t$，故 $\\int \\dfrac{e^{-x}}{1+e^{2x}}\\mathrm dx=\\int \\dfrac{\\mathrm dt}{t^2(1+t^2)}=\\int\\left(\\dfrac1{t^2}-\\dfrac1{1+t^2}\\right)\\mathrm dt=-\\dfrac1t-\\arctan t=-e^{-x}-\\arctan e^x$。代回得 $I=-\\dfrac12 e^{-2x}\\arctan e^x-\\dfrac12 e^{-x}-\\dfrac12\\arctan e^x+C$。"
+  },
+  {
+   "i": 982,
+   "a": "51",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分。设 $g(x)=f(x,x)$，则 $\\varphi(x)=f(x,g(x))$。由 $f$ 在 $(1,1)$ 可微，且 $g(1)=f(1,1)=1$，$g'(x)=f_x(x,x)+f_y(x,x)$，所以 $g'(1)=2+3=5$。再由多元复合函数求导法，$\\varphi'(x)=f_x(x,g(x))+f_y(x,g(x))g'(x)$。在 $x=1$ 时，$(x,g(x))=(1,1)$，故 $\\varphi(1)=f(1,1)=1$，$\\varphi'(1)=2+3\\cdot5=17$。于是 $\\left.\\dfrac{\\mathrm d}{\\mathrm dx}\\varphi^3(x)\\right|_{x=1}=3\\varphi^2(1)\\varphi'(1)=3\\cdot1^2\\cdot17=51$。"
+  },
+  {
+   "i": 983,
+   "a": "$f(x)=1+\\displaystyle\\sum_{n=1}^{\\infty}\\frac{2(-1)^{n-1}}{4n^2-1}x^{2n}\\ (|x|\\le1),\\quad \\sum_{n=1}^{\\infty}\\frac{(-1)^n}{1-4n^2}=\\frac{\\pi-2}{4}$",
+   "atoms": [
+    "H7-12",
+    "H7-11",
+    "H7-9"
+   ],
+   "sol": "【大纲知识点】初等函数的幂级数展开式；简单幂级数的和函数的求法；幂级数的和函数。由 $\\arctan x=\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n}{2n+1}x^{2n+1}$（$|x|\\le1$），当 $x\\ne0$ 时，$f(x)=\\left(\\dfrac1x+x\\right)\\arctan x=(1+x^2)\\sum_{n=0}^{\\infty}\\dfrac{(-1)^n}{2n+1}x^{2n}$。展开并合并同类项，常数项为 $1$；对 $x^{2n}$（$n\\ge1$），系数为 $\\dfrac{(-1)^n}{2n+1}+\\dfrac{(-1)^{n-1}}{2n-1}=\\dfrac{2(-1)^{n-1}}{4n^2-1}$。该式在 $x=0$ 也给出 $f(0)=1$，故 $f(x)=1+\\sum_{n=1}^{\\infty}\\dfrac{2(-1)^{n-1}}{4n^2-1}x^{2n}$，且因系数绝对收敛，展开式在 $|x|\\le1$ 上成立。取 $x=1$，得 $f(1)=1+2\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n-1}}{4n^2-1}$。又 $f(1)=2\\arctan1=\\dfrac{\\pi}{2}$，所以 $\\sum_{n=1}^{\\infty}\\dfrac{(-1)^{n-1}}{4n^2-1}=\\dfrac{\\pi-2}{4}$。注意到 $\\dfrac{(-1)^n}{1-4n^2}=\\dfrac{(-1)^{n+1}}{4n^2-1}=\\dfrac{(-1)^{n-1}}{4n^2-1}$，故所求级数之和为 $\\dfrac{\\pi-2}{4}$。"
+  },
+  {
+   "i": 984,
+   "a": "-24",
+   "atoms": [
+    "H6-10",
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】斯托克斯公式；两类曲线积分的概念、性质及计算。记 $P=y^2-z^2$，$Q=2z^2-x^2$，$R=3x^2-y^2$。则 $\\operatorname{rot}\\boldsymbol F=\\left(R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\right)=(-2y-4z,\\ -2z-6x,\\ -2x-2y)$。取曲面 $\\Sigma$ 为平面 $x+y+z=2$ 被柱面 $|x|+|y|=1$ 截出的部分，其在 $xy$ 面上的投影为 $D:|x|+|y|\\le1$，且 $z=2-x-y$。从 $z$ 轴正向看 $L$ 为逆时针，故由右手法则取 $\\Sigma$ 的上侧，其向量面积元为 $(1,1,1)\\mathrm dx\\mathrm dy$。由斯托克斯公式，$I=\\iint_D\\operatorname{rot}\\boldsymbol F\\cdot(1,1,1)\\,\\mathrm dx\\mathrm dy$。计算得 $\\operatorname{rot}\\boldsymbol F\\cdot(1,1,1)=-8x-4y-6z=-(8x+4y+6z)$。代入 $z=2-x-y$，得 $I=\\iint_D(-2x+2y-12)\\,\\mathrm dx\\mathrm dy$。区域 $D$ 关于 $x$ 轴、$y$ 轴均对称，故 $\\iint_Dx\\,\\mathrm dx\\mathrm dy=\\iint_Dy\\,\\mathrm dx\\mathrm dy=0$，且 $D$ 的面积为 $2$，于是 $I=-12\\cdot2=-24$。"
+  }
+ ]
+}

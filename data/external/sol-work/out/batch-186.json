@@ -1,0 +1,57 @@
+{
+ "batch": "186",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1637,
+   "a": "D",
+   "atoms": [
+    "H5-S2-1"
+   ],
+   "sol": "【大纲知识点】[数学二] 二重积分的概念、基本性质和计算（直角坐标、极坐标）。积分区域 $D$ 为半径 $2$ 的四分之一圆盘，面积为 $\\dfrac14\\pi\\cdot 2^2=\\pi$，且关于直线 $y=x$ 对称。记所求积分为 $I$，将 $x,y$ 互换，得\n$$I=\\iint_D\\frac{a\\sqrt{f(y)}+b\\sqrt{f(x)}}{\\sqrt{f(y)}+\\sqrt{f(x)}}\\,\\mathrm d\\sigma.$$\n与原式相加：\n$$2I=\\iint_D\\frac{(a+b)(\\sqrt{f(x)}+\\sqrt{f(y)})}{\\sqrt{f(x)}+\\sqrt{f(y)}}\\,\\mathrm d\\sigma=(a+b)\\iint_D\\mathrm d\\sigma=(a+b)\\pi.$$\n故 $I=\\dfrac{a+b}{2}\\pi$。故选 D。"
+  },
+  {
+   "i": 1638,
+   "a": "D",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】[数学二] 函数间断点的类型；[数学二] 函数连续的概念。函数无定义的点为 $x=0$ 与 $x=1$。\n\n当 $x\\to0$ 时，令 $u=\\dfrac{x}{x-1}$，则 $u\\sim -x\\to0$，且\n$$f(x)=\\frac1{e^u-1}\\sim\\frac1u=\\frac{x-1}{x}\\sim-\\frac1x.$$\n因此 $x\\to0^+$ 时 $f(x)\\to-\\infty$，$x\\to0^-$ 时 $f(x)\\to+\\infty$，$x=0$ 为无穷间断点，属于第二类间断点。\n\n当 $x\\to1^+$ 时，$\\dfrac{x}{x-1}\\to+\\infty$，故 $e^{x/(x-1)}\\to+\\infty$，$f(x)\\to0$；当 $x\\to1^-$ 时，$\\dfrac{x}{x-1}\\to-\\infty$，故 $e^{x/(x-1)}\\to0$，$f(x)\\to -1$。两个单侧极限均存在但不相等，所以 $x=1$ 为跳跃间断点，属于第一类间断点。\n\n故选 D。"
+  },
+  {
+   "i": 1639,
+   "a": "\\dfrac{1}{2}",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】[数学二] 积分上限的函数及其导数。先对分母作变量代换 $u=x-t$，得\n$$\\int_0^x f(x-t)\\,\\mathrm dt=\\int_0^x f(u)\\,\\mathrm du,$$\n故原式为\n$$\\lim_{x\\to0}\\frac{\\displaystyle\\int_0^x(x-t)f(t)\\,\\mathrm dt}{\\displaystyle x\\int_0^x f(t)\\,\\mathrm dt}.$$\n对分子、分母分别作代换 $t=xs$：\n$$\\int_0^x(x-t)f(t)\\,\\mathrm dt=x^2\\int_0^1(1-s)f(xs)\\,\\mathrm ds,$$\n$$\\int_0^x f(t)\\,\\mathrm dt=x\\int_0^1 f(xs)\\,\\mathrm ds,$$\n于是原极限等于\n$$\\lim_{x\\to0}\\frac{\\displaystyle\\int_0^1(1-s)f(xs)\\,\\mathrm ds}{\\displaystyle\\int_0^1 f(xs)\\,\\mathrm ds}.$$\n由于 $f(x)$ 连续且 $f(0)\\ne0$，令 $x\\to0$ 时，$f(xs)\\to f(0)$，故分子趋于 $f(0)\\displaystyle\\int_0^1(1-s)\\,\\mathrm ds=\\dfrac{f(0)}2$，分母趋于 $f(0)$。所以原极限为\n$$\\frac{\\frac{f(0)}2}{f(0)}=\\frac12.$$\n最终结果为 $\\dfrac12$。"
+  },
+  {
+   "i": 1640,
+   "a": "x=\\ln y-\\frac12+\\frac{1}{2y},\\quad y\\ge 1",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值。\n\n两曲线 $C_1:y=\\frac12(1+\\mathrm e^x)$ 与 $C_2:y=\\mathrm e^x$ 的交点满足 $\\frac12(1+\\mathrm e^x)=\\mathrm e^x$，得 $x=0,y=1$。依据题干及常见图形，考察由点 $(0,1)$ 出发的第一象限部分，即 $x\\ge0,y\\ge1$。在 $C_2$ 上取 $M(x,y)$，则 $y=\\mathrm e^x$，即 $x=\\ln y$。\n\n当 $t\\ge0$ 时，$C_2$ 在 $C_1$ 上方，所以\n$$S_1(x)=\\int_0^x\\left[\\mathrm e^t-\\frac12(1+\\mathrm e^t)\\right]\\mathrm dt\n=\\frac12\\int_0^x(\\mathrm e^t-1)\\mathrm dt\n=\\frac12(\\mathrm e^x-1-x).$$\n由 $y=\\mathrm e^x$，得\n$$S_1(x)=\\frac12(y-1-\\ln y).$$\n\n设 $C_3$ 的方程为 $x=\\varphi(y)$。因 $C_3$ 过点 $(0,1)$，故 $\\varphi(1)=0$。按图形 $C_3$ 位于 $C_2$ 的左侧，在水平条带 $1\\le t\\le y$ 上，$C_2$ 的横坐标为 $\\ln t$，$C_3$ 的横坐标为 $\\varphi(t)$，故\n$$S_2(y)=\\int_1^y\\bigl[\\ln t-\\varphi(t)\\bigr]\\mathrm dt.$$\n\n由 $S_1(x)=S_2(y)$ 得\n$$\\int_1^y\\bigl[\\ln t-\\varphi(t)\\bigr]\\mathrm dt=\\frac12(y-1-\\ln y).$$\n两边对 $y$ 求导：\n$$\\ln y-\\varphi(y)=\\frac12\\left(1-\\frac1y\\right),$$\n于是\n$$\\varphi(y)=\\ln y-\\frac12+\\frac{1}{2y}.$$\n检验：$\\varphi(1)=0$；且 $\\varphi'(y)=\\frac1y-\\frac{1}{2y^2}=\\frac{2y-1}{2y^2}>0\\ (y\\ge1)$，曲线单调增，并且\n$$\\varphi(y)-\\ln y=-\\frac12+\\frac{1}{2y}\\le0,$$\n与所取位置一致。\n\n故曲线 $C_3$ 的方程为\n$$x=\\ln y-\\frac12+\\frac{1}{2y},\\qquad y\\ge1.$$"
+  },
+  {
+   "i": 1641,
+   "a": "$y=2x+\\sqrt{1-x^2}$",
+   "atoms": [
+    "H8-6",
+    "H8-1"
+   ],
+   "sol": "【大纲知识点】二阶常系数齐次线性微分方程；常微分方程的基本概念。令 $y(x)=Y(t)$，其中 $x=\\cos t\\ (0<t<\\pi)$，则 $\\dfrac{dx}{dt}=-\\sin t\\ne0$。由链式法则，$y'=\\dfrac{dy}{dx}=\\dfrac{Y'(t)}{x'(t)}=-\\dfrac{Y'(t)}{\\sin t}$，进而 $y''=\\dfrac{d}{dx}y'=\\dfrac1{x'(t)}\\dfrac{d}{dt}\\left(-\\dfrac{Y'}{\\sin t}\\right)=\\dfrac{Y''\\sin t-Y'\\cos t}{\\sin^3 t}$。代入原方程，利用 $1-x^2=\\sin^2t$，得 $\\sin^2t\\cdot\\dfrac{Y''\\sin t-Y'\\cos t}{\\sin^3 t}+\\cos t\\cdot\\dfrac{Y'}{\\sin t}+Y=0$，即 $Y''-\\cot t\\,Y'+\\cot t\\,Y'+Y=0$，化简为 $Y''+Y=0$。这是二阶常系数齐次线性微分方程，其通解为 $Y=C_1\\cos t+C_2\\sin t$。因 $0<t<\\pi$，有 $\\cos t=x$，$\\sin t=\\sqrt{1-x^2}$，故原方程的通解为 $y=C_1x+C_2\\sqrt{1-x^2}$。求导得 $y'=C_1-\\dfrac{C_2x}{\\sqrt{1-x^2}}$。由 $y|_{x=0}=1$ 得 $C_2=1$；由 $y'|_{x=0}=2$ 得 $C_1=2$。因此所求特解为 $y=2x+\\sqrt{1-x^2}$。"
+  },
+  {
+   "i": 1642,
+   "a": "最大值为 $3$，最小值为 $-2$",
+   "atoms": [
+    "H5-8"
+   ],
+   "sol": "【大纲知识点】多元函数的极值和条件极值、最大值和最小值。由全微分 $\\mathrm d z=2x\\,\\mathrm d x-2y\\,\\mathrm d y$ 可知 $\\frac{\\partial z}{\\partial x}=2x,\\ \\frac{\\partial z}{\\partial y}=-2y$。积分得 $z=x^2-y^2+C$。又由 $f(1,1)=2$，有 $1-1+C=2$，故 $C=2$，于是 $f(x,y)=x^2-y^2+2$。区域内部驻点满足 $f_x=2x=0,\\ f_y=-2y=0$，得驻点 $(0,0)$，且 $f(0,0)=2$。在边界 $x^2+\\frac{y^2}{4}=1$ 上，有 $y^2=4(1-x^2)$，其中 $-1\\le x\\le 1$，代入得 $f(x,y)=x^2-4(1-x^2)+2=5x^2-2$。当 $x=0$ 时取最小值 $-2$，对应点 $(0,\\pm 2)$；当 $x=\\pm1$ 时取最大值 $3$，对应点 $(\\pm1,0)$。比较内部驻点值 $2$ 与边界上的最值，可得 $f(x,y)$ 在椭圆域上的最大值为 $3$，最小值为 $-2$。"
+  }
+ ]
+}

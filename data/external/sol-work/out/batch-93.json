@@ -1,0 +1,56 @@
+{
+ "batch": "93",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1079,
+   "a": "$\\ln 2$",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。由\n$$\\frac{x+2a}{x-a}=1+\\frac{3a}{x-a},$$\n当 $x\\to\\infty$ 时，$\\frac{3a}{x-a}\\to0$，故\n$$\\ln\\left(1+\\frac{3a}{x-a}\\right)\\sim \\frac{3a}{x-a}.$$\n于是\n$$\\lim_{x\\to\\infty}x\\ln\\left(\\frac{x+2a}{x-a}\\right)^x\n=\\lim_{x\\to\\infty}x\\cdot\\frac{3a}{x-a}=3a.$$\n因此原极限为 $\\mathrm e^{3a}=8$，从而 $3a=\\ln 8=3\\ln2$，即 $a=\\ln2$。"
+  },
+  {
+   "i": 1080,
+   "a": "$2x+2y-3z=0$",
+   "atoms": [
+    "H4-11",
+    "H4-13"
+   ],
+   "sol": "【大纲知识点】平面方程；平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件。设所求平面的法向量为 $\\boldsymbol n$。该平面经过原点及点 $P(6,-3,2)$，故 $\\boldsymbol n\\perp\\overrightarrow{OP}=(6,-3,2)$；又因它与平面 $4x-y+2z=8$ 垂直，故 $\\boldsymbol n\\perp(4,-1,2)$。取\n$$\\boldsymbol n=\\overrightarrow{OP}\\times(4,-1,2)\n=\\begin{vmatrix}\\boldsymbol i&\\boldsymbol j&\\boldsymbol k\\\\6&-3&2\\\\4&-1&2\\end{vmatrix}\n=(-4,-4,6),$$\n可取 $\\boldsymbol n=(-2,-2,3)$（等价地取 $(2,2,-3)$）。所求平面经过原点，故方程为\n$$2x+2y-3z=0.$$\n检验：点 $(6,-3,2)$ 满足 $12-6-6=0$，且 $(2,2,-3)\\cdot(4,-1,2)=0$。"
+  },
+  {
+   "i": 1081,
+   "a": "$y=\\mathrm e^x(C_1\\cos x+C_2\\sin x)+\\mathrm e^x$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。对应齐次方程的特征方程为\n$$r^2-2r+2=0,$$\n其特征根为 $r=1\\pm i$，故齐次方程通解为\n$$y_h=\\mathrm e^x(C_1\\cos x+C_2\\sin x).$$\n由于自由项 $\\mathrm e^x$ 中指数系数 $1$ 不是特征根，设特解 $y^*=A\\mathrm e^x$，代入原方程得\n$$A\\mathrm e^x-2A\\mathrm e^x+2A\\mathrm e^x=A\\mathrm e^x=\\mathrm e^x,$$\n故 $A=1$，即 $y^*=\\mathrm e^x$。因此通解为\n$$y=\\mathrm e^x(C_1\\cos x+C_2\\sin x)+\\mathrm e^x,$$\n其中 $C_1,C_2$ 为任意常数。"
+  },
+  {
+   "i": 1082,
+   "a": "$\\dfrac12$",
+   "atoms": [
+    "H5-S1-3"
+   ],
+   "sol": "【大纲知识点】方向导数和梯度。记 $r=\\sqrt{y^2+z^2}$，则 $u=\\ln(x+r)$。在点 $A(1,0,1)$ 处，$r=1$，$x+r=2$，且\n$$u_x=\\frac1{x+r}=\\frac12,\\qquad\nu_y=\\frac{y}{r(x+r)}=0,\\qquad\nu_z=\\frac{z}{r(x+r)}=\\frac12.$$\n故 $\\nabla u(A)=\\left(\\frac12,0,\\frac12\\right)$。方向 $A\\to B$ 的向量为\n$$\\overrightarrow{AB}=(3-1,-2-0,2-1)=(2,-2,1),$$\n单位方向向量为\n$$\\boldsymbol l=\\frac{(2,-2,1)}{\\sqrt{2^2+(-2)^2+1^2}}=\\left(\\frac23,-\\frac23,\\frac13\\right).$$\n因此方向导数为\n$$\\left.\\frac{\\partial u}{\\partial l}\\right|_A=\\nabla u(A)\\cdot\\boldsymbol l\n=\\frac12\\cdot\\frac23+0\\cdot\\left(-\\frac23\\right)+\\frac12\\cdot\\frac13\n=\\frac12.$$"
+  },
+  {
+   "i": 1083,
+   "a": "$2$",
+   "atoms": [
+    "L2-12"
+   ],
+   "sol": "【大纲知识点】矩阵的秩。计算矩阵 $\\boldsymbol B$ 的行列式：按第二行展开，\n$$\\det\\boldsymbol B=2\\begin{vmatrix}1&2\\\\-1&3\\end{vmatrix}=2(3+2)=10\\ne0.$$\n故 $\\boldsymbol B$ 为可逆矩阵。右乘可逆矩阵不改变矩阵的秩，因此\n$$r(\\boldsymbol A\\boldsymbol B)=r(\\boldsymbol A)=2.$$"
+  },
+  {
+   "i": 1084,
+   "a": "D",
+   "atoms": [
+    "H5-5",
+    "H5-S1-1"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分；全微分存在的必要条件和充分条件。令\n$$P(x,y)=\\frac{x+ay}{(x+y)^2},\\qquad Q(x,y)=\\frac{y}{(x+y)^2}.$$\n若 $P\\,\\mathrm dx+Q\\,\\mathrm dy$ 为某函数的全微分，则需满足\n$$\\frac{\\partial P}{\\partial y}=\\frac{\\partial Q}{\\partial x}.$$\n计算得\n$$\\frac{\\partial P}{\\partial y}\n=\\frac{a(x+y)-2(x+ay)}{(x+y)^3}\n=\\frac{(a-2)x-ay}{(x+y)^3},$$\n$$\\frac{\\partial Q}{\\partial x}\n=-\\frac{2y}{(x+y)^3}.$$\n令两式相等，得\n$$(a-2)x-ay=-2y,$$\n比较系数得 $a-2=0$，且 $-a=-2$，故 $a=2$。此时 $\\partial P/\\partial y=\\partial Q/\\partial x$，确为全微分。故选 D。"
+  }
+ ]
+}

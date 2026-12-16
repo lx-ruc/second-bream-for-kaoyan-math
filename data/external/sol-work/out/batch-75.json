@@ -1,0 +1,61 @@
+{
+ "batch": "75",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1135,
+   "a": "$\\dfrac{1}{8}\\tan^2\\dfrac{x}{2}+\\dfrac14\\ln\\left|\\tan\\dfrac{x}{2}\\right|+C$",
+   "atoms": [
+    "H3-S1-1",
+    "H3-S2-1",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】[数学一] 有理函数、三角函数有理式和简单无理函数的积分；[数学二] 有理函数、三角函数有理式和简单无理函数的积分；[数学一/数学二] 不定积分和定积分的换元积分法与分部积分法。\n被积函数为三角函数有理式，先化为 $\\sin 2x+2\\sin x=2\\sin x(\\cos x+1)$。令 $t=\\tan\\dfrac{x}{2}$，则 $\\sin x=\\dfrac{2t}{1+t^2}$，$\\cos x=\\dfrac{1-t^2}{1+t^2}$，$\\mathrm dx=\\dfrac{2}{1+t^2}\\mathrm dt$。于是\n$\\sin 2x+2\\sin x=2\\sin x(\\cos x+1)=2\\cdot\\dfrac{2t}{1+t^2}\\cdot\\dfrac{2}{1+t^2}=\\dfrac{8t}{(1+t^2)^2}$。\n因此\n$\\displaystyle \\int\\frac{\\mathrm dx}{\\sin 2x+2\\sin x}=\\int\\frac{\\frac{2}{1+t^2}}{\\frac{8t}{(1+t^2)^2}}\\,\\mathrm dt=\\frac14\\int\\frac{1+t^2}{t}\\,\\mathrm dt$。\n$\\displaystyle=\\frac14\\int\\left(t+\\frac1t\\right)\\mathrm dt=\\frac{t^2}{8}+\\frac14\\ln|t|+C$。\n代回 $t=\\tan\\dfrac{x}{2}$，得\n$\\displaystyle \\int\\frac{\\mathrm dx}{\\sin 2x+2\\sin x}=\\frac18\\tan^2\\dfrac{x}{2}+\\frac14\\ln\\left|\\tan\\dfrac{x}{2}\\right|+C$。\n求导可验证：设 $F(x)=\\frac18\\tan^2\\frac x2+\\frac14\\ln|\\tan\\frac x2|$，则 $F'(x)=\\frac1{\\sin 2x+2\\sin x}$，故结果正确。"
+  },
+  {
+   "i": 1136,
+   "a": "$\\dfrac{\\pi^2R}{2}$",
+   "atoms": [
+    "H6-7",
+    "H6-8"
+   ],
+   "sol": "【大纲知识点】两类曲面积分的概念、性质及计算；两类曲面积分的关系。由题意，曲面 $S$ 由圆柱侧面 $x^2+y^2=R^2$、上底 $z=R$ 和下底 $z=-R$ 组成，取外侧。注意被积函数在原点无定义，而原点在围成立体内，故不宜直接对整块闭曲面使用高斯公式；应按三个曲面分别计算。记 $S_1$ 为圆柱侧面，$S_2,S_3$ 分别为上、下底面。\n\n在上下底面上，外法向沿竖直方向，故 $\\mathrm dy\\mathrm dz$ 的有向投影为零；而 $z=R$ 与 $z=-R$ 时 $z^2=R^2$，且在相同 $(x,y)$ 处分母 $x^2+y^2+R^2$ 相同。上底取上侧，$\\mathrm dx\\mathrm dy$ 取正；下底取下侧，$\\mathrm dx\\mathrm dy$ 取负，因此上下底面的积分互相抵消：\n$$\\iint_{S_2}\\frac{z^2}{x^2+y^2+z^2}\\,\\mathrm dx\\mathrm dy\n+\\iint_{S_3}\\frac{z^2}{x^2+y^2+z^2}\\,\\mathrm dx\\mathrm dy=0.$$\n\n在圆柱侧面上，外法向为 $(\\cos\\theta,\\sin\\theta,0)$，且法向无 $z$ 分量，故 $\\mathrm dx\\mathrm dy$ 项积分为零。参数化为\n$$x=R\\cos\\theta,\\quad y=R\\sin\\theta,\\quad z=z,\\qquad 0\\le \\theta\\le 2\\pi,\\ -R\\le z\\le R,$$\n外侧向量面积元为\n$$(\\mathrm dy\\mathrm dz,\\mathrm dz\\mathrm dx,\\mathrm dx\\mathrm dy)\n=(R\\cos\\theta,R\\sin\\theta,0)\\,\\mathrm d\\theta\\mathrm dz.$$\n于是\n$$\\iint_S\\frac{x\\,\\mathrm dy\\mathrm dz+z^2\\,\\mathrm dx\\mathrm dy}{x^2+y^2+z^2}\n=\\int_{-R}^{R}\\int_0^{2\\pi}\n\\frac{R\\cos\\theta}{R^2+z^2}\\cdot R\\cos\\theta\\,\\mathrm d\\theta\\mathrm dz.$$\n因为\n$$\\int_0^{2\\pi}\\cos^2\\theta\\,\\mathrm d\\theta=\\pi,\\qquad\n\\int_{-R}^{R}\\frac{\\mathrm dz}{R^2+z^2}\n=\\frac1R\\left[\\arctan\\frac zR\\right]_{-R}^{R}\n=\\frac{\\pi}{2R},$$\n故原积分为\n$$R^2\\cdot \\pi\\cdot\\frac{\\pi}{2R}=\\frac{\\pi^2R}{2}.$$\n最终结果为 $\\displaystyle \\frac{\\pi^2R}{2}$。"
+  },
+  {
+   "i": 1137,
+   "a": "$f(x)=2\\cos x+\\sin x+x^2-2$；通解为 $y(2x+\\cos x-2\\sin x)+\\dfrac12x^2y^2=C$（$C$ 为任意常数）",
+   "atoms": [
+    "H8-S1-3"
+   ],
+   "sol": "【大纲知识点】可用简单的变量代换求解的某些微分方程\n\n令 $P(x,y)=xy(x+y)-f(x)y=x^2y+xy^2-f(x)y$，$Q(x,y)=f'(x)+x^2y$。该方程为全微分方程的充要条件是 $\\dfrac{\\partial P}{\\partial y}=\\dfrac{\\partial Q}{\\partial x}$。\n\n计算得\n$\\dfrac{\\partial P}{\\partial y}=x^2+2xy-f(x)$，\n$\\dfrac{\\partial Q}{\\partial x}=f''(x)+2xy$。\n于是由全微分条件得\n$f''(x)+f(x)=x^2$。\n\n对应齐次方程 $f''+f=0$ 的通解为 $C_1\\cos x+C_2\\sin x$。设非齐次方程特解为 $f_p=ax^2+bx+c$，代入 $f''+f=x^2$ 得 $a=1,\\ b=0,\\ c=-2$，即特解为 $x^2-2$。故\n$f(x)=C_1\\cos x+C_2\\sin x+x^2-2$。\n由 $f(0)=0$ 得 $C_1=2$；又 $f'(x)=-C_1\\sin x+C_2\\cos x+2x$，由 $f'(0)=1$ 得 $C_2=1$。因此\n$f(x)=2\\cos x+\\sin x+x^2-2$，\n$f'(x)=-2\\sin x+\\cos x+2x$。\n\n求全微分方程的原函数。由 $\\dfrac{\\partial u}{\\partial y}=Q$ 可设\n$u(x,y)=\\int Q\\,dy=y f'(x)+\\dfrac12x^2y^2+\\varphi(x)$。\n再令 $\\dfrac{\\partial u}{\\partial x}=P$，即\n$y f''(x)+xy^2+\\varphi'(x)=x^2y+xy^2-f(x)y$。\n整理并用 $f''(x)+f(x)=x^2$，得 $\\varphi'(x)=0$，故 $\\varphi(x)$ 为常数。于是原函数可取为\n$u(x,y)=y f'(x)+\\dfrac12x^2y^2$。\n故全微分方程的通解为\n$y f'(x)+\\dfrac12x^2y^2=C$，\n即\n$y(2x+\\cos x-2\\sin x)+\\dfrac12x^2y^2=C$，其中 $C$ 为任意常数。\n\n综上，$f(x)=2\\cos x+\\sin x+x^2-2$，通解为 $y(2x+\\cos x-2\\sin x)+\\dfrac12x^2y^2=C$。"
+  },
+  {
+   "i": 1138,
+   "a": "证明见解析",
+   "atoms": [
+    "H7-7",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；正项级数收敛性的判别法（比较、比值、根值、积分判别法）。由 $f(x)$ 在 $x=0$ 的某邻域内有二阶连续导数及 $\\lim_{x\\to0}\\frac{f(x)}{x}=0$，先得 $f(0)=0$，且 $f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=0$。在 $0$ 的该邻域内，$f''(x)$ 连续从而有界，设 $|f''(x)|\\le M$。由带拉格朗日余项的泰勒公式，$f(x)=f(0)+f'(0)x+\\frac12 f''(\\xi)x^2=\\frac12 f''(\\xi)x^2$，故当 $|x|$ 充分小时 $|f(x)|\\le \\frac{M}{2}x^2$。于是当 $n$ 充分大时 $\\left|f\\left(\\frac1n\\right)\\right|\\le \\frac{M}{2n^2}$。由于 $p$ 级数 $\\sum_{n=1}^{\\infty}\\frac1{n^2}$ 收敛，由正项级数比较判别法知 $\\sum_{n=1}^{\\infty}\\left|f\\left(\\frac1n\\right)\\right|$ 收敛；有限个初始项不影响敛散性。因此级数 $\\sum_{n=1}^{\\infty}f\\left(\\frac1n\\right)$ 绝对收敛。"
+  },
+  {
+   "i": 1139,
+   "a": "\\frac{2\\pi}{3}",
+   "atoms": [
+    "H3-S1-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。线段 $AB$ 的参数方程可写为 $(x,y,z)=(1-z,z,z)$，$0\\le z\\le1$。绕 $z$ 轴旋转后，在高度 $z$ 处的水平截面为圆盘，其半径为 $r(z)=\\sqrt{x^2+y^2}=\\sqrt{(1-z)^2+z^2}$，面积为 $\\pi r^2(z)=\\pi[(1-z)^2+z^2]$。于是所围立体体积为 $V=\\int_0^1 \\pi[(1-z)^2+z^2]\\,dz=\\pi\\int_0^1(1-2z+2z^2)\\,dz=\\pi\\left[z-z^2+\\frac{2}{3}z^3\\right]_0^1=\\frac{2\\pi}{3}$。"
+  },
+  {
+   "i": 1140,
+   "a": "(1) 基础解系为 $\\xi_1=(-1,1,0,1)^{\\mathrm T},\\ \\xi_2=(0,0,1,0)^{\\mathrm T}$；(2) 有非零公共解，全部非零公共解为 $c(1,-1,-1,-1)^{\\mathrm T}\\ (c\\ne0)$",
+   "atoms": [
+    "L4-5",
+    "L4-4",
+    "L4-S1-1"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组的基础解系和通解；线性方程组解的性质和解的结构；解空间。(1) 方程组 (I) 的系数矩阵为 $A=\\begin{pmatrix}1&1&0&0\\\\0&1&0&-1\\end{pmatrix}$，其秩为 $2$，未知量个数为 $4$，故解空间维数为 $4-2=2$。由 $x_1+x_2=0,\\ x_2-x_4=0$，得 $x_1=-x_2,\\ x_4=x_2$。令 $x_2=s,x_3=t$，则 $x=(-s,s,t,s)^{\\mathrm T}=s(-1,1,0,1)^{\\mathrm T}+t(0,0,1,0)^{\\mathrm T}$。因此可取基础解系 $\\xi_1=(-1,1,0,1)^{\\mathrm T}$，$\\xi_2=(0,0,1,0)^{\\mathrm T}$，通解为 $c_1\\xi_1+c_2\\xi_2$。(2) 方程组 (II) 的任一解为 $x=k_1(0,1,1,0)^{\\mathrm T}+k_2(-1,2,2,1)^{\\mathrm T}=(-k_2,\\,k_1+2k_2,\\,k_1+2k_2,\\,k_2)^{\\mathrm T}$。代入 (I) 的两个方程，均化为 $k_1+k_2=0$。故有非零公共解当且仅当 $k_2=-k_1$，此时 $x=k_1(1,-1,-1,-1)^{\\mathrm T}$。因此两方程组有非零公共解，全部非零公共解为 $c(1,-1,-1,-1)^{\\mathrm T}\\ (c\\ne0)$。"
+  }
+ ]
+}

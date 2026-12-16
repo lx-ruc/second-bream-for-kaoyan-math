@@ -1,0 +1,59 @@
+{
+ "batch": "151",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1954,
+   "a": "-\\frac{2}{3}",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】[数学三] 二重积分的概念、基本性质和计算（直角坐标、极坐标）。区域 $D$ 由 $y=x,\\ y=-1,\\ x=1$ 围成，即 $D=\\{(x,y)\\mid -1\\le y\\le 1,\\ y\\le x\\le 1\\}$（顶点为 $(-1,-1),(1,-1),(1,1)$）。将积分拆分为\n$$I=\\iint_D y\\,dxdy+\\iint_D xy\\,e^{\\frac{x^2+y^2}{2}}dxdy=I_1+I_2.$$\n对 $I_1$：\n$$I_1=\\int_{-1}^{1}y(1-y)dy=\\left[\\frac{y^2}{2}-\\frac{y^3}{3}\\right]_{-1}^{1}=-\\frac{2}{3}.$$\n对 $I_2$，先对 $x$ 积分：\n$$I_2=\\int_{-1}^{1}ye^{\\frac{y^2}{2}}dy\\int_y^1 xe^{\\frac{x^2}{2}}dx\n=\\int_{-1}^{1}ye^{\\frac{y^2}{2}}\\left(e^{\\frac12}-e^{\\frac{y^2}{2}}\\right)dy\n=e^{\\frac12}\\int_{-1}^{1}ye^{\\frac{y^2}{2}}dy-\\int_{-1}^{1}ye^{y^2}dy=0,$$\n因为被积函数均为奇函数，对称区间上积分为零。故 $I=-\\frac{2}{3}$。最终结果：$-\\frac{2}{3}$。"
+  },
+  {
+   "i": 1955,
+   "a": "p=-\\frac{4}{5},\\ q=3,\\ S_{\\max}=\\frac{225}{32}",
+   "atoms": [
+    "H2-15",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】[数学三] 函数的最大值与最小值；函数的极值。抛物线与 $x$ 轴交于 $x=0$ 与 $x=-\\frac{q}{p}>0$，所围面积\n$$S=\\int_0^{-q/p}(px^2+qx)dx=\\frac{p}{3}\\left(-\\frac{q}{p}\\right)^3+\\frac{q}{2}\\left(-\\frac{q}{p}\\right)^2=\\frac{q^3}{6p^2}.$$\n相切条件：把 $y=5-x$ 代入 $y=px^2+qx$，得 $px^2+(q+1)x-5=0$，相切则判别式为零：\n$$(q+1)^2+20p=0\\ \\Rightarrow\\ p=-\\frac{(q+1)^2}{20}.$$\n切点横坐标 $x_0=-\\frac{q+1}{2p}=\\frac{10}{q+1}$，第一象限要求 $0<x_0<5$，即 $q>1$。代入面积得\n$$S(q)=\\frac{400q^3}{6(q+1)^4}=\\frac{200}{3}\\cdot\\frac{q^3}{(q+1)^4},\\quad q>1.$$\n令 $\\frac{d}{dq}\\ln S=\\frac{3}{q}-\\frac{4}{q+1}=0$，得 $3(q+1)=4q$，即 $q=3$。当 $1<q<3$ 时 $S'>0$，当 $q>3$ 时 $S'<0$，故 $q=3$ 为唯一极大值点也是最大值点。此时\n$$p=-\\frac{(3+1)^2}{20}=-\\frac{4}{5},\\qquad S_{\\max}=\\frac{200}{3}\\cdot\\frac{27}{4^4}=\\frac{225}{32}.$$\n最终结果：$p=-\\frac{4}{5},\\ q=3$，最大值 $S_{\\max}=\\frac{225}{32}$。"
+  },
+  {
+   "i": 1956,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】[数学三] 微分中值定理（罗尔、拉格朗日、柯西、泰勒）。令 $g(x)=xe^{-x}f(x)$。因 $f$ 在 $[0,1]$ 连续、$(0,1)$ 可导，故 $g$ 在 $[0,1]$ 连续、$(0,1)$ 可导，且\n$$g'(x)=e^{-x}\\left[(1-x)f(x)+xf'(x)\\right].$$\n又由 $f(1)=k\\int_0^{1/k}xe^{1-x}f(x)dx$ 得\n$$g(1)=e^{-1}f(1)=e^{-1}k\\int_0^{1/k}xe^{1-x}f(x)dx=k\\int_0^{1/k}xe^{-x}f(x)dx=k\\int_0^{1/k}g(x)dx.$$\n由积分中值定理，存在 $\\eta\\in\\left(0,\\frac1k\\right)$ 使 $\\int_0^{1/k}g(x)dx=\\frac1k g(\\eta)$，从而 $g(1)=g(\\eta)$。因 $0<\\eta<\\frac1k<1$，在 $[\\eta,1]$ 上 $g$ 满足罗尔定理条件，故存在 $\\xi\\in(\\eta,1)\\subset(0,1)$ 使 $g'(\\xi)=0$。而\n$$g'(\\xi)=0\\Leftrightarrow (1-\\xi)f(\\xi)+\\xi f'(\\xi)=0\\Leftrightarrow f'(\\xi)=\\left(1-\\xi^{-1}\\right)f(\\xi).$$\n证毕。"
+  },
+  {
+   "i": 1957,
+   "a": "-\\mathrm{e}^{x}\\ln(1-x),\\ x\\in[-1,1)",
+   "atoms": [
+    "H7-11",
+    "H7-9"
+   ],
+   "sol": "【大纲知识点】[数学三] 简单幂级数的和函数的求法；幂级数的和函数。由 $f_n'(x)-f_n(x)=x^{n-1}e^x$，乘积分因子 $e^{-x}$ 得\n$$\\left(e^{-x}f_n(x)\\right)'=x^{n-1},$$\n积分得 $e^{-x}f_n(x)=\\frac{x^n}{n}+C_n$。由 $f_n(1)=\\frac{e}{n}$ 得 $e^{-1}f_n(1)=\\frac1n=\\frac1n+C_n$，故 $C_n=0$，即\n$$f_n(x)=\\frac{x^n}{n}e^x.$$\n于是\n$$\\sum_{n=1}^{\\infty}f_n(x)=e^x\\sum_{n=1}^{\\infty}\\frac{x^n}{n}=-e^x\\ln(1-x),$$\n其中 $\\sum_{n=1}^{\\infty}\\frac{x^n}{n}$ 的收敛域为 $[-1,1)$（$x=1$ 处发散，$x=-1$ 处条件收敛）。故和函数为 $-e^x\\ln(1-x)$，$x\\in[-1,1)$。"
+  },
+  {
+   "i": 1958,
+   "a": "a=-2,\\ \\boldsymbol{Q}=\\begin{pmatrix}\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\\\ \\frac{1}{\\sqrt{3}}&0&-\\frac{2}{\\sqrt{6}}\\\\ \\frac{1}{\\sqrt{3}}&-\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\end{pmatrix},\\ \\boldsymbol{Q}^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{Q}=\\mathrm{diag}(0,3,-3)",
+   "atoms": [
+    "L5-4",
+    "L5-3"
+   ],
+   "sol": "【大纲知识点】[数学三] 实对称矩阵的特征值、特征向量及其相似对角矩阵；矩阵可相似对角化的充分必要条件及相似对角矩阵。(1) 计算得\n$$|\\boldsymbol{A}|=-(a-1)^2(a+2).$$\n方程组有解但不唯一须 $|\\boldsymbol{A}|=0$ 且 $r(\\boldsymbol{A})=r(\\boldsymbol{A}\\mid\\boldsymbol{\\beta})<3$。当 $a=1$ 时 $\\boldsymbol{A}$ 为全 $1$ 矩阵，$\\boldsymbol{Ax}$ 的三个分量相等，不可能等于 $(1,1,-2)^{\\mathrm T}$，无解；当 $a=-2$ 时\n$$\\boldsymbol{A}=\\begin{pmatrix}1&1&-2\\\\1&-2&1\\\\-2&1&1\\end{pmatrix},$$\n三行之和为零，$r(\\boldsymbol{A})=2$；又 $\\boldsymbol{\\beta}=(1,1,-2)^{\\mathrm T}$ 各分量之和为 $0$，与 $\\boldsymbol{A}$ 的列空间条件相容，增广矩阵秩也为 $2$，有无穷多解。故 $a=-2$。\n(2) $a=-2$ 时由特征多项式 $|\\lambda\\boldsymbol{E}-\\boldsymbol{A}|=\\lambda(\\lambda-3)(\\lambda+3)$ 得特征值 $0,3,-3$。对应特征向量分别取\n$$(1,1,1)^{\\mathrm T},\\quad (1,0,-1)^{\\mathrm T},\\quad (1,-2,1)^{\\mathrm T},$$\n它们已两两正交，单位化后得\n$$\\boldsymbol{Q}=\\begin{pmatrix}\\frac{1}{\\sqrt{3}}&\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\\\ \\frac{1}{\\sqrt{3}}&0&-\\frac{2}{\\sqrt{6}}\\\\ \\frac{1}{\\sqrt{3}}&-\\frac{1}{\\sqrt{2}}&\\frac{1}{\\sqrt{6}}\\end{pmatrix},$$\n则 $\\boldsymbol{Q}^{\\mathrm T}\\boldsymbol{Q}=\\boldsymbol{E}$ 且 $\\boldsymbol{Q}^{\\mathrm T}\\boldsymbol{A}\\boldsymbol{Q}=\\mathrm{diag}(0,3,-3)$。"
+  },
+  {
+   "i": 1959,
+   "a": "(1) f(\\boldsymbol{x})=\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{A}^{-1}\\boldsymbol{x}；(2) 规范形相同",
+   "atoms": [
+    "L6-1",
+    "L6-5",
+    "L6-4"
+   ],
+   "sol": "【大纲知识点】[数学三] 二次型及其矩阵表示；二次型的标准形和规范形；惯性定理。(1) 记 $\\boldsymbol{B}=\\left(\\frac{A_{ij}}{|\\boldsymbol{A}|}\\right)$，则\n$$f(x_1,\\cdots,x_n)=\\sum_{i=1}^n\\sum_{j=1}^n\\frac{A_{ij}}{|\\boldsymbol{A}|}x_ix_j=\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{B}\\boldsymbol{x}.$$\n因 $\\boldsymbol{A}$ 对称，$A_{ij}=A_{ji}$，故 $\\boldsymbol{B}$ 对称，且 $\\boldsymbol{B}=\\frac{1}{|\\boldsymbol{A}|}(A_{ij})=\\frac{1}{|\\boldsymbol{A}|}\\boldsymbol{A}^{*}=\\boldsymbol{A}^{-1}$（伴随矩阵元素为 $A_{ji}$）。所以\n$$f(\\boldsymbol{x})=\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{A}^{-1}\\boldsymbol{x},$$\n其矩阵为 $\\boldsymbol{A}^{-1}$。\n(2) 相同。理由：取可逆矩阵 $\\boldsymbol{C}=\\boldsymbol{A}^{-1}$，则\n$$\\boldsymbol{C}^{\\mathrm T}\\boldsymbol{A}\\boldsymbol{C}=(\\boldsymbol{A}^{-1})^{\\mathrm T}\\boldsymbol{A}\\boldsymbol{A}^{-1}=\\boldsymbol{A}^{-1}\\boldsymbol{A}\\boldsymbol{A}^{-1}=\\boldsymbol{A}^{-1},$$\n即 $\\boldsymbol{A}$ 与 $\\boldsymbol{A}^{-1}$ 合同。由惯性定理，合同变换不改变二次型的正、负惯性指数，故 $g(\\boldsymbol{x})=\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{A}\\boldsymbol{x}$ 与 $f(\\boldsymbol{x})=\\boldsymbol{x}^{\\mathrm T}\\boldsymbol{A}^{-1}\\boldsymbol{x}$ 的正、负惯性指数相同，因而规范形相同。（亦可由 $\\boldsymbol{A}$ 与 $\\boldsymbol{A}^{-1}$ 的特征值 $\\lambda_i$ 与 $1/\\lambda_i$ 同号直接得出。）"
+  }
+ ]
+}

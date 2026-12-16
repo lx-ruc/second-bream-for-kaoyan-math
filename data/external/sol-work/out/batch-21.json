@@ -1,0 +1,55 @@
+{
+ "batch": "21",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1236,
+   "a": "$x-1$",
+   "atoms": [
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式\n令 $C=\\int_{0}^{1}f(t)\\,\\mathrm{d}t$，则 $f(x)=x+2C$。对该式两边在 $[0,1]$ 上积分，得\n$$C=\\int_{0}^{1}(t+2C)\\,\\mathrm{d}t=\\left[\\frac{t^{2}}2+2Ct\\right]_{0}^{1}=\\frac12+2C,$$\n解得 $C=-\\frac12$。因此 $f(x)=x+2C=x-1$。"
+  },
+  {
+   "i": 1237,
+   "a": "$\\pi$",
+   "atoms": [
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】两类曲线积分的概念、性质及计算\n曲线 $L$ 为下半圆 $y=-\\sqrt{1-x^{2}}$，即单位圆 $x^{2}+y^{2}=1$ 的下半部分。参数化为\n$$x=\\cos\\theta,\\quad y=\\sin\\theta,\\quad \\pi\\le \\theta\\le 2\\pi,$$\n从而 $\\mathrm{d}s=\\sqrt{(-\\sin\\theta)^{2}+(\\cos\\theta)^{2}}\\,\\mathrm{d}\\theta=\\mathrm{d}\\theta$，且在 $L$ 上 $x^{2}+y^{2}=1$。故\n$$\\int_{L}(x^{2}+y^{2})\\,\\mathrm{d}s=\\int_{\\pi}^{2\\pi}1\\,\\mathrm{d}\\theta=\\pi.$$\n第一类曲线积分与方向无关，结果即为 $\\pi$。"
+  },
+  {
+   "i": 1238,
+   "a": "$2$",
+   "atoms": [
+    "H6-11"
+   ],
+   "sol": "【大纲知识点】散度、旋度的概念及计算\n设 $\\boldsymbol{u}=P\\boldsymbol{i}+Q\\boldsymbol{j}+R\\boldsymbol{k}$，其中\n$$P=xy^{2},\\quad Q=y\\mathrm{e}^{z},\\quad R=x\\ln(1+z^{2}).$$\n则\n$$\\operatorname{div}\\boldsymbol{u}=\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\n=y^{2}+\\mathrm{e}^{z}+\\frac{2xz}{1+z^{2}}.$$\n在点 $(1,1,0)$ 处，\n$$\\operatorname{div}\\boldsymbol{u}=1+1+0=2.$$"
+  },
+  {
+   "i": 1239,
+   "a": "$\\begin{pmatrix}1&0&0\\\\-\\frac12&\\frac12&0\\\\0&0&1\\end{pmatrix}$",
+   "atoms": [
+    "L2-7",
+    "L2-14"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；分块矩阵及其运算\n先计算\n$$\\boldsymbol{A}-2\\boldsymbol{E}=\\begin{pmatrix}1&0&0\\\\1&2&0\\\\0&0&1\\end{pmatrix}.$$\n该矩阵为分块对角矩阵 $\\operatorname{diag}(\\boldsymbol{B},1)$，其中 $\\boldsymbol{B}=\\begin{pmatrix}1&0\\\\1&2\\end{pmatrix}$。由于\n$$\\boldsymbol{B}^{-1}=\\begin{pmatrix}1&0\\\\-\\frac12&\\frac12\\end{pmatrix},$$\n故分块求逆得\n$$(\\boldsymbol{A}-2\\boldsymbol{E})^{-1}=\\begin{pmatrix}1&0&0\\\\-\\frac12&\\frac12&0\\\\0&0&1\\end{pmatrix}.$$"
+  },
+  {
+   "i": 1240,
+   "a": "A",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线\n对 $x>0$，当 $x\\to+\\infty$ 时，令 $t=\\frac1x\\to0^{+}$，则\n$$y=x\\sin\\frac1x=\\frac{\\sin t}{t}\\to1,$$\n故曲线有水平渐近线 $y=1$。\n\n考察有限边界点 $x=0$：当 $x\\to0^{+}$ 时，\n$$|y|=\\left|x\\sin\\frac1x\\right|\\le x\\to0,$$\n函数值不趋于无穷，故 $x=0$ 不是铅直渐近线；其余有限点处函数连续，也不可能产生铅直渐近线。因此曲线有且仅有水平渐近线。故选 A。"
+  },
+  {
+   "i": 1241,
+   "a": "C",
+   "atoms": [
+    "H5-S1-5"
+   ],
+   "sol": "【大纲知识点】曲面的切平面和法线\n将曲面写为\n$$F(x,y,z)=x^{2}+y^{2}+z-4=0,$$\n则其法向量为\n$$\\boldsymbol{n}=(F_x,F_y,F_z)=(2x,2y,1).$$\n已知平面 $2x+2y+z-1=0$ 的法向量为 $\\boldsymbol{n}_0=(2,2,1)$。切平面与其平行，故 $\\boldsymbol{n}\\parallel\\boldsymbol{n}_0$。由于两法向量的第三个分量均为 $1$，比例系数为 $1$，于是\n$$2x=2,\\qquad 2y=2,$$\n得 $x=1,y=1$。代入曲面方程得\n$$z=4-1^{2}-1^{2}=2.$$\n故点 $P$ 的坐标为 $(1,1,2)$。此时切平面为\n$$2(x-1)+2(y-1)+(z-2)=0,$$\n即 $2x+2y+z-6=0$，确与已知平面平行。故选 C。"
+  }
+ ]
+}

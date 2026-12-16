@@ -1,0 +1,59 @@
+{
+ "batch": "76",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1141,
+   "a": "证明见解析",
+   "atoms": [
+    "L2-9",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；矩阵可逆的充分必要条件。证明：由伴随矩阵的性质有 $AA^*=|A|E$，又已知 $A^*=A^T$，故 $AA^T=|A|E$。若 $|A|=0$，则 $AA^T=O$。设 $A=(a_{ij})$，考察 $AA^T$ 的对角元，有 $(AA^T)_{ii}=\\sum_{j=1}^n a_{ij}^2=0$。由于 $a_{ij}$ 为实数，故对每个 $i$ 都有 $a_{i1}=a_{i2}=\\cdots=a_{in}=0$，从而 $A=O$，这与 $A$ 为非零方阵矛盾。因此 $|A|\\neq0$。"
+  },
+  {
+   "i": 1142,
+   "a": "$1-p$",
+   "atoms": [
+    "P1-2",
+    "P1-5"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；概率的基本性质。因为 $\\bar A\\bar B=\\overline{A\\cup B}$，所以由概率的加法公式得 $P(\\bar A\\bar B)=1-P(A\\cup B)=1-[P(A)+P(B)-P(AB)]$。题设给出 $P(AB)=P(\\bar A\\bar B)$，于是 $P(AB)=1-P(A)-P(B)+P(AB)$。两边消去 $P(AB)$，得 $P(A)+P(B)=1$。又 $P(A)=p$，故 $P(B)=1-p$。"
+  },
+  {
+   "i": 1143,
+   "a": "$P(Z=0)=\\frac{1}{4},\\ P(Z=1)=\\frac{3}{4}$",
+   "atoms": [
+    "P2-6",
+    "P2-3"
+   ],
+   "sol": "【大纲知识点】随机变量函数的分布；离散型随机变量的概率分布。$X,Y$ 相互独立且同分布，$P(X=0)=P(X=1)=P(Y=0)=P(Y=1)=\\frac12$。因为 $Z=\\max\\{X,Y\\}$ 只能取 $0,1$，所以 $P(Z=0)=P(X=0,Y=0)=P(X=0)P(Y=0)=\\frac14$；$P(Z=1)=1-P(Z=0)=\\frac34$。故 $Z$ 的分布律为 $P(Z=0)=\\frac14,\\ P(Z=1)=\\frac34$。"
+  },
+  {
+   "i": 1144,
+   "a": "（1）$E(Z)=\\frac13,\\ D(Z)=3$；（2）$\\rho_{XZ}=0$；（3）$X$ 与 $Z$ 相互独立",
+   "atoms": [
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】矩、协方差、相关系数及其性质。由 $X\\sim N(1,3^2)$，$Y\\sim N(0,4^2)$，得 $E(X)=1,\\ D(X)=9,\\ E(Y)=0,\\ D(Y)=16$，且 $\\operatorname{Cov}(X,Y)=\\rho_{XY}\\sqrt{D(X)D(Y)}=-\\frac12\\cdot3\\cdot4=-6$。（1）$E(Z)=E\\left(\\frac X3+\\frac Y2\\right)=\\frac13E(X)+\\frac12E(Y)=\\frac13$；由方差性质 $D(Z)=D\\left(\\frac X3+\\frac Y2\\right)=\\frac19D(X)+\\frac14D(Y)+2\\cdot\\frac13\\cdot\\frac12\\operatorname{Cov}(X,Y)=1+4-2=3$。（2）$\\operatorname{Cov}(X,Z)=\\operatorname{Cov}\\left(X,\\frac X3+\\frac Y2\\right)=\\frac13D(X)+\\frac12\\operatorname{Cov}(X,Y)=3-3=0$，故 $\\rho_{XZ}=\\frac{\\operatorname{Cov}(X,Z)}{\\sqrt{D(X)D(Z)}}=0$。（3）由于 $(X,Y)$ 服从二维正态分布，线性变换 $(X,Z)=\\left(X,\\frac X3+\\frac Y2\\right)$ 仍服从二维正态分布；而二维正态随机变量不相关等价于相互独立，且已得 $\\rho_{XZ}=0$，所以 $X$ 与 $Z$ 相互独立。"
+  },
+  {
+   "i": 1436,
+   "a": "$-2$",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；初等函数的连续性。当 $x\\neq0$ 时， $f(x)$ 是初等函数，故在相应区间内连续；只需考察 $x=0$ 处。函数在 $x=0$ 连续要求 $\\lim_{x\\to0}f(x)=f(0)=a$。计算得 $\\lim_{x\\to0}\\frac{\\sin2x+\\mathrm e^{2ax}-1}{x}=\\lim_{x\\to0}\\frac{\\sin2x}{x}+\\lim_{x\\to0}\\frac{\\mathrm e^{2ax}-1}{x}=2+2a$。因此 $2+2a=a$，解得 $a=-2$。"
+  },
+  {
+   "i": 1437,
+   "a": "$\\frac{(1+t)(6t+5)}{t}$",
+   "atoms": [
+    "H2-S2-3",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；高阶导数。由参数方程得 $\\frac{dx}{dt}=1-\\frac1{1+t}=\\frac{t}{1+t}$，$\\frac{dy}{dt}=3t^2+2t=t(3t+2)$。于是 $\\frac{dy}{dx}=\\frac{dy/dt}{dx/dt}=\\frac{t(3t+2)}{t/(1+t)}=(3t+2)(1+t)=3t^2+5t+2$。再对 $t$ 求导得 $\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)=6t+5$，故 $\\frac{d^2y}{dx^2}=\\frac{d}{dt}\\left(\\frac{dy}{dx}\\right)\\Big/\\frac{dx}{dt}=\\frac{6t+5}{t/(1+t)}=\\frac{(1+t)(6t+5)}{t}$。"
+  }
+ ]
+}

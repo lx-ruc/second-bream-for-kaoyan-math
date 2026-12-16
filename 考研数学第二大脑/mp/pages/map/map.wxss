@@ -1,3 +1,91 @@
+/* ---------- 40 年真题库（1987-2026） ---------- */
+.dcd {
+  background: #f7f2e7;
+  border-radius: 14rpx;
+  margin-bottom: 20rpx;
+  overflow: hidden;
+}
+
+.dcd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+}
+
+.dcd-l {
+  flex: 1;
+  min-width: 0;
+}
+
+.dcd-k {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #211f1c;
+}
+
+.dcd-t {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9c9587;
+}
+
+.dcd-a {
+  flex: none;
+  font-size: 22rpx;
+  color: #a6342a;
+  margin-left: 16rpx;
+}
+
+.dcd-body {
+  padding: 0 24rpx 20rpx;
+}
+
+/* 两段时间轴：左浅（无逐考点标注）右深（有），宽度按年数占比 */
+.dcd-line {
+  display: flex;
+  height: 18rpx;
+  border-radius: 999rpx;
+  overflow: hidden;
+  margin: 10rpx 0 10rpx;
+}
+
+.dl-seg {
+  height: 100%;
+}
+
+.dl-off {
+  background: #d8d0c0;
+}
+
+.dl-on {
+  background: #211f1c;
+}
+
+.dcd-lab {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 6rpx;
+}
+
+.dl-a {
+  font-size: 18rpx;
+  color: #b3ab9c;
+}
+
+.dl-b {
+  font-size: 18rpx;
+  color: #6b6558;
+  text-align: right;
+}
+
+.dcd-body .note {
+  margin: 8rpx 0 0;
+}
+
 .filters {
   display: flex;
   margin-bottom: 20rpx;
@@ -15,6 +103,33 @@
 .f.on {
   background: #211f1c;
   color: #fffdf8;
+}
+
+/* 排序口径：近6年 / 09-26 两套并列，默认近6年 */
+.sorter {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  margin: -6rpx 0 18rpx;
+}
+
+.so-k {
+  font-size: 21rpx;
+  color: #b3ab9c;
+}
+
+.so {
+  font-size: 22rpx;
+  color: #6b6558;
+  padding: 6rpx 16rpx;
+  border-radius: 999rpx;
+  border: 1rpx solid #e0d9c9;
+}
+
+.so.on {
+  background: #211f1c;
+  color: #fffdf8;
+  border-color: #211f1c;
 }
 
 .row {
@@ -46,22 +161,46 @@
   margin-top: 4rpx;
 }
 
+/* 右侧两列并列：近6年 + 09-26。两列都显示，避免只看近六年漏掉「曾经常考现在停了」的考点 */
 .row-r {
-  text-align: right;
+  display: flex;
+  gap: 22rpx;
   flex: none;
-  width: 130rpx;
+  margin-left: 12rpx;
+}
+
+.rw {
+  text-align: right;
 }
 
 .row-n {
   display: block;
   font-family: Georgia, serif;
-  font-size: 36rpx;
+  font-size: 32rpx;
   color: #6b6558;
   line-height: 1.1;
 }
 
 .row-n.hot {
   color: #a6342a;
+}
+
+/* 09-26 是累计量，用次要色，免得和「当前热不热」抢注意力 */
+.row-n.o {
+  color: #b3ab9c;
+}
+
+.row-n.o.warm {
+  color: #6b6558;
+}
+
+/* 87-26 是四十年累计，比 09-26 重、比近6年轻，三级层次一眼能分 */
+.row-n.a {
+  color: #9c9587;
+}
+
+.row-n.a.warm {
+  color: #6b6558;
 }
 
 .row-u {
@@ -82,15 +221,53 @@
   margin-bottom: 20rpx;
 }
 
+/* 详情统计：09-26 / 09-20 / 近六年 / 考过年数 四格并列 */
+.dstat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-bottom: 22rpx;
+}
+
+/* 六个格子，一行三个；flex-basis 30% 让每个占满三分之一而不是被挤成细条 */
+.ds {
+  flex: 1 1 30%;
+  min-width: 0;
+  background: #f7f2e7;
+  border-radius: 12rpx;
+  padding: 16rpx 8rpx;
+  text-align: center;
+}
+
+.ds-n {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 32rpx;
+  color: #211f1c;
+  line-height: 1.15;
+}
+
+.ds-u {
+  display: block;
+  margin-top: 5rpx;
+  font-size: 18rpx;
+  color: #9c9587;
+  line-height: 1.35;
+}
+
 .bars {
   display: flex;
   align-items: flex-end;
   height: 150rpx;
-  padding: 0 0 0 0;
+  /* 年份标签绝对定位到柱下方，给它们留出这一条高度 */
+  padding-bottom: 22rpx;
+  box-sizing: content-box;
 }
 
 .bar-col {
+  position: relative;
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -99,17 +276,30 @@
 }
 
 .bar-v {
-  width: 60%;
+  width: 78%;
   background: #211f1c;
   border-radius: 2rpx 2rpx 0 0;
   min-height: 2rpx;
 }
 
+/* 1987-2008 是题面判定来的，用浅色；和原题标注的深色分开，别让读数分不清来源 */
+.bar-v.arc {
+  background: #c9c1b1;
+}
+
+.bar-v.recent {
+  background: #a6342a;
+}
+
+/* 40 根柱子每根只有十几 rpx，标签不能参与布局，否则会把所在列撑宽、图就不等距了 */
 .bar-y {
+  position: absolute;
+  bottom: -22rpx;
+  left: 50%;
   font-size: 16rpx;
   color: #b3ab9c;
-  margin-top: 8rpx;
-  transform: scale(0.92);
+  transform: translateX(-50%) scale(0.82);
+  white-space: nowrap;
 }
 
 .bar-y.recent {
@@ -215,4 +405,41 @@
   color: #9c9587;
   margin-top: 10rpx;
   white-space: pre-line;
+}
+
+/* 公式随身看入口：做成明确可点的条，别让它看起来像一段说明文字 */
+.fx-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #211f1c;
+  border-radius: 16rpx;
+  padding: 24rpx 26rpx;
+  margin-bottom: 24rpx;
+}
+
+.fx-entry:active {
+  opacity: 0.86;
+}
+
+.fx-entry-l {
+  display: flex;
+  flex-direction: column;
+}
+
+.fx-entry-k {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #fffdf8;
+}
+
+.fx-entry-t {
+  font-size: 22rpx;
+  color: #b3aa99;
+  margin-top: 4rpx;
+}
+
+.fx-entry-a {
+  font-size: 24rpx;
+  color: #fffdf8;
 }

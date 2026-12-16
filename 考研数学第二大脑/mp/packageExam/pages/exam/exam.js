@@ -8,6 +8,7 @@
  */
 const QBANK = require('../../data/qbank.js');
 const KP_DATA = require('../../../data/kp.js');
+const { splitStem } = require('../../../utils/stemSplit.js');
 
 const VOL_NAME = { '1': '数学一', '2': '数学二', '3': '数学三' };
 const T_NAME = { '选': '选择题', '填': '填空题', '解': '解答题' };
@@ -19,6 +20,8 @@ Page({
     kpName: '',
     typeSc: '',
     stem: '',
+    stemHead: '',
+    stemOptions: [],
     ans: '',
     sol: '',
     reveal: false,
@@ -39,12 +42,17 @@ Page({
       node = byId[q.kp] || null;
     }
 
+    const stem = q ? q.s : '';
+    const parts = splitStem(stem);
+
     this.setData({
       found: !!q,
       label: y + ' ' + (VOL_NAME[vol] || '') + ' 第' + o + '题',
       kpName: node ? node.name : (options.kpName || ''),
       typeSc: options.t && T_NAME[options.t] ? T_NAME[options.t] + (options.sc ? ' · ' + options.sc + ' 分' : '') : (options.sc ? options.sc + ' 分' : ''),
-      stem: q ? q.s : '',
+      stem: stem,
+      stemHead: parts.head,
+      stemOptions: parts.options,
       ans: q ? q.a : '',
       sol: q ? q.sol : '',
       fams: node && node.fam[vol] ? node.fam[vol] : [],

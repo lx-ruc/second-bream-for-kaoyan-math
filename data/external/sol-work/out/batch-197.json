@@ -1,0 +1,61 @@
+{
+ "batch": "197",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 879,
+   "a": "B",
+   "atoms": [
+    "H8-5",
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】线性微分方程解的性质及解的结构定理；一阶线性微分方程。由非齐次线性微分方程解的性质，非齐次方程的两个解之差是对应齐次方程的解，因此 $y_1(x)-y_2(x)$ 是齐次方程 $y'+P(x)y=0$ 的非零解。该一阶线性齐次方程的通解为 $C[y_1(x)-y_2(x)]$。非齐次方程的通解等于一个特解加上对应齐次方程的通解，取特解 $y_1(x)$，得通解 $y=y_1(x)+C[y_1(x)-y_2(x)]$。故选 B。"
+  },
+  {
+   "i": 873,
+   "a": "(1) \\(g(x)=\\dfrac1x-\\dfrac{1-\\pi x}{\\arctan x}\\)；(2) \\(\\pi\\)",
+   "atoms": [
+    "H1-13",
+    "H1-11",
+    "H2-10"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算；洛必达法则。(1) 固定 $x>0$，令 $y\\to+\\infty$，则 $\\dfrac{\\pi x}{y}\\to0$，由重要极限 $\\displaystyle\\lim_{t\\to0}\\frac{\\sin t}{t}=1$，有 $y\\sin\\dfrac{\\pi x}{y}=\\pi x\\cdot\\dfrac{\\sin(\\pi x/y)}{\\pi x/y}\\to\\pi x$。又 $\\dfrac{y}{1+xy}=\\dfrac1{1/y+x}\\to\\dfrac1x$。由极限四则运算，$g(x)=\\dfrac1x-\\dfrac{1-\\pi x}{\\arctan x}$。(2) 当 $x\\to0^+$ 时，$g(x)=1/x-(1-\\pi x)/\\arctan x$ 为无穷项相减，通分得 $g(x)=\\dfrac{\\arctan x-x+\\pi x^2}{x\\arctan x}$。这是 $0/0$ 型极限，记 $N=\\arctan x-x+\\pi x^2$，$D=x\\arctan x$。两次应用洛必达法则：$N'=1/(1+x^2)-1+2\\pi x$，$D'=\\arctan x+x/(1+x^2)$，仍均为 $0$；$N''=-2x/(1+x^2)^2+2\\pi\\to2\\pi$，$D''=1/(1+x^2)+(1-x^2)/(1+x^2)^2\\to2$。故 $\\displaystyle\\lim_{x\\to0^+}g(x)=\\lim_{x\\to0^+}\\frac{N''}{D''}=\\frac{2\\pi}{2}=\\pi$。"
+  },
+  {
+   "i": 874,
+   "a": "\\(\\dfrac{2}{9}\\)",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。由直线 $y=x,\\ y=1,\\ x=0$ 所围区域可表示为 $D=\\{(x,y):0\\le y\\le1,\\ 0\\le x\\le y\\}$，且 $y^2-xy=y(y-x)\\ge0$。于是\n$\\displaystyle\\iint_D\\sqrt{y^2-xy}\\,dxdy=\\int_0^1\\int_0^y\\sqrt{y(y-x)}\\,dx\\,dy$。\n对 $x$ 积分，令 $u=y-x$，则 $\\int_0^y\\sqrt{y(y-x)}\\,dx=\\sqrt y\\int_0^y\\sqrt u\\,du=\\sqrt y\\cdot\\frac23y^{3/2}=\\frac23y^2$。故原积分 $\\displaystyle\\int_0^1\\frac23y^2\\,dy=\\frac23\\cdot\\frac13=\\frac29$。"
+  },
+  {
+   "i": 876,
+   "a": "(1) \\(y=ax^2-ax\\)；(2) \\(a=2\\)",
+   "atoms": [
+    "H8-8",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用；变量可分离的微分方程。设曲线 $L$ 的方程为 $y=y(x)$。点 $P(x,y)$ 处切线斜率为 $y'$，直线 $OP$ 的斜率为 $y/x$，由题意 $y'-\\dfrac yx=ax$。令 $y=xu$，则 $y'=u+xu'$，代入得 $u+xu'-u=ax$，即 $u'=a$，这是变量可分离方程；积分得 $u=ax+C$，故 $y=ax^2+Cx$。由曲线过 $M(1,0)$，得 $0=a+C$，即 $C=-a$，所以 $L$ 的方程为 $y=ax^2-ax$。求面积时，曲线 $y=ax^2-ax$ 与直线 $y=ax$ 的交点由 $ax^2-ax=ax$ 得 $x=0,\\ 2$。因 $a>0$，在 $(0,2)$ 上直线 $y=ax$ 位于曲线上方，所围面积 $\\displaystyle S=\\int_0^2[ax-(ax^2-ax)]dx=a\\int_0^2(2x-x^2)dx=a\\left[x^2-\\frac{x^3}{3}\\right]_0^2=\\frac{4a}{3}$。由 $\\dfrac{4a}{3}=\\dfrac83$，得 $a=2$。"
+  },
+  {
+   "i": 877,
+   "a": "收敛域为 \\([-1,1]\\)，\\(S(x)=x\\left(2|x|\\arctan|x|-\\ln(1+x^2)\\right)\\)",
+   "atoms": [
+    "H7-8",
+    "H7-9",
+    "H7-11"
+   ],
+   "sol": "【大纲知识点】幂级数及其收敛半径、收敛区间（指开区间）和收敛域；幂级数的和函数；简单幂级数的和函数的求法。设级数的一般项为 $u_n(x)=\\dfrac{(-1)^{n-1}x^{2n+1}}{n(2n-1)}$。当 $x\\ne0$ 时，$\\left|\\dfrac{u_{n+1}}{u_n}\\right|=x^2\\cdot\\dfrac{n(2n-1)}{(n+1)(2n+1)}\\to x^2$，故 $|x|<1$ 时收敛，$|x|>1$ 时发散。当 $x=\\pm1$ 时，级数各项的绝对值为 $\\dfrac1{n(2n-1)}\\sim\\dfrac1{2n^2}$，故均绝对收敛。因此收敛域为 $[-1,1]$。求和函数时，令 $u=x^2$，则 $S(x)=xT(u)$，其中 $T(u)=\\sum_{n=1}^\\infty\\dfrac{(-1)^{n-1}u^n}{n(2n-1)}$，$|u|<1$。利用 $\\dfrac1{n(2n-1)}=-\\dfrac1n+\\dfrac2{2n-1}$，得 $T(u)=-\\sum_{n=1}^\\infty\\dfrac{(-1)^{n-1}u^n}{n}+2\\sum_{n=1}^\\infty\\dfrac{(-1)^{n-1}u^n}{2n-1}$。由 $\\sum_{n=1}^\\infty\\dfrac{(-1)^{n-1}u^n}{n}=\\ln(1+u)$ 以及 $\\sum_{n=1}^\\infty\\dfrac{(-1)^{n-1}u^n}{2n-1}=\\sqrt u\\arctan\\sqrt u$，得 $T(u)=-\\ln(1+u)+2\\sqrt u\\arctan\\sqrt u$。代回 $u=x^2$，$\\sqrt u=|x|$，得 $S(x)=x\\left(2|x|\\arctan|x|-\\ln(1+x^2)\\right)$，$|x|\\le1$；端点处级数绝对收敛，和函数连续延拓到 $x=\\pm1$，且 $S(1)=\\pi/2-\\ln2$，$S(-1)=\\ln2-\\pi/2$。"
+  },
+  {
+   "i": 878,
+   "a": "\\(a=0\\) 或 \\(a=-10\\)。\\(a=0\\) 时取极大无关组 \\(\\{\\alpha_1\\}\\)，且 \\(\\alpha_2=2\\alpha_1,\\ \\alpha_3=3\\alpha_1,\\ \\alpha_4=4\\alpha_1\\)；\\(a=-10\\) 时取极大无关组 \\(\\{\\alpha_1,\\alpha_2,\\alpha_3\\}\\)，且 \\(\\alpha_4=-\\alpha_1-\\alpha_2-\\alpha_3\\)",
+   "atoms": [
+    "L3-3",
+    "L3-4"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关；向量组的极大线性无关组。设 $k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3+k_4\\alpha_4=0$。注意到 $\\alpha_j=j(1,1,1,1)^{\\mathrm T}+a e_j$（$j=1,2,3,4$），令 $t=\\sum_{j=1}^4jk_j$，则由各分量方程得 $t+ak_j=0$（$j=1,2,3,4$）。若 $a=0$，则 $\\sum_{j=1}^4jk_j=0$，显然存在非零解，故向量组线性相关。若 $a\\ne0$，则 $k_j=-t/a$，从而 $t=\\sum_{j=1}^4jk_j=-\\dfrac{t}{a}(1+2+3+4)=-\\dfrac{10t}{a}$，即 $t(a+10)=0$。要使关系式有非零解，必须 $a=-10$；当 $a\\ne0,-10$ 时只能有 $t=0$，进而 $k_j=0$，向量组线性无关。因此当且仅当 $a=0$ 或 $a=-10$ 时线性相关。当 $a=0$ 时，$\\alpha_1=(1,1,1,1)^{\\mathrm T}$，$\\alpha_2=2\\alpha_1$，$\\alpha_3=3\\alpha_1$，$\\alpha_4=4\\alpha_1$，故 $\\{\\alpha_1\\}$ 为一个极大线性无关组，其余向量如上表出。当 $a=-10$ 时，上述关系取 $t\\ne0$ 可得 $k_1=k_2=k_3=k_4$，即 $\\alpha_1+\\alpha_2+\\alpha_3+\\alpha_4=0$；任意三个向量均线性无关（否则该关系可扩充为仅含三个非零系数的非平凡关系，与所有系数相等矛盾），故取极大线性无关组 $\\{\\alpha_1,\\alpha_2,\\alpha_3\\}$，并有 $\\alpha_4=-\\alpha_1-\\alpha_2-\\alpha_3$。"
+  }
+ ]
+}

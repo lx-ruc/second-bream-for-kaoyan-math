@@ -1,0 +1,58 @@
+{
+ "batch": "22",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1242,
+   "a": "D",
+   "atoms": [
+    "H8-5"
+   ],
+   "sol": "【大纲知识点】线性微分方程解的性质及解的结构定理。设 $L[y]=y''+p(x)y'+q(x)y$。由 $y_1,y_2,y_3$ 都是非齐次方程 $L[y]=f(x)$ 的特解，得 $L[y_1-y_3]=0$，$L[y_2-y_3]=0$，故 $y_1-y_3$、$y_2-y_3$ 都是对应齐次方程的解。若 $a(y_1-y_3)+b(y_2-y_3)=0$，则 $ay_1+by_2-(a+b)y_3=0$，由 $y_1,y_2,y_3$ 线性无关可知 $a=b=0$，所以 $y_1-y_3$ 与 $y_2-y_3$ 线性无关，构成齐次方程的基础解系。因此非齐次方程通解为 $y=C_1(y_1-y_3)+C_2(y_2-y_3)+y_3=C_1y_1+C_2y_2+(1-C_1-C_2)y_3$。故选 D。"
+  },
+  {
+   "i": 1243,
+   "a": "B",
+   "atoms": [
+    "H7-S1-4",
+    "H7-S1-3",
+    "H7-S1-2"
+   ],
+   "sol": "【大纲知识点】[-l,l] 上展开为傅里叶级数、[0,l] 上展开为正弦级数与余弦级数；狄利克雷收敛定理；函数的傅里叶系数与傅里叶级数。由 $b_n=2\\int_0^1 f(x)\\sin n\\pi x\\,\\mathrm{d}x$ 可知，$S(x)=\\sum_{n=1}^{\\infty}b_n\\sin n\\pi x$ 是 $f(x)=x^2$ 在 $[0,1]$ 上展开的正弦级数，即把 $f$ 作奇延拓并周期延拓为周期 $2$ 的函数后的傅里叶级数，因而 $S(-x)=-S(x)$。在 $x=\\dfrac12$ 处原函数连续，由狄利克雷收敛定理，$S\\left(\\dfrac12\\right)=f\\left(\\dfrac12\\right)=\\dfrac14$。于是 $S\\left(-\\dfrac12\\right)=-S\\left(\\dfrac12\\right)=-\\dfrac14$。故选 B。"
+  },
+  {
+   "i": 1244,
+   "a": "C",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关。设 $\\boldsymbol A$ 的四个列向量为 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2,\\boldsymbol\\alpha_3,\\boldsymbol\\alpha_4$。由 $|\\boldsymbol A|=0$ 可知这四个列向量线性相关，故存在不全为零的数 $c_1,c_2,c_3,c_4$，使得 $c_1\\boldsymbol\\alpha_1+c_2\\boldsymbol\\alpha_2+c_3\\boldsymbol\\alpha_3+c_4\\boldsymbol\\alpha_4=\\boldsymbol0$。取某个 $c_k\\ne0$，则 $\\boldsymbol\\alpha_k=-\\dfrac1{c_k}\\sum_{j\\ne k}c_j\\boldsymbol\\alpha_j$，即必有一列向量是其余列向量的线性组合。线性相关不一定意味着有零列或两列成比例，也不能推出任一列都能由其余列表示。故选 C。"
+  },
+  {
+   "i": 1245,
+   "a": "-2f''(2x-y)+g_2(x,xy)+xg_{12}(x,xy)+xyg_{22}(x,xy)",
+   "atoms": [
+    "H5-6",
+    "H5-7"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数。记 $f'$、$f''$ 为 $f$ 的一、二阶导数，$g_1,g_2$ 为 $g$ 对第一、第二变量的一阶偏导数，$g_{12},g_{22}$ 为相应二阶偏导数。先对 $y$ 求偏导：$z_y=-f'(2x-y)+xg_2(x,xy)$。再对 $x$ 求偏导，得 $\\dfrac{\\partial^2z}{\\partial x\\partial y}=-2f''(2x-y)+g_2(x,xy)+x\\bigl[g_{21}(x,xy)+yg_{22}(x,xy)\\bigr]$。由于 $g$ 具有二阶连续偏导数，$g_{21}=g_{12}$，故 $\\dfrac{\\partial^2z}{\\partial x\\partial y}=-2f''(2x-y)+g_2(x,xy)+xg_{12}(x,xy)+xyg_{22}(x,xy)$。"
+  },
+  {
+   "i": 1246,
+   "a": "\\dfrac{1}{2}",
+   "atoms": [
+    "H6-5",
+    "H6-6"
+   ],
+   "sol": "【大纲知识点】平面曲线积分与路径无关的条件；二元函数全微分的原函数。记 $P(x,y)=xy^2$，$Q(x,y)=\\varphi(x)y$。曲线积分与路径无关的条件为 $\\dfrac{\\partial P}{\\partial y}=\\dfrac{\\partial Q}{\\partial x}$，即 $2xy=\\varphi'(x)y$。它对任意 $y$ 成立，故 $\\varphi'(x)=2x$。由 $\\varphi(0)=0$，积分得 $\\varphi(x)=x^2$。于是 $P\\,\\mathrm dx+Q\\,\\mathrm dy=xy^2\\,\\mathrm dx+x^2y\\,\\mathrm dy=\\mathrm d\\left(\\dfrac12x^2y^2\\right)$。因此从 $(0,0)$ 到 $(1,1)$ 的积分与路径无关，取折线 $(0,0)\\to(1,0)\\to(1,1)$：第一段 $y=0$，积分为 $0$；第二段 $x=1$，$\\mathrm dx=0$，积分为 $\\int_0^1 y\\,\\mathrm dy=\\dfrac12$。故所求值为 $\\dfrac12$。"
+  },
+  {
+   "i": 1247,
+   "a": "\\dfrac{\\pi}{8}",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用。两曲面 $z=\\sqrt{x^2+y^2}$ 与 $z=\\sqrt{1-x^2-y^2}$ 的交线满足 $x^2+y^2=1-x^2-y^2$，故 $r^2=x^2+y^2=\\dfrac12$，$z=\\dfrac1{\\sqrt2}$。区域 $\\Omega$ 在柱坐标下可表示为 $0\\le\\theta\\le2\\pi$，$0\\le r\\le\\dfrac1{\\sqrt2}$，$r\\le z\\le\\sqrt{1-r^2}$。区域关于 $yOz$ 平面对称，而 $x$ 关于 $x$ 为奇函数，故 $\\iiint_\\Omega x\\,\\mathrm dv=0$。于是 $\\iiint_\\Omega(x+z)\\,\\mathrm dv=\\iiint_\\Omega z\\,\\mathrm dv=\\int_0^{2\\pi}\\mathrm d\\theta\\int_0^{1/\\sqrt2}r\\,\\mathrm dr\\int_r^{\\sqrt{1-r^2}}z\\,\\mathrm dz=2\\pi\\cdot\\dfrac12\\int_0^{1/\\sqrt2}\\bigl[(1-r^2)-r^2\\bigr]r\\,\\mathrm dr=\\pi\\int_0^{1/\\sqrt2}(r-2r^3)\\,\\mathrm dr=\\pi\\left[\\dfrac{r^2}{2}-\\dfrac{r^4}{2}\\right]_0^{1/\\sqrt2}=\\pi\\left(\\dfrac14-\\dfrac18\\right)=\\dfrac{\\pi}{8}$。"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "batch": "116",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1045,
+   "a": "\\(y=\\frac{m(mg-\\rho B)}{k^{2}}\\ln\\frac{mg-\\rho B}{mg-\\rho B-kv}-\\frac{m}{k}v\\)",
+   "atoms": [
+    "H8-8",
+    "H8-2"
+   ],
+   "sol": "【大纲知识点】微分方程的简单应用；变量可分离的微分方程\n取竖直向下为 \\(y\\) 轴正向，\\(v=\\frac{\\mathrm{d}y}{\\mathrm{d}t}\\)。按题意比重 \\(\\rho\\) 表示单位体积重量，故浮力为 \\(\\rho B\\)。由牛顿第二定律\n\\[m\\frac{\\mathrm{d}v}{\\mathrm{d}t}=mg-\\rho B-kv.\\]\n又 \\(\\frac{\\mathrm{d}v}{\\mathrm{d}t}=\\frac{\\mathrm{d}v}{\\mathrm{d}y}\\frac{\\mathrm{d}y}{\\mathrm{d}t}=v\\frac{\\mathrm{d}v}{\\mathrm{d}y}\\)，故 \\(y\\) 与 \\(v\\) 满足\n\\[mv\\frac{\\mathrm{d}v}{\\mathrm{d}y}=mg-\\rho B-kv,\\]\n即 \\(\\frac{\\mathrm{d}y}{\\mathrm{d}v}=\\frac{mv}{A-kv}\\)，其中 \\(A=mg-\\rho B\\)。初始条件为 \\(v=0\\) 时 \\(y=0\\)。分离变量积分：\n\\[y=\\int_0^v\\frac{mu}{A-ku}\\,\\mathrm{d}u\n=\\frac{mA}{k^{2}}\\ln\\frac{A}{A-kv}-\\frac{m}{k}v.\\]\n代回 \\(A=mg-\\rho B\\)，得\n\\[y=\\frac{m(mg-\\rho B)}{k^{2}}\\ln\\frac{mg-\\rho B}{mg-\\rho B-kv}-\\frac{m}{k}v.\\]"
+  },
+  {
+   "i": 1046,
+   "a": "\\(-\\frac{\\pi}{2}a^{3}\\)",
+   "atoms": [
+    "H6-7",
+    "H6-8"
+   ],
+   "sol": "【大纲知识点】两类曲面积分的概念、性质及计算；两类曲面积分的关系\n在 \\(\\Sigma\\) 上 \\(\\sqrt{x^{2}+y^{2}+z^{2}}=a\\)，故\n\\[I=\\iint_{\\Sigma}x\\,\\mathrm{d}y\\mathrm{d}z+\\frac{(z+a)^{2}}{a}\\,\\mathrm{d}x\\mathrm{d}y.\\]\n令 \\(z=-s\\)，其中 \\(s=\\sqrt{a^{2}-x^{2}-y^{2}}\\)，则 \\(z_x=\\frac{x}{s}\\)。按两类曲面积分的关系，\\(\\Sigma\\) 取上侧时\n\\[\\mathrm{d}y\\mathrm{d}z=-z_x\\,\\mathrm{d}x\\mathrm{d}y=-\\frac{x}{s}\\,\\mathrm{d}x\\mathrm{d}y,\\]\n投影区域为 \\(D:x^{2}+y^{2}\\le a^{2}\\)。于是\n\\[I=\\iint_D\\left[-\\frac{x^{2}}{s}+\\frac{(a-s)^{2}}{a}\\right]\\mathrm{d}x\\mathrm{d}y.\\]\n用极坐标计算：\n\\[\\iint_D\\frac{x^{2}}{s}\\,\\mathrm{d}x\\mathrm{d}y\n=\\pi\\int_0^a\\frac{r^{3}}{\\sqrt{a^{2}-r^{2}}}\\,\\mathrm{d}r\n=\\frac{2\\pi a^{3}}{3},\\]\n\\[\\iint_D\\frac{(a-s)^{2}}{a}\\,\\mathrm{d}x\\mathrm{d}y\n=\\frac{2\\pi}{a}\\int_0^a(a-\\sqrt{a^{2}-r^{2}})^{2}r\\,\\mathrm{d}r\n=\\frac{\\pi a^{3}}{6}.\\]\n所以\n\\[I=-\\frac{2\\pi a^{3}}{3}+\\frac{\\pi a^{3}}{6}=-\\frac{\\pi}{2}a^{3}.\\]"
+  },
+  {
+   "i": 1047,
+   "a": "\\(\\frac{2}{\\pi}\\)",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质\n记\n\\[S_n=\\sum_{i=1}^{n}\\frac{\\sin\\frac{i\\pi}{n}}{n+\\frac1i},\\qquad T_n=\\frac1n\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}.\\]\n因 \\(\\frac1{n+1/i}<\\frac1n\\)，故 \\(S_n<T_n\\)，且\n\\[0<T_n-S_n=\\sum_{i=1}^{n}\\sin\\frac{i\\pi}{n}\\frac{1/i}{n(n+1/i)}\n<\\frac{1}{n^{2}}\\sum_{i=1}^{n}\\frac{\\sin\\frac{i\\pi}{n}}{i}.\\]\n由 \\(\\sin x\\le x\\) 得 \\(\\frac{\\sin(i\\pi/n)}{i}\\le\\frac{\\pi}{n}\\)，故和式不超过 \\(\\pi\\)，从而\n\\[0<T_n-S_n<\\frac{\\pi}{n^{2}}\\to0.\\]\n而 \\(T_n\\) 是 \\(\\sin\\pi x\\) 在 \\([0,1]\\) 上的黎曼和，因此\n\\[\\lim_{n\\to\\infty}T_n=\\int_0^1\\sin\\pi x\\,\\mathrm{d}x=\\frac{2}{\\pi}.\\]\n由夹逼准则，原极限为 \\(\\frac{2}{\\pi}\\)。"
+  },
+  {
+   "i": 1048,
+   "a": "收敛",
+   "atoms": [
+    "H7-6",
+    "H7-5",
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】交错级数与莱布尼茨定理；正项级数收敛性的判别法（比较、比值、根值、积分判别法）；几何级数与 p 级数及其收敛性\n正项数列 \\(\\{a_n\\}\\) 单调减少，故其极限存在，设为 \\(A\\)，且 \\(A\\ge0\\)。若 \\(A=0\\)，则 \\(a_n\\downarrow0\\)，由莱布尼茨定理，交错级数 \\(\\sum_{n=1}^{\\infty}(-1)^n a_n\\) 应收敛，与题设发散矛盾。因此必有 \\(A>0\\)，从而 \\(a_n\\ge A>0\\)。于是\n\\[0<\\left(\\frac1{a_n+1}\\right)^n\\le\\left(\\frac1{A+1}\\right)^n.\\]\n由于 \\(0<\\frac1{A+1}<1\\)，几何级数 \\(\\sum_{n=1}^{\\infty}\\left(\\frac1{A+1}\\right)^n\\) 收敛。由正项级数的比较判别法，级数 \\(\\sum_{n=1}^{\\infty}\\left(\\frac1{a_n+1}\\right)^n\\) 收敛。"
+  },
+  {
+   "i": 1049,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n(1) 令\n\\[F(x)=x\\int_0^x f(t)\\,\\mathrm{d}t-x\\int_0^1 f(t)\\,\\mathrm{d}t,\\qquad 0\\le x\\le1.\\]\n因 \\(f\\) 连续，\\(F\\) 在 \\([0,1]\\) 上连续，在 \\((0,1)\\) 内可导，且 \\(F(0)=0\\)，\\(F(1)=\\int_0^1f(t)\\mathrm{d}t-\\int_0^1f(t)\\mathrm{d}t=0\\)。由罗尔定理，存在 \\(x_0\\in(0,1)\\)，使 \\(F'(x_0)=0\\)。而\n\\[F'(x)=\\int_0^xf(t)\\,\\mathrm{d}t+xf(x)-\\int_0^1f(t)\\,\\mathrm{d}t\n=xf(x)-\\int_x^1f(t)\\,\\mathrm{d}t.\\]\n故 \\(x_0f(x_0)=\\int_{x_0}^1f(t)\\,\\mathrm{d}t\\)，即区间 \\([0,x_0]\\) 上以 \\(f(x_0)\\) 为高的矩形面积等于区间 \\([x_0,1]\\) 上以 \\(y=f(x)\\) 为曲边的曲边梯形面积。\n(2) 令\n\\[G(x)=xf(x)-\\int_x^1f(t)\\,\\mathrm{d}t,\\qquad 0<x<1.\\]\n则\n\\[G'(x)=f(x)+xf'(x)+f(x)=xf'(x)+2f(x).\\]\n由题设 \\(f'(x)>-\\frac{2f(x)}{x}\\) 且 \\(x>0\\)，得 \\(xf'(x)+2f(x)>0\\)，即 \\(G'(x)>0\\)。因此 \\(G(x)\\) 在 \\((0,1)\\) 内严格递增，方程 \\(G(x)=0\\) 在 \\((0,1)\\) 内至多有一个根。由(1)已知至少存在一个根 \\(x_0\\)，故该 \\(x_0\\) 唯一。"
+  },
+  {
+   "i": 1050,
+   "a": "\\(a=3,\\ b=1,\\ \\boldsymbol P=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}\\)",
+   "atoms": [
+    "L6-6",
+    "L6-1"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示\n二次曲面对应的矩阵为\n\\[A=\\begin{pmatrix}1&b&1\\\\b&a&1\\\\1&1&1\\end{pmatrix}.\\]\n正交变换化后为 \\(\\eta^2+4\\zeta^2=4\\)，故 \\(A\\) 的特征值应为 \\(0,1,4\\)。由迹\n\\[1+a+1=0+1+4=5,\\]\n得 \\(a=3\\)。又因 \\(0\\) 是特征值，故 \\(\\det A=0\\)。当 \\(a=3\\) 时\n\\[\\det A=\\begin{vmatrix}1&b&1\\\\b&3&1\\\\1&1&1\\end{vmatrix}=-(b-1)^2,\\]\n故 \\(b=1\\)。此时\n\\[A=\\begin{pmatrix}1&1&1\\\\1&3&1\\\\1&1&1\\end{pmatrix}.\\]\n分别求特征值 \\(0,1,4\\) 的单位特征向量，得\n\\[\\lambda=0:\\ \\frac1{\\sqrt2}(1,0,-1)^{\\mathrm T},\\qquad\n\\lambda=1:\\ \\frac1{\\sqrt3}(1,-1,1)^{\\mathrm T},\\qquad\n\\lambda=4:\\ \\frac1{\\sqrt6}(1,2,1)^{\\mathrm T}.\\]\n它们两两正交且均为单位向量，按特征值 \\(0,1,4\\) 对应的顺序排列为列，得正交矩阵\n\\[\\boldsymbol P=\\begin{pmatrix}\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\\\0&-\\frac1{\\sqrt3}&\\frac2{\\sqrt6}\\\\-\\frac1{\\sqrt2}&\\frac1{\\sqrt3}&\\frac1{\\sqrt6}\\end{pmatrix}.\\]\n于是 \\(\\boldsymbol P^{\\mathrm T}A\\boldsymbol P=\\mathrm{diag}(0,1,4)\\)，经 \\((x,y,z)^{\\mathrm T}=\\boldsymbol P(\\xi,\\eta,\\zeta)^{\\mathrm T}\\) 即化为 \\(\\eta^2+4\\zeta^2=4\\)。"
+  }
+ ]
+}

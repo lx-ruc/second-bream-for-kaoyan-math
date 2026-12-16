@@ -1,0 +1,60 @@
+{
+ "batch": "202",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 817,
+   "a": "A",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；函数连续的概念\n先确定可能发生间断的点：分母 $x(\\mathrm{e}^{1/x}-\\mathrm{e})$ 为零处 $x=0$、$x=1$；$\\tan x$ 无定义处 $x=\\pm\\dfrac{\\pi}{2}$（区间 $[-\\pi,\\pi]$ 内）。\n\n在 $x=0$ 处分别求单侧极限：当 $x\\to0^+$ 时 $\\dfrac1x\\to+\\infty$，$\\mathrm{e}^{1/x}\\to+\\infty$，故 $\\dfrac{\\mathrm{e}^{1/x}+\\mathrm{e}}{\\mathrm{e}^{1/x}-\\mathrm{e}}\\to1$，又 $\\dfrac{\\tan x}{x}\\to1$，所以 $f(0^+)=1$；当 $x\\to0^-$ 时 $\\dfrac1x\\to-\\infty$，$\\mathrm{e}^{1/x}\\to0$，故 $\\dfrac{\\mathrm{e}^{1/x}+\\mathrm{e}}{\\mathrm{e}^{1/x}-\\mathrm{e}}\\to-1$，又 $\\dfrac{\\tan x}{x}\\to1$，所以 $f(0^-)=-1$。左右极限都存在但不等，故 $x=0$ 是跳跃间断点，属于第一类间断点。\n\n在 $x=1$ 处，由 $\\mathrm{e}^{1/x}-\\mathrm{e}\\sim -\\mathrm{e}(x-1)$，分子 $(\\mathrm{e}^{1/x}+\\mathrm{e})\\tan x\\to2\\mathrm{e}\\tan1\\ne0$，故 $f(x)\\to\\infty$，为第二类（无穷）间断点。\n\n在 $x=\\pm\\dfrac{\\pi}{2}$ 处，$\\tan x\\to\\infty$ 而 $\\mathrm{e}^{1/x}-\\mathrm{e}\\ne0$，$f(x)\\to\\infty$，均为第二类间断点。\n\n因此第一类间断点只有 $x=0$。故选 A。"
+  },
+  {
+   "i": 818,
+   "a": "C",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分\n记 $\\rho=\\sqrt{x^2+y^2}$。$f$ 在 $(0,0)$ 可微是指存在常数 $A,B$ 使\n$$f(x,y)-f(0,0)=Ax+By+o(\\rho)\\quad(\\rho\\to0).$$\n\n选项 C 直接给出 $\\dfrac{f(x,y)-f(0,0)}{\\rho}\\to0$，即 $f(x,y)-f(0,0)=o(\\rho)$，这正对应 $A=B=0$（此时 $f_x'(0,0)=f_y'(0,0)=0$）的可微定义式，故 C 是充分条件。\n\nA 只表示 $f$ 在 $(0,0)$ 连续，不充分（如 $f=\\sqrt{x^2+y^2}$ 连续但在原点不可微）。\n\nB 只保证沿两条坐标轴的偏导数存在且为 $0$，不保证可微（如 $f(x,y)=\\dfrac{xy}{\\sqrt{x^2+y^2}}$ 满足 $f(x,0)=f(0,y)=0$，但 $\\dfrac{f-0}{\\rho}=\\dfrac{xy}{x^2+y^2}$ 极限不存在，不可微）。\n\nD 只涉及 $f_x'(x,0)$ 沿 $x$ 轴、$f_y'(0,y)$ 沿 $y$ 轴的连续性，未涉及 $(0,0)$ 邻域内偏导数的连续性，不能推出可微。\n\n故选 C。"
+  },
+  {
+   "i": 829,
+   "a": "B",
+   "atoms": [
+    "H5-S2-1",
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）；二重积分的概念、基本性质和计算（直角坐标、极坐标）\n原积分对应积分区域\n$$D=\\{(x,y)\\mid \\tfrac{\\pi}{2}\\le x\\le\\pi,\\ \\sin x\\le y\\le 1\\}.$$\n在 $\\left[\\dfrac{\\pi}{2},\\pi\\right]$ 上 $\\sin x$ 由 $1$ 单调减到 $0$，而 $0\\le\\sin x\\le1$，故 $D$ 的 $y$ 范围是 $0\\le y\\le1$。对固定的 $y\\in[0,1]$，在 $\\left[\\dfrac{\\pi}{2},\\pi\\right]$ 上解 $\\sin x=y$ 得 $x=\\pi-\\arcsin y$（因为 $\\arcsin y\\in\\left[0,\\dfrac{\\pi}{2}\\right]$），且 $\\sin x\\le y$ 对应 $\\pi-\\arcsin y\\le x\\le\\pi$。\n\n于是交换积分次序得\n$$\\int_{\\frac{\\pi}{2}}^{\\pi}\\mathrm{d}x\\int_{\\sin x}^{1}f(x,y)\\,\\mathrm{d}y=\\int_0^1\\mathrm{d}y\\int_{\\pi-\\arcsin y}^{\\pi}f(x,y)\\,\\mathrm{d}x.$$\n\n故选 B。"
+  },
+  {
+   "i": 819,
+   "a": "$-\\dfrac{1}{6}$",
+   "atoms": [
+    "H2-10",
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；两个重要极限；极限的四则运算\n这是 $\\dfrac{0}{0}$ 型未定式，用洛必达法则：\n$$\\lim_{x\\to0}\\frac{\\arctan x-\\sin x}{x^3}=\\lim_{x\\to0}\\frac{\\dfrac1{1+x^2}-\\cos x}{3x^2}.$$\n仍为 $\\dfrac00$ 型，再用一次洛必达法则：\n$$=\\lim_{x\\to0}\\frac{-\\dfrac{2x}{(1+x^2)^2}+\\sin x}{6x}=\\frac16\\lim_{x\\to0}\\left[-\\frac{2}{(1+x^2)^2}+\\frac{\\sin x}{x}\\right].$$\n由重要极限 $\\lim_{x\\to0}\\dfrac{\\sin x}{x}=1$ 及极限四则运算，上式\n$$=\\frac16(-2+1)=-\\frac16.$$\n\n故填 $-\\dfrac16$。"
+  },
+  {
+   "i": 820,
+   "a": "$1+\\sqrt{2}$",
+   "atoms": [
+    "H2-S2-3",
+    "H2-3"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；平面曲线的切线与法线\n由参数方程求导：\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=-\\sin t-2\\cos t\\sin t=-\\sin t(1+2\\cos t),\\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=\\cos t.$$\n在 $t=\\dfrac{\\pi}{4}$ 处，$\\sin t=\\cos t=\\dfrac{\\sqrt2}{2}$，故\n$$x'\\!\\left(\\tfrac\\pi4\\right)=-\\frac{\\sqrt2}{2}(1+\\sqrt2),\\qquad y'\\!\\left(\\tfrac\\pi4\\right)=\\frac{\\sqrt2}{2},$$\n切线斜率为\n$$k=\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{y'(\\pi/4)}{x'(\\pi/4)}=\\frac{\\sqrt2/2}{-\\frac{\\sqrt2}{2}(1+\\sqrt2)}=-\\frac1{1+\\sqrt2}=1-\\sqrt2.$$\n法线与切线垂直，法线斜率\n$$-\\frac1k=\\frac1{\\sqrt2-1}=1+\\sqrt2.$$\n\n故填 $1+\\sqrt2$。"
+  },
+  {
+   "i": 821,
+   "a": "$\\dfrac{(-1)^n2^n n!}{3^{n+1}}$",
+   "atoms": [
+    "H2-7",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】高阶导数；基本初等函数的导数\n将函数改写为\n$$y=\\frac1{2x+3}=\\frac12\\left(x+\\frac32\\right)^{-1}.$$\n由基本初等函数 $x^{\\mu}$ 的 $n$ 阶导数公式 $\\left[(x+a)^{-1}\\right]^{(n)}=(-1)^n n!(x+a)^{-(n+1)}$，得\n$$y^{(n)}(x)=\\frac12(-1)^n n!\\left(x+\\frac32\\right)^{-(n+1)}.$$\n令 $x=0$：\n$$y^{(n)}(0)=\\frac12(-1)^n n!\\left(\\frac32\\right)^{-(n+1)}=\\frac{(-1)^n n!}{2}\\cdot\\frac{2^{n+1}}{3^{n+1}}=\\frac{(-1)^n2^nn!}{3^{n+1}}.$$\n（验证 $n=0$ 得 $\\dfrac13$，$n=1$ 得 $-\\dfrac29$，与直接求导一致。）\n\n故填 $\\dfrac{(-1)^n2^nn!}{3^{n+1}}$。"
+  }
+ ]
+}

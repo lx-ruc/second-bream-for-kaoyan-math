@@ -1,0 +1,415 @@
+/* 公式随身看 · 翻卡页。配色沿用 app.wxss 的纸感主题。 */
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 20rpx;
+}
+
+.tp-paper {
+  font-size: 26rpx;
+  color: #211f1c;
+  font-weight: 600;
+  flex: none;
+}
+
+.tp-modes {
+  display: flex;
+  background: #eae4d7;
+  border-radius: 12rpx;
+  padding: 4rpx;
+  flex: 1;
+  max-width: 380rpx;
+}
+
+.tp-m {
+  flex: 1;
+  text-align: center;
+  font-size: 25rpx;
+  color: #6b6558;
+  padding: 10rpx 0;
+  border-radius: 9rpx;
+}
+
+.tp-m.on {
+  background: #fffdf8;
+  color: #211f1c;
+  font-weight: 600;
+  box-shadow: 0 2rpx 8rpx rgba(33, 31, 28, 0.08);
+}
+
+.tp-other {
+  font-size: 22rpx;
+  color: #9c9587;
+  flex: none;
+}
+
+/* ---------- 统计行 ---------- */
+.statline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  font-size: 23rpx;
+  color: #9c9587;
+}
+
+.st {
+  font-size: 23rpx;
+  color: #9c9587;
+}
+
+.st-n {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28rpx;
+  color: #211f1c;
+}
+
+.st.switch {
+  color: #a6342a;
+}
+
+/* ---------- 翻卡舞台 ---------- */
+.stage {
+  perspective: 1400rpx;
+  -webkit-perspective: 1400rpx;
+  height: 56vh;
+  min-height: 680rpx;
+  margin-bottom: 20rpx;
+}
+
+.flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip.on {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  background: #fffdf8;
+  border: 1rpx solid #e6dfd1;
+  border-radius: 22rpx;
+  padding: 32rpx 28rpx;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  /* 兜底：万一机型不支持 backface-visibility，靠透明度藏住反面 */
+  transition: opacity 0.2s linear 0.1s;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* 反面本身要再转 180°，才和容器的 180° 抵消成正向。
+   选择器必须限定成 .face.back —— 只写 .back 会把卡片内部任何
+   class 带 back 的子节点也一起转 180°，文字/图片就镜像了。 */
+.face.back {
+  transform: rotateY(180deg);
+  -webkit-transform: rotateY(180deg);
+}
+
+.flip .face.back {
+  opacity: 0;
+}
+
+.flip.on .face.back {
+  opacity: 1;
+}
+
+.flip.on .face.front {
+  opacity: 0;
+}
+
+.pos {
+  position: absolute;
+  top: 24rpx;
+  right: 28rpx;
+  font-size: 21rpx;
+  color: #b3aa99;
+}
+
+.ftitle {
+  font-size: 38rpx;
+  line-height: 1.42;
+  font-weight: 600;
+  color: #211f1c;
+  margin-bottom: 20rpx;
+}
+
+.fhint {
+  margin-top: 28rpx;
+  font-size: 23rpx;
+  color: #a6342a;
+}
+
+/* 反面底部的提示。类名用 bt 不用 back —— 见上面 .face.back 的说明 */
+.fhint.bt {
+  display: block;
+  text-align: center;
+  margin-top: 24rpx;
+  color: #b3aa99;
+}
+
+.fimg {
+  display: block;
+  width: 100%;
+  margin-top: 8rpx;
+}
+
+.fnote {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 25rpx;
+  line-height: 1.75;
+  color: #6b6558;
+}
+
+/* ---------- 自评 ---------- */
+.grades {
+  display: flex;
+  gap: 14rpx;
+}
+
+.grades.idle {
+  justify-content: center;
+  padding: 22rpx;
+}
+
+.idle-t {
+  font-size: 23rpx;
+  color: #b3aa99;
+}
+
+.grade {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 16rpx;
+  border: 1rpx solid #e6dfd1;
+  background: #fffdf8;
+}
+
+.grade:active {
+  opacity: 0.8;
+}
+
+.g-n {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #211f1c;
+}
+
+.g-h {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #9c9587;
+}
+
+.grade.forgot {
+  border-color: #e8c9c4;
+  background: #fbf0ee;
+}
+
+.grade.vague {
+  border-color: #e5dcc4;
+  background: #fbf8ee;
+}
+
+.grade.known {
+  border-color: #cfe3d6;
+  background: #f1f7f2;
+}
+
+/* ---------- 快翻页脚 ---------- */
+.flipbar {
+  display: flex;
+  gap: 16rpx;
+}
+
+.fb {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  font-size: 27rpx;
+  color: #6b6558;
+  border: 1rpx solid #d8d0c0;
+  border-radius: 14rpx;
+}
+
+.fb.off {
+  color: #cfc7b8;
+  border-color: #ece5d7;
+}
+
+/* ---------- 清单 ---------- */
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 18rpx;
+}
+
+.in {
+  background: #fffdf8;
+  border: 1rpx solid #e6dfd1;
+  border-radius: 12rpx;
+  padding: 18rpx 22rpx;
+  font-size: 27rpx;
+  color: #211f1c;
+}
+
+.in.grow {
+  flex: 1;
+}
+
+.clear {
+  font-size: 24rpx;
+  color: #6b6558;
+  padding: 12rpx 4rpx;
+}
+
+.part {
+  display: block;
+  font-size: 22rpx;
+  letter-spacing: 3rpx;
+  color: #9c9587;
+  margin: 26rpx 0 12rpx;
+}
+
+.chapter {
+  background: #fffdf8;
+  border: 1rpx solid #e6dfd1;
+  border-radius: 16rpx;
+  margin-bottom: 14rpx;
+  overflow: hidden;
+}
+
+.ch-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 26rpx;
+}
+
+.ch-head:active {
+  background: #f7f2e7;
+}
+
+.ch-name {
+  font-size: 28rpx;
+  color: #211f1c;
+}
+
+.ch-count {
+  font-size: 23rpx;
+  color: #9c9587;
+}
+
+.cards {
+  padding: 0 20rpx 8rpx;
+}
+
+.card.lc {
+  margin-bottom: 14rpx;
+  padding: 22rpx;
+}
+
+.lc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.lc-title {
+  font-size: 27rpx;
+  font-weight: 600;
+  color: #211f1c;
+  flex: 1;
+}
+
+.lc-img {
+  display: block;
+  width: 100%;
+}
+
+.lc-note {
+  display: block;
+  margin-top: 12rpx;
+  font-size: 24rpx;
+  line-height: 1.7;
+  color: #6b6558;
+}
+
+/* ---------- 首次选卷 ---------- */
+.picker {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.pick {
+  background: #fffdf8;
+  border: 1rpx solid #e6dfd1;
+  border-radius: 20rpx;
+  padding: 32rpx 28rpx;
+}
+
+.pick:active {
+  background: #f7f2e7;
+}
+
+.pick-n {
+  display: block;
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #211f1c;
+}
+
+.pick-d {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #9c9587;
+}
+
+/* ---------- 空态 ---------- */
+.empty {
+  padding: 60rpx 20rpx;
+  text-align: center;
+}
+
+.empty-t {
+  display: block;
+  font-size: 26rpx;
+  color: #6b6558;
+}
+
+.empty-a {
+  display: block;
+  margin-top: 16rpx;
+  font-size: 24rpx;
+  color: #a6342a;
+}

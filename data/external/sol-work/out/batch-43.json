@@ -1,0 +1,56 @@
+{
+ "batch": "43",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1196,
+   "a": "B",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n由题意 $f(x)=\\int_0^{2x}f\\left(\\frac t2\\right)\\mathrm dt+\\ln2$，其中 $f$ 连续。对 $x$ 求导，由积分上限函数求导公式得\n$$f'(x)=2f\\left(\\frac{2x}{2}\\right)=2f(x).$$\n因此 $f(x)=C\\mathrm e^{2x}$。在关系式中令 $x=0$，得\n$$f(0)=\\int_0^0f\\left(\\frac t2\\right)\\mathrm dt+\\ln2=\\ln2,$$\n故 $C=\\ln2$，从而 $f(x)=\\mathrm e^{2x}\\ln2$。故选 B。"
+  },
+  {
+   "i": 1197,
+   "a": "C",
+   "atoms": [
+    "H7-3"
+   ],
+   "sol": "【大纲知识点】级数的基本性质与收敛的必要条件\n记奇数项级数之和为\n$$\\sum_{n=1}^{\\infty}a_{2n-1}=5.$$\n又已知\n$$\\sum_{n=1}^{\\infty}(-1)^{n-1}a_n=a_1-a_2+a_3-a_4+\\cdots=2.$$\n交错形式可写成奇数项之和减去偶数项之和：\n$$\\sum_{n=1}^{\\infty}a_{2n-1}-\\sum_{n=1}^{\\infty}a_{2n}=2.$$\n于是\n$$\\sum_{n=1}^{\\infty}a_{2n}=5-2=3.$$\n由级数的基本性质，奇数项级数与偶数项级数均收敛时，原级数 $\\sum_{n=1}^{\\infty}a_n$ 收敛，且\n$$\\sum_{n=1}^{\\infty}a_n=\\sum_{n=1}^{\\infty}a_{2n-1}+\\sum_{n=1}^{\\infty}a_{2n}=5+3=8.$$\n故选 C。"
+  },
+  {
+   "i": 1198,
+   "a": "A",
+   "atoms": [
+    "H6-1"
+   ],
+   "sol": "【大纲知识点】二重积分与三重积分的概念、性质、计算和应用\n三角形 $D$ 的顶点为 $(1,1),(-1,1),(-1,-1)$，其区域可表示为\n$$D=\\{(x,y)\\mid -1\\le x\\le 1,\\ x\\le y\\le1\\}.$$\n第一象限部分为\n$$D_1=\\{(x,y)\\mid 0\\le x\\le1,\\ x\\le y\\le1\\}.$$\n先计算 $xy$ 项：\n$$\\iint_Dxy\\,\\mathrm dx\\mathrm dy=\\int_{-1}^{1}x\\left(\\int_x^1y\\,\\mathrm dy\\right)\\mathrm dx\n=\\int_{-1}^{1}\\frac{x(1-x^2)}2\\,\\mathrm dx=0,$$\n因为被积函数是奇函数且积分区间关于原点对称。\n再计算 $\\cos x\\sin y$ 项：\n$$\\iint_D\\cos x\\sin y\\,\\mathrm dx\\mathrm dy\n=\\int_{-1}^{1}\\cos x\\left(\\int_x^1\\sin y\\,\\mathrm dy\\right)\\mathrm dx\n=\\int_{-1}^{1}\\cos x(\\cos x-\\cos1)\\,\\mathrm dx.$$\n被积函数关于 $x$ 为偶函数，故\n$$\\iint_D\\cos x\\sin y\\,\\mathrm dx\\mathrm dy\n=2\\int_0^1\\cos x(\\cos x-\\cos1)\\,\\mathrm dx\n=2\\iint_{D_1}\\cos x\\sin y\\,\\mathrm dx\\mathrm dy.$$\n结合 $xy$ 项积分为 $0$，得\n$$\\iint_D(xy+\\cos x\\sin y)\\,\\mathrm dx\\mathrm dy\n=2\\iint_{D_1}\\cos x\\sin y\\,\\mathrm dx\\mathrm dy.$$\n故选 A。"
+  },
+  {
+   "i": 1199,
+   "a": "D",
+   "atoms": [
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】逆矩阵的概念和性质；矩阵可逆的充分必要条件\n由 $\\boldsymbol A\\boldsymbol B\\boldsymbol C=\\boldsymbol E$，把 $\\boldsymbol B\\boldsymbol C$ 看作一个矩阵，则有\n$$\\boldsymbol A(\\boldsymbol B\\boldsymbol C)=\\boldsymbol E.$$\n这说明 $\\boldsymbol A$ 可逆，且 $\\boldsymbol B\\boldsymbol C=\\boldsymbol A^{-1}$。对于同阶方阵，若 $\\boldsymbol X\\boldsymbol Y=\\boldsymbol E$，则 $\\boldsymbol Y\\boldsymbol X=\\boldsymbol E$，故\n$$(\\boldsymbol B\\boldsymbol C)\\boldsymbol A=\\boldsymbol E,$$\n即\n$$\\boldsymbol B\\boldsymbol C\\boldsymbol A=\\boldsymbol E.$$\n因此必有 $\\boldsymbol B\\boldsymbol C\\boldsymbol A=\\boldsymbol E$。故选 D。"
+  },
+  {
+   "i": 1200,
+   "a": "e^{-\\pi/2}",
+   "atoms": [
+    "H1-13",
+    "H2-10"
+   ],
+   "sol": "【大纲知识点】两个重要极限；洛必达法则\n令\n$$L=\\lim_{x\\to0^+}(\\cos\\sqrt x)^{\\frac{\\pi}{x}}.$$\n取对数，原极限转化为\n$$\\ln L=\\lim_{x\\to0^+}\\frac{\\pi\\ln\\cos\\sqrt x}{x}.$$\n这是 $\\frac00$ 型极限。由洛必达法则，\n$$\\ln L=\\pi\\lim_{x\\to0^+}\\frac{-\\sin\\sqrt x\\cdot\\frac1{2\\sqrt x}}{\\cos\\sqrt x}\\cdot\\frac1{1}\n=-\\frac{\\pi}{2}\\lim_{x\\to0^+}\\frac{\\sin\\sqrt x}{\\sqrt x}\\cdot\\frac1{\\cos\\sqrt x}.$$\n利用重要极限 $\\lim_{t\\to0}\\frac{\\sin t}{t}=1$，得\n$$\\ln L=-\\frac{\\pi}{2}.$$\n所以\n$$L=\\mathrm e^{-\\frac{\\pi}{2}}.$$\n最终结果为 $\\mathrm e^{-\\pi/2}$。"
+  },
+  {
+   "i": 1201,
+   "a": "\\frac{11}{7}",
+   "atoms": [
+    "H5-S1-3"
+   ],
+   "sol": "【大纲知识点】方向导数和梯度\n设曲面为\n$$F(x,y,z)=2x^2+3y^2+z^2-6.$$\n在点 $P(1,1,1)$ 处，\n$$\\nabla F=(4x,6y,2z)\\big|_P=(4,6,2).$$\n由于椭球外侧对应 $F$ 增大的方向，故曲面在 $P$ 处指向外侧的法向量可取\n$$\\boldsymbol n=(4,6,2),$$\n其单位向量为\n$$\\boldsymbol e_n=\\frac{(4,6,2)}{\\sqrt{4^2+6^2+2^2}}\n=\\frac{(2,3,1)}{\\sqrt{14}}.$$\n函数\n$$u=\\frac{\\sqrt{6x^2+8y^2}}z.$$\n在点 $P$ 处，记 $r=\\sqrt{6x^2+8y^2}$，则 $r|_P=\\sqrt{14}$。求偏导数：\n$$u_x=\\frac{6x}{z\\sqrt{6x^2+8y^2}},\\qquad\n u_y=\\frac{8y}{z\\sqrt{6x^2+8y^2}},\\qquad\nu_z=-\\frac{\\sqrt{6x^2+8y^2}}{z^2}.$$\n在 $P(1,1,1)$ 处，\n$$\\nabla u|_P=\\left(\\frac6{\\sqrt{14}},\\frac8{\\sqrt{14}},-\\sqrt{14}\\right).$$\n因此沿方向 $\\boldsymbol n$ 的方向导数为\n$$\\frac{\\partial u}{\\partial n}\\bigg|_P\n=\\nabla u|_P\\cdot\\boldsymbol e_n\n=\\left(\\frac6{\\sqrt{14}},\\frac8{\\sqrt{14}},-\\sqrt{14}\\right)\\cdot\\frac{(2,3,1)}{\\sqrt{14}}.$$\n计算得\n$$\\frac{\\partial u}{\\partial n}\\bigg|_P\n=\\frac{12+24}{14}-1\n=\\frac{36}{14}-1\n=\\frac{11}{7}.$$\n最终结果为 $\\frac{11}{7}$。"
+  }
+ ]
+}

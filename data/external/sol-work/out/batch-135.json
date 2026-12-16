@@ -1,0 +1,57 @@
+{
+ "batch": "135",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1004,
+   "a": "$f(x)=\\dfrac{e^{2x}-e^x}{x},\\quad x>0$",
+   "atoms": [
+    "H6-9",
+    "H6-7"
+   ],
+   "sol": "【大纲知识点】高斯公式；两类曲面积分的概念、性质及计算\n\n设封闭曲面 $S$ 围成区域 $\\Omega\\subset\\{x>0\\}$，取外侧。记\n$P=xf(x),\\ Q=-xyf(x),\\ R=-e^{2x}z$，则所给积分为\n$\\oiint_S P\\,dy dz+Q\\,dz dx+R\\,dx dy$。由高斯公式，\n$$\\oiint_S P\\,dy dz+Q\\,dz dx+R\\,dx dy=\\iiint_\\Omega\\left(\\frac{\\partial P}{\\partial x}+\\frac{\\partial Q}{\\partial y}+\\frac{\\partial R}{\\partial z}\\right)dV.$$\n计算得\n$$\\frac{\\partial P}{\\partial x}=f(x)+xf'(x),\\quad \\frac{\\partial Q}{\\partial y}=-xf(x),\\quad \\frac{\\partial R}{\\partial z}=-e^{2x}.$$\n题设对半空间 $x>0$ 内任意光滑有向封闭曲面都有积分等于 $0$，故其散度恒为零：\n$$xf'(x)+(1-x)f(x)-e^{2x}=0,$$\n即\n$$f'(x)+\\left(\\frac1x-1\\right)f(x)=\\frac{e^{2x}}{x}.$$\n这是一阶线性微分方程。取积分因子\n$$\\mu(x)=\\exp\\int\\left(\\frac1x-1\\right)dx=xe^{-x},$$\n则\n$$\\left(xe^{-x}f(x)\\right)'=xe^{-x}\\cdot\\frac{e^{2x}}{x}=e^x.$$\n积分得\n$$xe^{-x}f(x)=e^x+C,$$\n从而\n$$f(x)=\\frac{e^{2x}+Ce^x}{x}.$$\n由 $\\lim_{x\\to0^+}f(x)=1$，分子在 $x\\to0^+$ 时的极限必须为 $0$，故 $1+C=0$，即 $C=-1$。此时由洛必达法则\n$$\\lim_{x\\to0^+}\\frac{e^{2x}-e^x}{x}=\\lim_{x\\to0^+}(2e^{2x}-e^x)=1,$$\n满足条件。因此\n$$f(x)=\\frac{e^{2x}-e^x}{x},\\quad x>0.$$"
+  },
+  {
+   "i": 1005,
+   "a": "收敛区间为 $(-3,3)$；$x=-3$ 处收敛，$x=3$ 处发散，收敛域为 $[-3,3)$",
+   "atoms": [
+    "H7-8"
+   ],
+   "sol": "【大纲知识点】幂级数及其收敛半径、收敛区间（指开区间）和收敛域\n\n记幂级数的系数\n$$a_n=\\frac{1}{n\\left(3^n+(-2)^n\\right)},\\quad n\\ge1.$$\n由于 $(-2)^n/3^n=(-2/3)^n\\to0$，故 $3^n+(-2)^n\\sim 3^n$。从而\n$$\\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|\n=\\lim_{n\\to\\infty}\\frac{n}{n+1}\\cdot\n\\frac{\\left|3^{n+1}+(-2)^{n+1}\\right|}{\\left|3^n+(-2)^n\\right|}=3.$$\n所以收敛半径 $R=1/3?$ 更准确地，由比值判别法，$|x|<3$ 时绝对收敛，$|x|>3$ 时发散；收敛半径 $R=\\lim\\left|\\frac{a_n}{a_{n+1}}\\right|=3$，收敛区间为 $(-3,3)$。\n\n当 $x=3$ 时，级数为\n$$\\sum_{n=1}^{\\infty}\\frac{3^n}{n\\left(3^n+(-2)^n\\right)}\n=\\sum_{n=1}^{\\infty}\\frac1n\\frac{1}{1+\\left(-\\frac23\\right)^n}.$$\n由于\n$$\\frac{1}{1+\\left(-\\frac23\\right)^n}\\to1,$$\n且各项最终为正，与调和级数 $\\sum 1/n$ 比较可知该级数发散。\n\n当 $x=-3$ 时，级数为\n$$\\sum_{n=1}^{\\infty}\\frac{(-3)^n}{n\\left(3^n+(-2)^n\\right)}\n=\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n\\left(1+q^n\\right)},\\quad q=-\\frac23.$$\n利用\n$$\\frac{1}{1+q^n}=1-\\frac{q^n}{1+q^n},$$\n可写成\n$$\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{n}\n-\\sum_{n=1}^{\\infty}\\frac{(-1)^nq^n}{n(1+q^n)}.$$\n第一个级数由莱布尼茨判别法收敛；第二个级数的通项绝对值为\n$$\\frac{(2/3)^n}{n|1+q^n|},$$\n因 $q^n\\to0$，最终有 $|1+q^n|>\\frac12$，故该级数绝对收敛。因此 $x=-3$ 时原级数收敛。又因\n$\\left|\\frac1{n(1+q^n)}\\right|\\sim\\frac1n$，其绝对值级数发散，故在 $x=-3$ 处为条件收敛。\n\n综上，收敛区间为 $(-3,3)$；端点 $x=-3$ 处收敛，$x=3$ 处发散，收敛域为 $[-3,3)$。"
+  },
+  {
+   "i": 1006,
+   "a": "重心位于过 $P_0$ 的直径上、球心的另一侧，距球心 $\\dfrac{R}{4}$ 处（即距 $P_0$ 为 $\\dfrac{5R}{4}$）",
+   "atoms": [
+    "H6-12"
+   ],
+   "sol": "【大纲知识点】曲线积分和曲面积分的应用（面积、体积、曲面面积、弧长、质量、质心、形心、转动惯量、引力、功、流量等）。\n\n取球心 $O$ 为坐标原点，令 $z$ 轴沿 $OP_0$ 方向，则 $P_0=(0,0,R)$，球体为 $x^2+y^2+z^2\\le R^2$。设 $r^2=x^2+y^2+z^2$，任一点 $(x,y,z)$ 到 $P_0$ 的距离平方为\n$$x^2+y^2+(z-R)^2=r^2+R^2-2Rz,$$\n故密度为\n$$\\rho(x,y,z)=k(r^2+R^2-2Rz).$$\n球体及密度均关于 $z$ 轴对称，故重心在 $z$ 轴上，只需计算 $\\bar z$。\n\n球体体积 $V=\\dfrac{4}{3}\\pi R^3$，且\n$$\\iiint_\\Omega r^2\\,dV=\\int_0^{2\\pi}d\\theta\\int_0^\\pi\\sin\\varphi\\,d\\varphi\\int_0^R r^4\\,dr=\\frac{4\\pi R^5}{5}.$$\n由对称性，$\\iiint_\\Omega z\\,dV=0$，$\\iiint_\\Omega z\\,r^2\\,dV=0$，并且\n$$\\iiint_\\Omega z^2\\,dV=\\frac13\\iiint_\\Omega r^2\\,dV=\\frac{4\\pi R^5}{15}.$$\n于是球体总质量\n$$M=\\iiint_\\Omega \\rho\\,dV\n=k\\left(\\iiint_\\Omega r^2\\,dV+R^2\\iiint_\\Omega dV-2R\\iiint_\\Omega z\\,dV\\right)\n=k\\left(\\frac{4\\pi R^5}{5}+\\frac{4\\pi R^5}{3}\\right)\n=\\frac{32\\pi kR^5}{15}.$$\n关于 $xOy$ 平面的静矩为\n$$M_{xy}=\\iiint_\\Omega z\\rho\\,dV\n=k\\left(\\iiint_\\Omega z r^2\\,dV+R^2\\iiint_\\Omega z\\,dV-2R\\iiint_\\Omega z^2\\,dV\\right)\n=-2Rk\\cdot\\frac{4\\pi R^5}{15}=-\\frac{8\\pi kR^6}{15}.$$\n因此\n$$\\bar z=\\frac{M_{xy}}{M}=\\frac{-8\\pi kR^6/15}{32\\pi kR^5/15}=-\\frac{R}{4},$$\n即重心在 $OP_0$ 的延长线上、球心的另一侧，距球心 $\\dfrac{R}{4}$。由于 $P_0$ 到球心的距离为 $R$，重心到 $P_0$ 的距离为 $R+\\dfrac R4=\\dfrac{5R}{4}$。\n\n最终结果：重心在过 $P_0$ 的直径上，位于球心另一侧且距球心 $\\dfrac{R}{4}$ 处（距 $P_0$ 为 $\\dfrac{5R}{4}$）。"
+  },
+  {
+   "i": 1007,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n\n令 $F(x)=\\int_{0}^{x}f(t)\\,\\mathrm dt$。由 $f(x)$ 在 $[0,\\pi]$ 上连续知 $F(x)$ 在 $[0,\\pi]$ 上可导，且 $F'(x)=f(x)$。由 $\\int_{0}^{\\pi}f(x)\\,\\mathrm dx=0$ 得\n$$F(0)=0,\\qquad F(\\pi)=0.$$\n\n对第二个积分条件作分部积分：\n$$\\int_{0}^{\\pi}f(x)\\cos x\\,\\mathrm dx\n=\\int_{0}^{\\pi}F'(x)\\cos x\\,\\mathrm dx\n=F(x)\\cos x\\Big|_{0}^{\\pi}+\\int_{0}^{\\pi}F(x)\\sin x\\,\\mathrm dx.$$\n因 $F(0)=F(\\pi)=0$，故\n$$\\int_{0}^{\\pi}F(x)\\sin x\\,\\mathrm dx=0.$$\n在 $(0,\\pi)$ 上 $\\sin x>0$。若 $F(x)$ 在 $(0,\\pi)$ 内恒正或恒负，则由连续性及 $\\sin x>0$ 可知上述积分分别严格大于 $0$ 或严格小于 $0$，与积分为 $0$ 矛盾。因此 $F(x)$ 在 $(0,\\pi)$ 内不能保持同一符号，必存在一点 $c\\in(0,\\pi)$，使\n$$F(c)=0.$$\n于是 $F(x)$ 在区间 $[0,c]$ 与 $[c,\\pi]$ 上均满足罗尔定理的条件，且 $F(0)=F(c)$、$F(c)=F(\\pi)$。由罗尔定理，存在\n$$\\xi_1\\in(0,c),\\qquad \\xi_2\\in(c,\\pi),$$\n使得\n$$F'(\\xi_1)=0,\\qquad F'(\\xi_2)=0.$$\n即\n$$f(\\xi_1)=f(\\xi_2)=0.$$\n因为 $\\xi_1<c<\\xi_2$，所以 $\\xi_1,\\xi_2$ 是两个不同的点。故在 $(0,\\pi)$ 内至少存在两个不同的点 $\\xi_1,\\xi_2$，使 $f(\\xi_1)=f(\\xi_2)=0$。"
+  },
+  {
+   "i": 1008,
+   "a": "$\\boldsymbol{B}=\\left(\\begin{array}{cccc}6&0&0&0\\\\0&6&0&0\\\\6&0&6&0\\\\0&3&0&-1\\end{array}\\right)$",
+   "atoms": [
+    "L2-9",
+    "L2-7",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质；矩阵可逆的充分必要条件\n\n由伴随矩阵的性质 $\\boldsymbol{A}\\boldsymbol{A}^{*}=|\\boldsymbol{A}|\\boldsymbol{E}$，且 $\\boldsymbol{A}^{*}$ 为下三角矩阵，$|\\boldsymbol{A}^{*}|=1\\cdot1\\cdot1\\cdot8=8$。由于 $n=4$，有 $|\\boldsymbol{A}^{*}|=|\\boldsymbol{A}|^{3}$，故 $|\\boldsymbol{A}|=2$，从而 $\\boldsymbol{A}^{*}$ 可逆，$\\boldsymbol{A}$ 也可逆，且\n$\\boldsymbol{A}=|\\boldsymbol{A}|(\\boldsymbol{A}^{*})^{-1}=2(\\boldsymbol{A}^{*})^{-1}$。\n\n由 $\\boldsymbol{A}^{*}$ 所对应的线性变换可得\n$(\\boldsymbol{A}^{*})^{-1}=\\left(\\begin{array}{cccc}1&0&0&0\\\\0&1&0&0\\\\-1&0&1&0\\\\0&\\frac38&0&\\frac18\\end{array}\\right)$，\n于是\n$\\boldsymbol{A}=\\left(\\begin{array}{cccc}2&0&0&0\\\\0&2&0&0\\\\-2&0&2&0\\\\0&\\frac34&0&\\frac14\\end{array}\\right)$。\n\n将题设等式 $\\boldsymbol{A}\\boldsymbol{B}\\boldsymbol{A}^{-1}=\\boldsymbol{B}\\boldsymbol{A}^{-1}+3\\boldsymbol{E}$ 右乘 $\\boldsymbol{A}$，得\n$\\boldsymbol{A}\\boldsymbol{B}=\\boldsymbol{B}+3\\boldsymbol{A}$，\n即 $(\\boldsymbol{A}-\\boldsymbol{E})\\boldsymbol{B}=3\\boldsymbol{A}$。\n\n而\n$\\boldsymbol{A}-\\boldsymbol{E}=\\left(\\begin{array}{cccc}1&0&0&0\\\\0&1&0&0\\\\-2&0&1&0\\\\0&\\frac34&0&-\\frac34\\end{array}\\right)$，\n其为下三角矩阵，行列式为 $1\\cdot1\\cdot1\\cdot\\left(-\\frac34\\right)\\neq0$，故可逆，且\n$(\\boldsymbol{A}-\\boldsymbol{E})^{-1}=\\left(\\begin{array}{cccc}1&0&0&0\\\\0&1&0&0\\\\2&0&1&0\\\\0&1&0&-\\frac43\\end{array}\\right)$。\n\n因此\n$\\boldsymbol{B}=3(\\boldsymbol{A}-\\boldsymbol{E})^{-1}\\boldsymbol{A}$，计算得\n$\\boldsymbol{B}=\\left(\\begin{array}{cccc}6&0&0&0\\\\0&6&0&0\\\\6&0&6&0\\\\0&3&0&-1\\end{array}\\right)$。"
+  },
+  {
+   "i": 1009,
+   "a": "$\\left(\\begin{array}{c}\\dfrac{4}{5}-\\dfrac{3}{10}\\left(\\dfrac{1}{2}\\right)^{n}\\\\[4pt]\\dfrac{1}{5}+\\dfrac{3}{10}\\left(\\dfrac{1}{2}\\right)^{n}\\end{array}\\right)$",
+   "atoms": [
+    "L5-1"
+   ],
+   "sol": "【大纲知识点】矩阵的特征值和特征向量的概念、性质。\n\n(1) 由题意，第 $n$ 年一月份有 $x_n$ 比例的熟练工、$y_n$ 比例的非熟练工。支援其他部门后熟练工剩 $\\dfrac56x_n$，新招非熟练工为 $\\dfrac16x_n$，故年终参加培训的非熟练工总量为 $y_n+\\dfrac16x_n$，其中 $\\dfrac25$ 成为熟练工，$\\dfrac35$ 仍为非熟练工。因此\n$$\nx_{n+1}=\\frac56x_n+\\frac25\\left(y_n+\\frac16x_n\\right)=\\frac9{10}x_n+\\frac25y_n,\n$$\n$$\ny_{n+1}=\\frac35\\left(y_n+\\frac16x_n\\right)=\\frac1{10}x_n+\\frac35y_n.\n$$\n写成矩阵形式为\n$$\n\\left(\\begin{array}{c}x_{n+1}\\\\y_{n+1}\\end{array}\\right)\n=\\left(\\begin{array}{cc}\\frac9{10}&\\frac25\\\\[2pt]\\frac1{10}&\\frac35\\end{array}\\right)\n\\left(\\begin{array}{c}x_n\\\\y_n\\end{array}\\right),\n$$\n即\n$$\n\\boldsymbol A=\\left(\\begin{array}{cc}\\frac9{10}&\\frac25\\\\[2pt]\\frac1{10}&\\frac35\\end{array}\\right).\n$$\n\n(2) 计算得\n$$\n\\boldsymbol A\\boldsymbol\\eta_1\n=\\left(\\begin{array}{cc}\\frac9{10}&\\frac25\\\\[2pt]\\frac1{10}&\\frac35\\end{array}\\right)\n\\left(\\begin{array}{c}4\\\\1\\end{array}\\right)\n=\\left(\\begin{array}{c}4\\\\1\\end{array}\\right)=1\\cdot\\boldsymbol\\eta_1,\n$$\n故 $\\boldsymbol\\eta_1$ 是 $\\boldsymbol A$ 的特征向量，对应特征值为 $\\lambda_1=1$。\n\n又\n$$\n\\boldsymbol A\\boldsymbol\\eta_2\n=\\left(\\begin{array}{cc}\\frac9{10}&\\frac25\\\\[2pt]\\frac1{10}&\\frac35\\end{array}\\right)\n\\left(\\begin{array}{c}-1\\\\1\\end{array}\\right)\n=\\left(\\begin{array}{c}-\\frac12\\\\[2pt]\\frac12\\end{array}\\right)\n=\\frac12\\left(\\begin{array}{c}-1\\\\1\\end{array}\\right),\n$$\n故 $\\boldsymbol\\eta_2$ 是 $\\boldsymbol A$ 的特征向量，对应特征值为 $\\lambda_2=\\dfrac12$。\n\n由于以 $\\boldsymbol\\eta_1,\\boldsymbol\\eta_2$ 为列的矩阵行列式\n$$\n\\left|\\begin{array}{cc}4&-1\\\\1&1\\end{array}\\right|=4\\cdot1-(-1)\\cdot1=5\\neq0,\n$$\n所以 $\\boldsymbol\\eta_1,\\boldsymbol\\eta_2$ 线性无关，且分别对应特征值 $1,\\dfrac12$。\n\n(3) 将初始向量用特征向量线性表示：设\n$$\n\\left(\\begin{array}{c}\\frac12\\\\[2pt]\\frac12\\end{array}\\right)\n=c_1\\left(\\begin{array}{c}4\\\\1\\end{array}\\right)+c_2\\left(\\begin{array}{c}-1\\\\1\\end{array}\\right),\n$$\n则\n$$\n\\begin{cases}4c_1-c_2=\\dfrac12,\\\\c_1+c_2=\\dfrac12,\\end{cases}\n$$\n解得 $c_1=\\dfrac15$，$c_2=\\dfrac3{10}$。即\n$$\n\\left(\\begin{array}{c}\\frac12\\\\[2pt]\\frac12\\end{array}\\right)\n=\\frac15\\boldsymbol\\eta_1+\\frac3{10}\\boldsymbol\\eta_2.\n$$\n由 $\\left(\\begin{array}{c}x_{n+1}\\\\y_{n+1}\\end{array}\\right)=\\boldsymbol A^n\\left(\\begin{array}{c}x_1\\\\y_1\\end{array}\\right)$ 及 $\\boldsymbol A\\boldsymbol\\eta_i=\\lambda_i\\boldsymbol\\eta_i$，得\n$$\n\\left(\\begin{array}{c}x_{n+1}\\\\y_{n+1}\\end{array}\\right)\n=\\frac15\\cdot1^n\\left(\\begin{array}{c}4\\\\1\\end{array}\\right)\n+\\frac3{10}\\left(\\frac12\\right)^n\\left(\\begin{array}{c}-1\\\\1\\end{array}\\right)\n=\\left(\\begin{array}{c}\\dfrac45-\\dfrac3{10}\\left(\\dfrac12\\right)^n\\\\[6pt]\\dfrac15+\\dfrac3{10}\\left(\\dfrac12\\right)^n\\end{array}\\right).\n$$"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "batch": "46",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1383,
+   "a": "1",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分 取 $u=\\ln x,\\ \\mathrm{d}v=x^{-2}\\mathrm{d}x$，则 $v=-\\dfrac1x$。由分部积分得 $$\\int \\frac{\\ln x}{x^2}\\mathrm{d}x=-\\frac{\\ln x}{x}+\\int\\frac{\\mathrm{d}x}{x^2}=-\\frac{\\ln x+1}{x}+C.$$ 因此 $$\\int_1^{+\\infty}\\frac{\\ln x}{x^2}\\mathrm{d}x=\\lim_{R\\to+\\infty}\\left[-\\frac{\\ln x+1}{x}\\right]_1^R=0-(-1)=1.$$ 最终结果为 $1$。"
+  },
+  {
+   "i": 1384,
+   "a": "\\dfrac{1}{2}",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值 路程等于速度绝对值的积分：$$s=\\int_{\\sqrt{\\pi/2}}^{\\sqrt{\\pi}}\\left|t\\sin t^2\\right|\\mathrm{d}t.$$ 在 $t^2\\in[\\pi/2,\\pi]$ 上 $\\sin t^2\\geqslant0$，且 $t>0$，故 $|t\\sin t^2|=t\\sin t^2$。令 $u=t^2$，则 $\\mathrm{d}u=2t\\mathrm{d}t$，于是 $$s=\\frac12\\int_{\\pi/2}^{\\pi}\\sin u\\,\\mathrm{d}u=\\frac12[-\\cos u]_{\\pi/2}^{\\pi}=\\frac12.$$ 最终结果为 $\\dfrac12$ 米。"
+  },
+  {
+   "i": 1385,
+   "a": "-1",
+   "atoms": [
+    "H1-8",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】函数的左极限和右极限；极限的四则运算 当 $x\\to0^+$ 时，$\\dfrac1x\\to+\\infty$，从而 $\\mathrm{e}^{1/x}\\to+\\infty$。分子、分母同除以 $\\mathrm{e}^{1/x}$，得 $$\\lim_{x\\to0^+}\\frac{1-\\mathrm{e}^{1/x}}{x+\\mathrm{e}^{1/x}}=\\lim_{x\\to0^+}\\frac{\\mathrm{e}^{-1/x}-1}{x\\mathrm{e}^{-1/x}+1}.$$ 因 $\\mathrm{e}^{-1/x}\\to0$，且 $x\\mathrm{e}^{-1/x}\\to0$，故极限为 $\\dfrac{0-1}{0+1}=-1$。最终结果为 $-1$。"
+  },
+  {
+   "i": 1386,
+   "a": "D",
+   "atoms": [
+    "H2-3",
+    "H2-S2-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和物理意义 两曲线在 $(1,-1)$ 处相切，故首先都过该点。代入 $y=x^2+ax+b$ 得 $$-1=1+a+b,\\quad 即\\quad a+b=-2.$$ 又设 $y'=\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$。对 $2y=-1+xy^3$ 两边关于 $x$ 求导，得 $$2y'=y^3+3xy^2y'.$$ 在点 $(1,-1)$ 处有 $y=-1,\\ y'=?$，代入得 $$2y'=-1+3y'\\quad\\Rightarrow\\quad y'=1.$$ 而 $y=x^2+ax+b$ 在 $x=1$ 处的导数为 $y'=2x+a|_{x=1}=2+a$。相切要求切线斜率相等，故 $$2+a=1\\quad\\Rightarrow\\quad a=-1.$$ 再由 $a+b=-2$ 得 $b=-1$。因此 $(a,b)=(-1,-1)$，故选 D。"
+  },
+  {
+   "i": 1387,
+   "a": "B",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数 当 $0\\leqslant x\\leqslant1$ 时，$$F(x)=\\int_0^x t^2\\mathrm{d}t=\\frac{x^3}{3}.$$ 当 $1<x\\leqslant2$ 时，$$F(x)=\\int_0^1 t^2\\mathrm{d}t+\\int_1^x(2-t)\\mathrm{d}t=\\frac13+\\left[2t-\\frac{t^2}{2}\\right]_1^x$$ $$=\\frac13+2x-\\frac{x^2}{2}-\\left(2-\\frac12\\right)=-\\frac76+2x-\\frac{x^2}{2}.$$ 因此 $$F(x)=\\begin{cases}\\dfrac{x^3}{3},&0\\leqslant x\\leqslant1,\\\\ -\\dfrac76+2x-\\dfrac{x^2}{2},&1<x\\leqslant2,\\end{cases}$$ 故选 B。"
+  },
+  {
+   "i": 1388,
+   "a": "B",
+   "atoms": [
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的极值 由 $x_0$ 是 $f(x)$ 的极大值点，存在 $\\delta>0$，当 $|x-x_0|<\\delta$ 时，$f(x)\\leqslant f(x_0)$。令 $g(x)=-f(-x)$。对任意满足 $|y+x_0|<\\delta$ 的 $y$，有 $|-y-x_0|<\\delta$，故 $f(-y)\\leqslant f(x_0)$，从而 $$g(y)=-f(-y)\\geqslant -f(x_0)=g(-x_0).$$ 所以 $x=-x_0$ 是 $g(x)=-f(-x)$ 的极小值点，B 正确。极大值点未必可导，故 A 错；C 中 $-f(x)$ 在 $-x_0$ 附近的取值与 $f$ 在 $x_0$ 附近无必然联系；D 把局部极大值误作全局最大值。故选 B。"
+  }
+ ]
+}

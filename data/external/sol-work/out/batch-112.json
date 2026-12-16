@@ -1,0 +1,57 @@
+{
+ "batch": "112",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1873,
+   "a": "A",
+   "atoms": [
+    "P1-10",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】事件的独立性；概率的基本公式（加法、减法、乘法、全概率、贝叶斯）由 $X,Y$ 相互独立且同分布，知 $X,Y$ 各以 $\\frac12$ 的概率取 $-1$ 或 $1$，从而四种取值组合 $(1,1),(-1,-1),(1,-1),(-1,1)$ 的概率均为 $\\frac14$。事件 $\\{X=Y\\}=\\{X=1,Y=1\\}\\cup\\{X=-1,Y=-1\\}$，两部分互斥，故 $P\\{X=Y\\}=\\frac14+\\frac14=\\frac12$，A 成立、B 不成立。又 $P\\{X+Y=0\\}=P\\{X=1,Y=-1\\}+P\\{X=-1,Y=1\\}=\\frac14+\\frac14=\\frac12\\neq\\frac14$，C 不成立；$P\\{XY=1\\}=P\\{X=Y\\}=\\frac12\\neq\\frac14$，D 不成立。故选 A。"
+  },
+  {
+   "i": 1874,
+   "a": "\\lim_{x\\to0}Q(x)=AK^{\\delta}L^{1-\\delta}=\\bar Q",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算设 $K>0,L>0,0<\\delta<1$，记 $g(x)=\\delta K^{-x}+(1-\\delta)L^{-x}$。则 $g(0)=1$，且 $g'(x)=-\\delta K^{-x}\\ln K-(1-\\delta)L^{-x}\\ln L$，故 $g'(0)=-[\\delta\\ln K+(1-\\delta)\\ln L]$。于是 $Q(x)=A[g(x)]^{-1/x}$，取对数得 $\\ln\\dfrac{Q(x)}A=-\\dfrac{\\ln g(x)}x$。当 $x\\to0$ 时，$\\dfrac{\\ln g(x)}x$ 为 $\\frac00$ 型，由洛必达法则 $\\lim_{x\\to0}\\dfrac{\\ln g(x)}x=\\lim_{x\\to0}\\dfrac{g'(x)}{g(x)}=\\dfrac{g'(0)}{g(0)}=-[\\delta\\ln K+(1-\\delta)\\ln L]$。因此 $\\lim_{x\\to0}\\ln\\dfrac{Q(x)}A=\\delta\\ln K+(1-\\delta)\\ln L=\\ln(K^\\delta L^{1-\\delta})$，由指数函数的连续性得 $\\lim_{x\\to0}Q(x)=AK^\\delta L^{1-\\delta}=\\bar Q$。"
+  },
+  {
+   "i": 1875,
+   "a": "\\dfrac{du}{dx}=f_x+\\dfrac{y^2}{1-xy}f_y+\\dfrac{z}{e^z-x}f_z",
+   "atoms": [
+    "H5-6",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；多元函数的偏导数和全微分由 $u=f(x,y(x),z(x))$ 及复合函数求导法得 $\\dfrac{du}{dx}=f_x+f_y\\dfrac{dy}{dx}+f_z\\dfrac{dz}{dx}$。对 $e^{xy}-y=0$ 两边关于 $x$ 求导，得 $e^{xy}(y+xy')-y'=0$。由原方程 $e^{xy}=y$，代入得 $y^2+(xy-1)y'=0$，故 $y'=\\dfrac{y^2}{1-xy}$。对 $e^z-xz=0$ 两边关于 $x$ 求导，得 $e^z z'-(z+xz')=0$，故 $z'=\\dfrac{z}{e^z-x}$。因此 $\\dfrac{du}{dx}=f_x+\\dfrac{y^2}{1-xy}f_y+\\dfrac{z}{e^z-x}f_z$。"
+  },
+  {
+   "i": 1876,
+   "a": "(1) $x=10-\\dfrac52t$（$0\\le t<4$）；(2) $t=2$（万元/吨）",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）设销售量为 $x$ 吨，则销售利润为 $L(x)=(7-0.2x)x-(3x+1)-tx=-0.2x^2+(4-t)x-1$。求导得 $L'(x)=-0.4x+4-t$，$L''(x)=-0.4<0$。由边际利润为零得一阶条件 $-0.4x+4-t=0$，解得 $x=\\dfrac{4-t}{0.4}=10-\\dfrac52t$（当 $0\\le t<4$ 时为正，此点使利润最大）。政府税收总额为 $T(t)=tx=t\\left(10-\\dfrac52t\\right)=10t-\\dfrac52t^2$。求导得 $T'(t)=10-5t$，$T''(t)=-5<0$，令 $T'(t)=0$ 得 $t=2$，且二阶导数为负，故 $t=2$（万元/吨）时政府税收总额最大，此时 $x=5$，最大税收为 $10$ 万元。"
+  },
+  {
+   "i": 1877,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数证明：由 $f(x)$ 在 $[0,+\\infty)$ 连续、单调不减且 $f(0)\\ge0$，知对 $x\\ge0$ 有 $f(x)\\ge f(0)\\ge0$。先证连续：当 $x>0$ 时，$\\int_0^x t^nf(t)\\,dt$ 关于 $x$ 可导且连续，$F(x)$ 为连续函数除以 $x$，故在 $(0,+\\infty)$ 连续。又当 $0<x\\le1$ 时，由 $f$ 单调不减有 $0\\le f(t)\\le f(1)$，于是 $0\\le F(x)=\\dfrac1x\\int_0^x t^nf(t)\\,dt\\le\\dfrac{f(1)}x\\int_0^x t^n\\,dt=\\dfrac{f(1)}{n+1}x^n\\to0$（因 $n>0$）。故 $\\lim_{x\\to0^+}F(x)=0=F(0)$，$F$ 在 $0$ 处右连续，从而在 $[0,+\\infty)$ 上连续。再证单调不减：对 $x>0$， $F'(x)=\\dfrac{x\\cdot x^nf(x)-\\int_0^x t^nf(t)\\,dt}{x^2}$。因 $f$ 单调不减，当 $0\\le t\\le x$ 时 $f(t)\\le f(x)$，故 $\\int_0^x t^nf(t)\\,dt\\le f(x)\\int_0^x t^n\\,dt=\\dfrac{f(x)x^{n+1}}{n+1}$。于是 $x^{n+1}f(x)-\\int_0^x t^nf(t)\\,dt\\ge x^{n+1}f(x)-\\dfrac{f(x)x^{n+1}}{n+1}=\\dfrac{n}{n+1}x^{n+1}f(x)\\ge0$，从而 $F'(x)\\ge0$。因此 $F$ 在 $(0,+\\infty)$ 单调不减；又 $F(0)=0\\le F(x)$，故 $F$ 在 $[0,+\\infty)$ 上连续且单调不减。证毕。"
+  },
+  {
+   "i": 1878,
+   "a": "(1) $\\overline{OP_n}=2^{1-n}$；(2) $\\dfrac43$",
+   "atoms": [
+    "H7-4"
+   ],
+   "sol": "【大纲知识点】几何级数与 p 级数及其收敛性设 $P_n=(a_n,0)$，则 $Q_n=(a_n,a_n^2)$，且 $a_1=1$。抛物线 $y=x^2$ 在 $Q_n$ 处的切线斜率为 $y'=2x|_{x=a_n}=2a_n$，切线方程为 $y-a_n^2=2a_n(x-a_n)$。令 $y=0$，得 $0-a_n^2=2a_n(x-a_n)$，因 $a_n>0$，解得 $x=\\dfrac{a_n}{2}$。故 $a_{n+1}=\\dfrac{a_n}{2}$，即 $\\{a_n\\}$ 是首项为 $1$、公比为 $\\dfrac12$ 的等比数列，所以 $a_n=2^{-(n-1)}=2^{1-n}$，即 $\\overline{OP_n}=2^{1-n}$。又 $\\overline{Q_nP_n}=a_n^2=\\left(2^{1-n}\\right)^2=4^{-(n-1)}$，故所求和为 $\\sum_{n=1}^{\\infty}4^{-(n-1)}=1+\\dfrac14+\\dfrac1{4^2}+\\cdots$，这是公比为 $\\dfrac14$ 的几何级数，收敛且和为 $\\dfrac1{1-\\dfrac14}=\\dfrac43$。"
+  }
+ ]
+}

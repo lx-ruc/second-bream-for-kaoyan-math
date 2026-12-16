@@ -1,0 +1,58 @@
+{
+ "batch": "198",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 793,
+   "a": "B",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系。令 $t=\\sqrt{x}\\to0^{+}$。A：$1-\\mathrm{e}^{\\sqrt{x}}=-(\\mathrm{e}^{\\sqrt{x}}-1)\\sim-\\sqrt{x}$，与 $\\sqrt{x}$ 不等价；B：$\\ln\\frac{1+x}{1-\\sqrt{x}}=\\ln(1+x)-\\ln(1-\\sqrt{x})\\sim x+\\sqrt{x}\\sim\\sqrt{x}$，故与 $\\sqrt{x}$ 等价；C：$\\sqrt{1+\\sqrt{x}}-1\\sim\\frac{1}{2}\\sqrt{x}$；D：$1-\\cos\\sqrt{x}\\sim\\frac{1}{2}(\\sqrt{x})^{2}=\\frac{x}{2}$，是比 $\\sqrt{x}$ 高阶的无穷小。故选 B。"
+  },
+  {
+   "i": 794,
+   "a": "D",
+   "atoms": [
+    "H2-13",
+    "H2-14"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线；函数图形的描绘。函数定义域为 $x\\ne0$。因 $\\lim_{x\\to0^{+}}y=+\\infty$，$\\lim_{x\\to0^{-}}y=-\\infty$，故 $x=0$ 为垂直渐近线。当 $x\\to+\\infty$ 时，$\\ln(1+\\mathrm{e}^{x})=x+\\ln(1+\\mathrm{e}^{-x})$，故 $y-x=\\frac{1}{x}+\\ln(1+\\mathrm{e}^{-x})\\to0$，得斜渐近线 $y=x$。当 $x\\to-\\infty$ 时，$\\frac{1}{x}\\to0$ 且 $\\mathrm{e}^{x}\\to0$，故 $y\\to0$，得水平渐近线 $y=0$。共 $3$ 条渐近线，故选 D。"
+  },
+  {
+   "i": 795,
+   "a": "C",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。依据题干所述四段半圆周：直径为 $1$ 的半圆面积为 $\\frac{\\pi}{8}$，直径为 $2$ 的半圆面积为 $\\frac{\\pi}{2}$，位于 $x$ 轴上方取正、下方取负。于是 $\\int_{-3}^{-2}f(t)\\mathrm{d}t=\\frac{\\pi}{8}$，$\\int_{-2}^{0}f(t)\\mathrm{d}t=-\\frac{\\pi}{2}$，$\\int_{0}^{2}f(t)\\mathrm{d}t=\\frac{\\pi}{2}$，$\\int_{2}^{3}f(t)\\mathrm{d}t=-\\frac{\\pi}{8}$。由 $F(x)=\\int_{0}^{x}f(t)\\mathrm{d}t$，得 $F(-2)=-\\int_{-2}^{0}f(t)\\mathrm{d}t=\\frac{\\pi}{2}$，$F(2)=\\frac{\\pi}{2}$，$F(3)=\\int_{0}^{2}f(t)\\mathrm{d}t+\\int_{2}^{3}f(t)\\mathrm{d}t=\\frac{\\pi}{2}-\\frac{\\pi}{8}=\\frac{3\\pi}{8}$，$F(-3)=-\\int_{-3}^{0}f(t)\\mathrm{d}t=-\\left(\\frac{\\pi}{8}-\\frac{\\pi}{2}\\right)=\\frac{3\\pi}{8}$。因此 $F(-3)=\\frac{3\\pi}{8}=\\frac{3}{4}\\cdot\\frac{\\pi}{2}=\\frac{3}{4}F(2)$。故选 C。"
+  },
+  {
+   "i": 796,
+   "a": "D",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系。A：若 $\\lim_{x\\to0}\\frac{f(x)}{x}=A$ 存在，则 $f(x)=x(A+o(1))\\to0$；由 $f$ 在 $x=0$ 连续，$f(0)=\\lim_{x\\to0}f(x)=0$，正确。B：令 $\\varphi(x)=f(x)+f(-x)$，则 $\\varphi$ 连续且 $\\varphi(0)=2f(0)$；若 $\\lim_{x\\to0}\\frac{\\varphi(x)}{x}$ 存在，则 $\\varphi(x)\\to0$，故 $\\varphi(0)=0$，从而 $f(0)=0$，正确。C：由 A 得 $f(0)=0$，而 $\\lim_{x\\to0}\\frac{f(x)}{x}=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}$ 存在，即 $f'(0)$ 存在，正确。D：取 $f(x)=|x|$，它在 $x=0$ 连续，且 $\\frac{f(x)-f(-x)}{x}=\\frac{|x|-|x|}{x}=0$，极限存在，但 $f'(0)$ 不存在，故该命题错误。故选 D。"
+  },
+  {
+   "i": 797,
+   "a": "D",
+   "atoms": [
+    "H1-7",
+    "H1-12"
+   ],
+   "sol": "【大纲知识点】数列极限与函数极限的定义及其性质；极限存在的两个准则（单调有界准则、夹逼准则）。由 $f''(x)>0$ 知 $f'(x)$ 严格递增。若 $u_{1}<u_{2}$，即 $f(2)-f(1)>0$，由拉格朗日中值定理，存在 $\\xi\\in(1,2)$ 使 $f'(\\xi)=f(2)-f(1)>0$。当 $x>2$ 时，$f'(x)>f'(\\xi)>0$，从而 $f(x)\\ge f(2)+f'(\\xi)(x-2)\\to+\\infty$，所以 $u_{n}=f(n)$ 必发散，D 正确，C 错误。若 $u_{1}>u_{2}$，不能判定：$f(x)=\\mathrm{e}^{-x}$ 满足 $f''>0$ 且 $u_{1}>u_{2}$，但 $u_{n}\\to0$ 收敛；$f(x)=(x-2)^{2}$ 也满足 $f''>0$ 且 $u_{1}>u_{2}$，但 $u_{n}$ 发散；故 A、B 均不成立。故选 D。"
+  },
+  {
+   "i": 798,
+   "a": "B",
+   "atoms": [
+    "H6-2"
+   ],
+   "sol": "【大纲知识点】两类曲线积分的概念、性质及计算。因曲线 $L$ 满足 $f(x,y)=1$，故在 $\\Gamma$ 上 $f=1$。设 $M(x_M,y_M)$ 在第二象限，$N(x_N,y_N)$ 在第四象限，则 $x_M<0<x_N$，$y_M>0>y_N$。A：$\\int_{\\Gamma}f(x,y)\\mathrm{d}x=\\int_{\\Gamma}\\mathrm{d}x=x_N-x_M>0$；B：$\\int_{\\Gamma}f(x,y)\\mathrm{d}y=\\int_{\\Gamma}\\mathrm{d}y=y_N-y_M<0$；C：$\\int_{\\Gamma}f(x,y)\\mathrm{d}s=\\int_{\\Gamma}\\mathrm{d}s$ 为弧长，大于零；D：沿 $\\Gamma$ 有 $f=1$，故 $\\mathrm{d}f=f_x'\\mathrm{d}x+f_y'\\mathrm{d}y=0$，积分等于 $f(N)-f(M)=1-1=0$。只有 B 小于零，故选 B。"
+  }
+ ]
+}

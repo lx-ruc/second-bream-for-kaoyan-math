@@ -1,0 +1,60 @@
+{
+ "batch": "175",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 924,
+   "a": "$a=0$ 时通解为 $\\sum_{j=2}^{n}c_j(-1,0,\\cdots,1,\\cdots,0)^T$（1 在第 $j$ 位）；$a=-\\frac{n(n+1)}2$ 时通解为 $k(1,2,\\cdots,n)^T$（$c_j,k$ 为任意常数）",
+   "atoms": [
+    "L4-2",
+    "L4-5"
+   ],
+   "sol": "【大纲知识点】齐次线性方程组有非零解的充分必要条件；齐次线性方程组的基础解系和通解。方程组的系数矩阵可写为 $A=aI_n+uv^T$，其中 $u=(1,2,\\cdots,n)^T$，$v=(1,1,\\cdots,1)^T$，且 $v^Tu=1+2+\\cdots+n=\\frac{n(n+1)}2$。当 $a\\ne0$ 时，由矩阵行列式公式 $\\det A=a^n\\left(1+\\frac{v^Tu}{a}\\right)=a^{n-1}\\left(a+\\frac{n(n+1)}2\\right)$；当 $a=0$ 时显然 $\\det A=0$。齐次线性方程组有非零解的充分必要条件是系数行列式为零，因此 $a=0$ 或 $a=-\\frac{n(n+1)}2$。当 $a=0$ 时，方程组各方程均等价于 $x_1+x_2+\\cdots+x_n=0$，系数矩阵秩为 $1$，可取基础解系 $\\eta_j=(-1,0,\\cdots,1,\\cdots,0)^T$（第 $j$ 位为 $1$，$j=2,\\cdots,n$），通解为 $x=\\sum_{j=2}^n c_j\\eta_j$。当 $a=-\\frac{n(n+1)}2$ 时，由 $Ax=0$ 得 $ax+u(v^Tx)=0$，令 $s=v^Tx$，则 $x=-\\frac{s}{a}u$，故非零解均与 $u=(1,2,\\cdots,n)^T$ 成比例，通解为 $x=k(1,2,\\cdots,n)^T$（$k$ 为任意常数）。"
+  },
+  {
+   "i": 925,
+   "a": "$a=-2$ 时 $A$ 可相似对角化；$a=-\\frac23$ 时 $A$ 不可相似对角化",
+   "atoms": [
+    "L5-3",
+    "L5-2"
+   ],
+   "sol": "【大纲知识点】矩阵可相似对角化的充分必要条件及相似对角矩阵；相似变换、相似矩阵的概念及性质。计算特征多项式得 $|\\lambda I-A|=\\lambda^3-10\\lambda^2+(34+3a)\\lambda-(36+6a)$。设二重特征值为 $r$，另一特征值为 $s$，则由根与系数关系有 $2r+s=10$，$r^2+2rs=34+3a$，$r^2s=36+6a$。令 $s=10-2r$ 并消去 $a$，得 $(r-2)^2(r-4)=0$，所以 $r=2$ 或 $r=4$。当 $r=2$ 时，$a=-2$，特征值为 $2,2,6$；此时 $A-2I=\\begin{pmatrix}-1&2&-3\\\\-1&2&-3\\\\1&-2&3\\end{pmatrix}$，其秩为 $1$，故二重特征值 $2$ 的几何重数为 $3-1=2$，等于其代数重数，矩阵可相似对角化。当 $r=4$ 时，$a=-\\frac23$，特征值为 $4,4,2$；此时 $A-4I=\\begin{pmatrix}-3&2&-3\\\\-1&0&-3\\\\1&-\\frac23&1\\end{pmatrix}$，其中二阶子式 $\\begin{vmatrix}-3&2\\\\-1&0\\end{vmatrix}=2\\ne0$，且行列式为零，故秩为 $2$，二重特征值 $4$ 的几何重数为 $3-2=1<2$，矩阵不可相似对角化。综上，$a=-2$ 时可相似对角化，$a=-\\frac23$ 时不可相似对角化。"
+  },
+  {
+   "i": 926,
+   "a": "$P(X=0,Y=0)=\\frac23,\\ P(X=0,Y=1)=\\frac1{12},\\ P(X=1,Y=0)=\\frac16,\\ P(X=1,Y=1)=\\frac1{12}$；$\\rho_{XY}=\\frac1{\\sqrt{15}}$；$P(Z=0)=\\frac23,\\ P(Z=1)=\\frac14,\\ P(Z=2)=\\frac1{12}$",
+   "atoms": [
+    "P3-2",
+    "P3-4",
+    "P3-6"
+   ],
+   "sol": "【大纲知识点】二维离散型随机变量的概率分布、边缘分布和条件分布；随机变量的独立性和不相关性；两个及两个以上随机变量简单函数的分布。由乘法公式，$P(AB)=P(A)P(B\\mid A)=\\frac14\\cdot\\frac13=\\frac1{12}$。又 $P(A\\mid B)=\\frac{P(AB)}{P(B)}=\\frac12$，故 $P(B)=2P(AB)=\\frac16$。于是 $P(A\\bar B)=P(A)-P(AB)=\\frac14-\\frac1{12}=\\frac16$，$P(\\bar AB)=P(B)-P(AB)=\\frac16-\\frac1{12}=\\frac1{12}$，$P(\\bar A\\bar B)=1-P(A\\cup B)=1-\\left(\\frac14+\\frac16-\\frac1{12}\\right)=\\frac23$。故 $(X,Y)$ 的分布为 $P(X=0,Y=0)=\\frac23$，$P(X=0,Y=1)=\\frac1{12}$，$P(X=1,Y=0)=\\frac16$，$P(X=1,Y=1)=\\frac1{12}$。计算得 $EX=P(A)=\\frac14$，$EY=P(B)=\\frac16$，$E(XY)=P(AB)=\\frac1{12}$，$\\mathrm{Cov}(X,Y)=E(XY)-EXEY=\\frac1{12}-\\frac14\\cdot\\frac16=\\frac1{24}$；$DX=\\frac14\\cdot\\frac34=\\frac3{16}$，$DY=\\frac16\\cdot\\frac56=\\frac5{36}$。因此 $\\rho_{XY}=\\frac{\\mathrm{Cov}(X,Y)}{\\sqrt{DX\\,DY}}=\\frac{1/24}{\\sqrt{(3/16)(5/36)}}=\\frac1{\\sqrt{15}}$。由于 $X,Y$ 只取 $0,1$，故 $Z=X^2+Y^2=X+Y$，从而 $P(Z=0)=P(X=0,Y=0)=\\frac23$，$P(Z=1)=P(X=1,Y=0)+P(X=0,Y=1)=\\frac16+\\frac1{12}=\\frac14$，$P(Z=2)=P(X=1,Y=1)=\\frac1{12}$。"
+  },
+  {
+   "i": 927,
+   "a": "$\\hat{\\beta}_{矩}=\\frac{\\bar X}{\\bar X-1}$；$\\hat{\\beta}_{最大似然}=\\frac{n}{\\sum_{i=1}^n\\ln X_i}$",
+   "atoms": [
+    "P7-3",
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）；最大似然估计法。由分布函数求密度：当 $x>1$ 时 $f(x;\\beta)=F'_x(x;\\beta)=\\beta x^{-(\\beta+1)}$，其余为 $0$。总体一阶矩 $EX=\\int_1^{+\\infty}x\\beta x^{-(\\beta+1)}dx=\\beta\\int_1^{+\\infty}x^{-\\beta}dx=\\frac{\\beta}{\\beta-1}$。令样本一阶矩 $\\bar X=EX$，即 $\\bar X=\\frac{\\beta}{\\beta-1}$，解得 $\\beta=\\frac{\\bar X}{\\bar X-1}$，故矩估计量为 $\\hat{\\beta}_{矩}=\\frac{\\bar X}{\\bar X-1}$。设样本观测值为 $x_1,\\cdots,x_n>1$，似然函数为 $L(\\beta)=\\prod_{i=1}^n\\beta x_i^{-(\\beta+1)}=\\beta^n\\left(\\prod_{i=1}^n x_i\\right)^{-(\\beta+1)}$，对数似然为 $\\ln L=n\\ln\\beta-(\\beta+1)\\sum_{i=1}^n\\ln x_i$。求导并令其为零：$\\frac{d}{d\\beta}\\ln L=\\frac n\\beta-\\sum_{i=1}^n\\ln x_i=0$，得 $\\hat{\\beta}=\\frac{n}{\\sum_{i=1}^n\\ln x_i}$，且二阶导数为 $-\\frac n{\\beta^2}<0$，故该驻点为最大值点。最大似然估计量为 $\\hat{\\beta}_{最大似然}=\\frac{n}{\\sum_{i=1}^n\\ln X_i}$。"
+  },
+  {
+   "i": 1616,
+   "a": "$0$",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；函数连续的概念。先求极限函数。当 $x\\ne0$ 时，$f(x)=\\lim_{n\\to\\infty}\\frac{(n-1)x}{nx^2+1}=\\lim_{n\\to\\infty}\\frac{\\left(1-\\frac1n\\right)x}{x^2+\\frac1n}=\\frac1x$；当 $x=0$ 时，对任意 $n$，分子 $(n-1)x=0$，故 $f(0)=0$。因此 $f(x)=\\begin{cases}\\frac1x,&x\\ne0,\\\\0,&x=0.\\end{cases}$。在 $x\\ne0$ 时 $f(x)=\\frac1x$ 是初等函数且连续；在 $x=0$ 处，$\\lim_{x\\to0^+}f(x)=+\\infty$，$\\lim_{x\\to0^-}f(x)=-\\infty$，极限不存在，故 $x=0$ 为间断点（第二类无穷间断点）。所以间断点为 $x=0$。"
+  },
+  {
+   "i": 1617,
+   "a": "$(-\\infty,1)$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。由参数方程得 $\\frac{dx}{dt}=3t^2+3=3(t^2+1)>0$，故 $x(t)$ 单调增加，$y$ 可作为 $x$ 的函数。又 $\\frac{dy}{dt}=3t^2-3=3(t^2-1)$，所以 $y'=\\frac{dy}{dx}=\\frac{t^2-1}{t^2+1}$。再求二阶导数：$\\frac{d}{dt}y'=\\frac{4t}{(t^2+1)^2}$，从而 $y''=\\frac{d}{dx}y'=\\frac{\\frac{d}{dt}y'}{\\frac{dx}{dt}}=\\frac{4t}{3(t^2+1)^3}$。曲线向上凸的条件为 $y''<0$，即 $t<0$。由于 $x=t^3+3t+1$ 严格增加且 $x(0)=1$，故 $t<0$ 对应 $x<1$。因此曲线向上凸的 $x$ 取值范围为 $(-\\infty,1)$。"
+  }
+ ]
+}

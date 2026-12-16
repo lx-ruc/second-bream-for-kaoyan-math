@@ -1,0 +1,56 @@
+{
+ "batch": "195",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 862,
+   "a": "B",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。由于 $f$ 为奇函数且 $x=0$ 是其第一类间断点，故 $f$ 在 $x=0$ 的左右极限存在，从而 $f$ 在含 $0$ 的区间上有界；又除 $x=0$ 外处处连续，所以 $f$ 可积，变上限积分 $F(x)=\\int_0^x f(t)\\,\\mathrm{d}t$ 连续，特别在 $x=0$ 连续。又作代换 $t=-u$，有 $F(-x)=\\int_0^{-x}f(t)\\,\\mathrm{d}t=\\int_0^x f(-u)(-\\mathrm{d}u)=\\int_0^x[-f(-u)]\\,\\mathrm{d}u=\\int_0^x f(u)\\,\\mathrm{d}u=F(x)$，其中用了 $f(-u)=-f(u)$。所以 $F$ 为连续的偶函数。故选 B。"
+  },
+  {
+   "i": 863,
+   "a": "C",
+   "atoms": [
+    "H2-6",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；基本初等函数的导数。由 $h(x)=\\mathrm{e}^{1+g(x)}$，复合函数求导得 $h'(x)=\\mathrm{e}^{1+g(x)}g'(x)$。代入 $x=1$：$1=h'(1)=\\mathrm{e}^{1+g(1)}g'(1)=2\\mathrm{e}^{1+g(1)}$，故 $\\mathrm{e}^{1+g(1)}=\\frac12$，$1+g(1)=\\ln\\frac12=-\\ln 2$，于是 $g(1)=-\\ln 2-1$。故选 C。"
+  },
+  {
+   "i": 864,
+   "a": "D",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。由通解中的 $C_1\\mathrm{e}^x+C_2\\mathrm{e}^{-2x}$ 知对应齐次方程的特征根为 $r_1=1,r_2=-2$，特征方程为 $(r-1)(r+2)=r^2+r-2=0$，故齐次方程为 $y''+y'-2y=0$。令 $y_*=x\\mathrm{e}^x$，则 $y_*'=(x+1)\\mathrm{e}^x$，$y_*''=(x+2)\\mathrm{e}^x$，代入左端得 $y_*''+y_*'-2y_*=[(x+2)+(x+1)-2x]\\mathrm{e}^x=3\\mathrm{e}^x$。因此该函数族满足 $y''+y'-2y=3\\mathrm{e}^x$。故选 D。"
+  },
+  {
+   "i": 865,
+   "a": "A=\\frac13,\\ B=-\\frac23,\\ C=\\frac16",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）。利用 $\\mathrm{e}^x$ 的麦克劳林展开 $\\mathrm{e}^x=1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+o(x^3)$，则 $\\mathrm{e}^x(1+Bx+Cx^2)=\\left(1+x+\\frac{x^2}{2}+\\frac{x^3}{6}+o(x^3)\\right)(1+Bx+Cx^2)=1+(B+1)x+\\left(C+B+\\frac12\\right)x^2+\\left(C+\\frac B2+\\frac16\\right)x^3+o(x^3)$。由等式右边为 $1+Ax+o(x^3)$，比较 $x,x^2,x^3$ 的系数得 $B+1=A$，$C+B+\\frac12=0$，$C+\\frac B2+\\frac16=0$。解得 $B=-\\frac23$，$C=\\frac16$，$A=\\frac13$。故 $A=\\frac13,\\ B=-\\frac23,\\ C=\\frac16$。"
+  },
+  {
+   "i": 866,
+   "a": "-\\frac{\\arcsin \\mathrm{e}^x}{\\mathrm{e}^x}+x-\\ln\\left(1+\\sqrt{1-\\mathrm{e}^{2x}}\\right)+C",
+   "atoms": [
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法。令 $t=\\mathrm{e}^x$，则 $\\mathrm{d}x=\\frac{\\mathrm{d}t}{t}$，原积分化为 $\\int\\frac{\\arcsin \\mathrm{e}^x}{\\mathrm{e}^x}\\,\\mathrm{d}x=\\int\\frac{\\arcsin t}{t^2}\\,\\mathrm{d}t$。分部积分，取 $u=\\arcsin t,\\ \\mathrm{d}v=\\frac{\\mathrm{d}t}{t^2}$，则 $v=-\\frac1t$，$\\mathrm{d}u=\\frac{\\mathrm{d}t}{\\sqrt{1-t^2}}$，得 $\\int\\frac{\\arcsin t}{t^2}\\,\\mathrm{d}t=-\\frac{\\arcsin t}{t}+\\int\\frac{\\mathrm{d}t}{t\\sqrt{1-t^2}}$。对后一积分令 $t=\\sin\\theta$，则 $\\int\\frac{\\mathrm{d}t}{t\\sqrt{1-t^2}}=\\int\\csc\\theta\\,\\mathrm{d}\\theta=\\ln\\left|\\tan\\frac{\\theta}{2}\\right|+C=\\ln\\left|\\frac{t}{1+\\sqrt{1-t^2}}\\right|+C$。由于 $t=\\mathrm{e}^x>0$，回代得 $\\int\\frac{\\arcsin \\mathrm{e}^x}{\\mathrm{e}^x}\\,\\mathrm{d}x=-\\frac{\\arcsin \\mathrm{e}^x}{\\mathrm{e}^x}+\\ln\\frac{\\mathrm{e}^x}{1+\\sqrt{1-\\mathrm{e}^{2x}}}+C=-\\frac{\\arcsin \\mathrm{e}^x}{\\mathrm{e}^x}+x-\\ln\\left(1+\\sqrt{1-\\mathrm{e}^{2x}}\\right)+C$。"
+  },
+  {
+   "i": 875,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；基本初等函数的导数。令 $F(x)=x\\sin x+2\\cos x+\\pi x$，$x\\in(0,\\pi)$。求导得 $F'(x)=\\sin x+x\\cos x-2\\sin x+\\pi=\\pi+x\\cos x-\\sin x=\\pi-(\\sin x-x\\cos x)$。设 $g(x)=\\sin x-x\\cos x$，则 $g'(x)=\\cos x-(\\cos x-x\\sin x)=x\\sin x>0$（$0<x<\\pi$），故 $g(x)$ 在 $(0,\\pi)$ 严格递增。又 $g(0)=0$，$g(\\pi)=\\pi$，所以对 $0<x<\\pi$ 有 $g(x)<\\pi$，即 $F'(x)=\\pi-g(x)>0$。因此 $F(x)$ 在 $(0,\\pi)$ 严格递增。由 $0<a<b<\\pi$ 得 $F(b)>F(a)$，即 $b\\sin b+2\\cos b+\\pi b>a\\sin a+2\\cos a+\\pi a$。证毕。"
+  }
+ ]
+}

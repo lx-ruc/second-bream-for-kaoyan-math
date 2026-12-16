@@ -7,12 +7,53 @@
   font-size: 29rpx;
   line-height: 1.78;
   color: #211f1c;
-  word-break: break-all;
+}
+
+/* 题干里是中文 + 没有空格的长算式，交给 overflow-wrap 兜底，
+   断行位置由 stemSplit 插入的零宽空格控制，避免把 y₃² 拆成 y₃ / ² */
+.stem {
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .ans {
   font-weight: 600;
   color: #2f6b52;
+}
+
+/* 选项逐行排列。类名不能叫 .opt —— app.wxss 里的 .opt 是「记一道题」页的
+   选项卡（带边框、display:flex），会把这里撑成一个个带框的 flex 盒子，
+   长算式作为 flex 子项不收缩，直接溢出到框外。 */
+.ex-opts {
+  margin-top: 16rpx;
+}
+
+.ex-opt {
+  display: flex;
+  align-items: flex-start;
+}
+
+.ex-opt + .ex-opt {
+  margin-top: 10rpx;
+}
+
+.ex-opt-k {
+  width: 46rpx;
+  flex: none;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 29rpx;
+  line-height: 1.78;
+  color: #6b6558;
+}
+
+.ex-opt-t {
+  flex: 1;
+  min-width: 0;
+  font-size: 29rpx;
+  line-height: 1.78;
+  color: #211f1c;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .sol {

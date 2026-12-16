@@ -14,6 +14,7 @@
  * 这里只验「两棵树各自完整」，不验两者是否一致。
  */
 const KP = require('../data/kp.js').nodes;
+const ARCH = require('../data/kp-archive.js').kps;
 const STEM = require('../data/stem.js');
 const PRIOR = require('../data/prior.js');
 const QBANK = require('../packageExam/data/qbank.js');
@@ -28,7 +29,10 @@ const seen = {};
 KP.forEach(function (n) {
   if (seen[n.id]) { bad('考点 ID 重复: ' + n.id); nBad++; }
   seen[n.id] = 1;
-  if (!n.name || !n.scope || !n.qs || !n.qs.length) { bad(n.id + ' 基础字段缺失'); nBad++; }
+  // 2009+ 出场记录可以为空：1987–2008 才有的考点（空间解析几何整章、散度、函数性质等）
+  // 出场在 data/kp-archive.js 里按另一套语料存放，不混进 kp.js（否则 1224 题次的等式失效）。
+  if (!n.name || !n.scope || !Array.isArray(n.qs)) { bad(n.id + ' 基础字段缺失'); nBad++; }
+  if (!n.qs.length && !ARCH[n.id]) { bad(n.id + ' 既无 2009+ 出场，也不在 87–08 判定数据里（空壳考点）'); nBad++; }
   n.scope.split('').forEach(function (v) {
     if (!n.chap[v]) { bad(n.id + ' 缺 chap[' + v + ']'); nBad++; }
     if (n.jj[v] && !n.jj[v].u) { bad(n.id + ' jj[' + v + '] 缺 .u'); nBad++; }

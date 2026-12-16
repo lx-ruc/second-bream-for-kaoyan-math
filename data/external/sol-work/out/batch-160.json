@@ -1,0 +1,57 @@
+{
+ "batch": "160",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1972,
+   "a": "C",
+   "atoms": [
+    "P6-4",
+    "P6-6"
+   ],
+   "sol": "【大纲知识点】χ² 分布、t 分布、F 分布；正态总体的常用抽样分布\n\n由题设 $X\\sim N(0,1)$，$Y\\sim N(0,1)$，但题目**没有给出 $X$ 与 $Y$ 相互独立**（也未给出联合正态），故凡以独立性为前提的结论均不能成立：\n\n- 对 A：$X+Y$ 只有在 $X,Y$ 独立（或 $(X,Y)$ 为二维正态）时才有 $X+Y\\sim N(0,2)$，一般不成立；\n- 对 B：$X^2+Y^2$ 只有在 $X,Y$ 独立时才有 $\\chi^2(2)$ 分布，一般不成立；\n- 对 D：$X^2/Y^2$ 只有在 $X,Y$ 独立且 $Y\\neq0$ 时才有 $F(1,1)$ 分布，一般不成立；\n- 对 C：$X\\sim N(0,1)$ 本身即可推出 $X^2\\sim\\chi^2(1)$；同理 $Y\\sim N(0,1)$ 可推出 $Y^2\\sim\\chi^2(1)$，与二者是否独立无关，故 C 恒成立。\n\n故选 C。"
+  },
+  {
+   "i": 1973,
+   "a": "$\\dfrac{\\pi}{6}$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n\n记 $\\Phi(x)=\\int_0^x\\Big[\\int_0^{u^2}\\arctan(1+t)\\,\\mathrm{d}t\\Big]\\mathrm{d}u$，由积分上限函数求导公式，$\\Phi'(x)=\\int_0^{x^2}\\arctan(1+t)\\,\\mathrm{d}t$。分子、分母均为 $x\\to0$ 时的无穷小，用洛必达法则：\n$$\\lim_{x\\to0}\\frac{\\Phi(x)}{x(1-\\cos x)}\\overset{0/0}{=}\\lim_{x\\to0}\\frac{\\int_0^{x^2}\\arctan(1+t)\\,\\mathrm{d}t}{1-\\cos x+x\\sin x}.$$\n继续为 $0/0$ 型，再次求导（分子再用积分上限函数求导）：分子导数为 $2x\\arctan(1+x^2)$，分母导数为 $2\\sin x+x\\cos x$。于是\n$$\\lim_{x\\to0}\\frac{2x\\arctan(1+x^2)}{2\\sin x+x\\cos x}=\\lim_{x\\to0}\\frac{2x\\cdot\\arctan(1+x^2)}{x\\left(\\frac{2\\sin x}{x}+\\cos x\\right)}=\\frac{2\\cdot\\frac{\\pi}{4}}{2+1}=\\frac{\\pi}{6}.$$\n故极限为 $\\dfrac{\\pi}{6}$。"
+  },
+  {
+   "i": 1974,
+   "a": "$\\mathrm{d}u=\\left[f_x'+\\dfrac{(1+x)\\mathrm{e}^{x}}{(1+z)\\mathrm{e}^{z}}f_z'\\right]\\mathrm{d}x+\\left[f_y'-\\dfrac{(1+y)\\mathrm{e}^{y}}{(1+z)\\mathrm{e}^{z}}f_z'\\right]\\mathrm{d}y$",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分\n\n先对隐函数方程 $F(x,y,z)=x\\mathrm{e}^x-y\\mathrm{e}^y-z\\mathrm{e}^z=0$ 两边求全微分：\n$$(1+x)\\mathrm{e}^x\\mathrm{d}x-(1+y)\\mathrm{e}^y\\mathrm{d}y-(1+z)\\mathrm{e}^z\\mathrm{d}z=0,$$\n故\n$$\\mathrm{d}z=\\frac{(1+x)\\mathrm{e}^x\\mathrm{d}x-(1+y)\\mathrm{e}^y\\mathrm{d}y}{(1+z)\\mathrm{e}^z},$$\n（由方程可知 $(1+z)\\mathrm{e}^z=(1+x)\\mathrm{e}^x-(1+y)\\mathrm{e}^y$，当其为 $0$ 时单独讨论，一般情况下成立）。\n\n又 $u=f(x,y,z)$ 有连续偏导数，由全微分形式不变性\n$$\\mathrm{d}u=f_x'\\,\\mathrm{d}x+f_y'\\,\\mathrm{d}y+f_z'\\,\\mathrm{d}z.$$\n将 $\\mathrm{d}z$ 代入并整理得\n$$\\mathrm{d}u=\\left[f_x'+\\frac{(1+x)\\mathrm{e}^{x}}{(1+z)\\mathrm{e}^{z}}f_z'\\right]\\mathrm{d}x+\\left[f_y'-\\frac{(1+y)\\mathrm{e}^{y}}{(1+z)\\mathrm{e}^{z}}f_z'\\right]\\mathrm{d}y.$$\n即得所求全微分。"
+  },
+  {
+   "i": 1975,
+   "a": "$2\\sqrt{x}-2\\sqrt{1-x}\\arcsin\\sqrt{x}+C$",
+   "atoms": [
+    "H3-8",
+    "H3-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；原函数和不定积分的概念\n\n先求 $f$ 的表达式。令 $t=\\sin^2x$（取 $x\\in(0,\\frac{\\pi}{2})$），则 $\\sin x=\\sqrt{t}$，$x=\\arcsin\\sqrt{t}$，由 $f(\\sin^2x)=\\dfrac{x}{\\sin x}$ 得\n$$f(t)=\\frac{\\arcsin\\sqrt{t}}{\\sqrt{t}},\\qquad \\text{即}\\quad f(x)=\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}.$$\n于是\n$$\\int\\frac{\\sqrt{x}}{\\sqrt{1-x}}f(x)\\,\\mathrm{d}x=\\int\\frac{\\sqrt{x}}{\\sqrt{1-x}}\\cdot\\frac{\\arcsin\\sqrt{x}}{\\sqrt{x}}\\,\\mathrm{d}x=\\int\\frac{\\arcsin\\sqrt{x}}{\\sqrt{1-x}}\\,\\mathrm{d}x.$$\n作换元 $\\theta=\\arcsin\\sqrt{x}$，则 $\\sqrt{x}=\\sin\\theta$，$x=\\sin^2\\theta$，$\\mathrm{d}x=2\\sin\\theta\\cos\\theta\\,\\mathrm{d}\\theta$，$\\sqrt{1-x}=\\cos\\theta$，故\n$$\\int\\frac{\\theta}{\\cos\\theta}\\cdot2\\sin\\theta\\cos\\theta\\,\\mathrm{d}\\theta=2\\int\\theta\\sin\\theta\\,\\mathrm{d}\\theta.$$\n用分部积分法：\n$$2\\int\\theta\\sin\\theta\\,\\mathrm{d}\\theta=-2\\theta\\cos\\theta+2\\int\\cos\\theta\\,\\mathrm{d}\\theta=-2\\theta\\cos\\theta+2\\sin\\theta+C.$$\n回代 $\\theta=\\arcsin\\sqrt{x}$、$\\sin\\theta=\\sqrt{x}$、$\\cos\\theta=\\sqrt{1-x}$，得\n$$\\int\\frac{\\sqrt{x}}{\\sqrt{1-x}}f(x)\\,\\mathrm{d}x=2\\sqrt{x}-2\\sqrt{1-x}\\arcsin\\sqrt{x}+C.$$"
+  },
+  {
+   "i": 1976,
+   "a": "(1) $V_1=\\dfrac{4\\pi}{5}(32-a^5),\\ V_2=\\pi a^4$；(2) 当 $a=1$ 时 $V_1+V_2$ 最大，最大值为 $\\dfrac{129\\pi}{5}$",
+   "atoms": [
+    "H3-10",
+    "H3-S3-1"
+   ],
+   "sol": "【大纲知识点】定积分的应用；平面图形的面积、旋转体的体积、函数的平均值\n\n(1) 区域 $D_1=\\{(x,y)\\mid a\\le x\\le 2,\\ 0\\le y\\le 2x^2\\}$（因 $0<a<2$，抛物线 $y=2x^2$ 过原点且位于 $x$ 轴上方）。$D_1$ 绕 $x$ 轴旋转，用圆盘法：\n$$V_1=\\pi\\int_a^2(2x^2)^2\\,\\mathrm{d}x=4\\pi\\int_a^2x^4\\,\\mathrm{d}x=\\frac{4\\pi}{5}\\left(32-a^5\\right).$$\n\n区域 $D_2=\\{(x,y)\\mid 0\\le x\\le a,\\ 0\\le y\\le 2x^2\\}$，绕 $y$ 轴旋转，用柱壳法：\n$$V_2=2\\pi\\int_0^a x\\cdot 2x^2\\,\\mathrm{d}x=4\\pi\\int_0^a x^3\\,\\mathrm{d}x=\\pi a^4.$$\n\n(2) 令\n$$V(a)=V_1+V_2=\\frac{4\\pi}{5}(32-a^5)+\\pi a^4=\\pi\\left(\\frac{128}{5}-\\frac45a^5+a^4\\right),\\qquad 0<a<2.$$\n求导：\n$$V'(a)=\\pi\\left(-4a^4+4a^3\\right)=4\\pi a^3(1-a).$$\n在 $(0,2)$ 内唯一驻点为 $a=1$。又\n$$V''(a)=4\\pi\\left(3a^2-4a^3\\right),\\quad V''(1)=-4\\pi<0,$$\n故 $a=1$ 为极大值点，由驻点唯一知它是最大值点。\n\n最大值\n$$V(1)=\\frac{4\\pi}{5}(32-1)+\\pi=\\frac{124\\pi}{5}+\\pi=\\frac{129\\pi}{5}.$$\n\n即当 $a=1$ 时 $V_1+V_2$ 取得最大值 $\\dfrac{129\\pi}{5}$。"
+  },
+  {
+   "i": 1977,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质\n\n证明：因为 $f(x)$ 在闭区间 $[a,b]$ 上连续，由闭区间上连续函数的最值定理，$f$ 在 $[a,b]$ 上有最小值 $m$ 与最大值 $M$，即\n$$m\\le f(x)\\le M,\\qquad x\\in[a,b].$$\n又 $g(x)>0$ 且 $g$ 在 $[a,b]$ 上连续，由定积分的性质（比较性质与不等式性质），用 $g(x)$ 乘以上式并积分得\n$$m\\int_a^b g(x)\\,\\mathrm{d}x\\le\\int_a^b f(x)g(x)\\,\\mathrm{d}x\\le M\\int_a^b g(x)\\,\\mathrm{d}x.$$\n由于 $g(x)>0$ 且连续，故 $\\int_a^b g(x)\\,\\mathrm{d}x>0$，上式两边同除以 $\\int_a^b g(x)\\,\\mathrm{d}x$ 得\n$$m\\le\\frac{\\int_a^b f(x)g(x)\\,\\mathrm{d}x}{\\int_a^b g(x)\\,\\mathrm{d}x}\\le M.$$\n记 $\\mu=\\dfrac{\\int_a^b f(x)g(x)\\,\\mathrm{d}x}{\\int_a^b g(x)\\,\\mathrm{d}x}$，则 $m\\le\\mu\\le M$。由闭区间上连续函数的介值定理，存在 $\\xi\\in[a,b]$，使 $f(\\xi)=\\mu$，即\n$$\\int_a^b f(x)g(x)\\,\\mathrm{d}x=f(\\xi)\\int_a^b g(x)\\,\\mathrm{d}x.$$\n证毕。"
+  }
+ ]
+}

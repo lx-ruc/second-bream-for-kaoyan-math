@@ -1,0 +1,59 @@
+{
+ "batch": "42",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1190,
+   "a": "$\\frac{\\sin t-t\\cos t}{4t^{3}}$",
+   "atoms": [
+    "H2-S1-3",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；高阶导数。由参数方程求导公式，$\\frac{\\mathrm dy}{\\mathrm dx}=\\frac{y'(t)}{x'(t)}=\\frac{-\\sin t}{2t}$。于是二阶导数为 $\\frac{\\mathrm d^2y}{\\mathrm dx^2}=\\frac{\\mathrm d}{\\mathrm dt}\\left(\\frac{\\mathrm dy}{\\mathrm dx}\\right)\\cdot\\frac{1}{x'(t)}=\\left(-\\frac12\\cdot\\frac{t\\cos t-\\sin t}{t^2}\\right)\\cdot\\frac1{2t}=\\frac{\\sin t-t\\cos t}{4t^3}$。故 result 为 $\\frac{\\sin t-t\\cos t}{4t^{3}}$。"
+  },
+  {
+   "i": 1191,
+   "a": "$\\mathrm dx-\\sqrt2\\,\\mathrm dy$",
+   "atoms": [
+    "H5-5",
+    "H5-S1-2"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分；全微分形式的不变性。令 $F(x,y,z)=xyz+\\sqrt{x^2+y^2+z^2}-\\sqrt2$，在点 $(1,0,-1)$ 处 $\\sqrt{x^2+y^2+z^2}=\\sqrt2$。计算 $F_x=yz+\\frac{x}{\\sqrt{x^2+y^2+z^2}}=\\frac1{\\sqrt2}$，$F_y=xz+\\frac{y}{\\sqrt{x^2+y^2+z^2}}=-1$，$F_z=xy+\\frac{z}{\\sqrt{x^2+y^2+z^2}}=-\\frac1{\\sqrt2}$。由隐函数求导公式 $z_x=-\\frac{F_x}{F_z}=1$，$z_y=-\\frac{F_y}{F_z}=-\\sqrt2$，故 $\\mathrm dz=z_x\\mathrm dx+z_y\\mathrm dy=\\mathrm dx-\\sqrt2\\,\\mathrm dy$。"
+  },
+  {
+   "i": 1192,
+   "a": "$x-3y+z+2=0$",
+   "atoms": [
+    "H4-11",
+    "H4-13",
+    "H4-12"
+   ],
+   "sol": "【大纲知识点】平面方程；平面与平面、平面与直线、直线与直线的夹角以及平行、垂直的条件；直线方程。$L_1$ 的方向向量为 $\\boldsymbol s_1=(1,0,-1)$，且过点 $(1,2,3)$；$L_2$ 的方向向量为 $\\boldsymbol s_2=(2,1,1)$。所求平面过 $L_1$ 且平行于 $L_2$，故其法向量同时垂直于 $\\boldsymbol s_1,\\boldsymbol s_2$，取 $\\boldsymbol n=\\boldsymbol s_1\\times\\boldsymbol s_2=(1,-3,1)$。于是平面方程为 $1(x-1)-3(y-2)+1(z-3)=0$，化简得 $x-3y+z+2=0$。"
+  },
+  {
+   "i": 1193,
+   "a": "$-\\frac32$",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较。当 $x\\to0$ 时，$(1+ax^2)^{1/3}-1\\sim\\frac13ax^2$，且 $\\cos x-1\\sim-\\frac12x^2$。二者为等价无穷小，故 $\\lim_{x\\to0}\\frac{(1+ax^2)^{1/3}-1}{\\cos x-1}=1$，即 $\\frac{\\frac a3}{-\\frac12}=1$，解得 $a=-\\frac32$。"
+  },
+  {
+   "i": 1194,
+   "a": "$\\begin{pmatrix}1&-2&0&0\\\\-2&5&0&0\\\\0&0&\\frac13&\\frac23\\\\0&0&-\\frac13&\\frac13\\end{pmatrix}$",
+   "atoms": [
+    "L2-14",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】分块矩阵及其运算；逆矩阵的概念和性质。将 $\\boldsymbol A$ 分块为 $\\boldsymbol A=\\begin{pmatrix}\\boldsymbol B&\\boldsymbol O\\\\\\boldsymbol O&\\boldsymbol C\\end{pmatrix}$，其中 $\\boldsymbol B=\\begin{pmatrix}5&2\\\\2&1\\end{pmatrix}$，$\\boldsymbol C=\\begin{pmatrix}1&-2\\\\1&1\\end{pmatrix}$。计算得 $\\boldsymbol B^{-1}=\\begin{pmatrix}1&-2\\\\-2&5\\end{pmatrix}$，$\\boldsymbol C^{-1}=\\frac13\\begin{pmatrix}1&2\\\\-1&1\\end{pmatrix}=\\begin{pmatrix}\\frac13&\\frac23\\\\-\\frac13&\\frac13\\end{pmatrix}$。分块对角矩阵的逆仍为分块对角矩阵，故 $\\boldsymbol A^{-1}=\\begin{pmatrix}1&-2&0&0\\\\-2&5&0&0\\\\0&0&\\frac13&\\frac23\\\\0&0&-\\frac13&\\frac13\\end{pmatrix}$。"
+  },
+  {
+   "i": 1195,
+   "a": "D",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。函数 $y=\\frac{1+\\mathrm e^{-x^2}}{1-\\mathrm e^{-x^2}}$ 的定义域为 $x\\ne0$。当 $x\\to0$ 时，$\\mathrm e^{-x^2}\\to1^-$，分母 $1-\\mathrm e^{-x^2}\\to0^+$，分子趋于 $2$，故 $y\\to+\\infty$，因此 $x=0$ 是铅直渐近线。当 $x\\to\\pm\\infty$ 时，$\\mathrm e^{-x^2}\\to0$，故 $y\\to\\frac{1+0}{1-0}=1$，因此 $y=1$ 是水平渐近线。曲线既有水平渐近线又有铅直渐近线，故选 D。"
+  }
+ ]
+}

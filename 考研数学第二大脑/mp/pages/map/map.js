@@ -1,5 +1,6 @@
 const E = require('../../utils/engine.js');
 const ST = require('../../utils/syllabus-tree.js');
+const DEC = require('../../utils/decade.js');
 
 const VOLS = [
   { k: '1', n: '数学一' },
@@ -7,16 +8,37 @@ const VOLS = [
   { k: '3', n: '数学三' },
 ];
 
+// 三个统计口径并列，谁也替代不了谁：
+//   近6年  2021-2026 题型调整后，判断「现在考不考」
+//   09-26  2009-2026 现行大纲下累计考了多少
+//   87-26  1987-2026 四十年累计；其中 1987-2008 那 22 年是题面逐题判定来的，可信度弱一档
+const SORTS = [
+  { k: 'n6', n: '近6年' },
+  { k: 'all', n: '09-26' },
+  { k: 'y40', n: '87-26' },
+];
+
 Page({
   data: {
     vols: VOLS,
+    sorts: SORTS,
+    sort: 'n6',
     vol: '1',
     list: [],
     open: '',
     detail: null,
     filter: 'all',
     hotCount: 0,
+    goneCount: 0,
+    coveredCount: 0,
+    arcCovered: 0,
     totalCount: 0,
+    // 40 年真题库（1987-2026）。逐考点统计从 1987 起（archive 段靠题面判定补上）。
+    decade: null,
+    decadeLine: null,
+    decadeRange: null,
+    decadeOpen: false,
+    decadeVolSeats: 0,
   },
 
   onShow() {
@@ -24,6 +46,7 @@ Page({
     const focus = wx.getStorageSync('ekb.focusKp');
     this.setData({ vol: vol });
     this.build(vol);
+    this.buildDecade(vol);
     if (focus) {
       wx.removeStorageSync('ekb.focusKp');
       this.openKp(focus);
@@ -36,6 +59,24 @@ Page({
     wx.setStorageSync('ekb.vol', v);
     this.setData({ vol: v, open: '', detail: null });
     this.build(v);
+    this.buildDecade(v);
+  },
+
+  /**
+   * 40 年真题库区块。只陈述「哪年到哪年有多少题」以及两段数据来源的差别；
+   * 逐考点结论一律由 listByVol / fullHeat 给，不在这里算。
+   */
+  buildDecade(vol) {
+    this.setData({
+      decade: DEC.headline(),
+      decadeLine: DEC.timeline(),
+      decadeRange: DEC.yearRange(vol),
+      decadeVolSeats: DEC.volTotal(vol),
+    });
+  },
+
+  toggleDecade() {
+    this.setData({ decadeOpen: !this.data.decadeOpen });
   },
 
   setFilter(e) {
@@ -44,15 +85,42 @@ Page({
     this.build(this.data.vol);
   },
 
+  setSort(e) {
+    const s = e.currentTarget.dataset.s;
+    if (s === this.data.sort) return;
+    this.setData({ sort: s });
+    this.build(this.data.vol);
+  },
+
   build(vol) {
     let list = E.listByVol(vol);
+    // 三个计数都在过滤前算，不受当前筛选影响
     const hotCount = list.filter(function (x) { return x.n6 >= 3; }).length;
+    const goneCount = list.filter(function (x) { return x.n6 === 0 && x.total > 0; }).length;
+    const coveredCount = list.filter(function (x) { return x.total > 0; }).length;
+    // 87-26 口径下「一次没考过」要用 40 年算，否则会把只在 2008 前考过的考点
+    // 说成没考过——那正是这次补上 archive 段要修掉的错。
+    const arcCovered = list.filter(function (x) { return x.all > 0; }).length;
     const totalCount = list.length;
     const f = this.data.filter;
     if (f === 'hot') list = list.filter(function (x) { return x.n6 >= 3; });
     if (f === 'cold') list = list.filter(function (x) { return x.n6 < 3; });
     if (f === 'jj') list = list.filter(function (x) { return x.jj; });
-    this.setData({ list: list, hotCount: hotCount, totalCount: totalCount });
+    // 默认近六年优先；切到 09-26 按 18 年累计排，切到 87-26 按 40 年累计排
+    const sort = this.data.sort;
+    if (sort === 'all') {
+      list = list.slice().sort(function (a, b) { return b.total - a.total || b.n6 - a.n6; });
+    } else if (sort === 'y40') {
+      list = list.slice().sort(function (a, b) { return b.all - a.all || b.n6 - a.n6; });
+    }
+    this.setData({
+      list: list,
+      hotCount: hotCount,
+      goneCount: goneCount,
+      coveredCount: coveredCount,
+      arcCovered: arcCovered,
+      totalCount: totalCount,
+    });
   },
 
   tapKp(e) {
@@ -68,8 +136,8 @@ Page({
     const node = E.KP_BY_ID[id];
     if (!node) return;
     const vol = this.data.vol;
-    const h = E.heat(node, vol);
-    const bars = E.yearBars(node, vol);
+    const h = E.fullHeat(node, vol);
+    const bars = E.yearBars40(node, vol);
     const maxN = Math.max.apply(null, bars.map(function (b) { return b.n; })) || 1;
     const qs = node.qs.filter(function (q) { return q[0] === vol; })
       .sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; })
@@ -86,11 +154,20 @@ Page({
         id: id,
         name: node.name,
         n6: h.n6,
-        total: h.total,
+        total: h.total09,
+        arc: h.arc,
+        all: h.all,
+        old: h.old,
+        years: h.years09,
+        arcYears: h.arcYears,
+        span: h.years09 ? (h.first09 + '-' + h.last09) : '',
         hasJJ: !!node.jj[vol],
         url: node.jj[vol] ? node.jj[vol].u : '',
         chap: node.chap[vol] || '',
-        bars: bars.map(function (b) { return { y: b.y, n: b.n, h: Math.round(b.n / maxN * 100), recent: b.recent }; }),
+        bars: bars.map(function (b) {
+          // 40 根柱，年份标签每 5 年一个，否则字会挤成一团
+          return { y: b.y, n: b.n, h: Math.round(b.n / maxN * 100), era: b.era, lab: b.y % 5 === 0 };
+        }),
         qs: qs,
         fams: fams,
         hasStem: qs.filter(function (q) { return q.has; }).length,
@@ -122,6 +199,11 @@ Page({
     wx.navigateTo({
       url: '/pages/syllabus-tree/syllabus-tree?vol=' + to + '&atom=' + hit.id,
     });
+  },
+
+  /** 公式随身看（分包页面）。卷别在那边用独立的 ekb.paper，不影响本页 ekb.vol。 */
+  goFormula() {
+    wx.navigateTo({ url: '/packageFormula/pages/deck/deck' });
   },
 
   copyUrl() {

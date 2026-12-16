@@ -99,15 +99,32 @@ def parse_jj(c):
     if m:
         brief = m.group(1).strip()
     fams = []
-    for m in re.finditer(r"思路\s*(\d+)\s*[｜|]\s*", c):
-        tail = c[m.end():m.end() + 160].strip()
-        cut = tail.find("。")
-        seg = tail[:cut] if cut > 0 else tail[:56]
-        if cut <= 0:  # 没截到句号，清理截断残缺的 LaTeX 命令
-            seg = re.sub(r"\\[a-zA-Z]{0,8}$", "", seg)
-            seg = seg.rstrip("\\|([{ ")
-        seg = seg.strip("，、 ")
-        fams.append(dict(n=int(m.group(1)), text=seg[:110]))
+    # 按「思路 N｜」标记切段，取到下一个标记为止的**完整内容**。
+    # 旧实现把文字硬截到 56/110 字（当初为了做「一句话摘要」），
+    # 会把 LaTeX 公式从中间切断，阅读时只剩 \dfrac{1}{1+ 这种残缺片段。
+    marks = list(re.finditer(r"思路\s*(\d+)\s*[｜|]\s*", c))
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(c)
+        seg = c[m.end():end]
+        # 截到第一个分节标记：真题精练 / 一、…七、 / 【…】
+        for pat in (r"真题精练", r"\n\s*[一二三四五六七]、", r"\n\s*【"):
+            mm = re.search(pat, seg)
+            if mm:
+                seg = seg[:mm.start()]
+        seg = seg.strip().strip("，、 \\|([{ ")
+        # 兜底上限：最多 700 字，且尽量切在句号处
+        if len(seg) > 700:
+            cut = seg.rfind("。", 0, 700)
+            seg = seg[:cut + 1] if cut > 200 else seg[:700]
+        # 若截断造成花括号/公式命令残缺，回退到最后一个配平点
+        while seg and seg.count("{") != seg.count("}"):
+            seg = seg[:-1]
+        seg = re.sub(r"\\[a-zA-Z]*$", "", seg).rstrip("\\|([{ =+-*")
+        # 去掉末尾残留的分节标题碎片（如「。三、」「三」来自 三、真题精练）
+        seg = re.sub(r"[一二三四五六七]、?\s*$", "", seg).strip()
+        if not seg:
+            continue
+        fams.append(dict(n=int(m.group(1)), text=seg))
     fams.sort(key=lambda x: x["n"])
 
     # 真题精练段

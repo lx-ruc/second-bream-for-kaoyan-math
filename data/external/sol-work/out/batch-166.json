@@ -1,0 +1,57 @@
+{
+ "batch": "166",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1603,
+   "a": "$3$",
+   "atoms": [
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】矩阵的乘法。设 $\\boldsymbol{\\alpha}=(x_1,x_2,x_3)^{\\mathrm T}$，则 $(\\boldsymbol{\\alpha}\\boldsymbol{\\alpha}^{\\mathrm T})_{ij}=x_i x_j$。由已知矩阵第一行得 $x_1^2=1,\\ x_1x_2=-1,\\ x_1x_3=1$，可知 $(x_1,x_2,x_3)$ 与 $(1,-1,1)$ 同号或反号，故 $\\boldsymbol{\\alpha}^{\\mathrm T}\\boldsymbol{\\alpha}=x_1^2+x_2^2+x_3^2=3$。亦可直接利用迹：$\\boldsymbol{\\alpha}^{\\mathrm T}\\boldsymbol{\\alpha}=\\mathrm{tr}(\\boldsymbol{\\alpha}\\boldsymbol{\\alpha}^{\\mathrm T})=1+1+1=3$。故填 $3$。"
+  },
+  {
+   "i": 1604,
+   "a": "$\\frac{1}{2}$",
+   "atoms": [
+    "L1-1",
+    "L1-2"
+   ],
+   "sol": "【大纲知识点】行列式的概念和基本性质；行列式按行（列）展开定理。由 $\\boldsymbol A^2\\boldsymbol B-\\boldsymbol A-\\boldsymbol B=\\boldsymbol E$ 得 $(\\boldsymbol A^2-\\boldsymbol E)\\boldsymbol B=\\boldsymbol A+\\boldsymbol E$，即 $(\\boldsymbol A+\\boldsymbol E)(\\boldsymbol A-\\boldsymbol E)\\boldsymbol B=\\boldsymbol A+\\boldsymbol E$。计算得 $\\boldsymbol A+\\boldsymbol E=\\begin{pmatrix}2&0&1\\\\0&3&0\\\\-2&0&2\\end{pmatrix}$，按第二行展开得 $|\\boldsymbol A+\\boldsymbol E|=3(4+2)=18\\ne0$，故 $\\boldsymbol A+\\boldsymbol E$ 可逆。左乘 $(\\boldsymbol A+\\boldsymbol E)^{-1}$ 得 $(\\boldsymbol A-\\boldsymbol E)\\boldsymbol B=\\boldsymbol E$，从而 $\\boldsymbol B=(\\boldsymbol A-\\boldsymbol E)^{-1}$。而 $\\boldsymbol A-\\boldsymbol E=\\begin{pmatrix}0&0&1\\\\0&1&0\\\\-2&0&0\\end{pmatrix}$，按第二行展开得 $|\\boldsymbol A-\\boldsymbol E|=1\\cdot(0\\cdot0-1\\cdot(-2))=2$。因此 $|\\boldsymbol B|=\\dfrac{1}{|\\boldsymbol A-\\boldsymbol E|}=\\dfrac12$。故填 $\\dfrac12$。"
+  },
+  {
+   "i": 1605,
+   "a": "B",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法。令 $u=1+x^n$，则 $\\mathrm du=n x^{n-1}\\mathrm dx$，于是 $a_n=\\dfrac32\\int_0^{\\frac{n}{n+1}}x^{n-1}\\sqrt{1+x^n}\\,\\mathrm dx=\\dfrac{3}{2n}\\int_1^{1+\\left(\\frac{n}{n+1}\\right)^n}\\sqrt u\\,\\mathrm du=\\dfrac1n\\left[\\left(1+\\left(\\dfrac{n}{n+1}\\right)^n\\right)^{3/2}-1\\right]$。因此 $n a_n=\\left(1+\\left(\\dfrac{n}{n+1}\\right)^n\\right)^{3/2}-1$。又 $\\left(\\dfrac{n}{n+1}\\right)^n=\\left[(1+\\frac1n)^n\\right]^{-1}\\to \\mathrm e^{-1}$，所以 $\\lim\\limits_{n\\to\\infty}n a_n=(1+\\mathrm e^{-1})^{3/2}-1$。故选 B。"
+  },
+  {
+   "i": 1606,
+   "a": "A",
+   "atoms": [
+    "H8-1"
+   ],
+   "sol": "【大纲知识点】常微分方程的基本概念。由 $y=\\dfrac{x}{\\ln x}$ 得 $y'=\\dfrac{\\ln x-1}{(\\ln x)^2}$，且 $\\dfrac yx=\\dfrac1{\\ln x}$。因为 $y$ 是方程 $y'=\\dfrac yx+\\varphi\\left(\\dfrac xy\\right)$ 的解，所以 $\\varphi\\left(\\dfrac xy\\right)=y'-\\dfrac yx=\\dfrac{\\ln x-1}{(\\ln x)^2}-\\dfrac1{\\ln x}=-\\dfrac1{(\\ln x)^2}$。又 $\\dfrac xy=\\ln x$，故 $\\varphi\\left(\\dfrac xy\\right)=-\\dfrac{1}{(x/y)^2}=-\\dfrac{y^2}{x^2}$。故选 A。"
+  },
+  {
+   "i": 1607,
+   "a": "B",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质。在 $(0,\\frac{\\pi}{4})$ 内有 $\\tan x>x>0$，所以 $\\dfrac{\\tan x}{x}>1>\\dfrac{x}{\\tan x}$，逐点比较得 $I_1>I_2$，且 $I_2<\\int_0^{\\frac{\\pi}{4}}1\\,\\mathrm dx=\\dfrac{\\pi}{4}<1$。再证 $I_1<1$：令 $g(x)=x\\sec^2x-\\tan x$，则 $g'(x)=2x\\sec^2x\\tan x>0$（$x>0$），且 $g(0)=0$，故 $\\tan x<x\\sec^2x$，即 $\\dfrac{\\tan x}{x}<\\sec^2x$。因此 $I_1<\\int_0^{\\frac{\\pi}{4}}\\sec^2x\\,\\mathrm dx=\\tan\\frac{\\pi}{4}=1$。于是 $1>I_1>I_2$。故选 B。"
+  },
+  {
+   "i": 1608,
+   "a": "$a=-1$ 时连续；$a=-2$ 时 $x=0$ 为可去间断点",
+   "atoms": [
+    "H1-14",
+    "H1-15"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；函数间断点的类型。分别求 $x=0$ 处的左、右极限。当 $x\\to0^-$ 时，$\\ln(1+ax^3)=ax^3+o(x^3)$，且 $\\arcsin x=x+\\dfrac{x^3}{6}+o(x^3)$，故 $x-\\arcsin x=-\\dfrac{x^3}{6}+o(x^3)$，于是 $\\lim\\limits_{x\\to0^-}f(x)=\\lim\\limits_{x\\to0^-}\\dfrac{ax^3+o(x^3)}{-x^3/6+o(x^3)}=-6a$。当 $x\\to0^+$ 时，$\\mathrm e^{ax}=1+ax+\\dfrac{a^2x^2}{2}+o(x^2)$，故 $\\mathrm e^{ax}+x^2-ax-1=\\left(\\dfrac{a^2}{2}+1\\right)x^2+o(x^2)$，又 $x\\sin\\dfrac{x}{4}\\sim\\dfrac{x^2}{4}$，故 $\\lim\\limits_{x\\to0^+}f(x)=4\\left(\\dfrac{a^2}{2}+1\\right)=2a^2+4$。函数在 $x=0$ 处连续当且仅当左、右极限都等于 $f(0)=6$，即 $-6a=6$ 且 $2a^2+4=6$，解得 $a=-1$。若 $x=0$ 为可去间断点，则左右极限存在且相等但不等于 $f(0)$，即 $-6a=2a^2+4$，整理得 $a^2+3a+2=0$，解得 $a=-1$ 或 $a=-2$；其中 $a=-1$ 时极限为 $6$，函数连续，故舍去；$a=-2$ 时左右极限均为 $12\\ne6$，$x=0$ 为可去间断点。因此，$a=-1$ 时 $f(x)$ 在 $x=0$ 处连续；$a=-2$ 时 $x=0$ 是 $f(x)$ 的可去间断点。"
+  }
+ ]
+}

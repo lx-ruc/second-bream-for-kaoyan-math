@@ -1,0 +1,62 @@
+{
+ "batch": "98",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1483,
+   "a": "C",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质\n\n令 $F(x)=|x|^{\\frac14}+|x|^{\\frac12}-\\cos x$，$x\\in(-\\infty,+\\infty)$。显然 $F$ 为偶函数，只需研究 $x\\ge 0$。\n\n当 $x\\ge 1$ 时，$x^{\\frac14}+x^{\\frac12}\\ge 1+1=2>1\\ge\\cos x$，故 $F(x)>0$，在 $[1,+\\infty)$ 内无根。\n\n在 $[0,1]$ 上记 $\\varphi(x)=x^{\\frac14}+x^{\\frac12}-\\cos x$。当 $x\\in(0,1]$ 时，$(0,1]\\subset(0,\\pi)$，故 $\\sin x>0$，从而\n$$\\varphi'(x)=\\frac14 x^{-\\frac34}+\\frac12 x^{-\\frac12}+\\sin x>0,$$\n即 $\\varphi$ 在 $[0,1]$ 上严格单调增加且连续。又\n$$\\varphi(0)=-1<0,\\qquad \\varphi(1)=2-\\cos 1>0.$$\n由闭区间上连续函数的介值定理（零点定理），$\\varphi$ 在 $(0,1)$ 内至少有一个零点；再由严格单调性，该零点唯一。又 $x=0$ 不是根（$F(0)=-1\\ne0$），$|x|\\ge 1$ 时无根。\n\n由偶性，负半轴上有且仅有一个与之对称的根。故原方程有且仅有两个实根。故选 C。"
+  },
+  {
+   "i": 1484,
+   "a": "B",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用\n\n在 $[a,b]$ 上 $g(x)<f(x)<m$，故整个图形位于直线 $y=m$ 下方。用垂直于 $x$ 轴的平面去截旋转体，截口是一个圆环（圆环的圆心位于 $(x,m)$）：\n\n外圆半径 $R(x)=m-g(x)$，内圆半径 $r(x)=m-f(x)$，\n\n截面面积\n$$A(x)=\\pi\\left[R^2(x)-r^2(x)\\right]=\\pi\\left[(m-g(x))^2-(m-f(x))^2\\right].$$\n由旋转体体积公式（截面积积分）\n$$V=\\int_a^b A(x)\\,\\mathrm{d}x=\\pi\\int_a^b\\left[(m-g(x))^2-(m-f(x))^2\\right]\\mathrm{d}x.$$\n用平方差展开：\n$$(m-g)^2-(m-f)^2=\\big[(m-g)-(m-f)\\big]\\big[(m-g)+(m-f)\\big]=(f-g)(2m-f-g),$$\n故\n$$V=\\pi\\int_a^b\\big[2m-f(x)-g(x)\\big]\\big[f(x)-g(x)\\big]\\mathrm{d}x.$$\n与选项 B 一致（选项 A 的积分上下限书写有误，C、D 中的系数与半径平方差展开不符）。故选 B。"
+  },
+  {
+   "i": 1485,
+   "a": "$\\ln(2+\\sqrt3)-\\dfrac{\\sqrt3}{2}$",
+   "atoms": [
+    "H3-8",
+    "H3-7",
+    "H3-S2-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式；有理函数、三角函数有理式和简单无理函数的积分\n\n被积函数含 $\\sqrt{1-\\mathrm{e}^{-2x}}$，作根式代换：令 $t=\\sqrt{1-\\mathrm{e}^{-2x}}$（$t\\ge0$），则\n$$t^2=1-\\mathrm{e}^{-2x}\\ \\Rightarrow\\ \\mathrm{e}^{-2x}=1-t^2\\ \\Rightarrow\\ x=-\\frac12\\ln(1-t^2),$$\n$$\\mathrm{d}x=\\frac{t}{1-t^2}\\,\\mathrm{d}t.$$\n当 $x=0$ 时 $t=0$；当 $x=\\ln2$ 时 $\\mathrm{e}^{-2x}=\\dfrac14$，$t=\\sqrt{1-\\dfrac14}=\\dfrac{\\sqrt3}{2}$。于是\n$$\\int_0^{\\ln2}\\sqrt{1-\\mathrm{e}^{-2x}}\\,\\mathrm{d}x=\\int_0^{\\frac{\\sqrt3}{2}}t\\cdot\\frac{t}{1-t^2}\\,\\mathrm{d}t=\\int_0^{\\frac{\\sqrt3}{2}}\\frac{t^2}{1-t^2}\\,\\mathrm{d}t.$$\n化简被积函数：$\\dfrac{t^2}{1-t^2}=-1+\\dfrac{1}{1-t^2}=-1+\\dfrac12\\left(\\dfrac{1}{1+t}+\\dfrac{1}{1-t}\\right)$，于是\n$$\\int_0^{\\frac{\\sqrt3}{2}}\\left(-1+\\frac{1}{1-t^2}\\right)\\mathrm{d}t=\\left[-t+\\frac12\\ln\\frac{1+t}{1-t}\\right]_0^{\\frac{\\sqrt3}{2}}.$$\n代入上下限：\n$$=-\\frac{\\sqrt3}{2}+\\frac12\\ln\\frac{1+\\frac{\\sqrt3}{2}}{1-\\frac{\\sqrt3}{2}}=-\\frac{\\sqrt3}{2}+\\frac12\\ln\\frac{2+\\sqrt3}{2-\\sqrt3}.$$\n因 $(2+\\sqrt3)(2-\\sqrt3)=1$，故 $\\dfrac{2+\\sqrt3}{2-\\sqrt3}=(2+\\sqrt3)^2$，从而\n$$\\frac12\\ln(2+\\sqrt3)^2=\\ln(2+\\sqrt3).$$\n所以 $\\displaystyle\\int_0^{\\ln2}\\sqrt{1-\\mathrm{e}^{-2x}}\\,\\mathrm{d}x=\\ln(2+\\sqrt3)-\\frac{\\sqrt3}{2}$。"
+  },
+  {
+   "i": 1486,
+   "a": "$\\tan x-\\sec x+C$",
+   "atoms": [
+    "H3-S2-1",
+    "H3-3",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】有理函数、三角函数有理式和简单无理函数的积分；基本积分公式；不定积分和定积分的换元积分法与分部积分法\n\n被积函数为三角函数有理式。分子分母同乘 $1-\\sin x$（使分母化为 $\\cos^2x$）：\n$$\\frac{1}{1+\\sin x}=\\frac{1-\\sin x}{(1+\\sin x)(1-\\sin x)}=\\frac{1-\\sin x}{1-\\sin^2x}=\\frac{1-\\sin x}{\\cos^2x}=\\sec^2x-\\frac{\\sin x}{\\cos^2x}.$$\n于是\n$$\\int\\frac{\\mathrm{d}x}{1+\\sin x}=\\int\\sec^2x\\,\\mathrm{d}x-\\int\\frac{\\sin x}{\\cos^2x}\\,\\mathrm{d}x.$$\n由基本积分公式 $\\displaystyle\\int\\sec^2x\\,\\mathrm{d}x=\\tan x+C_1$；对第二项令 $u=\\cos x$，$\\mathrm{d}u=-\\sin x\\,\\mathrm{d}x$：\n$$\\int\\frac{\\sin x}{\\cos^2x}\\,\\mathrm{d}x=-\\int\\frac{\\mathrm{d}u}{u^2}=\\frac1u+C_2=\\frac{1}{\\cos x}+C_2=\\sec x+C_2.$$\n故\n$$\\int\\frac{\\mathrm{d}x}{1+\\sin x}=\\tan x-\\sec x+C=\\frac{\\sin x-1}{\\cos x}+C.$$\n（可验证：$\\left(\\dfrac{\\sin x-1}{\\cos x}\\right)'=\\dfrac{\\cos^2x+\\sin^2x-\\sin x}{\\cos^2x}=\\dfrac{1-\\sin x}{\\cos^2x}=\\dfrac{1}{1+\\sin x}$。）\n\n所以 $\\displaystyle\\int\\frac{\\mathrm{d}x}{1+\\sin x}=\\tan x-\\sec x+C$。"
+  },
+  {
+   "i": 1487,
+   "a": "$\\dfrac{4f'(t^2)+8t^2f''(t^2)}{f(t^2)}$",
+   "atoms": [
+    "H2-S2-3",
+    "H2-6",
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】参数方程所确定的函数的微分法；复合函数、反函数、隐函数的微分法；导数和微分的四则运算\n\n这是参数方程 $x=x(t),\\ y=y(t)$ 确定的函数。先求 $\\dfrac{\\mathrm{d}y}{\\mathrm{d}x}$。由变上限积分求导与复合函数求导：\n$$\\frac{\\mathrm{d}x}{\\mathrm{d}t}=f(t^2),\\qquad \\frac{\\mathrm{d}y}{\\mathrm{d}t}=2f(t^2)\\cdot f'(t^2)\\cdot 2t=4t\\,f(t^2)f'(t^2).$$\n因题设 $f(u)\\ne0$，故 $f(t^2)\\ne0$，于是\n$$\\frac{\\mathrm{d}y}{\\mathrm{d}x}=\\frac{\\mathrm{d}y/\\mathrm{d}t}{\\mathrm{d}x/\\mathrm{d}t}=\\frac{4t\\,f(t^2)f'(t^2)}{f(t^2)}=4t\\,f'(t^2).$$\n再对 $x$ 求导（参数方程二阶导数公式）：\n$$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{1}{\\mathrm{d}x/\\mathrm{d}t}\\cdot\\frac{\\mathrm{d}}{\\mathrm{d}t}\\left(\\frac{\\mathrm{d}y}{\\mathrm{d}x}\\right)=\\frac{1}{f(t^2)}\\cdot\\frac{\\mathrm{d}}{\\mathrm{d}t}\\big[4t\\,f'(t^2)\\big].$$\n由乘积法则与复合函数求导：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}t}\\big[4t\\,f'(t^2)\\big]=4f'(t^2)+4t\\cdot f''(t^2)\\cdot 2t=4f'(t^2)+8t^2f''(t^2).$$\n所以\n$$\\frac{\\mathrm{d}^2y}{\\mathrm{d}x^2}=\\frac{4f'(t^2)+8t^2f''(t^2)}{f(t^2)}.$$"
+  },
+  {
+   "i": 1488,
+   "a": "$\\dfrac{1-x}{1+x}=1+2\\sum_{k=1}^{n}(-1)^k x^k+\\dfrac{2(-1)^{n+1}x^{n+1}}{(1+\\xi)^{n+2}}$，其中 $\\xi$ 介于 $0$ 与 $x$ 之间",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n\n先求 $f(x)$ 的各阶导数。将函数变形：\n$$f(x)=\\frac{1-x}{1+x}=\\frac{2-(1+x)}{1+x}=-1+\\frac{2}{1+x}=-1+2(1+x)^{-1}.$$\n对 $k=0,1,2,\\cdots$ 逐次求导得\n$$f^{(k)}(x)=2(-1)^k k!(1+x)^{-(k+1)},$$\n特别地\n$$f(0)=1,\\qquad f^{(k)}(0)=2(-1)^k k!\\quad(k\\ge1).$$\n\n由带拉格朗日型余项的泰勒公式（在 $x=0$ 处展开）：\n$$f(x)=\\sum_{k=0}^{n}\\frac{f^{(k)}(0)}{k!}x^k+\\frac{f^{(n+1)}(\\xi)}{(n+1)!}x^{n+1},$$\n其中 $\\xi$ 介于 $0$ 与 $x$ 之间（即 $\\xi=\\theta x,\\ 0<\\theta<1$）。\n\n代入各阶导数值：$k=0$ 项为 $f(0)=1$；对 $1\\le k\\le n$，\n$$\\frac{f^{(k)}(0)}{k!}=\\frac{2(-1)^k k!}{k!}=2(-1)^k;$$\n余项为\n$$\\frac{f^{(n+1)}(\\xi)}{(n+1)!}x^{n+1}=\\frac{2(-1)^{n+1}(n+1)!(1+\\xi)^{-(n+2)}}{(n+1)!}x^{n+1}=\\frac{2(-1)^{n+1}x^{n+1}}{(1+\\xi)^{n+2}}.$$\n\n故所求展开式为\n$$\\frac{1-x}{1+x}=1-2x+2x^2-\\cdots+2(-1)^n x^n+\\frac{2(-1)^{n+1}x^{n+1}}{(1+\\xi)^{n+2}},$$\n其中 $\\xi$ 介于 $0$ 与 $x$ 之间。"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "batch": "118",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1515,
+   "a": "$-\\cot x\\ln(\\sin x)-\\cot x-x+C$",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分；基本积分公式\n\n取 $u=\\ln(\\sin x)$，$\\mathrm{d}v=\\dfrac{\\mathrm{d}x}{\\sin^2x}=\\csc^2x\\,\\mathrm{d}x$，则 $\\mathrm{d}u=\\dfrac{\\cos x}{\\sin x}\\mathrm{d}x=\\cot x\\,\\mathrm{d}x$，$v=-\\cot x$。由分部积分法\n$$\\int\\frac{\\ln(\\sin x)}{\\sin^2x}\\mathrm{d}x=-\\cot x\\ln(\\sin x)+\\int \\cot x\\cdot\\cot x\\,\\mathrm{d}x.$$\n再利用 $\\cot^2x=\\csc^2x-1$ 与基本积分公式：\n$$\\int\\cot^2x\\,\\mathrm{d}x=\\int(\\csc^2x-1)\\mathrm{d}x=-\\cot x-x.$$\n故\n$$\\int\\frac{\\ln(\\sin x)}{\\sin^2x}\\mathrm{d}x=-\\cot x\\ln(\\sin x)-\\cot x-x+C.$$"
+  },
+  {
+   "i": 1516,
+   "a": "$xf(x^2)$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n\n令 $u=x^2-t^2$，则 $\\mathrm{d}u=-2t\\,\\mathrm{d}t$；当 $t=0$ 时 $u=x^2$，当 $t=x$ 时 $u=0$。于是\n$$\\int_0^x t f(x^2-t^2)\\,\\mathrm{d}t=\\int_{x^2}^{0}f(u)\\Bigl(-\\frac{\\mathrm{d}u}{2}\\Bigr)=\\frac12\\int_0^{x^2}f(u)\\,\\mathrm{d}u.$$\n由积分上限函数的求导法则（$f$ 连续，$x^2$ 可导）：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\left[\\frac12\\int_0^{x^2}f(u)\\,\\mathrm{d}u\\right]=\\frac12 f(x^2)\\cdot 2x=xf(x^2).$$"
+  },
+  {
+   "i": 1517,
+   "a": "$y=x+\\dfrac{1}{\\mathrm{e}}$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线\n\n先看 $x\\to+\\infty$：\n$$\\ln\\Bigl(\\mathrm{e}+\\frac1x\\Bigr)=\\ln\\mathrm{e}+\\ln\\Bigl(1+\\frac{1}{\\mathrm{e}x}\\Bigr)=1+\\frac{1}{\\mathrm{e}x}+o\\Bigl(\\frac1x\\Bigr),$$\n故\n$$y=x\\ln\\Bigl(\\mathrm{e}+\\frac1x\\Bigr)=x+\\frac{1}{\\mathrm{e}}+o(1)\\quad(x\\to+\\infty),$$\n即 $y=x+\\dfrac1{\\mathrm{e}}$ 是斜渐近线（也可用 $k=\\lim_{x\\to+\\infty}\\frac yx=1$，$b=\\lim_{x\\to+\\infty}(y-x)=\\frac1{\\mathrm e}$ 求得）。\n\n再看 $x\\to0^+$：$x\\ln\\bigl(\\mathrm{e}+\\frac1x\\bigr)=x\\ln\\frac1x+x\\ln(\\mathrm{e}x+1)\\to 0$，故 $x=0$ 不是垂直渐近线。\n\n因此曲线只有一条渐近线：$y=x+\\dfrac{1}{\\mathrm{e}}$。"
+  },
+  {
+   "i": 1518,
+   "a": "D",
+   "atoms": [
+    "H1-7",
+    "H1-12"
+   ],
+   "sol": "【大纲知识点】数列极限与函数极限的定义及其性质；极限存在的两个准则（单调有界准则、夹逼准则）\n\n若 $\\bigl\\{\\frac{1}{x_n}\\bigr\\}$ 为无穷小，则 $\\frac1{x_n}\\to0$，即 $|x_n|\\to+\\infty$；又 $x_n\\ne0$。于是\n$$y_n=(x_ny_n)\\cdot\\frac1{x_n},$$\n其中 $x_ny_n\\to0$，$\\frac1{x_n}\\to0$，由极限的四则运算法则（无穷小之积仍为无穷小）得 $y_n\\to0$，即 $\\{y_n\\}$ 必为无穷小，D 正确。\n\n其余各项均不成立：\n- A：取 $x_n=n$（发散），$y_n=\\frac1{n^2}$，则 $x_ny_n=\\frac1n\\to0$，而 $\\{y_n\\}$ 收敛，A 错；\n- B：取奇数项 $x_n=n,\\ y_n=\\frac1{n^2}$，偶数项 $x_n=\\frac1{n^2},\\ y_n=n$，则恒有 $x_ny_n=\\frac1n\\to0$，$\\{x_n\\}$ 无界，而 $\\{y_n\\}$ 也无界，B 错；\n- C：取 $x_n=0$，$y_n=1$，则 $x_ny_n=0\\to0$，但 $\\{y_n\\}$ 不是无穷小，C 错。\n\n故选 D。"
+  },
+  {
+   "i": 1521,
+   "a": "C",
+   "atoms": [
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的极值\n\n$f(a)$ 为极大值，故存在 $\\delta_1>0$，当 $|x-a|<\\delta_1$ 时 $f(x)\\le f(a)$，即 $f(a)-f(x)\\ge0$。\n\n考察选项 C、D 中的极限。固定 $x\\ne a$ 且 $|x-a|<\\delta_1$，令 $t\\to a$，此时 $t-x\\to a-x\\ne0$，且 $f$ 在 $a$ 连续，故\n$$\\lim_{t\\to a}\\frac{f(t)-f(x)}{(t-x)^2}=\\frac{f(a)-f(x)}{(a-x)^2}\\ge0,$$\n因为分子 $f(a)-f(x)\\ge0$，分母 $(a-x)^2>0$。故 C 正确（对任意 $0<\\delta\\le\\delta_1$ 均成立）。\n\n而 D 一般不对：取 $f(x)=-x^2$，$a=0$，$f(0)=0$ 为极大值，$x\\ne0$ 时 $\\lim_{t\\to0}\\frac{-t^2+x^2}{t^2}$ 中取 $x=\\frac12$ 得 $\\frac{0-\\frac14}{\\frac14}=-1<0$，可见 D 不成立。\n\n再看 A、B：当 $x>a$ 时 $x-a>0$ 而 $f(x)-f(a)\\le0$，故 $(x-a)[f(x)-f(a)]\\le0$；当 $x<a$ 时 $x-a<0$ 且 $f(x)-f(a)\\le0$，故 $(x-a)[f(x)-f(a)]\\ge0$。两侧符号相反，故 A、B 都不可能恒成立（例如 $f(x)=-x^2$ 时 $x<0$ 使 A 的左边为负，$x>0$ 使 B 的左边为正）。\n\n故选 C。"
+  },
+  {
+   "i": 1522,
+   "a": "B",
+   "atoms": [
+    "L2-9"
+   ],
+   "sol": "【大纲知识点】伴随矩阵。设 $\\boldsymbol{A}^*$ 的元素为 $\\boldsymbol{A}$ 的各代数余子式所构成的转置矩阵元素。对于 $k\\boldsymbol{A}$，其任一 $(n-1)$ 阶代数余子式都是 $\\boldsymbol{A}$ 的相应 $(n-1)$ 阶代数余子式乘以 $k^{n-1}$，因为每个 $(n-1)$ 阶子式的每一行都含有因子 $k$。因此 $\\boldsymbol{A}$ 的伴随矩阵 $\n\\boldsymbol{A}^*$ 的每个元素都相应地乘以 $k^{n-1}$，即 $(k\\boldsymbol{A})^*=k^{n-1}\\boldsymbol{A}^*$。该结论对任意 $n$ 阶方阵 $\\boldsymbol{A}$ 均成立，与 $\\boldsymbol{A}$ 是否可逆无关；题设 $n\\geqslant 3$ 且 $k\\neq0,\\pm1$ 不影响此结论。故选 B。"
+  }
+ ]
+}

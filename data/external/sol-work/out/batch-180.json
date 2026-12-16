@@ -1,0 +1,58 @@
+{
+ "batch": "180",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 2014,
+   "a": "\\frac{4}{3}",
+   "atoms": [
+    "H1-13",
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；洛必达法则；极限的四则运算。通分并利用 $\\sin^2x\\cos^2x=\\frac14\\sin^22x$，有 $\\frac{1}{\\sin^2x}-\\frac{\\cos^2x}{x^2}=\\frac{x^2-\\sin^2x\\cos^2x}{x^2\\sin^2x}=\\frac{x^2-\\frac14\\sin^22x}{x^2\\sin^2x}=\\frac{\\frac{x^2-\\frac14\\sin^22x}{x^4}}{\\frac{\\sin^2x}{x^2}}$。由重要极限 $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$，分母的极限为 $1$。令 $u=2x$，则 $\\lim_{x\\to0}\\frac{x^2-\\frac14\\sin^22x}{x^4}=\\lim_{u\\to0}\\frac{\\frac{u^2-\\sin^2u}{4}}{\\frac{u^4}{16}}=4\\lim_{u\\to0}\\frac{(u-\\sin u)(u+\\sin u)}{u^4}$。其中 $\\lim_{u\\to0}\\frac{u+\\sin u}{u}=2$，而由洛必达法则及重要极限 $\\lim_{u\\to0}\\frac{u-\\sin u}{u^3}=\\lim_{u\\to0}\\frac{1-\\cos u}{3u^2}=\\frac16$。故原极限为 $4\\cdot\\frac16\\cdot2=\\frac43$。最终结果为 $\\frac43$。"
+  },
+  {
+   "i": 2015,
+   "a": "\\frac{16\\pi}{3}-\\frac{32}{9}",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。两圆内切于 $(-2,0)$，按“由两圆所围成”取 $D$ 为大圆盘 $D_1:x^2+y^2\\le4$ 去掉小圆盘 $D_2:(x+1)^2+y^2\\le1$。区域 $D$ 关于 $x$ 轴对称，且 $y$ 为 $y$ 的奇函数，故 $\\iint_D y\\,\\mathrm{d}\\sigma=0$。大圆盘上 $\\iint_{D_1}\\sqrt{x^2+y^2}\\,\\mathrm{d}\\sigma=\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^2 r\\cdot r\\,\\mathrm{d}r=2\\pi\\cdot\\frac83=\\frac{16\\pi}{3}$。小圆盘边界 $(x+1)^2+y^2=1$ 在极坐标下为 $r^2+2r\\cos\\theta=0$，即 $r=-2\\cos\\theta$，其中 $\\theta\\in[\\frac\\pi2,\\frac{3\\pi}2]$。故 $\\iint_{D_2}\\sqrt{x^2+y^2}\\,\\mathrm{d}\\sigma=\\int_{\\pi/2}^{3\\pi/2}\\mathrm{d}\\theta\\int_0^{-2\\cos\\theta}r^2\\,\\mathrm{d}r=\\frac13\\int_{\\pi/2}^{3\\pi/2}(-2\\cos\\theta)^3\\,\\mathrm{d}\\theta=-\\frac83\\int_{\\pi/2}^{3\\pi/2}\\cos^3\\theta\\,\\mathrm{d}\\theta$。利用 $\\int\\cos^3\\theta\\,\\mathrm{d}\\theta=\\sin\\theta-\\frac13\\sin^3\\theta$，得 $\\int_{\\pi/2}^{3\\pi/2}\\cos^3\\theta\\,\\mathrm{d}\\theta=-\\frac43$，所以小圆盘上的积分为 $\\frac{32}{9}$。因此 $\\iint_D(\\sqrt{x^2+y^2}+y)\\,\\mathrm{d}\\sigma=\\frac{16\\pi}{3}-\\frac{32}{9}$。"
+  },
+  {
+   "i": 2016,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质。令 $F(x)=\\int_a^x[f(t)-g(t)]\\,\\mathrm{d}t$。由 $f,g$ 连续知 $F$ 可导，且 $F'(x)=f(x)-g(x)$；又 $F(a)=0$，由题设 $F(x)\\ge0$（$x\\in[a,b)$），且 $F(b)=\\int_a^b[f(t)-g(t)]\\,\\mathrm{d}t=0$。由定积分基本性质和分部积分，$\\int_a^b x[f(x)-g(x)]\\,\\mathrm{d}x=\\int_a^b xF'(x)\\,\\mathrm{d}x=[xF(x)]_a^b-\\int_a^b F(x)\\,\\mathrm{d}x=bF(b)-aF(a)-\\int_a^b F(x)\\,\\mathrm{d}x=-\\int_a^b F(x)\\,\\mathrm{d}x$。因 $F(x)\\ge0$，故 $\\int_a^b F(x)\\,\\mathrm{d}x\\ge0$，从而 $\\int_a^b x[f(x)-g(x)]\\,\\mathrm{d}x\\le0$，即 $\\int_a^b xf(x)\\,\\mathrm{d}x\\le\\int_a^b xg(x)\\,\\mathrm{d}x$。证毕。"
+  },
+  {
+   "i": 2017,
+   "a": "(1) $E_d=\\dfrac{P}{20-P}$；(2) 当 $P\\in(10,20)$ 时，降低价格反而使收益增加。",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）。（1）需求函数为 $Q=100-5P$，故 $\\dfrac{\\mathrm dQ}{\\mathrm dP}=-5$。需求量对价格的弹性为 $E_d=-\\dfrac{\\mathrm dQ}{\\mathrm dP}\\cdot\\dfrac{P}{Q}=5\\cdot\\dfrac{P}{100-5P}=\\dfrac{P}{20-P}$，且当 $P\\in(0,20)$ 时 $E_d>0$。（2）收益 $R=PQ=P(100-5P)$，于是 $\\dfrac{\\mathrm dR}{\\mathrm dP}=Q+P\\dfrac{\\mathrm dQ}{\\mathrm dP}$。又由 $E_d=-\\dfrac{P}{Q}\\dfrac{\\mathrm dQ}{\\mathrm dP}$ 得 $P\\dfrac{\\mathrm dQ}{\\mathrm dP}=-QE_d$，从而 $\\dfrac{\\mathrm dR}{\\mathrm dP}=Q-QE_d=Q(1-E_d)$。降低价格时 $\\mathrm dP<0$，要使收益增加即 $\\mathrm dR>0$，需 $\\dfrac{\\mathrm dR}{\\mathrm dP}<0$，也就是 $1-E_d<0$，即 $E_d>1$。由 $E_d=\\dfrac{P}{20-P}>1$ 得 $P>10$，结合 $P\\in(0,20)$，得到 $P\\in(10,20)$。因此当价格在 $(10,20)$ 内时需求富有弹性，降低价格反而使收益增加。"
+  },
+  {
+   "i": 2018,
+   "a": "(1) $S'(x)-xS(x)=\\dfrac{x^3}{2}$，且 $S(0)=0$；(2) $S(x)=e^{\\frac{x^2}{2}}-1-\\dfrac{x^2}{2}$",
+   "atoms": [
+    "H7-11",
+    "H7-10",
+    "H7-12"
+   ],
+   "sol": "【大纲知识点】简单幂级数的和函数的求法；幂级数在其收敛区间内的基本性质；初等函数的幂级数展开式。\n题设级数在 $(-\\infty,+\\infty)$ 内收敛，且可写为\\[\nS(x)=\\sum_{n=1}^{\\infty}\\frac{x^{2n+2}}{2^{n+1}(n+1)!}.\n\\]\n在收敛区间内幂级数可以逐项求导，因此\\[\nS'(x)=\\sum_{n=1}^{\\infty}\\frac{(2n+2)x^{2n+1}}{2^{n+1}(n+1)!}\n=\\sum_{n=1}^{\\infty}\\frac{x^{2n+1}}{2^n n!}\n=\\frac{x^3}{2}+\\sum_{n=2}^{\\infty}\\frac{x^{2n+1}}{2^n n!}.\n\\]\n另一方面，\\[\nxS(x)=\\sum_{n=1}^{\\infty}\\frac{x^{2n+3}}{2^{n+1}(n+1)!}\n=\\sum_{n=2}^{\\infty}\\frac{x^{2n+1}}{2^n n!}.\n\\]\n故\\[\nS'(x)=xS(x)+\\frac{x^3}{2},\n\\]\n即 $S(x)$ 满足的一阶微分方程为\\[\nS'(x)-xS(x)=\\frac{x^3}{2}.\n\\]\n又由级数知 $S(0)=0$。解该一阶线性方程，取积分因子 $e^{-x^2/2}$，则\\[\n\\left(S(x)e^{-x^2/2}\\right)'=\\frac{x^3}{2}e^{-x^2/2}.\n\\]\n由 $S(0)=0$ 得\\[\nS(x)e^{-x^2/2}=\\int_0^x \\frac{t^3}{2}e^{-t^2/2}\\,dt\n=1-\\left(1+\\frac{x^2}{2}\\right)e^{-x^2/2},\n\\]\n所以\\[\nS(x)=e^{\\frac{x^2}{2}}-1-\\frac{x^2}{2}.\n\\]\n也可利用 $e^t=\\sum_{m=0}^{\\infty}\\frac{t^m}{m!}$，令 $t=\\frac{x^2}{2}$，得到\\[\nS(x)=\\sum_{m=2}^{\\infty}\\frac{1}{m!}\\left(\\frac{x^2}{2}\\right)^m\n=e^{x^2/2}-1-\\frac{x^2}{2}.\n\\]\n最终结果：(1) $S'-xS=\\dfrac{x^3}{2}$（$S(0)=0$）；(2) $S(x)=e^{\\frac{x^2}{2}}-1-\\dfrac{x^2}{2}$。"
+  },
+  {
+   "i": 2019,
+   "a": "(1) $a=0,\\ b\\in\\mathbb R$；(2) $a\\neq0$ 且 $a\\neq b$，$\\boldsymbol{\\beta}=\\dfrac{a-1}{a}\\boldsymbol{\\alpha}_1+\\dfrac1a\\boldsymbol{\\alpha}_2$；(3) $a=b\\neq0$，$\\boldsymbol{\\beta}=\\left(1-\\dfrac1a\\right)\\boldsymbol{\\alpha}_1+\\left(t+\\dfrac1a\\right)\\boldsymbol{\\alpha}_2+t\\boldsymbol{\\alpha}_3,\\ t\\in\\mathbb R$。",
+   "atoms": [
+    "L3-2"
+   ],
+   "sol": "【大纲知识点】向量的线性组合与线性表示。设 $x_1\\boldsymbol{\\alpha}_1+x_2\\boldsymbol{\\alpha}_2+x_3\\boldsymbol{\\alpha}_3=\\boldsymbol{\\beta}$，即求解线性方程组。对增广矩阵作初等行变换：\\[\\left(\\begin{array}{ccc|c}1&1&-1&1\\\\2&a+2&-b-2&3\\\\0&-3a&a+2b&-3\\end{array}\\right)\\xrightarrow{r_2-2r_1}\\left(\\begin{array}{ccc|c}1&1&-1&1\\\\0&a&-b&1\\\\0&-3a&a+2b&-3\\end{array}\\right)\\xrightarrow{r_3+3r_2}\\left(\\begin{array}{ccc|c}1&1&-1&1\\\\0&a&-b&1\\\\0&0&a-b&0\\end{array}\\right).\\] 系数矩阵的行列式为 $a(a-b)$。\n(1) 当 $a=0$ 时，第二、三行分别为 $(0,0,-b\\mid1)$ 与 $(0,0,-b\\mid0)$，无论 $b$ 为何值均矛盾，方程组无解，故 $a=0$ 时 $\\boldsymbol{\\beta}$ 不能由 $\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3$ 线性表示。\n(2) 当 $a\\neq0$ 且 $a\\neq b$ 时，由第三行得 $(a-b)x_3=0$，故 $x_3=0$；再由第二行得 $ax_2=1$，即 $x_2=\\dfrac1a$；代入第一行得 $x_1+x_2=1$，即 $x_1=1-\\dfrac1a=\\dfrac{a-1}{a}$。解唯一，故 $\\boldsymbol{\\beta}=\\dfrac{a-1}{a}\\boldsymbol{\\alpha}_1+\\dfrac1a\\boldsymbol{\\alpha}_2$。\n(3) 当 $a=b\\neq0$ 时，第三行为恒等式 $0=0$，第二行化为 $a(x_2-x_3)=1$，即 $x_2-x_3=\\dfrac1a$；第一行给出 $x_1+x_2-x_3=1$，故 $x_1=1-\\dfrac1a$。令 $x_3=t$，则 $x_2=t+\\dfrac1a$，其中 $t\\in\\mathbb R$ 任意，因此表达式不唯一，且 $\\boldsymbol{\\beta}=\\left(1-\\dfrac1a\\right)\\boldsymbol{\\alpha}_1+\\left(t+\\dfrac1a\\right)\\boldsymbol{\\alpha}_2+t\\boldsymbol{\\alpha}_3,\\ t\\in\\mathbb R$。"
+  }
+ ]
+}

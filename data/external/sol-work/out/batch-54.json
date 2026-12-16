@@ -1,0 +1,60 @@
+{
+ "batch": "54",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1176,
+   "a": "C",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系\n\n去掉绝对值写成分段函数：当 $x\\ge 0$ 时 $f(x)=3x^3+x^3=4x^3$；当 $x<0$ 时 $f(x)=3x^3-x^3=2x^3$，且 $f(0)=0$。\n\n一阶导数：$x>0$ 时 $f'(x)=12x^2$，$x<0$ 时 $f'(x)=6x^2$；在 $x=0$ 处用定义\n$$f'(0)=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x}=\\lim_{x\\to0^+}4x^2=\\lim_{x\\to0^-}2x^2=0,$$\n故 $f'(0)=0$，且 $f'(x)$ 在 $x=0$ 处连续（左右极限均为 $0$）。\n\n二阶导数：$x>0$ 时 $f''(x)=24x$，$x<0$ 时 $f''(x)=12x$；在 $x=0$ 处\n$$f''(0)=\\lim_{x\\to0}\\frac{f'(x)-f'(0)}{x}=\\lim_{x\\to0^+}12x=\\lim_{x\\to0^-}6x=0,$$\n故 $f''(0)=0$ 存在（$f''(x)$ 在 $x=0$ 处也连续）。\n\n三阶导数：\n$$\\lim_{x\\to0^+}\\frac{f''(x)-f''(0)}{x}=\\lim_{x\\to0^+}\\frac{24x}{x}=24,\\qquad \\lim_{x\\to0^-}\\frac{f''(x)-f''(0)}{x}=\\lim_{x\\to0^-}\\frac{12x}{x}=12,$$\n左右极限不等，故 $f'''(0)$ 不存在。\n\n因此 $f^{(n)}(0)$ 存在的最高阶数为 $n=2$。故选 C。"
+  },
+  {
+   "i": 1177,
+   "a": "A",
+   "atoms": [
+    "L4-4",
+    "L4-S1-1"
+   ],
+   "sol": "【大纲知识点】线性方程组解的性质和解的结构；解空间\n\n$\\xi_1,\\xi_2$ 都是 $Ax=0$ 的解，等价于 $A\\xi_1=0$ 且 $A\\xi_2=0$（即 $\\xi_1,\\xi_2$ 属于 $A$ 的解空间）。由于 $\\xi_1,\\xi_2$ 线性无关，解空间维数 $3-r(A)\\ge 2$，故必有 $r(A)\\le 1$。\n\n逐项检验：\n\nA：$A=(-2,1,1)$，$A\\xi_1=-2\\cdot1+1\\cdot0+1\\cdot2=0$，$A\\xi_2=-2\\cdot0+1\\cdot1+1\\cdot(-1)=0$，两式均成立。\n\nB：$A=\\begin{pmatrix}2&0&-1\\\\0&1&1\\end{pmatrix}$，$A\\xi_2=\\begin{pmatrix}1\\\\0\\end{pmatrix}\\ne0$，不成立（且 $r(A)=2$，解空间仅一维）。\n\nC：$A=\\begin{pmatrix}-1&0&2\\\\0&1&-1\\end{pmatrix}$，$A\\xi_1=\\begin{pmatrix}3\\\\0\\end{pmatrix}\\ne0$，不成立。\n\nD：$A=\\begin{pmatrix}0&1&-1\\\\4&-2&-2\\\\0&1&1\\end{pmatrix}$，第一行乘 $\\xi_1$ 得 $-2\\ne0$（且 $r(A)=3$，只有零解），不成立。\n\n故选 A。"
+  },
+  {
+   "i": 1178,
+   "a": "1",
+   "atoms": [
+    "H2-10",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】洛必达法则；极限的四则运算\n\n对分母有理化：\n$$1-\\sqrt{1-x^2}=\\frac{1-(1-x^2)}{1+\\sqrt{1-x^2}}=\\frac{x^2}{1+\\sqrt{1-x^2}},$$\n于是\n$$\\lim_{x\\to0}\\frac{\\mathrm e^x-\\sin x-1}{1-\\sqrt{1-x^2}}=\\lim_{x\\to0}\\frac{\\mathrm e^x-\\sin x-1}{x^2}\\cdot\\lim_{x\\to0}\\bigl(1+\\sqrt{1-x^2}\\bigr)=\\lim_{x\\to0}\\frac{\\mathrm e^x-\\sin x-1}{x^2}\\cdot 2.$$\n\n计算前者（$\\dfrac00$ 型）：第一次用洛必达法则\n$$\\lim_{x\\to0}\\frac{\\mathrm e^x-\\sin x-1}{x^2}=\\lim_{x\\to0}\\frac{\\mathrm e^x-\\cos x}{2x}\\quad\\Bigl(\\text{分子}\\to 1-1=0,\\ \\text{仍为}\\frac00\\text{型}\\Bigr),$$\n再用一次洛必达法则\n$$=\\lim_{x\\to0}\\frac{\\mathrm e^x+\\sin x}{2}=\\frac{1+0}{2}=\\frac12.$$\n\n故原极限 $=2\\cdot\\dfrac12=1$。最终结果：$1$。"
+  },
+  {
+   "i": 1179,
+   "a": "$\\dfrac{\\partial^2 z}{\\partial x\\partial y}=\\mathrm e^x\\cos y\\,f_1'+\\mathrm e^{2x}\\sin y\\cos y\\,f_{11}''+2\\mathrm e^x(y\\sin y+x\\cos y)f_{12}''+4xy\\,f_{22}''$",
+   "atoms": [
+    "H5-6",
+    "H5-7",
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元复合函数、隐函数的求导法；二阶偏导数；多元函数的偏导数和全微分\n\n记 $u=\\mathrm e^x\\sin y,\\ v=x^2+y^2$，则 $z=f(u,v)$。由复合函数求导法\n$$\\frac{\\partial z}{\\partial x}=f_1'\\cdot\\frac{\\partial u}{\\partial x}+f_2'\\cdot\\frac{\\partial v}{\\partial x}=f_1'\\,\\mathrm e^x\\sin y+2x f_2'.$$\n再对 $y$ 求偏导（注意 $\\frac{\\partial u}{\\partial y}=\\mathrm e^x\\cos y$，$\\frac{\\partial v}{\\partial y}=2y$，且 $f$ 具有二阶连续偏导数，故 $f_{12}''=f_{21}''$）：\n$$\\frac{\\partial^2 z}{\\partial x\\partial y}=\\mathrm e^x\\cos y\\,f_1'+\\mathrm e^x\\sin y\\left(f_{11}''\\cdot \\mathrm e^x\\cos y+f_{12}''\\cdot 2y\\right)+2x\\left(f_{21}''\\cdot \\mathrm e^x\\cos y+f_{22}''\\cdot 2y\\right).$$\n整理并合并 $f_{12}''$ 项：\n$$\\frac{\\partial^2 z}{\\partial x\\partial y}=\\mathrm e^x\\cos y\\,f_1'+\\mathrm e^{2x}\\sin y\\cos y\\,f_{11}''+2\\mathrm e^x(y\\sin y+x\\cos y)f_{12}''+4xy\\,f_{22}''.$$"
+  },
+  {
+   "i": 1180,
+   "a": "$\\dfrac73-\\mathrm e^{-1}$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式\n\n令 $t=x-2$，则 $\\mathrm dx=\\mathrm dt$，$x=1$ 时 $t=-1$，$x=3$ 时 $t=1$，于是\n$$\\int_1^3 f(x-2)\\,\\mathrm dx=\\int_{-1}^{1}f(t)\\,\\mathrm dt.$$\n按 $f$ 的分段点 $t=0$ 拆分积分区间：\n$$\\int_{-1}^{1}f(t)\\,\\mathrm dt=\\int_{-1}^{0}(1+t^2)\\,\\mathrm dt+\\int_0^1\\mathrm e^{-t}\\,\\mathrm dt.$$\n由牛顿-莱布尼茨公式\n$$\\int_{-1}^{0}(1+t^2)\\,\\mathrm dt=\\left[t+\\frac{t^3}{3}\\right]_{-1}^{0}=0-\\left(-1-\\frac13\\right)=\\frac43,$$\n$$\\int_0^1\\mathrm e^{-t}\\,\\mathrm dt=\\left[-\\mathrm e^{-t}\\right]_0^1=1-\\mathrm e^{-1}.$$\n相加得\n$$\\int_1^3 f(x-2)\\,\\mathrm dx=\\frac43+1-\\mathrm e^{-1}=\\frac73-\\mathrm e^{-1}.$$\n最终结果：$\\dfrac73-\\mathrm e^{-1}$。"
+  },
+  {
+   "i": 1181,
+   "a": "$y=C_1\\mathrm e^{x}+C_2\\mathrm e^{-3x}-\\dfrac14 x\\mathrm e^{-3x}$",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程\n\n（1）对应齐次方程 $y''+2y'-3y=0$ 的特征方程为\n$$r^2+2r-3=0\\ \\Longrightarrow\\ (r-1)(r+3)=0\\ \\Longrightarrow\\ r_1=1,\\ r_2=-3,$$\n故齐次通解为 $Y=C_1\\mathrm e^{x}+C_2\\mathrm e^{-3x}$。\n\n（2）自由项 $f(x)=\\mathrm e^{-3x}$ 中 $\\lambda=-3$ 是特征方程的单根，故设特解\n$$y^{*}=Ax\\mathrm e^{-3x}.$$\n求导：\n$$(y^{*})'=A\\mathrm e^{-3x}-3Ax\\mathrm e^{-3x},\\qquad (y^{*})''=-6A\\mathrm e^{-3x}+9Ax\\mathrm e^{-3x}.$$\n代入方程：\n$$\\bigl(-6A\\mathrm e^{-3x}+9Ax\\mathrm e^{-3x}\\bigr)+2\\bigl(A\\mathrm e^{-3x}-3Ax\\mathrm e^{-3x}\\bigr)-3Ax\\mathrm e^{-3x}=-4A\\mathrm e^{-3x}.$$\n令 $-4A\\mathrm e^{-3x}=\\mathrm e^{-3x}$，得 $A=-\\dfrac14$，即 $y^{*}=-\\dfrac14x\\mathrm e^{-3x}$。\n\n（3）通解为\n$$y=Y+y^{*}=C_1\\mathrm e^{x}+C_2\\mathrm e^{-3x}-\\frac14x\\mathrm e^{-3x},$$\n其中 $C_1,C_2$ 为任意常数。最终结果：$y=C_1\\mathrm e^{x}+C_2\\mathrm e^{-3x}-\\dfrac14x\\mathrm e^{-3x}$。"
+  }
+ ]
+}

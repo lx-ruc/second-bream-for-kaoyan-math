@@ -1,0 +1,57 @@
+{
+ "batch": "104",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1058,
+   "a": "x+y=\\mathrm{e}^{\\frac{\\pi}{2}}",
+   "atoms": [
+    "H2-3",
+    "H2-S1-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和物理意义。对数螺线的参数方程为 $x=\\mathrm{e}^{\\theta}\\cos\\theta,\\ y=\\mathrm{e}^{\\theta}\\sin\\theta$。当 $\\theta=\\frac{\\pi}{2}$ 时，$x=0,\\ y=\\mathrm{e}^{\\frac{\\pi}{2}}$。又 $\\frac{\\mathrm{d}x}{\\mathrm{d}\\theta}=\\mathrm{e}^{\\theta}(\\cos\\theta-\\sin\\theta)$，$\\frac{\\mathrm{d}y}{\\mathrm{d}\\theta}=\\mathrm{e}^{\\theta}(\\sin\\theta+\\cos\\theta)$，在 $\\theta=\\frac{\\pi}{2}$ 处分别为 $-\\mathrm{e}^{\\frac{\\pi}{2}}$ 与 $\\mathrm{e}^{\\frac{\\pi}{2}}$，故切线斜率为 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}=-1$。切线方程为 $y-\\mathrm{e}^{\\frac{\\pi}{2}}=-x$，即 $x+y=\\mathrm{e}^{\\frac{\\pi}{2}}$。最终结果为 $x+y=\\mathrm{e}^{\\frac{\\pi}{2}}$。"
+  },
+  {
+   "i": 1059,
+   "a": "-3",
+   "atoms": [
+    "L2-12",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系。由 $AB=O$ 知 $B$ 的每一列都是齐次线性方程组 $Ax=0$ 的解。因 $B$ 为 $3$ 阶非零矩阵，至少有一列非零，故 $Ax=0$ 有非零解，从而 $A$ 不满秩，即 $\\det A=0$。计算得 $\\det A=1\\cdot(t+3)-2(4-9)+(-2)(-4-3t)=7(t+3)$。令其为零，得 $t=-3$。此时 $A$ 不满秩，确存在非零矩阵 $B$ 使 $AB=O$。故 $t=-3$。"
+  },
+  {
+   "i": 1060,
+   "a": "\\frac{2}{5}",
+   "atoms": [
+    "P1-9",
+    "P1-8"
+   ],
+   "sol": "【大纲知识点】概率的基本公式（加法、减法、乘法、全概率、贝叶斯）；条件概率。设 $A$ 表示第二个人取得黄球，$B_1$ 表示第一个人取得黄球，$B_2$ 表示第一个人取得白球。则 $P(B_1)=\\frac{20}{50}$，$P(B_2)=\\frac{30}{50}$；在 $B_1$ 发生条件下 $P(A\\mid B_1)=\\frac{19}{49}$，在 $B_2$ 发生条件下 $P(A\\mid B_2)=\\frac{20}{49}$。由全概率公式，$P(A)=P(B_1)P(A\\mid B_1)+P(B_2)P(A\\mid B_2)=\\frac{20}{50}\\cdot\\frac{19}{49}+\\frac{30}{50}\\cdot\\frac{20}{49}=\\frac{980}{2450}=\\frac{2}{5}$。最终结果为 $\\frac{2}{5}$。"
+  },
+  {
+   "i": 1061,
+   "a": "C",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。先判断连续性：令 $(x,y)$ 沿直线 $y=kx$ 趋于 $(0,0)$，则当 $x\\ne0$ 时 $f(x,kx)=\\frac{kx^2}{x^2+k^2x^2}=\\frac{k}{1+k^2}$。该值随 $k$ 改变而改变，例如沿 $y=x$ 极限为 $\\frac12$，沿 $y=0$ 极限为 $0$，故 $\\lim_{(x,y)\\to(0,0)}f(x,y)$ 不存在，$f$ 在 $(0,0)$ 处不连续。再按定义求偏导数：$f_x(0,0)=\\lim_{x\\to0}\\frac{f(x,0)-f(0,0)}{x}=\\lim_{x\\to0}\\frac{0}{x}=0$，同理 $f_y(0,0)=\\lim_{y\\to0}\\frac{f(0,y)-f(0,0)}{y}=0$，故偏导数存在。因此 $f$ 在 $(0,0)$ 处不连续但偏导数存在，故选 C。"
+  },
+  {
+   "i": 1062,
+   "a": "B",
+   "atoms": [
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】定积分的应用。由 $f'(x)<0$ 知 $f$ 在 $[a,b]$ 上单调减少，故对 $x\\in[a,b]$ 有 $f(x)\\ge f(b)$，且除端点外严格大于，因此 $S_1=\\int_a^bf(x)\\mathrm{d}x>f(b)(b-a)=S_2$。又由 $f''(x)>0$ 知 $f$ 为严格凸函数，其图像在连接两端点 $(a,f(a))$、$(b,f(b))$ 的弦下方，故曲线下的面积小于梯形面积，即 $S_1<\\frac12[f(a)+f(b)](b-a)=S_3$。综上 $S_2<S_1<S_3$，故选 B。"
+  },
+  {
+   "i": 1063,
+   "a": "A",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。被积函数 $g(t)=\\mathrm{e}^{\\sin t}\\sin t$ 以 $2\\pi$ 为周期。由变上限积分求导公式，$F'(x)=g(x+2\\pi)-g(x)=0$，故 $F(x)$ 为常数。再求 $F(0)=\\int_0^{2\\pi}\\mathrm{e}^{\\sin t}\\sin t\\,\\mathrm{d}t$。分部积分得 $\\int_0^{2\\pi}\\mathrm{e}^{\\sin t}\\sin t\\,\\mathrm{d}t=\\left[-\\mathrm{e}^{\\sin t}\\cos t\\right]_0^{2\\pi}+\\int_0^{2\\pi}\\mathrm{e}^{\\sin t}\\cos^2t\\,\\mathrm{d}t=0+\\int_0^{2\\pi}\\mathrm{e}^{\\sin t}\\cos^2t\\,\\mathrm{d}t>0$，因为被积函数 $\\mathrm{e}^{\\sin t}\\cos^2t\\ge0$ 且不恒为零。故 $F(x)$ 为正常数，故选 A。"
+  }
+ ]
+}

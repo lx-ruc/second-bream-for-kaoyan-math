@@ -1,0 +1,62 @@
+{
+ "batch": "107",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1077,
+   "a": "$P\\{X=k\\}=C_3^k\\left(\\frac25\\right)^k\\left(\\frac35\\right)^{3-k}\\ (k=0,1,2,3),\\ E(X)=\\frac65$（分布函数见解析）",
+   "atoms": [
+    "P2-3",
+    "P2-2",
+    "P2-5"
+   ],
+   "sol": "【大纲知识点】离散型随机变量的概率分布；随机变量分布函数的概念及其性质；常见随机变量的分布（0-1、二项、几何、超几何、泊松、均匀、正态、指数）。每次经过交通岗遇到红灯的概率为 $p=\\frac25$，三个交通岗相互独立，因此 $X$ 是三次独立重复试验中遇到红灯的次数，$X\\sim B\\left(3,\\frac25\\right)$。于是分布律为 $P\\{X=k\\}=C_3^k\\left(\\frac25\\right)^k\\left(\\frac35\\right)^{3-k}$，$k=0,1,2,3$，即 $P\\{X=0\\}=\\frac{27}{125}$，$P\\{X=1\\}=\\frac{54}{125}$，$P\\{X=2\\}=\\frac{36}{125}$，$P\\{X=3\\}=\\frac{8}{125}$。分布函数按累计概率写出：$F(x)=\\begin{cases}0,&x<0,\\\\ \\frac{27}{125},&0\\le x<1,\\\\ \\frac{81}{125},&1\\le x<2,\\\\ \\frac{117}{125},&2\\le x<3,\\\\ 1,&x\\ge3. \\end{cases}$ 数学期望为 $E(X)=np=3\\times\\frac25=\\frac65$，也可由 $E(X)=\\sum_{k=0}^3 kP\\{X=k\\}$ 验证。故分布律、分布函数如上，$E(X)=\\frac65$。"
+  },
+  {
+   "i": 1078,
+   "a": "矩估计量 $\\hat\\theta_M=\\frac{2\\bar X-1}{1-\\bar X}$；最大似然估计量 $\\hat\\theta_L=-\\frac{n}{\\sum_{i=1}^n\\ln X_i}-1$",
+   "atoms": [
+    "P7-3",
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）；最大似然估计法。先求总体一阶矩：$E(X)=\\int_0^1 x(\\theta+1)x^\\theta\\,dx=(\\theta+1)\\int_0^1 x^{\\theta+1}\\,dx=\\frac{\\theta+1}{\\theta+2}$。矩估计法令 $E(X)=\\bar X$，即 $\\frac{\\theta+1}{\\theta+2}=\\bar X$，解得 $\\theta=\\frac{2\\bar X-1}{1-\\bar X}$，故矩估计量为 $\\hat\\theta_M=\\frac{2\\bar X-1}{1-\\bar X}$。最大似然估计：样本似然函数为 $L(\\theta)=\\prod_{i=1}^n(\\theta+1)X_i^\\theta=(\\theta+1)^n\\left(\\prod_{i=1}^nX_i\\right)^\\theta$，取对数得 $\\ln L(\\theta)=n\\ln(\\theta+1)+\\theta\\sum_{i=1}^n\\ln X_i$。令 $\\frac{d}{d\\theta}\\ln L(\\theta)=\\frac{n}{\\theta+1}+\\sum_{i=1}^n\\ln X_i=0$，解得 $\\theta=-\\frac{n}{\\sum_{i=1}^n\\ln X_i}-1$。又 $\\frac{d^2}{d\\theta^2}\\ln L(\\theta)=-\\frac{n}{(\\theta+1)^2}<0$，故该驻点为最大值点，最大似然估计量为 $\\hat\\theta_L=-\\frac{n}{\\sum_{i=1}^n\\ln X_i}-1$。"
+  },
+  {
+   "i": 1496,
+   "a": "$e^{-1/2}$",
+   "atoms": [
+    "H1-13",
+    "H2-10"
+   ],
+   "sol": "【大纲知识点】两个重要极限；洛必达法则。由于 $f(x)$ 在 $x=0$ 处连续，故 $a=f(0)=\\lim_{x\\to0}(\\cos x)^{x^{-2}}$。取对数并利用指数函数的连续性：$\\lim_{x\\to0}\\ln(\\cos x)^{x^{-2}}=\\lim_{x\\to0}\\frac{\\ln\\cos x}{x^2}$。当 $x\\to0$ 时 $\\cos x\\to1$，该极限为 $\\frac00$ 型，由洛必达法则得 $\\lim_{x\\to0}\\frac{\\ln\\cos x}{x^2}=\\lim_{x\\to0}\\frac{-\\tan x}{2x}=-\\frac12\\lim_{x\\to0}\\frac{\\tan x}{x}$。由重要极限 $\\lim_{x\\to0}\\frac{\\sin x}{x}=1$ 及 $\\frac{\\tan x}{x}=\\frac{\\sin x}{x}\\cdot\\frac1{\\cos x}$，得 $\\lim_{x\\to0}\\frac{\\tan x}{x}=1$，故对数极限为 $-\\frac12$。因此 $a=e^{-1/2}$。"
+  },
+  {
+   "i": 1497,
+   "a": "$-\\frac32$",
+   "atoms": [
+    "H2-6",
+    "H2-5",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；基本初等函数的导数；高阶导数。将函数化为 $y=\\frac12\\left[\\ln(1-x)-\\ln(1+x^2)\\right]$。求一阶导数：$y'=\\frac12\\left[-\\frac1{1-x}-\\frac{2x}{1+x^2}\\right]$。再求导得 $y''=\\frac12\\left[-\\frac1{(1-x)^2}-\\frac{2(1-x^2)}{(1+x^2)^2}\\right]$。代入 $x=0$，得 $y''(0)=\\frac12[-1-2]=-\\frac32$。"
+  },
+  {
+   "i": 1498,
+   "a": "$\\arcsin\\frac{x-2}{2}+C$",
+   "atoms": [
+    "H3-S2-1",
+    "H3-3",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】有理函数、三角函数有理式和简单无理函数的积分；基本积分公式；不定积分和定积分的换元积分法与分部积分法。被积函数定义域内 $x(4-x)=4-(x-2)^2$，令 $u=x-2$，则 $dx=du$，且 $x(4-x)=4-u^2$。于是 $\\int\\frac{dx}{\\sqrt{x(4-x)}}=\\int\\frac{du}{\\sqrt{4-u^2}}$。由基本积分公式 $\\int\\frac{du}{\\sqrt{a^2-u^2}}=\\arcsin\\frac{u}{a}+C$，取 $a=2$ 得原式 $=\\arcsin\\frac{x-2}{2}+C$。"
+  },
+  {
+   "i": 2044,
+   "a": "$\\frac{\\pi}{8}$",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分。将被积函数分母配方：$x^2+4x+8=(x+2)^2+4$。因此 $\\int_0^{+\\infty}\\frac{dx}{x^2+4x+8}=\\lim_{b\\to+\\infty}\\int_0^b\\frac{dx}{(x+2)^2+2^2}$。其原函数为 $\\frac12\\arctan\\frac{x+2}{2}$，故原式 $=\\lim_{b\\to+\\infty}\\frac12\\left[\\arctan\\frac{b+2}{2}-\\arctan\\frac{2}{2}\\right]=\\frac12\\left(\\frac{\\pi}{2}-\\frac{\\pi}{4}\\right)=\\frac{\\pi}{8}$。"
+  }
+ ]
+}

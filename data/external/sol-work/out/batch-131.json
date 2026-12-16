@@ -1,0 +1,57 @@
+{
+ "batch": "131",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1912,
+   "a": "D",
+   "atoms": [
+    "L5-2",
+    "L5-3"
+   ],
+   "sol": "【大纲知识点】相似变换、相似矩阵的概念及性质；矩阵可相似对角化的充分必要条件及相似对角矩阵。由 $\\boldsymbol A$ 与 $\\boldsymbol B$ 相似，知存在可逆矩阵 $\\boldsymbol P$，使 $\\boldsymbol B=\\boldsymbol P^{-1}\\boldsymbol A\\boldsymbol P$。于是对任意常数 $t$，$t\\boldsymbol E-\\boldsymbol B=t\\boldsymbol E-\\boldsymbol P^{-1}\\boldsymbol A\\boldsymbol P=\\boldsymbol P^{-1}(t\\boldsymbol E-\\boldsymbol A)\\boldsymbol P$，故 $t\\boldsymbol E-\\boldsymbol A$ 与 $t\\boldsymbol E-\\boldsymbol B$ 相似，D正确。相似矩阵的特征值相同，但特征向量不一定相同，B错误；相似矩阵不一定都可相似对角化，C错误；A是矩阵相等，显然不一定成立。故选 D。"
+  },
+  {
+   "i": 1913,
+   "a": "A",
+   "atoms": [
+    "P1-2",
+    "P1-5"
+   ],
+   "sol": "【大纲知识点】事件的关系与运算；概率的基本性质。设 $A=\\{X_1\\ne0\\}$，$B=\\{X_2\\ne0\\}$。由题意 $P\\{X_1X_2=0\\}=1$，故 $P(AB)=0$。又 $P(A)=P\\{X_1=\\pm1\\}=\\frac14+\\frac14=\\frac12$，同理 $P(B)=\\frac12$。由加法公式，$P(A\\cup B)=P(A)+P(B)-P(AB)=1$，所以 $P\\{X_1=0,X_2=0\\}=P(\\overline{A\\cup B})=0$。而事件 $\\{X_1=X_2\\}$ 只能由 $\\{X_1=X_2=0\\}$ 或 $\\{X_1=X_2=\\pm1\\}$ 组成；后两者均包含于 $AB$，概率为 $0$。故 $P\\{X_1=X_2\\}=0$。故选 A。"
+  },
+  {
+   "i": 1914,
+   "a": "切线为 \\(y=-\\frac{x}{2a^{3/2}}+\\frac{3}{2\\sqrt a}\\)，面积 \\(S=\\frac94\\sqrt a\\)；\\(a\\to+\\infty\\) 时 \\(S\\to+\\infty\\)，\\(a\\to0^+\\) 时 \\(S\\to0\\)",
+   "atoms": [
+    "H2-3",
+    "H2-S3-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和经济意义（含边际与弹性的概念）。曲线 $y=x^{-1/2}$ 在切点 $(a,a^{-1/2})$（$a>0$）处的导数为 $y'=-\\frac12x^{-3/2}$，故切线斜率为 $k=-\\frac1{2a^{3/2}}$。切线方程为 $y-a^{-1/2}=-\\frac1{2a^{3/2}}(x-a)$，化简得 $y=-\\frac{x}{2a^{3/2}}+\\frac{3}{2\\sqrt a}$。该切线与 $y$ 轴交于 $\\left(0,\\frac{3}{2\\sqrt a}\\right)$，与 $x$ 轴交于 $x=3a$，故与两坐标轴围成直角三角形，面积为 $S=\\frac12\\cdot 3a\\cdot\\frac{3}{2\\sqrt a}=\\frac94\\sqrt a$。由于 $S=\\frac94\\sqrt a$，当切点沿曲线向 $x\\to+\\infty$ 的无穷远方向移动时，$S\\to+\\infty$；当切点趋向 $y$ 轴方向的无穷远（$a\\to0^+$）时，$S\\to0$。"
+  },
+  {
+   "i": 1915,
+   "a": "\\(4-\\frac{\\pi}{2}\\)",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。曲线 $x=-\\sqrt{2y-y^2}$ 可化为 $x^2+(y-1)^2=1$ 且 $x\\le0$，即圆 $x^2+(y-1)^2=1$ 的左半圆。区域 $D$ 为由 $x=-2$、$y=0$、$y=2$ 和该曲线围成的部分，因此 $0\\le y\\le2$，$-2\\le x\\le-\\sqrt{2y-y^2}$。于是 $\\iint_D y\\,dxdy=\\int_0^2 y\\left(2-\\sqrt{2y-y^2}\\right)dy=4-\\int_0^2y\\sqrt{2y-y^2}\\,dy$。令 $u=y-1$，则 $y=u+1$，$\\sqrt{2y-y^2}=\\sqrt{1-u^2}$，从而 $\\int_0^2y\\sqrt{2y-y^2}\\,dy=\\int_{-1}^1(u+1)\\sqrt{1-u^2}\\,du=\\int_{-1}^1\\sqrt{1-u^2}\\,du=\\frac{\\pi}{2}$（奇函数 $u\\sqrt{1-u^2}$ 的积分为 $0$）。故原积分为 $4-\\frac{\\pi}{2}$。"
+  },
+  {
+   "i": 1916,
+   "a": "\\(x_1=6\\left(\\frac{\\alpha p_2}{\\beta p_1}\\right)^\\beta,\\quad x_2=6\\left(\\frac{\\beta p_1}{\\alpha p_2}\\right)^\\alpha\\)",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）。总费用为 $C=p_1x_1+p_2x_2$，约束条件为 $Q=2x_1^\\alpha x_2^\\beta=12$，即 $x_1^\\alpha x_2^\\beta=6$。两要素的边际产量分别为 $\\frac{\\partial Q}{\\partial x_1}=2\\alpha x_1^{\\alpha-1}x_2^\\beta$，$\\frac{\\partial Q}{\\partial x_2}=2\\beta x_1^\\alpha x_2^{\\beta-1}$。费用最小应满足边际产量之比等于价格之比：$\\frac{\\partial Q/\\partial x_1}{\\partial Q/\\partial x_2}=\\frac{p_1}{p_2}$，即 $\\frac{\\alpha x_2}{\\beta x_1}=\\frac{p_1}{p_2}$，从而 $x_1=\\frac{\\alpha p_2}{\\beta p_1}x_2$。代入 $x_1^\\alpha x_2^\\beta=6$，利用 $\\alpha+\\beta=1$，得 $\\left(\\frac{\\alpha p_2}{\\beta p_1}\\right)^\\alpha x_2=6$，故 $x_2=6\\left(\\frac{\\beta p_1}{\\alpha p_2}\\right)^\\alpha$，$x_1=6\\left(\\frac{\\alpha p_2}{\\beta p_1}\\right)^\\beta$。此即使投入总费用最小的两要素投入量。"
+  },
+  {
+   "i": 1917,
+   "a": "\\(y(x)=\\begin{cases}e^{2x}-1,&x\\le1,\\\\(1-e^{-2})e^{2x},&x>1\\end{cases}\\)",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。当 $x<1$ 时，方程为 $y'-2y=2$，其通解为 $y=C_1e^{2x}-1$。由 $y(0)=0$（$0<1$）得 $C_1=1$，故 $y=e^{2x}-1$。当 $x>1$ 时，方程为 $y'-2y=0$，通解为 $y=C_2e^{2x}$。因所求函数在 $(-\\infty,+\\infty)$ 内连续，需在 $x=1$ 处左右极限相等：$C_2e^2=e^2-1$，故 $C_2=1-e^{-2}$。于是 $x>1$ 时 $y=(1-e^{-2})e^{2x}$。在 $x=1$ 处取连续拼接值 $y(1)=e^2-1$。因此 $y(x)=\\begin{cases}e^{2x}-1,&x\\le1,\\\\(1-e^{-2})e^{2x},&x>1\\end{cases}$，它在 $(-\\infty,+\\infty)$ 内连续，并分别在 $(-\\infty,1)$、$(1,+\\infty)$ 内满足所给微分方程且 $y(0)=0$。"
+  }
+ ]
+}

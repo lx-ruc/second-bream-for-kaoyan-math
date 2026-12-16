@@ -1,0 +1,58 @@
+{
+ "batch": "165",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 948,
+   "a": "（1）$E(X)=\\dfrac{3}{2}$；（2）$P=\\dfrac{1}{4}$",
+   "atoms": [
+    "P4-1",
+    "P4-2"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质；随机变量函数的数学期望\n\n设从甲箱取出的 $3$ 件产品中次品件数为 $X$。甲箱共 $6$ 件，其中次品 $3$ 件，任取 $3$ 件，故 $X$ 服从超几何分布：\n$$P(X=k)=\\frac{\\binom{3}{k}\\binom{3}{3-k}}{\\binom{6}{3}},\\quad k=0,1,2,3.$$\n(1) 超几何分布的期望为 $E(X)=n\\dfrac{K}{N}=3\\cdot\\dfrac{3}{6}=\\dfrac{3}{2}$。也可直接由对称性：每件次品被取到的概率为 $\\dfrac{3}{6}=\\dfrac12$，故 $E(X)=3\\cdot\\dfrac12=\\dfrac32$。\n\n(2) 放入后乙箱共有 $6$ 件，其中次品 $X$ 件。在 $X$ 给定的条件下，从乙箱任取一件为次品的概率为 $\\dfrac{X}{6}$。由全概率公式（即对随机变量函数 $X/6$ 取期望）：\n$$P=\\sum_{k=0}^{3}\\frac{k}{6}P(X=k)=E\\left(\\frac{X}{6}\\right)=\\frac{1}{6}E(X)=\\frac{1}{6}\\cdot\\frac32=\\frac14.$$\n故（1）$E(X)=\\dfrac32$；（2）所求概率为 $\\dfrac14$。"
+  },
+  {
+   "i": 949,
+   "a": "（1）$F(x)=\\begin{cases}0,&x\\le\\theta\\\\1-e^{-2(x-\\theta)},&x>\\theta\\end{cases}$；（2）$F_{\\hat\\theta}(x)=\\begin{cases}0,&x\\le\\theta\\\\1-e^{-2n(x-\\theta)},&x>\\theta\\end{cases}$；（3）$\\hat\\theta$ 不是 $\\theta$ 的无偏估计，$E(\\hat\\theta)=\\theta+\\dfrac{1}{2n}$",
+   "atoms": [
+    "P7-S1-1"
+   ],
+   "sol": "【大纲知识点】估计量的评选标准（无偏性、有效性、一致性）\n\n(1) 当 $x\\le\\theta$ 时 $f(t)=0$，故 $F(x)=0$。当 $x>\\theta$ 时\n$$F(x)=\\int_{\\theta}^{x}2e^{-2(t-\\theta)}\\,dt=\\left[-e^{-2(t-\\theta)}\\right]_{\\theta}^{x}=1-e^{-2(x-\\theta)}.$$\n所以 $$F(x)=\\begin{cases}0,&x\\le\\theta,\\\\1-e^{-2(x-\\theta)},&x>\\theta.\\end{cases}$$\n\n(2) 记 $\\hat\\theta=\\min\\{X_1,\\cdots,X_n\\}$。由 $\\hat\\theta\\ge\\theta$ 知，当 $x\\le\\theta$ 时 $F_{\\hat\\theta}(x)=0$；当 $x>\\theta$ 时\n$$F_{\\hat\\theta}(x)=P(\\hat\\theta\\le x)=1-P(X_1>x,\\cdots,X_n>x)=1-[1-F(x)]^n=1-e^{-2n(x-\\theta)}.$$\n即 $$F_{\\hat\\theta}(x)=\\begin{cases}0,&x\\le\\theta,\\\\1-e^{-2n(x-\\theta)},&x>\\theta.\\end{cases}$$\n\n(3) 由 $F_{\\hat\\theta}$ 可见 $\\hat\\theta-\\theta$ 服从参数为 $2n$ 的指数分布，其期望为 $\\dfrac{1}{2n}$，因此\n$$E(\\hat\\theta)=E(\\hat\\theta-\\theta)+\\theta=\\theta+\\frac{1}{2n}\\ne\\theta.$$\n故 $\\hat\\theta$ 作为 $\\theta$ 的估计量不具有无偏性（是有偏估计，且 $E(\\hat\\theta)>\\theta$）。"
+  },
+  {
+   "i": 1599,
+   "a": "$-4$",
+   "atoms": [
+    "H1-10",
+    "H1-9"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较；无穷小量和无穷大量的概念及其关系\n\n当 $x\\to0$ 时，$x\\sin x\\sim x^2$。又由 $(1+u)^{\\alpha}-1\\sim \\alpha u\\ (u\\to0)$，取 $u=-ax^2$，$\\alpha=\\dfrac14$，得\n$$(1-ax^2)^{\\frac14}-1\\sim \\frac14(-ax^2)=-\\frac{a}{4}x^2.$$\n两无穷小等价，即 $\\displaystyle\\lim_{x\\to0}\\frac{(1-ax^2)^{1/4}-1}{x\\sin x}=1$，故\n$$\\frac{-a/4}{1}=1\\quad\\Longrightarrow\\quad a=-4.$$"
+  },
+  {
+   "i": 1600,
+   "a": "$y=x$",
+   "atoms": [
+    "H2-3",
+    "H2-S2-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和物理意义\n\n先验证点 $(1,1)$ 在曲线上：$1\\cdot1+2\\ln1=1=1^4$，成立。\n对方程 $xy+2\\ln x=y^4$ 两边关于 $x$ 求导（$y=y(x)$）：\n$$y+xy'+\\frac{2}{x}=4y^3y'.$$\n代入 $x=1,\\ y=1$：\n$$1+y'+2=4y'\\quad\\Longrightarrow\\quad y'=1.$$\n故曲线在点 $(1,1)$ 处切线斜率为 $1$，切线方程为\n$$y-1=1\\cdot(x-1),\\quad\\text{即}\\quad y=x.$$"
+  },
+  {
+   "i": 1601,
+   "a": "$\\dfrac{(\\ln 2)^n}{n!}$",
+   "atoms": [
+    "H2-9"
+   ],
+   "sol": "【大纲知识点】微分中值定理（罗尔、拉格朗日、柯西、泰勒）\n\n由 $2^x=e^{x\\ln2}$ 及 $e^u$ 的麦克劳林展开\n$$e^u=\\sum_{k=0}^{n}\\frac{u^k}{k!}+o(u^n),$$\n令 $u=x\\ln2$，得\n$$2^x=e^{x\\ln2}=\\sum_{k=0}^{n}\\frac{(\\ln2)^k}{k!}x^k+o(x^n).$$\n因此麦克劳林公式中 $x^n$ 项的系数为 $\\dfrac{(\\ln2)^n}{n!}$。"
+  },
+  {
+   "i": 1602,
+   "a": "$\\dfrac{e^{4\\pi a}-1}{4a}$",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值\n\n极坐标曲线 $\\rho=\\rho(\\theta)$ 与极轴（$\\theta$ 从 $\\alpha$ 到 $\\beta$）所围扇形区域的面积为\n$$A=\\frac12\\int_{\\alpha}^{\\beta}\\rho^2(\\theta)\\,d\\theta.$$\n取 $\\rho=e^{a\\theta}$，$\\alpha=0,\\ \\beta=2\\pi$，得\n$$A=\\frac12\\int_0^{2\\pi}e^{2a\\theta}\\,d\\theta=\\frac12\\cdot\\frac{1}{2a}\\left[e^{2a\\theta}\\right]_0^{2\\pi}=\\frac{e^{4\\pi a}-1}{4a}.$$"
+  }
+ ]
+}

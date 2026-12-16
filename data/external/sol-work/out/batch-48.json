@@ -1,0 +1,57 @@
+{
+ "batch": "48",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1394,
+   "a": "y=\\dfrac{(x-1)\\mathrm{e}^x+1}{x}",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。将方程写成 $(xy)'=x\\mathrm{e}^{x}$，两边积分得 $xy=\\int x\\mathrm{e}^{x}\\,\\mathrm{d}x=(x-1)\\mathrm{e}^{x}+C$（分部积分）。由 $y(1)=1$ 得 $C=1$，故特解为 $y=\\dfrac{(x-1)\\mathrm{e}^{x}+1}{x}$。"
+  },
+  {
+   "i": 1395,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。当 $x>1$ 时 $\\ln x>0$，原不等式等价于 $(x+1)\\ln(x+1)>x\\ln x$。令 $F(x)=(x+1)\\ln(x+1)-x\\ln x$，则 $F'(x)=\\ln(x+1)+1-(\\ln x+1)=\\ln\\dfrac{x+1}{x}>0$，故 $F(x)$ 在 $[1,+\\infty)$ 上单调增加。于是 $x>1$ 时 $F(x)>F(1)=2\\ln2>0$，即 $(x+1)\\ln(x+1)>x\\ln x$，从而 $\\dfrac{\\ln(x+1)}{\\ln x}>\\dfrac{x}{1+x}$。"
+  },
+  {
+   "i": 1396,
+   "a": "y=C_1\\cos x+C_2\\sin x+x+\\frac{x}{2}\\sin x",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。对应齐次方程 $y''+y=0$ 的特征方程为 $r^2+1=0$，故齐次通解为 $Y=C_1\\cos x+C_2\\sin x$。对非齐次项 $x$，设特解 $y_1^*=ax+b$，代入得 $a=1,b=0$，即 $y_1^*=x$。对非齐次项 $\\cos x$，因 $\\lambda=\\mathrm{i}$ 是特征根，设 $y_2^*=x(A\\cos x+B\\sin x)$，代入 $y''+y=\\cos x$ 得 $-2A\\sin x+2B\\cos x=\\cos x$，故 $A=0,B=\\frac12$，即 $y_2^*=\\frac{x}{2}\\sin x$。因此所求通解为 $y=C_1\\cos x+C_2\\sin x+x+\\frac{x}{2}\\sin x$。"
+  },
+  {
+   "i": 1397,
+   "a": "\\frac{\\pi}{2}",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。曲线 $y=(x-1)(x-2)$ 与 $x$ 轴交于 $x=1,2$，在 $[1,2]$ 上 $y\\le0$。绕 $y$ 轴旋转，用柱壳法：在横坐标 $x$ 处壳半径为 $x$，壳高为 $-y=-(x^2-3x+2)$，故 $V=2\\pi\\int_1^2 x[-(x^2-3x+2)]\\,\\mathrm{d}x=2\\pi\\int_1^2(-x^3+3x^2-2x)\\,\\mathrm{d}x=2\\pi\\left[-\\frac{x^4}{4}+x^3-x^2\\right]_1^2=2\\pi\\cdot\\frac14=\\frac{\\pi}{2}$。"
+  },
+  {
+   "i": 1398,
+   "a": "x_B=\\frac{1}{3}\\ln 2-1,\\quad x_C=\\frac{1}{2}+\\frac{1}{3}\\ln 2",
+   "atoms": [
+    "H2-15",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的最大值与最小值；函数的极值。按题意及常见图形，$B,C$ 为 $A,D$ 向 $x$ 轴所作垂线的垂足，梯形两底为 $AB,DC$。设 $B,C$ 的横坐标为 $b,c$，则 $A=(b,\\mathrm{e}^{b})$，$D=(c,\\mathrm{e}^{-2c})$。令 $|DC|=d$，由 $|AB|:|DC|=2:1$ 得 $\\mathrm{e}^{b}=2d,\\ \\mathrm{e}^{-2c}=d$，且 $|AB|=2d<1$，故 $0<d<\\frac12$。于是 $b=\\ln(2d)$，$c=-\\frac12\\ln d$，$BC=c-b=-\\frac12\\ln d-\\ln(2d)=-\\frac32\\ln d-\\ln2$。梯形面积 $S(d)=\\frac{2d+d}{2}BC=\\frac{3d}{2}\\left(-\\frac32\\ln d-\\ln2\\right)$。求导得 $S'(d)=\\frac32\\left(-\\frac32\\ln d-\\ln2-\\frac32\\right)$。令 $S'(d)=0$，得 $\\ln d=-1-\\frac23\\ln2$，即 $d=2^{-2/3}\\mathrm{e}^{-1}\\in(0,\\frac12)$。又 $S''(d)<0$，故此点为唯一极大值点，即最大值点。此时 $b=\\ln2+\\ln d=\\frac13\\ln2-1$，$c=-\\frac12\\ln d=\\frac12+\\frac13\\ln2$。"
+  },
+  {
+   "i": 1399,
+   "a": "\\pi^2-2",
+   "atoms": [
+    "H3-7",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；不定积分和定积分的换元积分法与分部积分法。由 $f(x)=f(x-\\pi)+\\sin x$，将 $x$ 换为 $x+\\pi$，得 $f(x+\\pi)=f(x)+\\sin(x+\\pi)=f(x)-\\sin x$，再推得 $f(x+2\\pi)=f(x)$，即 $f$ 以 $2\\pi$ 为周期。于是 $\\int_\\pi^{3\\pi}f(x)\\,\\mathrm{d}x=\\int_\\pi^{2\\pi}f(x)\\,\\mathrm{d}x+\\int_{2\\pi}^{3\\pi}f(x)\\,\\mathrm{d}x=\\int_\\pi^{2\\pi}f(x)\\,\\mathrm{d}x+\\int_0^\\pi f(t)\\,\\mathrm{d}t$。当 $t\\in[0,\\pi)$ 时 $f(t)=t$，故 $\\int_0^\\pi f(t)\\,\\mathrm{d}t=\\int_0^\\pi t\\,\\mathrm{d}t=\\frac{\\pi^2}{2}$。当 $x\\in[\\pi,2\\pi)$ 时，令 $t=x-\\pi\\in[0,\\pi)$，则 $f(x)=f(t)+\\sin(t+\\pi)=t-\\sin t$，故 $\\int_\\pi^{2\\pi}f(x)\\,\\mathrm{d}x=\\int_0^\\pi(t-\\sin t)\\,\\mathrm{d}t=\\frac{\\pi^2}{2}-2$。综上，$\\int_\\pi^{3\\pi}f(x)\\,\\mathrm{d}x=\\frac{\\pi^2}{2}-2+\\frac{\\pi^2}{2}=\\pi^2-2$。"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "155",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 967,
+   "a": "$\\boldsymbol{x}=(0,3,0,1)^{\\mathrm{T}}+k(1,-2,1,0)^{\\mathrm{T}}$，$k$ 为任意常数",
+   "atoms": [
+    "L4-6",
+    "L4-5"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组的通解；齐次线性方程组的基础解系和通解\n\n由 $\\boldsymbol{\\alpha}_{1}=2\\boldsymbol{\\alpha}_{2}-\\boldsymbol{\\alpha}_{3}$ 知 $\\boldsymbol{\\alpha}_1$ 可由 $\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$ 线性表示，而 $\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$ 线性无关，故 $\\boldsymbol{A}$ 的列向量组的极大线性无关组为 $\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$，从而 $r(\\boldsymbol{A})=3$，未知量个数 $n=4$，故齐次方程组 $\\boldsymbol{Ax}=\\boldsymbol{0}$ 的基础解系含 $n-r(\\boldsymbol{A})=1$ 个向量。\n\n求特解：$\\boldsymbol{\\beta}=\\boldsymbol{\\alpha}_1+\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3+\\boldsymbol{\\alpha}_4=(2\\boldsymbol{\\alpha}_2-\\boldsymbol{\\alpha}_3)+\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_3+\\boldsymbol{\\alpha}_4=3\\boldsymbol{\\alpha}_2+\\boldsymbol{\\alpha}_4$，即 $\\boldsymbol{\\beta}=\\boldsymbol{A}\\begin{pmatrix}0\\\\3\\\\0\\\\1\\end{pmatrix}$，于是 $\\boldsymbol{\\eta}^{*}=(0,3,0,1)^{\\mathrm{T}}$ 是 $\\boldsymbol{Ax}=\\boldsymbol{\\beta}$ 的一个特解（也说明 $r(\\boldsymbol{A})=r(\\boldsymbol{A},\\boldsymbol{\\beta})$，方程组有解）。\n\n求齐次方程组的解：设 $x_1\\boldsymbol{\\alpha}_1+x_2\\boldsymbol{\\alpha}_2+x_3\\boldsymbol{\\alpha}_3+x_4\\boldsymbol{\\alpha}_4=\\boldsymbol{0}$，代入 $\\boldsymbol{\\alpha}_1=2\\boldsymbol{\\alpha}_2-\\boldsymbol{\\alpha}_3$ 得 $(2x_1+x_2)\\boldsymbol{\\alpha}_2+(x_3-x_1)\\boldsymbol{\\alpha}_3+x_4\\boldsymbol{\\alpha}_4=\\boldsymbol{0}$。因 $\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4$ 线性无关，得\n$$2x_1+x_2=0,\\qquad x_3-x_1=0,\\qquad x_4=0.$$\n取 $x_1=1$，得基础解系 $\\boldsymbol{\\xi}=(1,-2,1,0)^{\\mathrm{T}}$。\n\n故 $\\boldsymbol{Ax}=\\boldsymbol{\\beta}$ 的通解为 $\\boldsymbol{x}=\\boldsymbol{\\eta}^{*}+k\\boldsymbol{\\xi}=(0,3,0,1)^{\\mathrm{T}}+k(1,-2,1,0)^{\\mathrm{T}}$（$k$ 为任意常数）。"
+  },
+  {
+   "i": 968,
+   "a": "证明见解析",
+   "atoms": [
+    "L5-2",
+    "L5-4",
+    "L5-3"
+   ],
+   "sol": "【大纲知识点】相似变换、相似矩阵的概念及性质；实对称矩阵的特征值、特征向量及其相似对角矩阵；矩阵可相似对角化的充分必要条件及相似对角矩阵\n\n(1) 设 $\\boldsymbol{A},\\boldsymbol{B}$ 相似，则存在可逆矩阵 $\\boldsymbol{P}$，使 $\\boldsymbol{B}=\\boldsymbol{P}^{-1}\\boldsymbol{AP}$。于是\n$$|\\lambda\\boldsymbol{E}-\\boldsymbol{B}|=|\\lambda\\boldsymbol{E}-\\boldsymbol{P}^{-1}\\boldsymbol{AP}|=|\\boldsymbol{P}^{-1}(\\lambda\\boldsymbol{E}-\\boldsymbol{A})\\boldsymbol{P}|=|\\boldsymbol{P}^{-1}|\\,|\\lambda\\boldsymbol{E}-\\boldsymbol{A}|\\,|\\boldsymbol{P}|=|\\lambda\\boldsymbol{E}-\\boldsymbol{A}|,$$\n即 $\\boldsymbol{A},\\boldsymbol{B}$ 的特征多项式相等。\n\n(2) 取 $\\boldsymbol{A}=\\begin{pmatrix}1&0\\\\0&1\\end{pmatrix}$，$\\boldsymbol{B}=\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$。二者特征多项式均为 $(\\lambda-1)^2$，但二者不相似：若 $\\boldsymbol{B}=\\boldsymbol{P}^{-1}\\boldsymbol{AP}=\\boldsymbol{P}^{-1}\\boldsymbol{EP}=\\boldsymbol{E}$，与 $\\boldsymbol{B}\\ne\\boldsymbol{E}$ 矛盾。故逆命题不成立。\n\n(3) 设 $\\boldsymbol{A},\\boldsymbol{B}$ 均为实对称矩阵且特征多项式相等，则它们有相同的特征值 $\\lambda_1,\\cdots,\\lambda_n$（均为实数）。实对称矩阵必可正交相似对角化，故存在正交矩阵 $\\boldsymbol{Q}_1,\\boldsymbol{Q}_2$，使\n$$\\boldsymbol{A}=\\boldsymbol{Q}_1\\boldsymbol{\\Lambda}\\boldsymbol{Q}_1^{\\mathrm{T}},\\qquad \\boldsymbol{B}=\\boldsymbol{Q}_2\\boldsymbol{\\Lambda}\\boldsymbol{Q}_2^{\\mathrm{T}},\\qquad \\boldsymbol{\\Lambda}=\\mathrm{diag}(\\lambda_1,\\cdots,\\lambda_n).$$\n（按相同的特征值次序排列。）于是\n$$\\boldsymbol{B}=\\boldsymbol{Q}_2\\boldsymbol{Q}_1^{\\mathrm{T}}\\boldsymbol{A}\\boldsymbol{Q}_1\\boldsymbol{Q}_2^{\\mathrm{T}}=(\\boldsymbol{Q}_1\\boldsymbol{Q}_2^{\\mathrm{T}})^{-1}\\boldsymbol{A}(\\boldsymbol{Q}_1\\boldsymbol{Q}_2^{\\mathrm{T}}),$$\n令 $\\boldsymbol{P}=\\boldsymbol{Q}_1\\boldsymbol{Q}_2^{\\mathrm{T}}$（可逆，正交矩阵之积仍正交），得 $\\boldsymbol{B}=\\boldsymbol{P}^{-1}\\boldsymbol{AP}$，即 $\\boldsymbol{A}$ 与 $\\boldsymbol{B}$ 相似。故当 $\\boldsymbol{A},\\boldsymbol{B}$ 均为实对称矩阵时，逆命题成立。"
+  },
+  {
+   "i": 969,
+   "a": "5",
+   "atoms": [
+    "P4-1",
+    "P4-3"
+   ],
+   "sol": "【大纲知识点】随机变量的数学期望（均值）、方差、标准差及其性质；矩、协方差、相关系数及其性质\n\n先求单次观察值大于 $\\dfrac{\\pi}{3}$ 的概率：\n$$p=P\\left\\{X>\\frac{\\pi}{3}\\right\\}=\\int_{\\pi/3}^{\\pi}\\frac12\\cos\\frac{x}{2}\\,\\mathrm{d}x=\\left[\\sin\\frac{x}{2}\\right]_{\\pi/3}^{\\pi}=\\sin\\frac{\\pi}{2}-\\sin\\frac{\\pi}{6}=1-\\frac12=\\frac12.$$\n4 次观察相互独立，每次“观察值大于 $\\frac{\\pi}{3}$”的概率均为 $\\frac12$，故 $Y\\sim B\\left(4,\\frac12\\right)$。于是\n$$E(Y)=np=4\\times\\frac12=2,\\qquad D(Y)=np(1-p)=4\\times\\frac12\\times\\frac12=1.$$\n由方差的定义与性质 $D(Y)=E(Y^2)-[E(Y)]^2$ 得\n$$E(Y^2)=D(Y)+[E(Y)]^2=1+2^2=5.$$"
+  },
+  {
+   "i": 970,
+   "a": "矩估计值 $\\hat{\\theta}=\\dfrac14$；最大似然估计值 $\\hat{\\theta}=\\dfrac{7-\\sqrt{13}}{12}$",
+   "atoms": [
+    "P7-3",
+    "P7-4"
+   ],
+   "sol": "【大纲知识点】矩估计法（一阶矩、二阶矩）；最大似然估计法\n\n样本 $3,1,3,0,3,1,2,3$ 中，$0$ 出现 $1$ 次，$1$ 出现 $2$ 次，$2$ 出现 $1$ 次，$3$ 出现 $4$ 次，样本容量 $n=8$，样本均值\n$$\\bar{x}=\\frac{3+1+3+0+3+1+2+3}{8}=2.$$\n（一）矩估计：总体一阶矩\n$$E(X)=0\\cdot\\theta^2+1\\cdot2\\theta(1-\\theta)+2\\cdot\\theta^2+3\\cdot(1-2\\theta)=2\\theta-2\\theta^2+2\\theta^2+3-6\\theta=3-4\\theta.$$\n令 $E(X)=\\bar{x}$，即 $3-4\\theta=2$，解得矩估计值 $\\hat{\\theta}=\\dfrac14$。\n\n（二）最大似然估计：似然函数\n$$L(\\theta)=(\\theta^2)^1\\cdot[2\\theta(1-\\theta)]^2\\cdot(\\theta^2)^1\\cdot(1-2\\theta)^4=4\\theta^6(1-\\theta)^2(1-2\\theta)^4,$$\n取对数\n$$\\ln L(\\theta)=\\ln 4+6\\ln\\theta+2\\ln(1-\\theta)+4\\ln(1-2\\theta),$$\n令导数为零：\n$$\\frac{\\mathrm{d}\\ln L}{\\mathrm{d}\\theta}=\\frac{6}{\\theta}-\\frac{2}{1-\\theta}-\\frac{8}{1-2\\theta}=0,$$\n去分母整理：$6(1-\\theta)(1-2\\theta)-2\\theta(1-2\\theta)-8\\theta(1-\\theta)=0$，即\n$$12\\theta^2-14\\theta+3=0,$$\n解得 $\\theta=\\dfrac{14\\pm\\sqrt{196-144}}{24}=\\dfrac{7\\pm\\sqrt{13}}{12}$。因 $0<\\theta<\\dfrac12$，舍去 $\\dfrac{7+\\sqrt{13}}{12}\\approx0.884$，取\n$$\\hat{\\theta}=\\frac{7-\\sqrt{13}}{12}\\approx0.283.$$\n在 $(0,\\frac12)$ 内 $L(\\theta)>0$ 且仅有一个驻点，而 $\\theta\\to0^+$、$\\theta\\to\\frac12^-$ 时 $L(\\theta)\\to0$，故该点确为最大值点，最大似然估计值为 $\\dfrac{7-\\sqrt{13}}{12}$。"
+  },
+  {
+   "i": 1582,
+   "a": "$-2$",
+   "atoms": [
+    "H1-14",
+    "H1-16"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；初等函数的连续性\n\n$f(x)$ 在 $x=0$ 处连续，须有 $\\lim\\limits_{x\\to0^+}f(x)=f(0)=\\lim\\limits_{x\\to0^-}f(x)=a\\mathrm{e}^{0}=a$。\n\n当 $x\\to0^+$ 时，$\\tan x\\to0$，由等价无穷小 $\\mathrm{e}^{u}-1\\sim u$、$\\arcsin v\\sim v$ 得\n$$1-\\mathrm{e}^{\\tan x}\\sim-\\tan x\\sim-x,\\qquad \\arcsin\\frac{x}{2}\\sim\\frac{x}{2},$$\n故\n$$\\lim_{x\\to0^+}f(x)=\\lim_{x\\to0^+}\\frac{1-\\mathrm{e}^{\\tan x}}{\\arcsin\\frac{x}{2}}=\\lim_{x\\to0^+}\\frac{-x}{\\,x/2\\,}=-2.$$\n由连续性得 $a=-2$。"
+  },
+  {
+   "i": 1583,
+   "a": "$1$",
+   "atoms": [
+    "H3-10",
+    "H3-S2-2"
+   ],
+   "sol": "【大纲知识点】定积分的应用；几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值\n\n曲线 $y=x\\mathrm{e}^{-x}$ 在 $x\\ge0$ 时 $y\\ge0$，故所围无界图形（位于该曲线下方、$x$ 轴上方）的面积为广义积分\n$$S=\\int_0^{+\\infty}x\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\lim_{b\\to+\\infty}\\int_0^{b}x\\mathrm{e}^{-x}\\,\\mathrm{d}x.$$\n分部积分：$\\int x\\mathrm{e}^{-x}\\,\\mathrm{d}x=-(x+1)\\mathrm{e}^{-x}+C$，故\n$$\\int_0^{b}x\\mathrm{e}^{-x}\\,\\mathrm{d}x=\\Big[-(x+1)\\mathrm{e}^{-x}\\Big]_0^{b}=1-(b+1)\\mathrm{e}^{-b}.$$\n因 $\\lim\\limits_{b\\to+\\infty}(b+1)\\mathrm{e}^{-b}=0$，故 $S=1$，即该无界图形的面积为 $1$。"
+  }
+ ]
+}

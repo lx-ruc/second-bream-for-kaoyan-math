@@ -1,0 +1,59 @@
+{
+ "batch": "36",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1367,
+   "a": "B",
+   "atoms": [
+    "H3-1",
+    "H3-2"
+   ],
+   "sol": "【大纲知识点】原函数和不定积分的概念；不定积分的基本性质\n由不定积分的定义，$\\int f(x)\\mathrm{d}x$ 表示 $f(x)$ 的全体原函数：若 $F(x)$ 是 $f(x)$ 的一个原函数，则 $\\int f(x)\\mathrm{d}x=F(x)+C$（$C$ 为任意常数），且 $F'(x)=f(x)$。于是\n$$\\mathrm{d}\\left[\\int f(x)\\mathrm{d}x\\right]=\\mathrm{d}[F(x)+C]=F'(x)\\mathrm{d}x=f(x)\\mathrm{d}x.$$\n注意：微分的结果必须是微分形式，即要带 $\\mathrm{d}x$；常数 $C$ 的微分为 $0$，故结果不含 $C$。选项 A、C 只是函数而非微分形式，D 中 $f'(x)$ 也不对。故选 B。"
+  },
+  {
+   "i": 1368,
+   "a": "A",
+   "atoms": [
+    "H2-4",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】导数和微分的四则运算；高阶导数\n由 $f'(x)=[f(x)]^2$ 逐次求导：\n$$f''(x)=2f(x)f'(x)=2[f(x)]^3,$$\n$$f'''(x)=2\\cdot 3[f(x)]^2 f'(x)=2\\cdot 3[f(x)]^4=3![f(x)]^4.$$\n归纳假设 $f^{(n)}(x)=n![f(x)]^{n+1}$，则\n$$f^{(n+1)}(x)=n!(n+1)[f(x)]^{n}\\cdot f'(x)=(n+1)![f(x)]^{n}\\cdot[f(x)]^2=(n+1)![f(x)]^{n+2},$$\n故对一切正整数 $n$ 有 $f^{(n)}(x)=n![f(x)]^{n+1}$，特别地当 $n>2$ 时亦然。故选 A。"
+  },
+  {
+   "i": 1369,
+   "a": "A",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n因 $f$ 连续，变限积分可拆为\n$$F(x)=\\int_x^{\\mathrm{e}^{-x}}f(t)\\mathrm{d}t=\\int_0^{\\mathrm{e}^{-x}}f(t)\\mathrm{d}t-\\int_0^{x}f(t)\\mathrm{d}t .$$\n由积分上限函数的求导公式及复合函数求导（上限为 $\\mathrm{e}^{-x}$），\n$$F'(x)=f(\\mathrm{e}^{-x})\\cdot(\\mathrm{e}^{-x})'-f(x)=-\\mathrm{e}^{-x}f(\\mathrm{e}^{-x})-f(x).$$\n注意下限 $x$ 处求导带负号。故选 A。"
+  },
+  {
+   "i": 1370,
+   "a": "B",
+   "atoms": [
+    "H1-14",
+    "H1-15"
+   ],
+   "sol": "【大纲知识点】函数连续的概念；函数间断点的类型\n$f(x)$ 在 $x=0$ 处可导，故在 $x=0$ 处连续，且 $f(0)=0$，于是 $\\lim\\limits_{x\\to 0}f(x)=f(0)=0$。因此\n$$\\lim_{x\\to 0}F(x)=\\lim_{x\\to 0}\\frac{f(x)}{x}=\\lim_{x\\to 0}\\frac{f(x)-f(0)}{x-0}=f'(0).$$\n由题设 $f'(0)\\neq 0$，而 $F(0)=f(0)=0$，故 $\\lim\\limits_{x\\to 0}F(x)=f'(0)\\neq F(0)=0$，即 $x=0$ 是 $F(x)$ 的间断点。又该极限存在（左右极限相等且有限），故 $x=0$ 为可去间断点，属于第一类间断点。故选 B。"
+  },
+  {
+   "i": 1371,
+   "a": "a=\\ln 3",
+   "atoms": [
+    "H1-10"
+   ],
+   "sol": "【大纲知识点】无穷小量的性质及无穷小量的比较\n当 $x\\to\\infty$ 时，\n$$\\frac{x+a}{x-a}=1+\\frac{2a}{x-a},$$\n其中 $\\alpha=\\dfrac{2a}{x-a}\\to 0$，是无穷小量。由无穷小量的性质，\n$$\\left(\\frac{x+a}{x-a}\\right)^x=(1+\\alpha)^x=\\mathrm{e}^{x\\ln(1+\\alpha)},$$\n而 $\\ln(1+\\alpha)\\sim\\alpha$（$\\alpha\\to 0$），故\n$$x\\ln(1+\\alpha)\\sim x\\cdot\\frac{2a}{x-a}=\\frac{2ax}{x-a}\\to 2a\\quad(x\\to\\infty),$$\n于是\n$$\\lim_{x\\to\\infty}\\left(\\frac{x+a}{x-a}\\right)^x=\\mathrm{e}^{2a}.$$\n由题设 $\\mathrm{e}^{2a}=9$，得 $2a=\\ln 9=2\\ln 3$，即 $a=\\ln 3$。"
+  },
+  {
+   "i": 1372,
+   "a": "\\mathrm{d}y=\\dfrac{2+\\ln(x-y)}{3+\\ln(x-y)}\\,\\mathrm{d}x",
+   "atoms": [
+    "H2-6",
+    "H2-4",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；导数和微分的四则运算；基本初等函数的导数\n令 $u=x-y$（由 $\\ln(x-y)$ 知 $u>0$），则 $y=x-u$，原方程 $2y-x=(x-y)\\ln(x-y)$ 化为\n$$2(x-u)-x=x-2u=u\\ln u,$$\n即\n$$x=2u+u\\ln u=u(2+\\ln u).$$\n两边对 $u$ 求导（用乘积求导法则与 $(\\ln u)'=\\frac1u$）：\n$$\\mathrm{d}x=\\left[(2+\\ln u)+u\\cdot\\frac1u\\right]\\mathrm{d}u=(3+\\ln u)\\,\\mathrm{d}u .$$\n又由 $y=x-u$ 得\n$$\\mathrm{d}y=\\mathrm{d}x-\\mathrm{d}u=(3+\\ln u)\\mathrm{d}u-\\mathrm{d}u=(2+\\ln u)\\,\\mathrm{d}u .$$\n消去 $\\mathrm{d}u$：\n$$\\mathrm{d}y=\\frac{2+\\ln u}{3+\\ln u}\\,\\mathrm{d}x=\\frac{2+\\ln(x-y)}{3+\\ln(x-y)}\\,\\mathrm{d}x .$$\n（亦可用隐函数求导直接验证：两边微分得 $2\\mathrm{d}y-\\mathrm{d}x=[\\ln(x-y)+1](\\mathrm{d}x-\\mathrm{d}y)$，整理即得 $\\mathrm{d}y=\\dfrac{2+\\ln(x-y)}{3+\\ln(x-y)}\\mathrm{d}x$。）"
+  }
+ ]
+}

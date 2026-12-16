@@ -1,0 +1,62 @@
+{
+ "batch": "32",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1216,
+   "a": "2",
+   "atoms": [
+    "L3-6",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】向量组的秩；向量组的秩与矩阵的秩之间的关系\n由观察可得\n$$\\boldsymbol{\\alpha}_{2}-\\boldsymbol{\\alpha}_{1}=(1,1,1,1),\\quad \\boldsymbol{\\alpha}_{3}-\\boldsymbol{\\alpha}_{2}=(1,1,1,1),\\quad \\boldsymbol{\\alpha}_{4}-\\boldsymbol{\\alpha}_{3}=(1,1,1,1),$$\n故令 $\\boldsymbol{d}=(1,1,1,1)$，则 $\\boldsymbol{\\alpha}_{i}=\\boldsymbol{\\alpha}_{1}+(i-1)\\boldsymbol{d}\\ (i=1,2,3,4)$，因此向量组 $\\{\\boldsymbol{\\alpha}_1,\\boldsymbol{\\alpha}_2,\\boldsymbol{\\alpha}_3,\\boldsymbol{\\alpha}_4\\}$ 与 $\\{\\boldsymbol{\\alpha}_1,\\boldsymbol{d}\\}$ 等价，秩相同。\n\n而 $\\boldsymbol{\\alpha}_1=(1,2,3,4)$ 与 $\\boldsymbol{d}=(1,1,1,1)$ 不成比例（对应分量比 $1/1\\ne 2/1$），故二者线性无关。\n\n于是该向量组的秩为 $2$。（等价地，以它们为行作初等行变换：相邻两行作差后所有行都化简为 $(1,1,1,1)$ 的倍数，仅余两个非零行，矩阵的秩为 $2$。）\n\n结果：秩为 $2$。"
+  },
+  {
+   "i": 1217,
+   "a": "A",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数\n将 $F(x)=\\int_{x}^{\\mathrm{e}^{-x}}f(t)\\,\\mathrm{d}t$ 写成 $F(x)=\\int_{0}^{\\mathrm{e}^{-x}}f(t)\\,\\mathrm{d}t-\\int_{0}^{x}f(t)\\,\\mathrm{d}t$，因 $f$ 连续，由变限积分求导公式（复合函数求导）得\n$$F'(x)=f(\\mathrm{e}^{-x})\\cdot(\\mathrm{e}^{-x})'-f(x)=-\\mathrm{e}^{-x}f(\\mathrm{e}^{-x})-f(x).$$\n故选 A。"
+  },
+  {
+   "i": 1218,
+   "a": "A",
+   "atoms": [
+    "H2-7",
+    "H2-6",
+    "H2-4"
+   ],
+   "sol": "【大纲知识点】高阶导数；复合函数、反函数、隐函数的微分法；导数和微分的四则运算\n由 $f'(x)=[f(x)]^{2}$ 逐次求导：\n$$f''(x)=2f(x)f'(x)=2[f(x)]^{3},$$\n$$f'''(x)=2\\cdot 3[f(x)]^{2}f'(x)=2\\cdot 3[f(x)]^{4},$$\n$$f^{(4)}(x)=2\\cdot3\\cdot4[f(x)]^{3}f'(x)=2\\cdot3\\cdot4[f(x)]^{5}.$$\n归纳假设 $f^{(n)}(x)=n![f(x)]^{n+1}$，则\n$$f^{(n+1)}(x)=n!(n+1)[f(x)]^{n}f'(x)=n!(n+1)[f(x)]^{n}\\cdot[f(x)]^{2}=(n+1)![f(x)]^{n+2},$$\n故对一切 $n\\ge 2$ 有 $f^{(n)}(x)=n![f(x)]^{n+1}$。\n故选 A。"
+  },
+  {
+   "i": 1219,
+   "a": "C",
+   "atoms": [
+    "H7-3",
+    "H7-5",
+    "H7-7"
+   ],
+   "sol": "【大纲知识点】级数的基本性质与收敛的必要条件；正项级数收敛性的判别法（比较、比值、根值、积分判别法）；任意项级数的绝对收敛与条件收敛\n记 $u_n=\\dfrac{\\sin n\\alpha}{n^{2}}-\\dfrac{1}{\\sqrt{n}}$。\n\n（1）因 $\\left|\\dfrac{\\sin n\\alpha}{n^{2}}\\right|\\le \\dfrac{1}{n^{2}}$，而 $\\sum\\limits_{n=1}^{\\infty}\\dfrac{1}{n^{2}}$ 收敛（$p=2>1$ 的 $p$ 级数），由比较判别法知 $\\sum\\limits_{n=1}^{\\infty}\\dfrac{\\sin n\\alpha}{n^{2}}$ 收敛（且绝对收敛），对任意常数 $\\alpha$ 均如此。\n\n（2）级数 $\\sum\\limits_{n=1}^{\\infty}\\dfrac{1}{\\sqrt{n}}$ 是 $p=\\dfrac12<1$ 的 $p$ 级数，发散（部分和趋于 $+\\infty$）。\n\n由收敛级数与发散级数逐项相减所得的级数必发散：若 $\\sum u_n$ 收敛，则 $\\sum\\dfrac{1}{\\sqrt n}=\\sum\\left(\\dfrac{\\sin n\\alpha}{n^{2}}-u_n\\right)$ 应收敛，矛盾。故原级数对任意 $\\alpha$ 都发散。\n\n故选 C。"
+  },
+  {
+   "i": 1220,
+   "a": "D",
+   "atoms": [
+    "H2-12",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的极值；函数单调性的判别\n由 $\\lim\\limits_{x\\to 0}\\dfrac{f(x)}{1-\\cos x}=2$ 及 $1-\\cos x\\sim\\dfrac{x^{2}}{2}\\ (x\\to0)$，得\n$$\\lim_{x\\to 0}\\frac{f(x)}{x^{2}}=\\lim_{x\\to 0}\\frac{f(x)}{1-\\cos x}\\cdot\\frac{1-\\cos x}{x^{2}}=2\\cdot\\frac12=1,$$\n即 $f(x)=x^{2}+o(x^{2})\\ (x\\to 0)$。\n\n于是当 $x$ 充分接近 $0$ 且 $x\\ne 0$ 时 $f(x)>0=f(0)$，故 $f(x)$ 在 $x=0$ 处取得极小值（严格极小值）。\n\n进一步，$f'(0)=\\lim\\limits_{x\\to 0}\\dfrac{f(x)-f(0)}{x}=\\lim\\limits_{x\\to0}\\dfrac{x^{2}+o(x^{2})}{x}=0$，所以 $f$ 在 $x=0$ 处可导且 $f'(0)=0$，可见 A、B 均不对；又 $f$ 在 $0$ 附近除 $0$ 点外恒正，故不是极大值点，C 不对。\n\n故选 D。"
+  },
+  {
+   "i": 1221,
+   "a": "B",
+   "atoms": [
+    "L4-6",
+    "L4-4",
+    "L4-5"
+   ],
+   "sol": "【大纲知识点】非齐次线性方程组的通解；线性方程组解的性质和解的结构；齐次线性方程组的基础解系和通解\n非齐次方程组 $\\boldsymbol{AX}=\\boldsymbol b$ 的通解 = 其一个特解 + 对应齐次方程组 $\\boldsymbol{AX}=\\boldsymbol 0$ 的通解。\n\n（1）求特解：因 $\\boldsymbol A\\boldsymbol\\beta_1=\\boldsymbol b$，$\\boldsymbol A\\boldsymbol\\beta_2=\\boldsymbol b$，故\n$$\\boldsymbol A\\cdot\\frac{\\boldsymbol\\beta_1+\\boldsymbol\\beta_2}{2}=\\frac{\\boldsymbol b+\\boldsymbol b}{2}=\\boldsymbol b,$$\n即 $\\dfrac{\\boldsymbol\\beta_1+\\boldsymbol\\beta_2}{2}$ 是 $\\boldsymbol{AX}=\\boldsymbol b$ 的解；而 $\\boldsymbol\\beta_1-\\boldsymbol\\beta_2$ 满足 $\\boldsymbol A(\\boldsymbol\\beta_1-\\boldsymbol\\beta_2)=\\boldsymbol 0$，是齐次方程组的解，不能作特解（故 A、C 中 $\\frac{\\boldsymbol\\beta_1-\\boldsymbol\\beta_2}{2}$ 不是特解）。\n\n（2）齐次部分：因 $\\boldsymbol\\alpha_1,\\boldsymbol\\alpha_2$ 是基础解系（线性无关），故 $\\boldsymbol\\alpha_1$ 与 $\\boldsymbol\\alpha_1-\\boldsymbol\\alpha_2$ 也线性无关，且都是 $\\boldsymbol{AX}=\\boldsymbol 0$ 的解，因而也构成齐次方程组的基础解系，其线性组合 $k_1\\boldsymbol\\alpha_1+k_2(\\boldsymbol\\alpha_1-\\boldsymbol\\alpha_2)$ 就是齐次通解。\n\n而 D 中仅用 $\\boldsymbol\\beta_1-\\boldsymbol\\beta_2$（一个齐次解）与 $\\boldsymbol\\alpha_1$ 组合，一般不能构成齐次通解（例如当 $\\boldsymbol\\beta_1-\\boldsymbol\\beta_2$ 与 $\\boldsymbol\\alpha_1$ 线性相关时更不成立）。\n\n故选 B。"
+  }
+ ]
+}

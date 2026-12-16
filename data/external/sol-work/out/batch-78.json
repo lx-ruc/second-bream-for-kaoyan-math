@@ -1,0 +1,59 @@
+{
+ "batch": "78",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1444,
+   "a": "B",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。当 $x\\to0$ 时，$\\dfrac{x^2+x+1}{(x-1)(x+2)}\\to -\\dfrac12$，故 $\\arctan\\dfrac{x^2+x+1}{(x-1)(x+2)}\\to -\\arctan\\dfrac12<0$，而 $\\mathrm e^{1/x^2}\\to+\\infty$，所以 $y\\to-\\infty$，故 $x=0$ 为铅直渐近线。当 $x\\to1$ 或 $x\\to-2$ 时，$\\mathrm e^{1/x^2}$ 有有限极限，反正切函数有左右有限的极限值，不会使 $y\\to\\infty$，故无其他铅直渐近线。当 $x\\to\\pm\\infty$ 时，$\\dfrac{x^2+x+1}{(x-1)(x+2)}=1+\\dfrac{3}{x^2+x-2}\\to1$，且 $\\mathrm e^{1/x^2}\\to1$，故 $y\\to\\dfrac{\\pi}{4}$，所以 $y=\\dfrac{\\pi}{4}$ 为水平渐近线。左右两端同一水平线，无其他斜渐近线。共有 $2$ 条渐近线，故选 B。"
+  },
+  {
+   "i": 1445,
+   "a": "$\\dfrac{f''(x+y)}{[1-f'(x+y)]^3}$",
+   "atoms": [
+    "H2-6",
+    "H2-7"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；高阶导数。令 $u=x+y$，由 $y=f(x+y)$ 两边对 $x$ 求导得 $$y'=f'(u)(1+y').$$ 因 $f'(u)\\ne1$，故 $$y'=\\dfrac{f'(u)}{1-f'(u)}.$$ 再对 $x$ 求导，记 $p=f'(u)$，则 $$y''=\\dfrac{\\mathrm d}{\\mathrm dx}\\left(\\dfrac{p}{1-p}\\right)=\\dfrac{p'}{(1-p)^2},$$ 其中 $p'=f''(u)u'=f''(u)(1+y')$。又 $$1+y'=\\dfrac{1}{1-f'(u)},$$ 所以 $$y''=\\dfrac{f''(u)}{[1-f'(u)]^2}\\cdot\\dfrac{1}{1-f'(u)}=\\dfrac{f''(u)}{[1-f'(u)]^3}.$$ 代回 $u=x+y$，得 $$\\dfrac{\\mathrm d^2y}{\\mathrm dx^2}=\\dfrac{f''(x+y)}{[1-f'(x+y)]^3}.$$"
+  },
+  {
+   "i": 1446,
+   "a": "$\\dfrac{3\\pi}{32}$",
+   "atoms": [
+    "H3-8",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；牛顿-莱布尼茨公式。令 $u=x^2$，则 $x\\,\\mathrm dx=\\dfrac12\\,\\mathrm du$，且 $x^4=u^2$，于是 $$\\int_0^1x(1-x^4)^{3/2}\\,\\mathrm dx=\\dfrac12\\int_0^1(1-u^2)^{3/2}\\,\\mathrm du.$$ 再令 $u=\\sin\\theta$，$\\theta\\in[0,\\pi/2]$，则 $\\mathrm du=\\cos\\theta\\,\\mathrm d\\theta$，$(1-u^2)^{3/2}=\\cos^3\\theta$，从而 $$\\int_0^1x(1-x^4)^{3/2}\\,\\mathrm dx=\\dfrac12\\int_0^{\\pi/2}\\cos^4\\theta\\,\\mathrm d\\theta.$$ 由 Wallis 公式 $\\int_0^{\\pi/2}\\cos^4\\theta\\,\\mathrm d\\theta=\\dfrac34\\cdot\\dfrac12\\cdot\\dfrac{\\pi}{2}=\\dfrac{3\\pi}{16}$，故原积分等于 $$\\dfrac12\\cdot\\dfrac{3\\pi}{16}=\\dfrac{3\\pi}{32}.$$"
+  },
+  {
+   "i": 1447,
+   "a": "$e^4$",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。令 $a_n=\\tan\\dfrac2n$，则 $a_n\\to0$，且 $$\\tan\\left(\\dfrac{\\pi}{4}+\\dfrac2n\\right)=\\dfrac{1+a_n}{1-a_n}=1+\\dfrac{2a_n}{1-a_n}.$$ 于是原极限可以写成指数形式 $$\\exp\\left[n\\ln\\left(1+\\dfrac{2a_n}{1-a_n}\\right)\\right].$$ 由重要极限及等价关系 $\\ln(1+t)\\sim t$、$\\tan t\\sim t$（$t\\to0$），有 $$n\\ln\\left(1+\\dfrac{2a_n}{1-a_n}\\right)\\sim n\\cdot\\dfrac{2a_n}{1-a_n}=\\dfrac{2n\\tan(2/n)}{1-\\tan(2/n)}.$$ 又 $$n\\tan\\dfrac2n=n\\cdot\\dfrac2n\\cdot\\dfrac{\\tan(2/n)}{2/n}\\to2,\\qquad \\tan\\dfrac2n\\to0,$$ 故 $$\\lim_{n\\to\\infty}n\\ln\\left(1+\\dfrac{2a_n}{1-a_n}\\right)=\\dfrac{2\\cdot2}{1}=4.$$ 由于指数函数连续，所求极限为 $e^4$。"
+  },
+  {
+   "i": 1448,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-10",
+    "H3-7"
+   ],
+   "sol": "【大纲知识点】定积分的应用；牛顿-莱布尼茨公式。由 $O(0,0)$、$A(a,0)$、$B\\left(a,a^2+\\dfrac12\\right)$、$C\\left(0,\\dfrac12\\right)$，知梯形 $OABC$ 的两平行边为 $OC$ 与 $AB$，其长度分别为 $\\dfrac12$ 和 $a^2+\\dfrac12$，高为 $a$，故面积 $$D=\\dfrac12\\left(\\dfrac12+a^2+\\dfrac12\\right)a=\\dfrac{a(a^2+1)}{2}.$$ 曲边梯形由曲线 $y=x^2+\\dfrac12$、$x$ 轴、$y$ 轴及直线 $x=a$ 围成，故 $$D_1=\\int_0^a\\left(x^2+\\dfrac12\\right)\\,\\mathrm dx=\\left.\\left(\\dfrac{x^3}{3}+\\dfrac{x}{2}\\right)\\right|_0^a=\\dfrac{a^3}{3}+\\dfrac a2.$$ 因此 $$\\dfrac{D}{D_1}=\\dfrac{\\dfrac{a(a^2+1)}2}{\\dfrac{a^3}3+\\dfrac a2}=\\dfrac{3(a^2+1)}{2a^2+3}=\\dfrac32\\cdot\\dfrac{2a^2+2}{2a^2+3}<\\dfrac32,$$ 因为 $2a^2+2<2a^2+3$。故 $$\\dfrac{D}{D_1}<\\dfrac32.$$ 证毕。"
+  },
+  {
+   "i": 1449,
+   "a": "$k\\le 0$ 或 $k=\\dfrac{2}{3\\sqrt3}$",
+   "atoms": [
+    "H2-11",
+    "H1-17"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别；闭区间上连续函数的性质。当 $x>0$ 时，方程 $kx+\\dfrac1{x^2}=1$ 等价于 $$k=\\dfrac1x-\\dfrac1{x^3}\\equiv\\varphi(x).$$ 求导得 $$\\varphi'(x)=-\\dfrac1{x^2}+\\dfrac3{x^4}=\\dfrac{3-x^2}{x^4}.$$ 故当 $0<x<\\sqrt3$ 时 $\\varphi'(x)>0$，$\\varphi(x)$ 严格递增；当 $x>\\sqrt3$ 时 $\\varphi'(x)<0$，$\\varphi(x)$ 严格递减。在 $x=\\sqrt3$ 处取得最大值 $$\\varphi(\\sqrt3)=\\dfrac1{\\sqrt3}-\\dfrac1{3\\sqrt3}=\\dfrac2{3\\sqrt3}.$$ 又有 $$\\lim_{x\\to0^+}\\varphi(x)=-\\infty,\\qquad \\varphi(1)=0,\\qquad \\lim_{x\\to+\\infty}\\varphi(x)=0^+.$$ 因此：当 $k<0$ 时，在 $(0,1)$ 上由严格单调性及介值定理知恰有一解，而 $x>1$ 时 $\\varphi(x)>0$，无解；当 $k=0$ 时仅 $x=1$ 为解；当 $0<k<\\dfrac2{3\\sqrt3}$ 时，在 $(1,\\sqrt3)$ 与 $(\\sqrt3,+\\infty)$ 上各有一解，共两解；当 $k=\\dfrac2{3\\sqrt3}$ 时仅有 $x=\\sqrt3$ 一解；当 $k>\\dfrac2{3\\sqrt3}$ 时无解。故方程有且仅有一个解时 $$k\\le0\\quad\\text{或}\\quad k=\\dfrac2{3\\sqrt3}=\\dfrac{2\\sqrt3}{9}.$$"
+  }
+ ]
+}

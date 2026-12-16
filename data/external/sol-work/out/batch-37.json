@@ -1,0 +1,56 @@
+{
+ "batch": "37",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1373,
+   "a": "$\\left(\\dfrac{1}{\\sqrt3},\\dfrac34\\right)$",
+   "atoms": [
+    "H2-13"
+   ],
+   "sol": "【大纲知识点】函数图形的凹凸性、拐点及渐近线。由 $y=\\dfrac1{1+x^2}$ 得 $y'=-\\dfrac{2x}{(1+x^2)^2}$，$y''=\\dfrac{2(3x^2-1)}{(1+x^2)^3}$。令 $y''=0$，因 $x>0$，得 $x=\\dfrac1{\\sqrt3}$。当 $0<x<\\dfrac1{\\sqrt3}$ 时，$y''<0$；当 $x>\\dfrac1{\\sqrt3}$ 时，$y''>0$，故在该点两侧凹凸性改变。此时 $y=\\dfrac1{1+1/3}=\\dfrac34$。因此曲线的拐点为 $\\left(\\dfrac1{\\sqrt3},\\dfrac34\\right)$。"
+  },
+  {
+   "i": 1374,
+   "a": "$\\dfrac{\\ln x}{1-x}+\\ln\\left|\\dfrac{1-x}{x}\\right|+C$",
+   "atoms": [
+    "H3-8",
+    "H3-S2-1"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；有理函数、三角函数有理式和简单无理函数的积分。分部积分，取 $u=\\ln x$，$\\mathrm dv=\\dfrac{\\mathrm dx}{(1-x)^2}$，则 $v=\\dfrac1{1-x}$，所以 $\\displaystyle\\int\\frac{\\ln x}{(1-x)^2}\\mathrm dx=\\frac{\\ln x}{1-x}-\\int\\frac{\\mathrm dx}{x(1-x)}$。又 $\\dfrac1{x(1-x)}=\\dfrac1x+\\dfrac1{1-x}$，故 $\\displaystyle\\int\\frac{\\mathrm dx}{x(1-x)}=\\ln x-\\ln|1-x|$。于是原积分为 $\\dfrac{\\ln x}{1-x}-\\ln x+\\ln|1-x|+C=\\dfrac{\\ln x}{1-x}+\\ln\\left|\\dfrac{1-x}{x}\\right|+C$。"
+  },
+  {
+   "i": 1375,
+   "a": "$y=\\dfrac{1+(\\ln x)^2}{2\\ln x}$",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程。原方程化为 $\\dfrac{\\mathrm dy}{\\mathrm dx}+\\dfrac1{x\\ln x}y=\\dfrac1x$。这是以 $y$ 为未知函数的一阶线性微分方程。积分因子为 $\\mu(x)=\\mathrm e^{\\int\\frac1{x\\ln x}\\mathrm dx}=\\ln x$（由初始条件 $x=\\mathrm e$ 取 $x>1$，故 $\\ln x>0$）。方程两边乘 $\\ln x$，得 $(y\\ln x)'=\\dfrac{\\ln x}{x}$，积分得 $y\\ln x=\\dfrac12(\\ln x)^2+C$。由 $y(\\mathrm e)=1$ 及 $\\ln\\mathrm e=1$，得 $1=\\dfrac12+C$，故 $C=\\dfrac12$。因此特解为 $y\\ln x=\\dfrac12[(\\ln x)^2+1]$，即 $y=\\dfrac{1+(\\ln x)^2}{2\\ln x}$。"
+  },
+  {
+   "i": 1376,
+   "a": "$\\left(\\dfrac{a}{\\sqrt2},\\dfrac{b}{\\sqrt2}\\right)$",
+   "atoms": [
+    "H2-15",
+    "H2-12"
+   ],
+   "sol": "【大纲知识点】函数的最大值与最小值；函数的极值。设 $P(x_0,y_0)$ 在椭圆第一象限部分上，则 $\\dfrac{x_0^2}{a^2}+\\dfrac{y_0^2}{b^2}=1$，$x_0>0,y_0>0$。椭圆在 $P$ 处的切线为 $\\dfrac{x_0x}{a^2}+\\dfrac{y_0y}{b^2}=1$，其与坐标轴的截距分别为 $\\dfrac{a^2}{x_0}$ 和 $\\dfrac{b^2}{y_0}$。该切线与椭圆及两坐标轴所围图形（第一象限内切线外侧部分）的面积为 $S=\\dfrac12\\cdot\\dfrac{a^2}{x_0}\\cdot\\dfrac{b^2}{y_0}-\\dfrac{\\pi ab}{4}$。令 $x_0=a\\cos t$，$y_0=b\\sin t$，$0<t<\\dfrac{\\pi}{2}$，则 $S=\\dfrac{ab}{\\sin 2t}-\\dfrac{\\pi ab}{4}$。当 $\\sin 2t$ 取最大值 $1$ 时 $S$ 最小，此时 $2t=\\dfrac{\\pi}{2}$，即 $t=\\dfrac{\\pi}{4}$。故 $x_0=\\dfrac a{\\sqrt2}$，$y_0=\\dfrac b{\\sqrt2}$，所求点为 $P\\left(\\dfrac a{\\sqrt2},\\dfrac b{\\sqrt2}\\right)$，对应最小面积为 $ab\\left(1-\\dfrac{\\pi}{4}\\right)$。"
+  },
+  {
+   "i": 1377,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。令 $f(x)=\\arctan x+\\dfrac1x-\\dfrac{\\pi}{2}$，$x>0$。则 $f'(x)=\\dfrac1{1+x^2}-\\dfrac1{x^2}=-\\dfrac1{x^2(1+x^2)}<0$，故 $f(x)$ 在 $(0,+\\infty)$ 上严格单调递减。又 $\\lim\\limits_{x\\to+\\infty}f(x)=\\lim\\limits_{x\\to+\\infty}\\left(\\arctan x+\\dfrac1x-\\dfrac{\\pi}{2}\\right)=\\dfrac{\\pi}{2}+0-\\dfrac{\\pi}{2}=0$。由于 $f$ 严格递减且以 $0$ 为无穷远极限，所以对任意有限 $x>0$，有 $f(x)>0$。即 $\\arctan x+\\dfrac1x>\\dfrac{\\pi}{2}$。证毕。"
+  },
+  {
+   "i": 1378,
+   "a": "$\\dfrac12(\\ln x)^2$",
+   "atoms": [
+    "H3-6"
+   ],
+   "sol": "【大纲知识点】积分上限的函数及其导数。设 $g(x)=f(x)+f\\left(\\dfrac1x\\right)$，其中 $f(x)=\\displaystyle\\int_1^x\\frac{\\ln t}{1+t}\\mathrm dt$。由积分上限函数求导公式，$f'(x)=\\dfrac{\\ln x}{1+x}$。于是 $g'(x)=f'(x)+f'\\left(\\dfrac1x\\right)\\left(-\\dfrac1{x^2}\\right)=\\dfrac{\\ln x}{1+x}-\\dfrac1{x^2}\\cdot\\dfrac{\\ln(1/x)}{1+1/x}$。因 $\\ln(1/x)=-\\ln x$，化简得 $g'(x)=\\dfrac{\\ln x}{1+x}+\\dfrac{\\ln x}{x(x+1)}=\\dfrac{\\ln x}{x}$。故 $g(x)=\\dfrac12(\\ln x)^2+C$。又 $g(1)=f(1)+f(1)=0$，得 $C=0$。所以 $f(x)+f\\left(\\dfrac1x\\right)=\\dfrac12(\\ln x)^2$。"
+  }
+ ]
+}

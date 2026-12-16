@@ -6,7 +6,8 @@
   "scripts": {
     "check": "node scripts/check.js",
     "test": "node scripts/test-ocr-text.js",
-    "verify": "node scripts/check.js && node scripts/test-data.js && node scripts/test-ocr-text.js && node scripts/test-flow.js && node scripts/test-assess.js && node scripts/test-cards.js && node scripts/test-stats.js && node scripts/test-login.js && node scripts/test-progress.js && node scripts/test-syllabus-tree.js",
+    "verify": "node scripts/check.js && node scripts/test-data.js && node scripts/test-ocr-text.js && node scripts/test-flow.js && node scripts/test-assess.js && node scripts/test-cards.js && node scripts/test-stats.js && node scripts/test-login.js && node scripts/test-progress.js && node scripts/test-syllabus-tree.js && node scripts/test-formula-data.js && node scripts/test-formula-progress.js && node scripts/test-formula-page.js && node scripts/test-stem-split.js && node scripts/test-decade.js",
+    "build:decade": "node scripts/build-decade.js",
     "e2e": "node scripts/test-e2e.js"
   },
   "dependencies": {

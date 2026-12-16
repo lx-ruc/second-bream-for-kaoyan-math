@@ -1,0 +1,59 @@
+{
+ "batch": "69",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1431,
+   "a": "\\alpha=-3,\\ \\beta=2,\\ \\gamma=-1；通解为 y=C_1e^x+C_2e^{2x}+xe^x",
+   "atoms": [
+    "H8-7"
+   ],
+   "sol": "【大纲知识点】简单的二阶常系数非齐次线性微分方程。由 y=e^{2x}+(1+x)e^x 得 $y'=2e^{2x}+(x+2)e^x$，$y''=4e^{2x}+(x+3)e^x$。代入原方程 $y''+\\alpha y'+\\beta y=\\gamma e^x$，比较 $e^{2x}$、$xe^x$、$e^x$ 的系数，得 $4+2\\alpha+\\beta=0$，$1+\\alpha+\\beta=0$，$3+2\\alpha+\\beta=\\gamma$。解得 $\\alpha=-3,\\ \\beta=2,\\ \\gamma=-1$。于是方程为 $y''-3y'+2y=-e^x$，特征方程 $r^2-3r+2=0$ 的根为 $r=1,2$，齐次通解为 $C_1e^x+C_2e^{2x}$。由于右端为 $-e^x$，而 $r=1$ 为特征根，可取特解 $y_*=xe^x$。故通解为 $y=C_1e^x+C_2e^{2x}+xe^x$。"
+  },
+  {
+   "i": 1432,
+   "a": "\\dfrac{\\pi^2}{2}-\\dfrac{2\\pi}{3}",
+   "atoms": [
+    "H3-S2-2",
+    "H3-10"
+   ],
+   "sol": "【大纲知识点】几何量与物理量：平面图形面积、平面曲线弧长、旋转体体积及侧面积、平行截面面积已知的立体体积、功、引力、压力、质心、形心，及函数平均值；定积分的应用。依据题干，$x^2+y^2\\leqslant 2x$ 即 $(x-1)^2+y^2\\leqslant1$，与 $y=x$ 交于 $(0,0)$ 和 $(1,1)$。图形 $A$ 为 $0\\leqslant x\\leqslant1$ 时 $x\\leqslant y\\leqslant\\sqrt{2x-x^2}$ 的部分。绕直线 $x=2$ 旋转，用柱壳法：$V=2\\pi\\int_0^1(2-x)\\left(\\sqrt{2x-x^2}-x\\right)\\mathrm{d}x$。令 $u=x-1$，则 $\\sqrt{2x-x^2}=\\sqrt{1-u^2}$，积分化为 $V=2\\pi\\int_{-1}^0(1-u)\\left(\\sqrt{1-u^2}-(u+1)\\right)\\mathrm{d}u$。计算得 $\\int_{-1}^0(1-u)\\sqrt{1-u^2}\\,\\mathrm{d}u=\\dfrac{\\pi}{4}+\\dfrac13$，$\\int_{-1}^0(1-u)(u+1)\\,\\mathrm{d}u=\\dfrac23$，故 $V=2\\pi\\left(\\dfrac{\\pi}{4}+\\dfrac13-\\dfrac23\\right)=2\\pi\\left(\\dfrac{\\pi}{4}-\\dfrac13\\right)=\\dfrac{\\pi^2}{2}-\\dfrac{2\\pi}{3}$。"
+  },
+  {
+   "i": 1433,
+   "a": "h=4r，V_{\\min}=\\dfrac{8\\pi r^3}{3}",
+   "atoms": [
+    "H2-15",
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数的最大值与最小值；函数单调性的判别。设圆锥底面半径为 $R$、高为 $h$。由轴截面知半径为 $r$ 的球内切于圆锥，球心到圆锥侧面的距离为 $r$。轴截面中母线方程可写为 $hx+Rz-Rh=0$，球心为 $(0,r)$，于是 $\\dfrac{R(h-r)}{\\sqrt{h^2+R^2}}=r$。整理得 $R^2=\\dfrac{r^2h}{h-2r}$，且需 $h>2r$。圆锥体积 $V=\\dfrac13\\pi R^2h=\\dfrac{\\pi r^2h^2}{3(h-2r)}$。令 $g(h)=\\dfrac{h^2}{h-2r}$，则 $g'(h)=\\dfrac{h(h-4r)}{(h-2r)^2}$。当 $2r<h<4r$ 时 $g'(h)<0$，当 $h>4r$ 时 $g'(h)>0$，故 $h=4r$ 时体积最小。此时 $R^2=2r^2$，最小体积为 $V_{\\min}=\\dfrac13\\pi(2r^2)(4r)=\\dfrac{8\\pi r^3}{3}$。"
+  },
+  {
+   "i": 1434,
+   "a": "证明见解析",
+   "atoms": [
+    "H2-11"
+   ],
+   "sol": "【大纲知识点】函数单调性的判别。令 $\\varphi(t)=\\dfrac{\\ln t}{t}$。对 $t>e$，$\\varphi'(t)=\\dfrac{1-\\ln t}{t^2}<0$，故 $\\varphi(t)$ 在 $(e,+\\infty)$ 上严格单调递减。因为 $a>e$ 且 $x>0$，所以 $a+x>a>e$，从而 $\\dfrac{\\ln(a+x)}{a+x}<\\dfrac{\\ln a}{a}$。两边乘以正数 $a(a+x)$，得 $a\\ln(a+x)<(a+x)\\ln a$。再由指数函数的单调性，得 $(a+x)^a<a^{a+x}$。证毕。"
+  },
+  {
+   "i": 1435,
+   "a": "证明见解析",
+   "atoms": [
+    "H3-7",
+    "H3-6",
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】牛顿-莱布尼茨公式；积分上限的函数及其导数；定积分的概念和基本性质。因为 $f'(x)$ 在 $[0,a]$ 上连续且 $f(0)=0$，由牛顿-莱布尼茨公式，$f(x)=\\int_0^x f'(t)\\,\\mathrm{d}t$。于是对 $0\\leqslant x\\leqslant a$，$|f(x)|\\leqslant\\int_0^x|f'(t)|\\,\\mathrm{d}t\\leqslant\\int_0^xM\\,\\mathrm{d}t=Mx$，其中 $M=\\max_{0\\leqslant x\\leqslant a}|f'(x)|$。利用定积分的不等式性质，$\\left|\\int_0^a f(x)\\,\\mathrm{d}x\\right|\\leqslant\\int_0^a|f(x)|\\,\\mathrm{d}x\\leqslant\\int_0^a Mx\\,\\mathrm{d}x=\\dfrac{Ma^2}{2}$。证毕。"
+  },
+  {
+   "i": 1783,
+   "a": "\\dfrac{6}{5}",
+   "atoms": [
+    "H1-13",
+    "H1-11"
+   ],
+   "sol": "【大纲知识点】两个重要极限；极限的四则运算。原式 $=\\lim_{x\\to\\infty}\\dfrac{2(3x^2+5)}{x(5x+3)}\\cdot\\dfrac{\\sin(2/x)}{2/x}$。当 $x\\to\\infty$ 时，$2/x\\to0$，由重要极限 $\\lim_{u\\to0}\\dfrac{\\sin u}{u}=1$，得 $\\lim_{x\\to\\infty}\\dfrac{\\sin(2/x)}{2/x}=1$。又 $\\lim_{x\\to\\infty}\\dfrac{2(3x^2+5)}{x(5x+3)}=\\lim_{x\\to\\infty}\\dfrac{6x^2+10}{5x^2+3x}=\\dfrac65$。由极限的四则运算，原极限为 $\\dfrac65$。"
+  }
+ ]
+}

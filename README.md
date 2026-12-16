@@ -13,6 +13,22 @@
 设计/
   考研数学第二大脑-设计方案.html     v0.3 产品方案（含纠偏设计、数据模型、排期）
 
+data/
+  external/                         外部数据正典（只读源，来自 kaoyan-Math-2.0 中有用的部分）
+    all_questions.json              1987-2026 全量真题（build-decade.js 输入）
+    anno-1987*.json                 1987-2008 题面 / 考点标签 / 答案与解析
+    formulas.json                   公式手册正典（小程序公式页唯一来源）
+    syllabus.json / syllabus-index.json(.log)
+    classify/                       1987-2008 考点标注批次（classify-apply 输入）
+    sol-work/                       1987-2008 答案解析生成中间产物
+  tools/                            维护 data/external 的构建 / 校验脚本
+    build-mp-formulas.cjs           公式 → mp/packageFormula/data/formulas.js + PNG
+    add-formula-ids.cjs             公式条目补稳定 id
+    classify-prep.cjs / classify-apply.cjs
+    archive-solutions-{prep,gen,apply,pdf}.cjs
+    build_syllabus_index.py / enrich_families.py / render_index_html.py
+    lib/latex-to-text.cjs
+
 考研数学第二大脑/
   v2/                              真实语料的 Web 原型（单文件，可离线打开）
     raw/                           腾讯文档原始快照（索引/精讲/考频表），数据源

@@ -1,0 +1,59 @@
+{
+ "batch": "100",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1495,
+   "a": "$y(x)=\\mathrm{e}^{-ax}\\int_0^x \\mathrm{e}^{at}f(t)\\,\\mathrm{d}t$；证明见解析",
+   "atoms": [
+    "H8-4"
+   ],
+   "sol": "【大纲知识点】一阶线性微分方程\n\n(1) 方程 $y'+ay=f(x)$ 是一阶线性非齐次方程，积分因子为 $\\mathrm{e}^{ax}$。两边同乘 $\\mathrm{e}^{ax}$ 得 $(\\mathrm{e}^{ax}y)'=\\mathrm{e}^{ax}f(x)$。由初始条件 $y(0)=0$，在 $[0,x]$ 上积分得 $\\mathrm{e}^{ax}y(x)-\\mathrm{e}^{0}y(0)=\\int_0^x \\mathrm{e}^{at}f(t)\\,\\mathrm{d}t$，即 $$y(x)=\\mathrm{e}^{-ax}\\int_0^x \\mathrm{e}^{at}f(t)\\,\\mathrm{d}t.$$\n\n(2) 由 $|f(t)|\\leqslant k$ 及 $\\mathrm{e}^{at}>0$，当 $x\\geqslant 0$ 时 $$|y(x)|\\leqslant \\mathrm{e}^{-ax}\\int_0^x \\mathrm{e}^{at}|f(t)|\\,\\mathrm{d}t\\leqslant k\\mathrm{e}^{-ax}\\int_0^x \\mathrm{e}^{at}\\,\\mathrm{d}t.$$ 而 $\\int_0^x \\mathrm{e}^{at}\\,\\mathrm{d}t=\\frac{\\mathrm{e}^{ax}-1}{a}$，故 $$|y(x)|\\leqslant k\\mathrm{e}^{-ax}\\cdot\\frac{\\mathrm{e}^{ax}-1}{a}=\\frac{k}{a}\\left(1-\\mathrm{e}^{-ax}\\right).$$ 证毕。"
+  },
+  {
+   "i": 1839,
+   "a": "$\\dfrac{\\mathrm{d}x}{x(1+\\ln y)}$",
+   "atoms": [
+    "H2-6",
+    "H2-5"
+   ],
+   "sol": "【大纲知识点】复合函数、反函数、隐函数的微分法；基本初等函数的导数\n\n由 $x=y^y$ 两边取自然对数得 $\\ln x=y\\ln y$，此式隐式确定了 $y=y(x)$。两边求微分：$\\mathrm{d}(\\ln x)=\\mathrm{d}(y\\ln y)$，即 $$\\frac{\\mathrm{d}x}{x}=\\left(\\ln y+1\\right)\\mathrm{d}y,$$ 因 $y>0$，$\\ln y+1\\neq 0$（若 $\\ln y+1=0$ 则 $\\mathrm{d}x/x=0$，与 $x>0$ 矛盾），故 $$\\mathrm{d}y=\\frac{\\mathrm{d}x}{x(1+\\ln y)}.$$ 最终结果：$\\mathrm{d}y=\\dfrac{\\mathrm{d}x}{x(1+\\ln y)}$。"
+  },
+  {
+   "i": 1840,
+   "a": "$-\\dfrac{1}{3}(1-x^2)^{3/2}+C$",
+   "atoms": [
+    "H3-1",
+    "H3-8"
+   ],
+   "sol": "【大纲知识点】原函数和不定积分的概念；不定积分和定积分的换元积分法与分部积分法\n\n由原函数的概念，对等式 $\\int xf(x)\\,\\mathrm{d}x=\\arcsin x+C$ 两边求导得 $$xf(x)=\\frac{1}{\\sqrt{1-x^2}},$$ 于是 $f(x)=\\dfrac{1}{x\\sqrt{1-x^2}}$，从而 $$\\frac{1}{f(x)}=x\\sqrt{1-x^2}.$$ 故 $$\\int\\frac{1}{f(x)}\\,\\mathrm{d}x=\\int x\\sqrt{1-x^2}\\,\\mathrm{d}x.$$ 令 $u=1-x^2$，则 $\\mathrm{d}u=-2x\\,\\mathrm{d}x$，故原式 $=-\\frac{1}{2}\\int u^{1/2}\\,\\mathrm{d}u=-\\frac{1}{3}u^{3/2}+C=-\\frac{1}{3}(1-x^2)^{3/2}+C$。最终结果：$-\\dfrac{1}{3}(1-x^2)^{3/2}+C$。"
+  },
+  {
+   "i": 1841,
+   "a": "$y_0=2ax_0^2+bx_0$（等价于 $c=ax_0^2$）",
+   "atoms": [
+    "H2-3",
+    "H2-S3-1"
+   ],
+   "sol": "【大纲知识点】平面曲线的切线与法线；导数的几何意义和经济意义（含边际与弹性的概念）\n\n抛物线 $y=ax^2+bx+c$ 在点 $(x_0,y_0)$ 处的导数为 $y'(x_0)=2ax_0+b$，由导数的几何意义，该点切线斜率为 $2ax_0+b$，切线方程为 $$y-y_0=(2ax_0+b)(x-x_0).$$ 切线过原点 $(0,0)$，代入得 $$-y_0=(2ax_0+b)(-x_0),$$ 即 $y_0=2ax_0^2+bx_0$。又 $(x_0,y_0)$ 在抛物线上，有 $y_0=ax_0^2+bx_0+c$，两式比较得 $c=ax_0^2$。最终结果：$y_0=2ax_0^2+bx_0$，等价地 $c=ax_0^2$。"
+  },
+  {
+   "i": 1842,
+   "a": "$\\boldsymbol{x}=(1,0,0,\\cdots,0)^{\\mathrm{T}}$",
+   "atoms": [
+    "L4-1",
+    "L4-3"
+   ],
+   "sol": "【大纲知识点】线性方程组的克拉默（Cramer）法则；非齐次线性方程组有解的充分必要条件\n\n记 $\\boldsymbol{A}^{\\mathrm{T}}=\\begin{pmatrix}1&a_1&\\cdots&a_1^{n-1}\\\\1&a_2&\\cdots&a_2^{n-1}\\\\ \\vdots&\\vdots&&\\vdots\\\\1&a_n&\\cdots&a_n^{n-1}\\end{pmatrix}$，这是范德蒙德行列式形式的方阵，其行列式 $\\det\\boldsymbol{A}^{\\mathrm{T}}=\\prod_{1\\leqslant i<j\\leqslant n}(a_j-a_i)\\neq 0$（因 $a_i\\neq a_j$），故方程组有唯一解，可用克拉默法则求解。设解为 $\\boldsymbol{x}=(x_1,x_2,\\cdots,x_n)^{\\mathrm{T}}$，则 $\\boldsymbol{A}^{\\mathrm{T}}\\boldsymbol{x}=\\boldsymbol{B}$ 的第 $i$ 个方程为 $$x_1+a_ix_2+a_i^2x_3+\\cdots+a_i^{n-1}x_n=1\\quad(i=1,2,\\cdots,n).$$ 构造次数不超过 $n-1$ 的多项式 $P(t)=x_1+x_2t+\\cdots+x_nt^{n-1}$，上式说明 $P(a_i)=1\\ (i=1,2,\\cdots,n)$。于是 $P(t)-1$ 是次数不超过 $n-1$ 且有 $n$ 个互异根 $a_1,\\cdots,a_n$ 的多项式，故 $P(t)\\equiv 1$，比较系数得 $x_1=1$，$x_2=\\cdots=x_n=0$。由唯一性，解为 $\\boldsymbol{x}=(1,0,0,\\cdots,0)^{\\mathrm{T}}$。"
+  },
+  {
+   "i": 1843,
+   "a": "$(4.412,\\ 5.588)$",
+   "atoms": [
+    "P7-1",
+    "P7-2"
+   ],
+   "sol": "【大纲知识点】点估计的概念；估计量与估计值\n\n总体 $X\\sim N(\\mu,0.9^2)$，方差已知 $\\sigma=0.9$，容量 $n=9$，样本均值 $\\bar x=5$。以样本均值 $\\bar X$ 作为 $\\mu$ 的点估计量，其观测值为 $\\bar x=5$，且 $\\bar X\\sim N\\left(\\mu,\\dfrac{\\sigma^2}{n}\\right)=\\mathrm{N}\\left(\\mu,0.3^2\\right)$，即 $\\dfrac{\\bar X-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)$。置信度 $1-\\alpha=0.95$ 时 $u_{\\alpha/2}=u_{0.025}=1.96$，故 $\\mu$ 的置信区间为 $$\\left(\\bar x-u_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\ \\bar x+u_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right)=\\left(5-1.96\\times\\frac{0.9}{3},\\ 5+1.96\\times\\frac{0.9}{3}\\right)$$ $$=\\left(5-0.588,\\ 5+0.588\\right)=(4.412,\\ 5.588).$$ 最终结果：$(4.412,\\ 5.588)$。"
+  }
+ ]
+}

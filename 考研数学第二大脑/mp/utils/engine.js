@@ -6,6 +6,9 @@ const KP_DATA = require('../data/kp.js');
 const STEM = require('../data/stem.js');
 const PRIOR = require('../data/prior.js');
 const KP_PRIOR = require('../data/kpPrior.js');
+// 1987-2008 的逐考点计数（scripts/build-kp-archive.js 生成）。与 kp.js 是两套语料：
+// kp.js 是 2009-2026 的出场记录，这份是 1987-2008 题面逐题判定后压出来的计数。
+const KP_ARCH = require('../data/kp-archive.js');
 // 第二棵树：官方大纲章节—考点（skill outline.json 转录）。与 kp.js 真题考点树
 // 来源不同、并列、不合并、不互校；这里只做查询，不产出任何热度/重要性判断。
 const SYLLABUS = require('../data/syllabus.js');
@@ -35,11 +38,32 @@ function qsOf(node, vol) {
   return node.qs.filter(function (q) { return !vol || q[0] === vol; });
 }
 
+/**
+ * 考点出场统计。两个口径并列，不能互相替代：
+ *  - n6   近六年（2021-2026）：题型调整后的真实权重，判断「现在考不考」看它。
+ *  - total 全区间（2009-2026，即 09-26）：18 年到底考了多少次，判断「累计重要性」看它。
+ *  - old  = 2009-2020，是 total 与 n6 之差，用来一眼看出「曾经考、现在停了」。
+ *  - years/first/last 用来区分「偶尔一年考两题」和「常年稳定出现」。
+ */
 function heat(node, vol) {
   const qs = qsOf(node, vol);
   let n6 = 0;
-  for (let i = 0; i < qs.length; i++) if (qs[i][1] >= RECENT_FROM) n6++;
-  return { total: qs.length, n6: n6 };
+  let old = 0;
+  let years = 0;
+  let first = 0;
+  let last = 0;
+  const seen = {};
+  for (let i = 0; i < qs.length; i++) {
+    const y = qs[i][1];
+    if (y >= RECENT_FROM) n6++; else old++;
+    if (!seen[y]) {
+      seen[y] = 1;
+      years++;
+      if (!first || y < first) first = y;
+      if (y > last) last = y;
+    }
+  }
+  return { total: qs.length, n6: n6, old: old, years: years, first: first, last: last };
 }
 
 function yearBars(node, vol) {
@@ -53,16 +77,126 @@ function yearBars(node, vol) {
   return out;
 }
 
+const ARCH = KP_ARCH.meta;
+const ARCH_FROM = ARCH.from; // 1987
+const ARCH_TO = ARCH.to;     // 2008
+
+/**
+ * 1987-2008 段的出场次数（逐题判定得来）。
+ * vol 不传就三卷合计；传了就只算那一卷。
+ */
+function archHeat(node, vol) {
+  const s = KP_ARCH.kps[node.id];
+  if (!s) return { n: 0, years: 0, first: 0, last: 0 };
+  const keys = vol ? [vol] : Object.keys(s);
+  let n = 0;
+  const seen = {};
+  let first = 0;
+  let last = 0;
+  keys.forEach(function (v) {
+    const x = s[v];
+    if (!x) return;
+    n += x.t;
+    Object.keys(x.y).forEach(function (y) {
+      const yy = parseInt(y, 10);
+      seen[yy] = 1;
+      if (!first || yy < first) first = yy;
+      if (yy > last) last = yy;
+    });
+  });
+  return { n: n, years: Object.keys(seen).length, first: first, last: last };
+}
+
+/**
+ * 全段（1987-2026）出场统计，四段并列：
+ *  - arc  1987-2008：22 年，题面逐题判定的结果（考点库覆盖不到的题不计入）
+ *  - old  2009-2020：12 年，现行大纲前半段
+ *  - n6   2021-2026：近六年，题型调整后
+ *  - all  四十年合计 = arc + old + n6，这是「累计考了多少次」的完整口径
+ *
+ * 为什么必须分段而不是只报一个 all：arc 是判定的，old/n6 是原题标注的，
+ * 两者的可信度不一样。混成一个数会让人以为 40 年的统计精度一样。
+ */
+function fullHeat(node, vol) {
+  const h = heat(node, vol);
+  const a = archHeat(node, vol);
+  return {
+    arc: a.n,
+    arcYears: a.years,
+    arcFirst: a.first,
+    arcLast: a.last,
+    old: h.old,
+    n6: h.n6,
+    total09: h.total,
+    all: a.n + h.total,
+    years09: h.years,
+    first09: h.first,
+    last09: h.last,
+    first40: a.n ? (h.first ? Math.min(a.first, h.first) : a.first) : h.first,
+    last40: h.last,
+  };
+}
+
+/**
+ * 1987-2026 逐年的出场次数。era 标出这段数据从哪来：
+ *  - arc    题面判定（可信度弱一档，图上要用浅色）
+ *  - mid    原题标注 2009-2020
+ *  - recent 原题标注 2021-2026
+ * 分不出来的年份一律给 0，不插值——空白本身就是信息。
+ */
+function yearBars40(node, vol) {
+  const map = {};
+  node.qs.forEach(function (q) {
+    if (vol && q[0] !== vol) return;
+    map[q[1]] = (map[q[1]] || 0) + 1;
+  });
+  const arch = KP_ARCH.kps[node.id];
+  if (arch) {
+    (vol ? [vol] : Object.keys(arch)).forEach(function (v) {
+      const x = arch[v];
+      if (!x) return;
+      Object.keys(x.y).forEach(function (y) {
+        const yy = parseInt(y, 10);
+        map[yy] = (map[yy] || 0) + x.y[y];
+      });
+    });
+  }
+  const out = [];
+  for (let y = ARCH_FROM; y <= 2026; y++) {
+    out.push({
+      y: y,
+      n: map[y] || 0,
+      era: y <= ARCH_TO ? 'arc' : (y >= RECENT_FROM ? 'recent' : 'mid'),
+    });
+  }
+  return out;
+}
+
 function listByVol(vol) {
   return NODES.filter(function (n) { return inScope(n, vol); })
     .map(function (n) {
-      const h = heat(n, vol);
+      const h = fullHeat(n, vol);
       const fam = n.fam[vol] || [];
       return {
         id: n.id,
         name: n.name,
-        total: h.total,
+        total: h.total09,
+        arc: h.arc,
+        all: h.all,
         n6: h.n6,
+        old: h.old,
+        years: h.years09,
+        arcYears: h.arcYears,
+        first: h.first09,
+        last: h.last09,
+        first40: h.first40,
+        last40: h.last40,
+        // span 只描述 09-26（那 18 年的考过年数与首末年份），因为行里的「X 年考过」
+        // 说的也是这 18 年。40 年的首末另给 span40，免得两个口径挤在一行里。
+        span: h.first09 ? (h.first09 === h.last09 ? String(h.first09) : h.first09 + '-' + h.last09) : '',
+        span40: h.years09 || h.arc
+          ? (h.first40 === h.last40 ? String(h.first40) : h.first40 + '-' + h.last40)
+          : '',
         fams: fam.length,
         jj: !!n.jj[vol],
         band: h.n6 >= 6 ? '热' : (h.n6 >= 3 ? '常' : (h.n6 >= 1 ? '冷' : '停')),
@@ -806,7 +940,13 @@ module.exports = {
   RECENT_FROM: RECENT_FROM,
   inScope: inScope,
   heat: heat,
+  archHeat: archHeat,
+  fullHeat: fullHeat,
   yearBars: yearBars,
+  yearBars40: yearBars40,
+  ARCH_FROM: ARCH_FROM,
+  ARCH_TO: ARCH_TO,
+  ARCH_META: ARCH,
   listByVol: listByVol,
   matchStem: matchStem,
   findOriginal: findOriginal,

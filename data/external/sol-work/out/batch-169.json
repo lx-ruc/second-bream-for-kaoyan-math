@@ -1,0 +1,57 @@
+{
+ "batch": "169",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1987,
+   "a": "$\\dfrac{1}{2}$",
+   "atoms": [
+    "P5-4"
+   ],
+   "sol": "【大纲知识点】辛钦大数定律：设 $X_1,X_2,\\cdots,X_n$ 独立同分布，且具有有限数学期望 $E(X_i)=\\mu$，则对任意 $\\varepsilon>0$，有 $\\lim\\limits_{n\\to\\infty}P\\left\\{\\left|\\frac{1}{n}\\sum_{i=1}^{n}X_i-\\mu\\right|<\\varepsilon\\right\\}=1$，即 $\\frac1n\\sum_{i=1}^nX_i\\xrightarrow{P}\\mu$。\n令 $Z_i=X_i^2$。因为 $X_1,\\cdots,X_n$ 是简单随机样本，所以 $Z_1,\\cdots,Z_n$ 相互独立且与 $Z=X^2$ 同分布。\n$X$ 服从参数为 $2$ 的指数分布，其分布密度为 $f(x)=2e^{-2x},x>0$，故\n$E(X)=\\dfrac{1}{2}$，$E(X^2)=D(X)+[E(X)]^2=\\dfrac{1}{2^2}+\\dfrac{1}{4}=\\dfrac{1}{4}+\\dfrac{1}{4}=\\dfrac{1}{2}$。\n于是 $E(Z)=E(X^2)=\\dfrac12$ 有限。由辛钦大数定律，$\\dfrac1n\\sum_{i=1}^nZ_i=\\dfrac1n\\sum_{i=1}^nX_i^2\\xrightarrow{P}E(Z)=\\dfrac12$。\n即当 $n\\to\\infty$ 时 $Y_n$ 依概率收敛于 $\\dfrac{1}{2}$。"
+  },
+  {
+   "i": 1988,
+   "a": "D",
+   "atoms": [
+    "H1-15",
+    "H1-14"
+   ],
+   "sol": "【大纲知识点】函数间断点的类型；函数连续的概念。\n因为 $f(x)$ 是不恒等于零的奇函数，故 $f(-x)=-f(x)$；令 $x=0$ 得 $f(0)=-f(0)$，即 $f(0)=0$。\n又 $f'(0)$ 存在，故 $f$ 在 $x=0$ 处连续，且\n$$\\lim_{x\\to0}\\frac{f(x)}{x}=\\lim_{x\\to0}\\frac{f(x)-f(0)}{x-0}=f'(0)$$\n存在且有限，左右极限均存在且相等，都等于 $f'(0)$，所以排除 A、B、C。\n函数 $g(x)=\\dfrac{f(x)}{x}$ 在 $x=0$ 处无定义，但左右极限存在且有限并相等，故 $x=0$ 为 $g(x)$ 的可去间断点（修复 $g(0)=f'(0)$ 后可使其连续）。\n故选 D。"
+  },
+  {
+   "i": 1989,
+   "a": "A",
+   "atoms": [
+    "H5-5"
+   ],
+   "sol": "【大纲知识点】多元函数的偏导数和全微分。\n设可微函数 $f(x,y)$ 在 $(x_0,y_0)$ 处取得极小值。固定 $y=y_0$，则一元函数 $\\varphi(x)=f(x,y_0)$ 在 $x=x_0$ 处取得极小值（局部），且 $\\varphi'(x_0)=f_x(x_0,y_0)$ 存在，由费马定理得 $f_x(x_0,y_0)=0$。\n同理，固定 $x=x_0$，一元函数 $\\psi(y)=f(x_0,y)$ 在 $y=y_0$ 处取得极小值，且 $\\psi'(y_0)=f_y(x_0,y_0)$ 存在，故 $f_y(x_0,y_0)=0$。\n题中“$f(x_0,y)$ 在 $y=y_0$ 处的导数”即 $\\left.\\dfrac{\\partial}{\\partial y}f(x_0,y)\\right|_{y=y_0}=f_y(x_0,y_0)$，由上述它等于零；且该偏导数存在，故不是“不存在”，也不可能大于或小于零。\n故选 A。"
+  },
+  {
+   "i": 1990,
+   "a": "B",
+   "atoms": [
+    "H7-7",
+    "H7-5"
+   ],
+   "sol": "【大纲知识点】任意项级数的绝对收敛与条件收敛；正项级数收敛性的判别法（比较判别法）。\n由定义，$p_n=\\dfrac{a_n+|a_n|}{2}=\\max\\{a_n,0\\}\\ge0$ 是 $a_n$ 的正部，$q_n=\\dfrac{a_n-|a_n|}{2}=\\min\\{a_n,0\\}\\le0$ 是 $a_n$ 的负部，且恒有\n$$a_n=p_n+q_n,\\qquad |a_n|=p_n-q_n,\\qquad 0\\le|p_n|\\le|a_n|,\\quad 0\\le|q_n|\\le|a_n|.$$\n若 $\\sum a_n$ 绝对收敛，即 $\\sum|a_n|$ 收敛，由于 $|p_n|\\le|a_n|$，$|q_n|\\le|a_n|$，由正项级数的比较判别法，$\\sum p_n$ 与 $\\sum q_n$ 均收敛，故 B 正确。\n若 $\\sum a_n$ 条件收敛，则 $\\sum a_n$ 收敛而 $\\sum|a_n|$ 发散。因 $|a_n|=p_n-q_n$，若 $\\sum p_n$ 与 $\\sum q_n$ 都收敛，则 $\\sum|a_n|=\\sum p_n-\\sum q_n$ 也收敛，矛盾；故此时 $\\sum p_n,\\sum q_n$ 至少有一个发散（事实上由 $\\sum a_n$ 收敛与 $p_n-q_n=|a_n|$ 可得 $\\sum p_n$ 与 $\\sum q_n$ 同时发散），所以 A、C 错误；D 与已证的 B 相矛盾。\n故选 B。"
+  },
+  {
+   "i": 1991,
+   "a": "C",
+   "atoms": [
+    "L2-9",
+    "L2-8"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；矩阵可逆的充分必要条件。\n设 $A$ 为 $n$ 阶矩阵，由 $AA^*=|A|E$ 知：$|A|\\ne0$ 时 $\\operatorname{rank}(A^*)=n$；$\\operatorname{rank}(A)=n-1$ 时 $\\operatorname{rank}(A^*)=1$；$\\operatorname{rank}(A)<n-1$ 时 $A^*=O$。故 $\\operatorname{rank}(A^*)=1\\iff\\operatorname{rank}(A)=3-1=2$。\n对本题 $A$，其行和为 $a+2b$，且\n$$|A|=\\begin{vmatrix}a&b&b\\\\b&a&b\\\\b&b&a\\end{vmatrix}=(a+2b)(a-b)^2$$\n（把每行加到第一行提出 $a+2b$，再作列变换即得；也可由 $A$ 的特征值为 $a+2b,\\,a-b,\\,a-b$ 得 $|A|=(a+2b)(a-b)^2$）。\n$\\operatorname{rank}(A)=2$ 首先要求 $|A|=0$，得 $a+2b=0$ 或 $a=b$。\n若 $a=b$，则 $A=bee^{T}$（$e=(1,1,1)^T$ 为全 $1$ 向量），$\\operatorname{rank}(A)\\le1$，与 $\\operatorname{rank}(A)=2$ 矛盾；因此必须 $a\\ne b$。\n反之，当 $a\\ne b$ 且 $a+2b=0$ 时，$A$ 与对角阵 $\\operatorname{diag}(a+2b,a-b,a-b)=\\operatorname{diag}(0,a-b,a-b)$ 相似，其中 $a-b\\ne0$，故 $\\operatorname{rank}(A)=2$，从而 $\\operatorname{rank}(A^*)=1$。\n故必有 $a\\ne b$ 且 $a+2b=0$。\n故选 C。"
+  },
+  {
+   "i": 1992,
+   "a": "B",
+   "atoms": [
+    "L3-3"
+   ],
+   "sol": "【大纲知识点】向量组的线性相关与线性无关。\n线性无关的定义：若 $k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$ 只在 $k_1=\\cdots=k_s=0$ 时成立，则向量组线性无关；等价地，对任意一组不全为零的数 $k_1,\\cdots,k_s$，都有 $k_1\\alpha_1+\\cdots+k_s\\alpha_s\\ne0$。故 A 正确。\n线性相关的定义：存在一组不全为零的数 $k_1,\\cdots,k_s$ 使 $k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$，即“存在”而非“任意”。B 把它改成“对于任意一组不全为零的数都有 $k_1\\alpha_1+\\cdots+k_s\\alpha_s=0$”，这是错误的（例如 $\\alpha_2=2\\alpha_1$ 时向量组线性相关，但取 $k_1=1,k_2=0$ 组合为非零向量）。故 B 不正确。\n向量组的秩即其极大线性无关组所含向量个数，$\\alpha_1,\\cdots,\\alpha_s$ 线性无关当且仅当秩为 $s$，故 C 正确。\n若其中某两个向量线性相关，则存在不全为零的系数使这两个向量线性组合为零，补上其余系数为零，即得全组线性相关；因此全组线性无关必推出任意两个向量线性无关，D 正确。\n本题要求选不正确的结论，故选 B。"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "batch": "90",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1821,
+   "a": "$x+e^{x}+C$",
+   "atoms": [
+    "H3-8",
+    "H3-1",
+    "H3-3"
+   ],
+   "sol": "【大纲知识点】不定积分和定积分的换元积分法与分部积分法；原函数和不定积分的概念；基本积分公式\n\n由 $f^{\\prime}(\\ln x)=1+x$，作换元 $t=\\ln x$，则 $x=e^{t}$，代入得 $f^{\\prime}(t)=1+e^{t}$（对一切实数 $t$ 成立）。\n\n由不定积分的概念，$f(t)$ 是 $1+e^{t}$ 的一个原函数，用基本积分公式与线性性质：\n$$f(t)=\\int(1+e^{t})\\,\\mathrm{d}t=t+e^{t}+C.$$\n将 $t$ 换回 $x$，得\n$$f(x)=x+e^{x}+C.$$\n故填 $x+e^{x}+C$。"
+  },
+  {
+   "i": 1822,
+   "a": "$\\dfrac{1}{10}\\begin{pmatrix}1&0&0\\\\2&2&0\\\\3&4&5\\end{pmatrix}$",
+   "atoms": [
+    "L2-9",
+    "L2-7"
+   ],
+   "sol": "【大纲知识点】伴随矩阵；逆矩阵的概念和性质\n\n$A$ 为下三角矩阵，故 $|A|=1\\cdot 2\\cdot 5=10\\ne 0$，$A$ 可逆。\n\n由伴随矩阵与逆矩阵的关系 $AA^{*}=|A|E$，即 $A^{*}=|A|A^{-1}$，两边取逆得\n$$(A^{*})^{-1}=(\\,|A|A^{-1}\\,)^{-1}=\\frac{1}{|A|}A=\\frac{1}{10}A.$$\n故\n$$(A^{*})^{-1}=\\frac{1}{10}\\begin{pmatrix}1&0&0\\\\2&2&0\\\\3&4&5\\end{pmatrix}=\\begin{pmatrix}\\frac{1}{10}&0&0\\\\[2pt]\\frac15&\\frac15&0\\\\[2pt]\\frac{3}{10}&\\frac25&\\frac12\\end{pmatrix}.$$"
+  },
+  {
+   "i": 1823,
+   "a": "$\\dfrac{\\sqrt{n(n-1)}\\,\\bar X}{Q}$",
+   "atoms": [
+    "P7-1",
+    "P7-2"
+   ],
+   "sol": "【大纲知识点】点估计的概念；估计量与估计值\n\n$\\sigma^{2}$ 未知，检验 $H_{0}:\\mu=0$ 用 $t$ 检验统计量\n$$t=\\frac{\\bar X-0}{S/\\sqrt n},$$\n其中 $S$ 为样本标准差（估计量），$S^{2}=\\dfrac{1}{n-1}\\sum_{i=1}^{n}(X_i-\\bar X)^{2}=\\dfrac{Q^{2}}{n-1}$。\n\n于是\n$$t=\\frac{\\bar X}{S/\\sqrt n}=\\frac{\\sqrt n\\,\\bar X}{Q/\\sqrt{n-1}}=\\frac{\\sqrt{n(n-1)}\\,\\bar X}{Q},$$\n当 $H_0$ 成立时 $t\\sim t(n-1)$。\n故填 $\\dfrac{\\sqrt{n(n-1)}\\,\\bar X}{Q}$。"
+  },
+  {
+   "i": 1824,
+   "a": "D",
+   "atoms": [
+    "H2-1",
+    "H2-2"
+   ],
+   "sol": "【大纲知识点】导数和微分的概念；函数的可导性与连续性之间的关系\n\n$f$ 可导，故在 $x=1$ 处可导、连续，且\n$$f'(1)=\\lim_{x\\to 0}\\frac{f(1-x)-f(1)}{-x}=\\lim_{x\\to 0}\\frac{f(1)-f(1-x)}{x}.$$\n由已知\n$$\\lim_{x\\to 0}\\frac{f(1)-f(1-x)}{2x}=-1\\ \\Longrightarrow\\ \\lim_{x\\to 0}\\frac{f(1)-f(1-x)}{x}=-2,$$\n即 $f'(1)=-2$。曲线 $y=f(x)$ 在点 $(1,f(1))$ 处的切线斜率就是 $f'(1)=-2$。\n\n故选 D。"
+  },
+  {
+   "i": 1825,
+   "a": "A",
+   "atoms": [
+    "H3-9"
+   ],
+   "sol": "【大纲知识点】反常（广义）积分\n\nA：$x=0$ 为瑕点，当 $x\\to 0$ 时 $\\dfrac{1}{\\sin x}\\sim\\dfrac1x$，而 $\\int_0^1\\dfrac{\\mathrm{d}x}{x}$ 发散（$\\lim_{\\varepsilon\\to 0^+}\\ln\\frac1\\varepsilon=+\\infty$），故 $\\int_{-1}^1\\dfrac{\\mathrm{d}x}{\\sin x}$ 发散。\n\nB：$$\\int_{-1}^{1}\\frac{\\mathrm{d}x}{\\sqrt{1-x^{2}}}=\\arcsin x\\Big|_{-1}^{1}=\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)=\\pi,$$收敛。\n\nC：$\\int_0^{+\\infty}e^{-x^{2}}\\mathrm{d}x=\\dfrac{\\sqrt\\pi}{2}$（由 $\\int_0^{+\\infty}e^{-x^2}dx$ 收敛，或与 $\\frac{1}{1+x^2}$ 比较），收敛。\n\nD：$$\\int_2^{+\\infty}\\frac{\\mathrm{d}x}{x\\ln^2 x}=\\int_2^{+\\infty}\\frac{\\mathrm{d}(\\ln x)}{\\ln^2 x}=\\left[-\\frac{1}{\\ln x}\\right]_2^{+\\infty}=\\frac{1}{\\ln 2},$$收敛。\n\n故选 A。"
+  },
+  {
+   "i": 1826,
+   "a": "C",
+   "atoms": [
+    "L2-12",
+    "L3-7",
+    "L3-6"
+   ],
+   "sol": "【大纲知识点】矩阵的秩；向量组的秩与矩阵的秩之间的关系；向量组的秩\n\n由 $r(A_{m\\times n})=m<n$ 知：$A$ 的行向量组与列向量组的秩均为 $m$。\n\nA：列向量组的秩为 $m$，只说明存在 $m$ 个列向量线性无关，并非任意 $m$ 个列向量都线性无关。例如 $A=\\begin{pmatrix}1&0&1\\\\0&1&0\\end{pmatrix}$，$r(A)=2$，但第 1、3 列相同，线性相关，故 A 错。\n\nB：$r(A)=m$ 只说明存在一个 $m$ 阶子式非零；上例中第 1、3 列构成的二阶子式为零，故 B 错。\n\nC：设 $BA=O$，取 $B$ 的任一行 $b^{T}=(b_1,\\dots,b_m)$，则 $b^{T}A=0$，即 $b$ 与 $A$ 的每个列向量都正交。$A$ 的列向量是 $m$ 维向量，其秩为 $r(A)=m$，故它们张成整个 $\\mathbb{R}^{m}$；于是 $b$ 与 $\\mathbb{R}^{m}$ 中所有向量正交，得 $b=0$。各行均为零向量，故 $B=O$，C 正确。\n\nD：初等行变换不改变列向量间的线性关系，也不改变矩阵的秩，但不能随意交换列的位置。例如 $A=\\begin{pmatrix}0&1&0\\\\0&0&1\\end{pmatrix}$（$m=2,n=3,r(A)=2$），第一列恒为零列，无论如何作初等行变换都不可能化为 $(E_2,\\ O)$，故 D 错。\n\n故选 C。"
+  }
+ ]
+}

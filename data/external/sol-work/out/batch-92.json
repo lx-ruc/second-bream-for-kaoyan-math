@@ -1,0 +1,60 @@
+{
+ "batch": "92",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1833,
+   "a": "$P_0=\\dfrac{ab}{b-1}$，$Q_0=\\dfrac{-c}{b-1}$",
+   "atoms": [
+    "H2-S3-2"
+   ],
+   "sol": "【大纲知识点】边际分析、弹性分析等导数经济应用（H10）\n\n由题意，需求对价格的弹性定义为 $E_P=-\\dfrac{P}{Q}\\dfrac{\\mathrm{d}Q}{\\mathrm{d}P}$（因 $Q(P)$ 单调减少，故 $E_P>0$），已知 $\\left.E_P\\right|_{P=P_0}=b>1$，即 $\\left.\\dfrac{\\mathrm{d}Q}{\\mathrm{d}P}\\right|_{P_0}=-\\dfrac{bQ_0}{P_0}$。\n\n收益 $R=PQ(P)$，对价格求导：\n$$\\frac{\\mathrm{d}R}{\\mathrm{d}P}=Q+P\\frac{\\mathrm{d}Q}{\\mathrm{d}P}=Q\\left(1+\\frac{P}{Q}\\frac{\\mathrm{d}Q}{\\mathrm{d}P}\\right)=Q(1-E_P).$$\n代入 $P=P_0$ 得 $c=Q_0(1-b)$，于是\n$$Q_0=\\frac{c}{1-b}=\\frac{-c}{b-1}>0\\quad(\\text{因 }c<0,\\ b>1).$$\n\n再由链式法则，$\\dfrac{\\mathrm{d}R}{\\mathrm{d}Q}=\\dfrac{\\mathrm{d}R/\\mathrm{d}P}{\\mathrm{d}Q/\\mathrm{d}P}$，故\n$$a=\\left.\\frac{\\mathrm{d}R}{\\mathrm{d}Q}\\right|_{Q_0}=\\frac{c}{-\\dfrac{bQ_0}{P_0}}=-\\frac{cP_0}{bQ_0}=-\\frac{cP_0}{b\\cdot\\dfrac{-c}{b-1}}=P_0\\frac{b-1}{b},$$\n解得 $P_0=\\dfrac{ab}{b-1}$。\n\n（也可直接用 $\\dfrac{\\mathrm{d}R}{\\mathrm{d}Q}=P\\left(1-\\dfrac{1}{E_P}\\right)$ 得 $a=P_0\\left(1-\\dfrac1b\\right)$，同样得到上述结果。）\n\n故 $P_0=\\dfrac{ab}{b-1}$，$Q_0=\\dfrac{-c}{b-1}$。"
+  },
+  {
+   "i": 1834,
+   "a": "$\\dfrac{\\pi}{2}$",
+   "atoms": [
+    "H3-4"
+   ],
+   "sol": "【大纲知识点】定积分的概念和基本性质\n\n(1) 令 $I=\\int_{-a}^{a}f(x)g(x)\\,\\mathrm{d}x$。作代换 $x=-t$，再利用 $g$ 为偶函数 $g(-t)=g(t)$，得\n$$I=\\int_{-a}^{a}f(-t)g(-t)\\,\\mathrm{d}t=\\int_{-a}^{a}f(-t)g(t)\\,\\mathrm{d}t=\\int_{-a}^{a}f(-x)g(x)\\,\\mathrm{d}x.$$\n两式相加：\n$$2I=\\int_{-a}^{a}\\big[f(x)+f(-x)\\big]g(x)\\,\\mathrm{d}x=\\int_{-a}^{a}A\\,g(x)\\,\\mathrm{d}x=A\\cdot 2\\int_0^{a}g(x)\\,\\mathrm{d}x,$$\n其中用到 $g$ 为偶函数时 $\\int_{-a}^{a}g(x)\\,\\mathrm{d}x=2\\int_0^{a}g(x)\\,\\mathrm{d}x$。于是\n$$\\int_{-a}^{a}f(x)g(x)\\,\\mathrm{d}x=A\\int_0^{a}g(x)\\,\\mathrm{d}x.$$\n\n(2) 取 $f(x)=\\arctan \\mathrm{e}^{x}$，$g(x)=|\\sin x|$。$g(x)$ 是偶函数，且对任意 $x$，由 $\\mathrm{e}^{x}\\cdot\\mathrm{e}^{-x}=1$ 及 $\\arctan t+\\arctan\\dfrac1t=\\dfrac{\\pi}{2}\\ (t>0)$，得\n$$f(x)+f(-x)=\\arctan \\mathrm{e}^{x}+\\arctan \\mathrm{e}^{-x}=\\frac{\\pi}{2},$$\n即 $A=\\dfrac{\\pi}{2}$，$[-a,a]=\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]$。由(1)的结论：\n$$\\int_{-\\frac{\\pi}{2}}^{\\frac{\\pi}{2}}|\\sin x|\\arctan \\mathrm{e}^{x}\\,\\mathrm{d}x=\\frac{\\pi}{2}\\int_0^{\\frac{\\pi}{2}}|\\sin x|\\,\\mathrm{d}x=\\frac{\\pi}{2}\\int_0^{\\frac{\\pi}{2}}\\sin x\\,\\mathrm{d}x=\\frac{\\pi}{2}\\big[-\\cos x\\big]_0^{\\frac{\\pi}{2}}=\\frac{\\pi}{2}.$$\n\n故所求积分为 $\\dfrac{\\pi}{2}$。"
+  },
+  {
+   "i": 1835,
+   "a": "证明见解析",
+   "atoms": [
+    "L3-6",
+    "L3-7"
+   ],
+   "sol": "【大纲知识点】向量组的秩；向量组的秩与矩阵的秩之间的关系\n\n由 $r(\\mathrm{I})=r(\\alpha_1,\\alpha_2,\\alpha_3)=3$ 知 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性无关。\n\n又 $r(\\mathrm{II})=r(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_4)=3=r(\\mathrm{I})$，说明 $\\alpha_4$ 可由 $\\alpha_1,\\alpha_2,\\alpha_3$ 线性表示，设\n$$\\alpha_4=c_1\\alpha_1+c_2\\alpha_2+c_3\\alpha_3.$$\n\n由 $r(\\mathrm{III})=r(\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_5)=4$，而其中前三个向量已线性无关，故 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_5$ 线性无关。\n\n考察向量组 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_5-\\alpha_4$ 的线性相关性。设\n$$k_1\\alpha_1+k_2\\alpha_2+k_3\\alpha_3+k_4(\\alpha_5-\\alpha_4)=\\boldsymbol{0}.$$\n把 $\\alpha_4=c_1\\alpha_1+c_2\\alpha_2+c_3\\alpha_3$ 代入并整理，得\n$$(k_1-k_4c_1)\\alpha_1+(k_2-k_4c_2)\\alpha_2+(k_3-k_4c_3)\\alpha_3+k_4\\alpha_5=\\boldsymbol{0}.$$\n因为 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_5$ 线性无关，所以\n$$k_1-k_4c_1=0,\\quad k_2-k_4c_2=0,\\quad k_3-k_4c_3=0,\\quad k_4=0,$$\n从而 $k_1=k_2=k_3=k_4=0$。故 $\\alpha_1,\\alpha_2,\\alpha_3,\\alpha_5-\\alpha_4$ 线性无关。\n\n又该向量组含 4 个向量且线性无关，故其秩为 $4$。证毕。"
+  },
+  {
+   "i": 1836,
+   "a": "$f=\\boldsymbol{x}^{\\mathrm T}A\\boldsymbol{x}$，$A=\\begin{pmatrix}0&2&-2\\\\2&4&4\\\\-2&4&-3\\end{pmatrix}$；标准形 $6y_1^2-6y_2^2+y_3^2$，$P=\\begin{pmatrix}\\frac1{\\sqrt{30}}&\\frac1{\\sqrt6}&-\\frac2{\\sqrt5}\\\\ \\frac5{\\sqrt{30}}&-\\frac1{\\sqrt6}&0\\\\ \\frac2{\\sqrt{30}}&\\frac2{\\sqrt6}&\\frac1{\\sqrt5}\\end{pmatrix}$",
+   "atoms": [
+    "L6-6",
+    "L6-1",
+    "L6-5"
+   ],
+   "sol": "【大纲知识点】用正交变换和配方法化二次型为标准形；二次型及其矩阵表示；二次型的标准形和规范形\n\n(1) 二次型 $f=4x_2^2-3x_3^2+4x_1x_2-4x_1x_3+8x_2x_3$ 中，平方项系数为对角元 $a_{11}=0,a_{22}=4,a_{33}=-3$；交叉项系数的一半为非对角元：$a_{12}=a_{21}=\\dfrac42=2$，$a_{13}=a_{31}=\\dfrac{-4}{2}=-2$，$a_{23}=a_{32}=\\dfrac82=4$。故\n$$f=\\boldsymbol{x}^{\\mathrm T}A\\boldsymbol{x},\\qquad A=\\begin{pmatrix}0&2&-2\\\\2&4&4\\\\-2&4&-3\\end{pmatrix},\\quad \\boldsymbol{x}=(x_1,x_2,x_3)^{\\mathrm T}.$$\n\n(2) 求 $A$ 的特征值：\n$$|A-\\lambda E|=\\begin{vmatrix}-\\lambda&2&-2\\\\2&4-\\lambda&4\\\\-2&4&-3-\\lambda\\end{vmatrix}=-\\lambda^3+\\lambda^2+36\\lambda-36=-(\\lambda-1)(\\lambda-6)(\\lambda+6).$$\n令 $|A-\\lambda E|=0$，得 $\\lambda_1=6,\\ \\lambda_2=-6,\\ \\lambda_3=1$。\n\n求特征向量：\n- 对 $\\lambda_1=6$，解 $(A-6E)\\boldsymbol{x}=\\boldsymbol{0}$，得基础解系 $\\boldsymbol{\\xi}_1=(1,5,2)^{\\mathrm T}$；\n- 对 $\\lambda_2=-6$，解 $(A+6E)\\boldsymbol{x}=\\boldsymbol{0}$，得 $\\boldsymbol{\\xi}_2=(1,-1,2)^{\\mathrm T}$；\n- 对 $\\lambda_3=1$，解 $(A-E)\\boldsymbol{x}=\\boldsymbol{0}$，得 $\\boldsymbol{\\xi}_3=(-2,0,1)^{\\mathrm T}$。\n\n由于 $A$ 为实对称矩阵，不同特征值的特征向量已两两正交（可验证 $\\boldsymbol{\\xi}_1^{\\mathrm T}\\boldsymbol{\\xi}_2=\\boldsymbol{\\xi}_1^{\\mathrm T}\\boldsymbol{\\xi}_3=\\boldsymbol{\\xi}_2^{\\mathrm T}\\boldsymbol{\\xi}_3=0$）。单位化：\n$$\\boldsymbol{\\eta}_1=\\frac{1}{\\sqrt{30}}(1,5,2)^{\\mathrm T},\\quad \\boldsymbol{\\eta}_2=\\frac{1}{\\sqrt6}(1,-1,2)^{\\mathrm T},\\quad \\boldsymbol{\\eta}_3=\\frac{1}{\\sqrt5}(-2,0,1)^{\\mathrm T}.$$\n取正交矩阵\n$$P=(\\boldsymbol{\\eta}_1,\\boldsymbol{\\eta}_2,\\boldsymbol{\\eta}_3)=\\begin{pmatrix}\\frac1{\\sqrt{30}}&\\frac1{\\sqrt6}&-\\frac2{\\sqrt5}\\\\ \\frac5{\\sqrt{30}}&-\\frac1{\\sqrt6}&0\\\\ \\frac2{\\sqrt{30}}&\\frac2{\\sqrt6}&\\frac1{\\sqrt5}\\end{pmatrix},$$\n作正交变换 $\\boldsymbol{x}=P\\boldsymbol{y}$，则 $P^{\\mathrm T}AP=\\mathrm{diag}(6,-6,1)$，二次型化为标准形\n$$f=6y_1^2-6y_2^2+y_3^2.$$\n\n故 (1) 的矩阵表达式如上；(2) 的标准形为 $f=6y_1^2-6y_2^2+y_3^2$，相应正交矩阵即为上述 $P$。"
+  },
+  {
+   "i": 1837,
+   "a": "(1) $\\alpha=0.94^n$；(2) $\\beta=\\dbinom n2 0.06^2\\cdot 0.94^{n-2}$；(3) $\\theta=1-0.94^n-0.06n\\cdot 0.94^{n-1}$",
+   "atoms": [
+    "P1-11",
+    "P1-10",
+    "P1-9"
+   ],
+   "sol": "【大纲知识点】独立重复试验；事件的独立性；概率的基本公式（加法、减法、乘法、全概率、贝叶斯）\n\n先求一台仪器能出厂的概率。设 $A$＝“直接出厂”，$B$＝“需调试后出厂”，则\n$$p=P(\\text{能出厂})=P(A)+P(\\text{调试})P(\\text{调试后出厂})=0.70+0.30\\times 0.80=0.94,$$\n从而一台仪器不能出厂的概率为 $q=1-0.94=0.06$（因各台生产过程相互独立，$n$ 台仪器能否出厂构成 $n$ 重独立重复试验）。记 $X$ 为不能出厂的台数，则 $X\\sim B(n,0.06)$。\n\n(1) 全部能出厂，即 $X=0$：\n$$\\alpha=P(X=0)=0.94^n.$$\n\n(2) 恰好有两台不能出厂：\n$$\\beta=P(X=2)=\\binom n2(0.06)^2(0.94)^{n-2}.$$\n\n(3) 至少有两台不能出厂：\n$$\\theta=P(X\\geqslant 2)=1-P(X=0)-P(X=1)=1-0.94^n-n\\cdot 0.06\\cdot 0.94^{n-1}.$$\n\n故 $\\alpha=0.94^n$，$\\beta=\\dbinom n2 0.06^2\\cdot 0.94^{n-2}$，$\\theta=1-0.94^n-0.06n\\cdot 0.94^{n-1}$。"
+  },
+  {
+   "i": 1838,
+   "a": "$F(x,y)=\\begin{cases}0,&x<0\\ \\text{或}\\ y<0,\\\\ x^2y^2,&0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant 1,\\\\ x^2,&0\\leqslant x\\leqslant 1,\\ y>1,\\\\ y^2,&x>1,\\ 0\\leqslant y\\leqslant 1,\\\\ 1,&x>1,\\ y>1.\\end{cases}$",
+   "atoms": [
+    "P3-1",
+    "P3-3"
+   ],
+   "sol": "【大纲知识点】多维随机变量及其分布（函数）；二维连续型随机变量的概率密度、边缘概率密度和条件密度\n\n联合分布函数 $F(x,y)=P\\{X\\leqslant x,\\ Y\\leqslant y\\}=\\displaystyle\\int_{-\\infty}^{x}\\int_{-\\infty}^{y}\\varphi(u,v)\\,\\mathrm{d}u\\,\\mathrm{d}v$。因 $\\varphi(x,y)=4xy$ 仅在正方形 $0\\leqslant x\\leqslant 1,0\\leqslant y\\leqslant 1$ 上非零（且可分离变量），需分类讨论：\n\n① 当 $x<0$ 或 $y<0$ 时，积分区域与 $\\{(u,v):0\\leqslant u\\leqslant1,0\\leqslant v\\leqslant1\\}$ 不相交，故 $F(x,y)=0$。\n\n② 当 $0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant 1$ 时，\n$$F(x,y)=\\int_0^{x}\\int_0^{y}4uv\\,\\mathrm{d}v\\,\\mathrm{d}u=\\int_0^{x}2uy^2\\,\\mathrm{d}u=x^2y^2.$$\n\n③ 当 $0\\leqslant x\\leqslant 1,\\ y>1$ 时，$v$ 的积分上限被截为 $1$：\n$$F(x,y)=\\int_0^{x}\\!\\int_0^{1}4uv\\,\\mathrm{d}v\\,\\mathrm{d}u=\\int_0^{x}2u\\,\\mathrm{d}u=x^2.$$\n\n④ 当 $x>1,\\ 0\\leqslant y\\leqslant 1$ 时，同理\n$$F(x,y)=\\int_0^{1}\\!\\int_0^{y}4uv\\,\\mathrm{d}v\\,\\mathrm{d}u=\\int_0^{1}2uy^2\\,\\mathrm{d}u=y^2.$$\n\n⑤ 当 $x>1,\\ y>1$ 时，积分遍及整个非零区域，\n$$F(x,y)=\\int_0^{1}\\!\\int_0^{1}4uv\\,\\mathrm{d}v\\,\\mathrm{d}u=1.$$\n\n综上，$X$ 与 $Y$ 的联合分布函数为\n$$F(x,y)=\\begin{cases}0,&x<0\\ \\text{或}\\ y<0,\\\\ x^2y^2,&0\\leqslant x\\leqslant 1,\\ 0\\leqslant y\\leqslant 1,\\\\ x^2,&0\\leqslant x\\leqslant 1,\\ y>1,\\\\ y^2,&x>1,\\ 0\\leqslant y\\leqslant 1,\\\\ 1,&x>1,\\ y>1.\\end{cases}$$\n（可验证 $F(1,1)=1$，且各分段在边界处衔接一致，$\\dfrac{\\partial^2 F}{\\partial x\\partial y}=4xy$ 于 $0<x<1,0<y<1$。）"
+  }
+ ]
+}

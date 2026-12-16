@@ -1,0 +1,59 @@
+{
+ "batch": "130",
+ "model": "deepseek-v4.1-flash-1214",
+ "items": [
+  {
+   "i": 1906,
+   "a": "$4$",
+   "atoms": [
+    "H7-11",
+    "H7-9"
+   ],
+   "sol": "【大纲知识点】简单幂级数的和函数的求法；幂级数的和函数。令 $S(x)=\\sum_{n=1}^{\\infty}x^n$，当 $|x|<1$ 时 $S(x)=\\frac{x}{1-x}$，且 $\\sum_{n=1}^{\\infty}nx^{n-1}=S'(x)=\\frac{1}{(1-x)^2}$。取 $x=\\frac12$，得原式 $=\\frac{1}{(1-1/2)^2}=4$。故应填 $4$。"
+  },
+  {
+   "i": 1907,
+   "a": "$\\boldsymbol{O}$",
+   "atoms": [
+    "L2-4",
+    "L2-3"
+   ],
+   "sol": "【大纲知识点】方阵的幂；矩阵的乘法。直接计算得 $\\boldsymbol A^2=\\begin{pmatrix}1&0&1\\\\0&2&0\\\\1&0&1\\end{pmatrix}^2=\\begin{pmatrix}2&0&2\\\\0&4&0\\\\2&0&2\\end{pmatrix}=2\\boldsymbol A$。故对 $n\\ge1$ 有 $\\boldsymbol A^n=2^{n-1}\\boldsymbol A$。于是当 $n\\ge2$ 时，$\\boldsymbol A^n-2\\boldsymbol A^{n-1}=2^{n-1}\\boldsymbol A-2\\cdot2^{n-2}\\boldsymbol A=\\boldsymbol O$。故应填零矩阵 $\\boldsymbol O$。"
+  },
+  {
+   "i": 1908,
+   "a": "$16$",
+   "atoms": [
+    "P6-6",
+    "P6-3",
+    "P6-5"
+   ],
+   "sol": "【大纲知识点】正态总体的常用抽样分布；样本均值、样本方差和样本矩；分位数。由于各次称量结果独立同服从 $N(a,0.2^2)$，故 $\\bar X_n\\sim N(a,0.2^2/n)$。标准化得 $P\\{|\\bar X_n-a|<0.1\\}=P\\{|Z|<\\frac{0.1\\sqrt n}{0.2}\\}=P\\{|Z|<\\frac{\\sqrt n}{2}\\}=2\\Phi(\\frac{\\sqrt n}{2})-1$。要求其不小于 $0.95$，即 $\\Phi(\\frac{\\sqrt n}{2})\\ge0.975$。取标准正态上侧 $0.025$ 分位数 $z_{0.025}=1.96$，需 $\\frac{\\sqrt n}{2}\\ge1.96$，即 $n\\ge15.3664$，故最小自然数 $n=16$。故应填 $16$。"
+  },
+  {
+   "i": 1909,
+   "a": "$0$",
+   "atoms": [
+    "P4-2",
+    "P4-1"
+   ],
+   "sol": "【大纲知识点】随机变量函数的数学期望；随机变量的数学期望（均值）、方差、标准差及其性质。按行列式定义，$Y=\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)\\prod_{i=1}^nX_{i,\\sigma(i)}$。因全部 $X_{ij}$ 独立同分布且 $E(X_{ij})=2$，每个乘积中各因子对应不同位置，故 $E\\left(\\prod_{i=1}^nX_{i,\\sigma(i)}\\right)=\\prod_{i=1}^nE(X_{i,\\sigma(i)})=2^n$。于是 $E(Y)=2^n\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)$。当 $n\\ge2$ 时，置换可按交换前两个像两两配对，奇、偶置换各占一半，故 $\\sum_{\\sigma\\in S_n}\\operatorname{sgn}(\\sigma)=0$，从而 $E(Y)=0$。故应填 $0$。"
+  },
+  {
+   "i": 1910,
+   "a": "C",
+   "atoms": [
+    "H5-S3-1"
+   ],
+   "sol": "【大纲知识点】二重积分的概念、基本性质和计算（直角坐标、极坐标）。记 $C=\\iint_D f(u,v)\\,du\\,dv$，则 $f(x,y)=xy+C$。由 $y=0$、$y=x^2$、$x=1$ 所围区域为 $D=\\{(x,y)\\mid0\\le x\\le1,0\\le y\\le x^2\\}$，其面积为 $\\iint_D du\\,dv=\\int_0^1x^2\\,dx=\\frac13$。又 $\\iint_D uv\\,du\\,dv=\\int_0^1u\\left(\\int_0^{u^2}v\\,dv\\right)du=\\int_0^1u\\frac{u^4}{2}\\,du=\\frac1{12}$。因此 $C=\\iint_D(uv+C)\\,du\\,dv=\\frac1{12}+\\frac{C}{3}$，解得 $C=\\frac18$。所以 $f(x,y)=xy+\\frac18$。故选 C。"
+  },
+  {
+   "i": 1911,
+   "a": "B",
+   "atoms": [
+    "L3-2"
+   ],
+   "sol": "【大纲知识点】向量的线性组合与线性表示。由已知 $\\boldsymbol\\beta$ 可由 $\\boldsymbol\\alpha_1,\\cdots,\\boldsymbol\\alpha_m$ 线性表示，设 $\\boldsymbol\\beta=k_1\\boldsymbol\\alpha_1+\\cdots+k_{m-1}\\boldsymbol\\alpha_{m-1}+k_m\\boldsymbol\\alpha_m$。若 $k_m=0$，则 $\\boldsymbol\\beta$ 可由组 (I) 表示，矛盾，故 $k_m\\ne0$。于是 $\\boldsymbol\\alpha_m=\\frac1{k_m}\\boldsymbol\\beta-\\sum_{i=1}^{m-1}\\frac{k_i}{k_m}\\boldsymbol\\alpha_i$，即 $\\boldsymbol\\alpha_m$ 可由组 (II) 线性表示。若 $\\boldsymbol\\alpha_m$ 又能由组 (I) 线性表示，代入 $\\boldsymbol\\beta$ 的表达式便推出 $\\boldsymbol\\beta$ 可由组 (I) 线性表示，矛盾，故 $\\boldsymbol\\alpha_m$ 不能由组 (I) 线性表示。故选 B。"
+  }
+ ]
+}
