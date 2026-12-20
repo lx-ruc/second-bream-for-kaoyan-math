@@ -15,6 +15,31 @@ import { getUserByUsername, createUser, getCode, claimCode } from '../db.js'
 const USERNAME_RE = /^[\w一-龥-]{3,24}$/
 export const CODE_TTL_MS = 10 * 60 * 1000
 
+/** 登录防爆破：每 IP 10 分钟窗口内最多 8 次失败尝试（公网暴露的必要护栏）。 */
+const LOGIN_WINDOW_MS = 10 * 60 * 1000
+const LOGIN_MAX_FAILS = 8
+const loginFails = new Map<string, number[]>()
+
+function clientIp(req: { headers: Record<string, unknown>; ip?: string }): string {
+  // 前面若有反代，取 X-Forwarded-For 第一段；直连时用 socket 对端地址
+  const xff = req.headers['x-forwarded-for']
+  if (typeof xff === 'string' && xff.length) return xff.split(',')[0].trim()
+  return req.ip || 'unknown'
+}
+
+function tooManyFails(ip: string): boolean {
+  const now = Date.now()
+  const list = (loginFails.get(ip) || []).filter((t) => now - t < LOGIN_WINDOW_MS)
+  loginFails.set(ip, list)
+  return list.length >= LOGIN_MAX_FAILS
+}
+
+function recordFail(ip: string): void {
+  const list = loginFails.get(ip) || []
+  list.push(Date.now())
+  loginFails.set(ip, list)
+}
+
 interface RegisterBody {
   username?: string
   password?: string
@@ -56,6 +81,10 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
   })
 
   app.post<{ Body: { username?: string; password?: string } }>('/api/login', async (req, reply) => {
+    const ip = clientIp(req)
+    if (tooManyFails(ip)) {
+      return reply.status(429).send({ error: '尝试过于频繁，请 10 分钟后再试' })
+    }
     const { username, password } = req.body || {}
     if (!username || !password) {
       return reply.status(400).send({ error: '请输入用户名和密码' })
@@ -63,6 +92,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     const user = getUserByUsername(username)
     // 统一「用户名或密码错误」，不暴露用户是否存在
     if (!user || !verifyPassword(password, user.password_hash)) {
+      recordFail(ip)
       return reply.status(401).send({ error: '用户名或密码错误' })
     }
     setSessionCookie(reply, signSession(user))
