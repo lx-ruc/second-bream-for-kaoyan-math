@@ -13,9 +13,11 @@ if (!envSecret) {
   )
 }
 const JWT_SECRET: string = envSecret
-const JWT_EXPIRES_IN = '7d'
+// 永久登录：令牌有效期 10 年（> 设备寿命），除非用户主动退出/换浏览器/清 Cookie。
+// 注意：JWT 无服务端状态，改 JWT_SECRET 会把所有人踢下线。
+const JWT_EXPIRES_IN = '3650d'
 export const COOKIE_NAME = 'fsess'
-const COOKIE_MAX_AGE = 7 * 24 * 3600
+const COOKIE_MAX_AGE = 10 * 365 * 24 * 3600
 
 /* ---------------- scrypt ---------------- */
 
