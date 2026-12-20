@@ -12,8 +12,24 @@ import {
 } from '../auth.js'
 import { db, getUserByUsername, createUser, getCode, claimCode } from '../db.js'
 
-const USERNAME_RE = /^[\w一-龥-]{3,24}$/
+const USERNAME_RE = /^[\w一-龥-]{2,24}$/
 export const CODE_TTL_MS = 10 * 60 * 1000
+
+/** 全角→半角归一（中文输入法常敲出 ａｂｃ／＿／－），全角空格归一后 trim。 */
+function normalizeUsername(raw: string): string {
+  return raw
+    .replace(/[！-～]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/　/g, ' ')
+    .trim()
+}
+
+/** 报错要能指出具体哪个字符不合法，而不是让用户猜。 */
+function usernameError(u: string): string | null {
+  if (u.length < 2 || u.length > 24) return '用户名需 2-24 个字符（一个汉字算一个）'
+  if (USERNAME_RE.test(u)) return null
+  const bad = [...new Set([...u].filter((c) => !/[\w一-龥-]/.test(c)))]
+  return '用户名含不支持的字符「' + bad.join('」「') + '」，可用中英文、数字、下划线、连字符'
+}
 
 /** 登录防爆破：每 IP 10 分钟窗口内最多 8 次失败尝试（公网暴露的必要护栏）。 */
 const LOGIN_WINDOW_MS = 10 * 60 * 1000
@@ -54,9 +70,11 @@ const registerTx = db.transaction((code: string, username: string, passwordHash:
 
 export async function authRoutes(app: FastifyInstance): Promise<void> {
   app.post<{ Body: RegisterBody }>('/api/register', async (req, reply) => {
-    const { username, password, code } = req.body || {}
-    if (!username || !USERNAME_RE.test(username)) {
-      return reply.status(400).send({ error: '用户名需 3-24 位，可用中英文、数字、下划线、连字符' })
+    const { password, code } = req.body || {}
+    const username = normalizeUsername(String(req.body?.username || ''))
+    const uErr = usernameError(username)
+    if (uErr) {
+      return reply.status(400).send({ error: uErr })
     }
     if (typeof password !== 'string' || password.length < 6 || password.length > 72) {
       return reply.status(400).send({ error: '密码需 6-72 位' })

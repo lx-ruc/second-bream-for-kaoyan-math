@@ -151,6 +151,32 @@ try {
   const statusExp = await j('/api/code-status?code=' + code2)
   ok('过期码状态 → expired', statusExp.body.valid === false && statusExp.body.reason === 'expired', statusExp.body)
 
+  // ---- 用户名规则：2 字中文名 + 全角归一 ----
+  const issue3 = await j('/api/admin/codes', { method: 'POST', headers: { cookie: adminCookie } })
+  const cn = await j('/api/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: '李鑫', password: 'pass-789', code: issue3.body.code }),
+  })
+  ok('两字中文用户名可注册', cn.res.status === 201 && cn.body.username === '李鑫', cn.body)
+
+  const issue4 = await j('/api/admin/codes', { method: 'POST', headers: { cookie: adminCookie } })
+  const fw = await j('/api/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'ｘｉａｏｑｉａｎ　', password: 'pass-789', code: issue4.body.code }),
+  })
+  ok('全角用户名自动转半角（ｘｉａｏｑｉａｎ＋全角空格）',
+    fw.res.status === 201 && fw.body.username === 'xiaoqian', fw.body)
+
+  const issue5 = await j('/api/admin/codes', { method: 'POST', headers: { cookie: adminCookie } })
+  const badChar = await j('/api/register', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: '小明！', password: 'pass-789', code: issue5.body.code }),
+  })
+  ok('非法字符报错点名具体字符且不烧码（全角！已归一为半角）',
+    badChar.res.status === 400 && /「!」/.test(badChar.body.error), badChar.body)
+  const afterBad = await j('/api/code-status?code=' + issue5.body.code)
+  ok('被拒后码仍有效', afterBad.body.valid === true, afterBad.body)
+
   // ---- 普通用户权限 ----
   const appPage = await fetch(BASE + '/app', { headers: { cookie: userCookie }, redirect: 'manual' })
   const appHtml = await appPage.text()
@@ -161,8 +187,8 @@ try {
   ok('普通用户签发 → 403', userIssue.res.status === 403, userIssue.body)
 
   const codeList = await j('/api/admin/codes', { headers: { cookie: adminCookie } })
-  ok('管理列表：两条记录状态正确',
-    codeList.res.status === 200 && codeList.body.codes.length === 2 &&
+  ok('管理列表：记录与状态正确',
+    codeList.res.status === 200 && codeList.body.codes.length === 5 &&
     codeList.body.codes.find((c) => c.code === code1).status === 'used' &&
     codeList.body.codes.find((c) => c.code === code2).status === 'expired',
     codeList.body.codes)
