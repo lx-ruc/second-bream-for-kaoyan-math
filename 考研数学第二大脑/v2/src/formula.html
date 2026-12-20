@@ -2,7 +2,8 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF8F4">
 <title>公式背诵 · 考研数学</title>
 <style>/*__KATEX_CSS__*/</style>
 <style>
@@ -17,7 +18,10 @@ body{
   background:var(--bg); color:var(--ink);
   font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;   /* 去掉双击缩放延迟，翻卡更跟手 */
 }
+button,.flip,.seg{touch-action:manipulation}
 .wrap{max-width:960px;margin:0 auto;padding:34px 22px 80px}
 .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
 h1{font-size:24px;margin:0 0 6px;font-weight:650}
@@ -38,6 +42,9 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
   color:var(--ink2);cursor:pointer;font-family:inherit;
 }
 .btn:hover{border-color:var(--ink3)}
+.io-row{display:flex;gap:7px}
+/* 触屏按压反馈：缩一下,确认「点到了」 */
+.btn:active,.seg button:active,.rate button:active,.row:active{transform:scale(.97)}
 .spacer{flex:1}
 
 /* 统计条 */
@@ -71,7 +78,7 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   padding:34px 40px;overflow:auto;
 }
-.face.back{transform:rotateY(180deg);justify-content:flex-start}
+.face.back{transform:rotateY(180deg);justify-content:flex-start;user-select:text;-webkit-user-select:text}
 .face .front-title{font-size:22px;font-weight:650;text-align:center;line-height:1.5;max-width:640px}
 .face .front-sub{margin-top:14px;color:var(--ink3);font-size:12.5px;text-align:center}
 .face .front-sub .kp{display:inline-block;margin:0 3px 4px;padding:2px 9px;border:1px solid var(--line);
@@ -145,11 +152,52 @@ kbd{
   font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;
   border-radius:4px;padding:0 5px;background:var(--panel);
 }
+/* ---------- 手机端 ---------- */
+.kb-only{display:inline}
+.swipe-only{display:none}
 @media (max-width:640px){
-  .wrap{padding:22px 14px 60px}
-  .face{padding:24px 18px}
-  .face .front-title{font-size:18px}
-  .f-main{font-size:16px}
+  .wrap{padding:16px 12px calc(42px + env(safe-area-inset-bottom, 0px))}
+  h1{font-size:20px}
+  h1 small{display:block;margin:5px 0 0}
+  .lede{display:none}            /* 常驻说明让位给卡片，手机寸土寸金 */
+  .eyebrow{margin-bottom:6px}
+  .bar{gap:7px;margin-top:14px}
+  .seg button{padding:7px 11px;font-size:12.5px}
+  .btn{padding:7px 10px;font-size:11.5px}
+  /* 统计 2×2 网格 */
+  .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding:10px 13px}
+  .stat:nth-child(odd){border-right:1px solid var(--line)}
+  .stat:nth-last-child(-n+2){border-bottom:0}
+  .stat b{font-size:17px}
+  /* 卡片 */
+  .flip-inner{min-height:300px}
+  .face{padding:20px 14px}
+  .face .front-title{font-size:17.5px}
+  .face .front-sub{margin-top:10px;font-size:11.5px}
+  .f-main{font-size:14px;padding:2px 0}
+  .f-main .katex-display .katex{font-size:1.02em}
+  .f-note{font-size:12.5px;line-height:1.78;margin-top:10px;padding-top:9px}
+  .rate{gap:7px;margin-top:12px}
+  .rate button{padding:11px 3px;border-radius:10px}
+  .rate button b{font-size:13.5px}
+  .rate button span{font-size:10px;margin-top:1px}
+  .rate button .k{display:none}          /* 「N 天后再见」小注太挤，收掉 */
+  .stage-top{gap:8px}
+  /* 翻页导航吸底：卡片再高也保证「上一张/下一张」随时可点（滑动手势之外的显式入口） */
+  .stage-nav{
+    position:sticky;bottom:calc(6px + env(safe-area-inset-bottom, 0px));
+    gap:8px;padding:7px 6px;border-radius:12px;z-index:5;
+    background:rgba(250,248,244,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  }
+  .stage-nav .hint{display:none}          /* 「空格翻面」提示在触屏无意义 */
+  .search{font-size:16px}                /* ≥16px 防 iOS 聚焦缩放 */
+  .row{padding:10px 12px}
+  .row .t{font-size:13.5px}
+  .row .body{font-size:12.5px}
+  footer{gap:10px;margin-top:30px}
+  .kb-only{display:none}
+  .swipe-only{display:inline}
 }
 </style>
 </head>
@@ -163,8 +211,10 @@ kbd{
     <div class="seg" id="paper-seg"></div>
     <div class="seg" id="mode-seg"></div>
     <div class="spacer"></div>
-    <button class="btn" id="btn-export">导出进度</button>
-    <button class="btn" id="btn-import">导入进度</button>
+    <span class="io-row">
+      <button class="btn" id="btn-export">导出进度</button>
+      <button class="btn" id="btn-import">导入进度</button>
+    </span>
     <input type="file" id="file-import" accept="application/json" style="display:none">
   </div>
 
@@ -197,9 +247,8 @@ kbd{
   </section>
 
   <footer>
-    <span><kbd>空格</kbd> 翻面</span>
-    <span><kbd>1</kbd> 忘了 <kbd>2</kbd> 模糊 <kbd>3</kbd> 记得</span>
-    <span><kbd>←</kbd><kbd>→</kbd> 前后翻</span>
+    <span class="kb-only"><kbd>空格</kbd> 翻面 · <kbd>1</kbd> 忘了 <kbd>2</kbd> 模糊 <kbd>3</kbd> 记得 · <kbd>←</kbd><kbd>→</kbd> 前后翻</span>
+    <span class="swipe-only">点击翻面 · 左右滑动切卡</span>
     <span>间隔 1/3/7/15/30 天 · 与小程序同算法</span>
   </footer>
 </div>
@@ -474,7 +523,7 @@ function renderCard(){
           '<div class="front-sub">' + (kpHtml || '<span class="kp">—</span>') +
             '<div style="margin-top:8px">' + (r ? '等级 ' + levelOf(r) + ' · 上次 ' + (r.lastChoice === 'known' ? '记得' : r.lastChoice === 'vague' ? '模糊' : '忘了') : '新卡') + '</div>' +
           '</div>' +
-          '<div class="flip-hint">点击或按空格翻面</div>' +
+          '<div class="flip-hint">点击翻面<span class="kb-only"> / 空格</span></div>' +
         '</div>' +
         '<div class="face back">' +
           '<div class="f-main">' + ktx(e.latex, true) + '</div>' +
@@ -496,7 +545,15 @@ function renderCard(){
   $('stage-counter').textContent = (cardIndex() + 1) + ' / ' + cardTotal();
   $('stage-hint').textContent = S.mode === 'review' ? '到期优先 · 每轮 ' + BATCH + ' 张' : '乱序速览 · 不记进度';
   $('kb-rate').style.display = S.mode === 'review' ? '' : 'none';
-  // 按钮上的「N 天后」要按档位动态显示
+  // 卡高随背面内容自适应：正面通常矮，背面公式+注解可能很长（手机上尤其）。
+  // 超过 640px 的部分在卡内滚动，避免一张长注解把整页撑飞。
+  const inner = document.querySelector('.flip-inner');
+  if (inner){
+    inner.style.minHeight = '';
+    const back = inner.querySelector('.face.back');
+    const need = Math.ceil(back ? back.scrollHeight : 0) + 2;
+    if (need > 340) inner.style.minHeight = Math.min(need, 640) + 'px';
+  }
   updRateHints();
 }
 function updRateHints(){
@@ -524,6 +581,11 @@ function advance(reappend){
     if (S.mode === 'review'){ renderStats(); buildQueue(); }   // 背记：自动开下一轮（若无卡则空态）
     else S.quickIndex = 0;
   }
+  renderCard();
+}
+function goPrev(){
+  if (S.mode === 'review' && S.qIndex > 0) S.qIndex--;
+  if (S.mode === 'quick' && S.quickIndex > 0) S.quickIndex--;
   renderCard();
 }
 function rateCard(k){
@@ -632,23 +694,33 @@ document.addEventListener('keydown', ev => {
   if (S.mode === 'list') return;
   if (ev.code === 'Space'){ ev.preventDefault(); flip(); }
   else if (ev.key === 'ArrowRight'){ advance(false); }
-  else if (ev.key === 'ArrowLeft'){
-    if (S.mode === 'review' && S.qIndex > 0) S.qIndex--;
-    if (S.mode === 'quick' && S.quickIndex > 0) S.quickIndex--;
-    renderCard();
-  }
+  else if (ev.key === 'ArrowLeft'){ goPrev(); }
   else if (['1', '2', '3'].includes(ev.key)){
     rateCard(['forgot', 'vague', 'known'][Number(ev.key) - 1]);
   }
 });
 
 /* ================= 启动 ================= */
-$('btn-prev').onclick = () => {
-  if (S.mode === 'review' && S.qIndex > 0) S.qIndex--;
-  if (S.mode === 'quick' && S.quickIndex > 0) S.quickIndex--;
-  renderCard();
-};
+$('btn-prev').onclick = goPrev;
 $('btn-next').onclick = () => advance(false);
+
+/* 触屏滑动切卡：阈值 60px、纵向滑动不触发（与 mp deck.js 同参数）。
+   起点落在 .f-main（长公式横向滚动区）里的手势不切卡，避免误触。 */
+let touchX = null, touchY = 0;
+document.addEventListener('touchstart', ev => {
+  if (S.mode === 'list' || ev.touches.length !== 1 ||
+      (ev.target.closest && ev.target.closest('.f-main'))){ touchX = null; return; }
+  touchX = ev.touches[0].clientX; touchY = ev.touches[0].clientY;
+}, { passive: true });
+document.addEventListener('touchend', ev => {
+  if (touchX == null) return;
+  const dx = ev.changedTouches[0].clientX - touchX;
+  const dy = ev.changedTouches[0].clientY - touchY;
+  touchX = null;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy)) return;
+  if (dx < 0) advance(false);   // 左滑 → 下一张
+  else goPrev();                // 右滑 → 上一张
+}, { passive: true });
 $('btn-export').onclick = doExport;
 $('btn-import').onclick = () => $('file-import').click();
 $('file-import').onchange = ev => { if (ev.target.files[0]) doImport(ev.target.files[0]); ev.target.value = ''; };

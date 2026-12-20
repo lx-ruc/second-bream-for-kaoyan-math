@@ -182,7 +182,63 @@ function ok(name, cond, extra) {
   ok('cases 环境渲染', s9.cases);
   ok('pmatrix 环境渲染', s9.mat);
 
-  // ---- 10. console 干净 ----
+  // ---- 10. 手机端（390×844 触屏）：布局 / 点按 / 滑动 ----
+  const mCtx = await browser.newContext({
+    viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, deviceScaleFactor: 2,
+  });
+  const mp = await mCtx.newPage();
+  const merrs = [];
+  mp.on('console', m => { if (m.type() === 'error') merrs.push(m.text()); });
+  mp.on('pageerror', e => merrs.push('pageerror: ' + e.message));
+  await mp.goto(URL, { waitUntil: 'load' });
+  await mp.waitForTimeout(600);
+  const m1 = await mp.evaluate(() => ({
+    statsGrid: getComputedStyle(document.getElementById('stats')).display,
+    kbHintHidden: getComputedStyle(document.querySelector('footer .kb-only')).display === 'none',
+    swipeHint: getComputedStyle(document.querySelector('footer .swipe-only')).display !== 'none',
+    rateKHidden: getComputedStyle(document.querySelector('#rate .k')).display === 'none',
+    overflowX: document.documentElement.scrollWidth <= window.innerWidth + 1,
+    cardH: document.querySelector('.flip-inner').getBoundingClientRect().height,
+  }));
+  ok('手机：统计条 2×2 网格', m1.statsGrid === 'grid', m1.statsGrid);
+  ok('手机：键盘提示隐藏/滑动提示显示', m1.kbHintHidden && m1.swipeHint, m1);
+  ok('手机：无横向溢出', m1.overflowX, m1.overflowX);
+  ok('手机：卡高自适应(>300)', m1.cardH >= 300, m1.cardH);
+  const navBox = await mp.evaluate(() => {
+    const r = document.getElementById('stage-nav').getBoundingClientRect();
+    return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: window.innerHeight };
+  });
+  ok('手机：翻页导航吸底在视口内', navBox.bottom <= navBox.vh && navBox.top > 0, navBox);
+  // 点按翻面 + 点按自评
+  await mp.tap('#flip'); await mp.waitForTimeout(500);
+  const m2 = await mp.evaluate(() => FB.S.flipped);
+  ok('手机：点按翻面', m2 === true);
+  await mp.tap('#rate .b-known'); await mp.waitForTimeout(300);
+  const m3 = await mp.evaluate(() => ({ idx: FB.S.qIndex, stored: Object.keys(JSON.parse(localStorage.getItem('ekb.formulas.html.v1'))).length }));
+  ok('手机：点按「记得」评分并前进', m3.idx >= 1 && m3.stored >= 1, m3);
+  // 滑动切卡：左滑下一张、纵向不切
+  const swipe = (x0, y0, x1, y1) => mp.evaluate(([a, b, c, d]) => {
+    const t = (x, y) => new Touch({ identifier: 1, target: document.body, clientX: x, clientY: y });
+    // 监听器在 document 上，合成事件必须 bubbles 才能冒上去（真实触点事件默认冒泡）
+    document.body.dispatchEvent(new TouchEvent('touchstart', { touches: [t(a, b)], bubbles: true }));
+    document.body.dispatchEvent(new TouchEvent('touchend', { changedTouches: [t(c, d)], bubbles: true }));
+  }, [x0, y0, x1, y1]);
+  const idx0 = await mp.evaluate(() => FB.S.qIndex);
+  await swipe(320, 400, 100, 402); await mp.waitForTimeout(250);
+  const afterL = await mp.evaluate(() => FB.S.qIndex);
+  await swipe(100, 400, 320, 402); await mp.waitForTimeout(250);
+  const afterR = await mp.evaluate(() => FB.S.qIndex);
+  await swipe(200, 200, 202, 500); await mp.waitForTimeout(250);
+  const afterV = await mp.evaluate(() => FB.S.qIndex);
+  ok('手机：左滑下一张 / 右滑上一张 / 纵向不切卡', afterL === idx0 + 1 && afterR === idx0 && afterV === idx0,
+    { idx0, afterL, afterR, afterV });
+  await mp.screenshot({ path: '/tmp/fb-mobile-front.png' });
+  await mp.tap('#flip'); await mp.waitForTimeout(500);
+  await mp.screenshot({ path: '/tmp/fb-mobile-back.png' });
+  ok('手机：无 console error / pageerror', merrs.length === 0, merrs);
+  await mCtx.close();
+
+  // ---- 11. console 干净 ----
   ok('无 console error / pageerror', errs.length === 0, errs);
 
   await browser.close();
