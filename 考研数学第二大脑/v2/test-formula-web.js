@@ -89,11 +89,14 @@ function ok(name, cond, extra) {
   ok('L4·模糊 → 保级 L4 十五天见', s3.vague_l4.level === 4 && s3.vague_l4.due === '2027-01-04', s3.vague_l4);
   ok('L4·忘了 → L1 明天见', s3.forgot_l4.level === 1 && s3.forgot_l4.due === '2026-12-21', s3.forgot_l4);
 
-  // ---- 4. 点「忘了」→ 写 localStorage + 本轮末尾重现 ----
+  // ---- 4. 点「忘了」→ 写 localStorage + 本轮末尾重现 + 统计条立即更新 ----
   const before = await page.evaluate(() => Object.keys(FB.records).length);
+  const learned0 = await page.evaluate(() => document.querySelectorAll('.stat')[1].querySelector('b').innerText.split(/[^0-9]/)[0]);
   const curId = await page.evaluate(() => FB.S.queue[FB.S.qIndex].id);
   await page.click('#rate .b-forgot');
   await page.waitForTimeout(300);
+  const learned1 = await page.evaluate(() => document.querySelectorAll('.stat')[1].querySelector('b').innerText.split(/[^0-9]/)[0]);
+  ok('自评后统计条「已学」立即 +1', Number(learned1) === Number(learned0) + 1, { learned0, learned1 });
   const s4 = await page.evaluate((id) => ({
     rec: FB.records[id],
     idx: FB.S.qIndex,

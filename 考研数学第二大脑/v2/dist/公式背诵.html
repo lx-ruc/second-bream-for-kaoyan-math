@@ -597,6 +597,7 @@ function rateCard(k){
   const e = currentCard();
   records = Object.assign({}, records, { [e.id]: grade(records[e.id], k, dateStr()) });
   store.set(KEY_REC, records);
+  renderStats();          // 每会一张，统计条立刻更新（到期递减/已学递增/等级点变化）
   advance(k !== 'known');
 }
 
