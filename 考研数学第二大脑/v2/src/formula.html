@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#F5F7FB">
 <title>公式背诵 · 考研数学</title>
 <style>/*__KATEX_CSS__*/</style>
 <style>
 :root{
-  --bg:#FAF8F4; --panel:#FFFFFF; --ink:#1B1A17; --ink2:#4A4741; --ink3:#8A8579;
-  --line:#E7E2D8; --accent:#8C4A2F; --accent2:#B07B4F;
-  --ok:#3D6B4F; --mid:#A07C2E; --bad:#A34A3C;
+  /* 红蓝双色：蓝=主交互（选中态/记得/等级爬升），红=强调（到期/忘了/标记）。
+     底子用冷调纸白，避免暖棕与红蓝打架。 */
+  --bg:#F5F7FB; --panel:#FFFFFF; --ink:#1B2437; --ink2:#454F63; --ink3:#8791A6;
+  --line:#E2E7F0; --accent:#A63540; --accent2:#3455A0;
+  --ok:#3455A0; --mid:#A2742A; --bad:#A63540;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -23,7 +25,7 @@ body{
 }
 button,.flip,.seg{touch-action:manipulation}
 .wrap{max-width:960px;margin:0 auto;padding:34px 22px 80px}
-.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--ink3);text-transform:uppercase;margin-bottom:8px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
 h1{font-size:24px;margin:0 0 6px;font-weight:650}
 h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;letter-spacing:0}
 .lede{color:var(--ink2);font-size:13.5px;max-width:760px}
@@ -35,13 +37,13 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
   padding:8px 15px;font-size:13.5px;color:var(--ink2);cursor:pointer;border:0;background:0;
   font-family:inherit;
 }
-.seg button.on{background:var(--ink);color:#fff}
+.seg button.on{background:var(--accent2);color:#fff}
 .seg button:not(:last-child){border-right:1px solid var(--line)}
 .btn{
   padding:8px 13px;font-size:12.5px;border:1px solid var(--line);border-radius:9px;background:var(--panel);
   color:var(--ink2);cursor:pointer;font-family:inherit;
 }
-.btn:hover{border-color:var(--ink3)}
+.btn:hover{border-color:var(--accent2)}
 .io-row{display:flex;gap:7px}
 /* 触屏按压反馈：缩一下,确认「点到了」 */
 .btn:active,.seg button:active,.rate button:active,.row:active{transform:scale(.97)}
@@ -52,11 +54,12 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
 .stat{flex:1;min-width:110px;padding:12px 16px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
 .stat b{font-size:19px;font-weight:650;display:block;line-height:1.25}
+.stat b.hot{color:var(--bad)}
 .stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:2px}
 .lvdots{display:flex;gap:4px;margin-top:7px;flex-wrap:wrap}
 .lvdots i{width:9px;height:9px;border-radius:2px;background:var(--line)}
-.lvdots i.f1{background:#D8C3A5}.lvdots i.f2{background:#C9A87C}.lvdots i.f3{background:#B07B4F}
-.lvdots i.f4{background:#96603B}.lvdots i.f5{background:#6E4527}
+.lvdots i.f1{background:#C9D6EE}.lvdots i.f2{background:#A5BBE6}.lvdots i.f3{background:#7B98D6}
+.lvdots i.f4{background:#4F71BC}.lvdots i.f5{background:#2E4C96}
 
 /* ---------- 翻卡舞台 ---------- */
 .stage{margin-top:26px;position:relative}
@@ -81,9 +84,9 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
 .face.back{transform:rotateY(180deg);justify-content:flex-start;user-select:text;-webkit-user-select:text}
 .face .front-title{font-size:22px;font-weight:650;text-align:center;line-height:1.5;max-width:640px}
 .face .front-sub{margin-top:14px;color:var(--ink3);font-size:12.5px;text-align:center}
-.face .front-sub .kp{display:inline-block;margin:0 3px 4px;padding:2px 9px;border:1px solid var(--line);
-  border-radius:99px;font-size:11.5px;color:var(--ink2)}
-.paper-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#F1E9DC;
+.face .front-sub .kp{display:inline-block;margin:0 3px 4px;padding:2px 9px;border:1px solid #D9E1F1;
+  border-radius:99px;font-size:11.5px;color:#3A5BA0}
+.paper-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:6px;background:#F9E4E8;
   color:var(--accent);font-size:11.5px;font-weight:600;vertical-align:2px}
 .katex-display{margin:.35em 0}
 .f-main{font-size:19px;width:100%;overflow-x:auto;padding:6px 0}
@@ -105,9 +108,9 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
 .rate button span{display:block;font-size:11px;color:var(--ink3);margin-top:2px}
 .rate button .k{font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
 .rate .b-forgot b{color:var(--bad)} .rate .b-vague b{color:var(--mid)} .rate .b-known b{color:var(--ok)}
-.rate .b-forgot:hover{border-color:var(--bad);background:#FBF3F1}
+.rate .b-forgot:hover{border-color:var(--bad);background:#FAEFF1}
 .rate .b-vague:hover{border-color:var(--mid);background:#FBF6E9}
-.rate .b-known:hover{border-color:var(--ok);background:#F0F5F0}
+.rate .b-known:hover{border-color:var(--ok);background:#EFF3FB}
 
 /* 空态 / 翻页 */
 .stage-nav{display:flex;align-items:center;gap:14px;margin-top:14px}
@@ -144,7 +147,7 @@ h1 small{font-weight:400;font-size:13px;color:var(--ink3);margin-left:10px;lette
 .row .body{display:none;padding:6px 2px 4px;font-size:13.5px}
 .row.open .body{display:block}
 .row .f-note{margin-top:10px}
-mark{background:#F3E3C8;color:inherit;border-radius:2px;padding:0 1px}
+mark{background:#F8DCE1;color:inherit;border-radius:2px;padding:0 1px}
 
 footer{margin-top:44px;color:var(--ink3);font-size:12px;border-top:1px solid var(--line);padding-top:14px;
   display:flex;gap:18px;flex-wrap:wrap}
@@ -188,7 +191,7 @@ kbd{
   .stage-nav{
     position:sticky;bottom:calc(6px + env(safe-area-inset-bottom, 0px));
     gap:8px;padding:7px 6px;border-radius:12px;z-index:5;
-    background:rgba(250,248,244,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    background:rgba(245,247,251,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   }
   .stage-nav .hint{display:none}          /* 「空格翻面」提示在触屏无意义 */
   .search{font-size:16px}                /* ≥16px 防 iOS 聚焦缩放 */
@@ -449,7 +452,7 @@ function renderStats(){
   const lvBar = [1,2,3,4,5].map(l =>
     '<i class="f' + l + '" style="opacity:' + (lv[l] ? 1 : .25) + '" title="等级' + l + '：' + lv[l] + ' 条"></i>').join('');
   $('stats').innerHTML =
-    '<div class="stat"><b>' + due + '</b><span>今日到期</span></div>' +
+    '<div class="stat"><b' + (due ? ' class="hot"' : '') + '>' + due + '</b><span>今日到期</span></div>' +
     '<div class="stat"><b>' + seen + '<em style="font-style:normal;font-size:12px;color:var(--ink3)"> / ' + scope.length + '</em></b><span>已学 / 范围内</span></div>' +
     '<div class="stat"><b>' + (scope.length - seen) + '</b><span>还没背过</span></div>' +
     '<div class="stat"><b style="font-size:14px;line-height:2.1"><span class="lvdots">' + lvBar + '</span></b>' +
