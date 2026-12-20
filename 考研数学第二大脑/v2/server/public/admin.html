@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB">
+<title>注册码管理 · 公式背诵</title>
+<style>
+:root{
+  --bg:#F5F7FB; --panel:#FFFFFF; --ink:#1B2437; --ink2:#454F63; --ink3:#8791A6;
+  --line:#E2E7F0; --accent:#A63540; --accent2:#3455A0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:760px;margin:0 auto;padding:34px 20px 60px}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:22px;margin:0 0 4px;font-weight:650}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px;
+  box-shadow:0 1px 2px rgba(27,36,55,.03)}
+.btn{
+  display:inline-block;padding:11px 20px;font:inherit;font-size:14px;font-weight:600;
+  color:#fff;background:var(--accent2);border:0;border-radius:10px;cursor:pointer;
+}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn.sm{padding:6px 12px;font-size:12.5px}
+#issue{display:none}
+.code-line{display:flex;gap:8px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.code-big{
+  font-family:ui-monospace,Menlo,monospace;font-size:22px;letter-spacing:.14em;font-weight:700;
+  color:var(--accent2);
+}
+.url-row{display:flex;gap:8px;margin-top:10px}
+.url-row input{
+  flex:1;min-width:0;padding:9px 12px;font:13px ui-monospace,Menlo,monospace;color:var(--ink2);
+  border:1px solid var(--line);border-radius:9px;background:#FBFCFE;outline:0;
+}
+.ttl{margin-top:10px;font-size:13px;color:var(--accent);font-weight:600;font-variant-numeric:tabular-nums}
+.ttl.ok{color:var(--accent2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--ink3);font-weight:550;font-size:12px}
+td.mono{font-family:ui-monospace,Menlo,monospace}
+.chip{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600}
+.chip.valid{background:#EFF3FB;color:var(--accent2)}
+.chip.used{background:#EDF0EB;color:#3D6B4F}
+.chip.expired{background:#F0F1F4;color:var(--ink3)}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.topbar .who{color:var(--ink2);font-size:13.5px}
+.topbar .spacer{flex:1}
+.topbar a{color:var(--accent2);text-decoration:none;font-size:13.5px;font-weight:550}
+.gate{color:var(--ink2);font-size:14px}
+#list .empty{color:var(--ink3);font-size:13px;padding:14px 0}
+@media (max-width:560px){
+  .wrap{padding:20px 12px 50px}
+  .card{padding:16px 14px}
+  .code-big{font-size:18px}
+  th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Riemann · 公式随身背</div>
+  <div class="topbar">
+    <h1>注册码管理</h1>
+    <span class="who" id="who"></span>
+    <span class="spacer"></span>
+    <a href="/app">去背公式 →</a>
+    <button class="btn ghost sm" id="logout">退出登录</button>
+  </div>
+  <p class="sub">注册码一次性使用、10 分钟有效。生成后把注册链接发给用户，点开自动填码。</p>
+
+  <div class="gate" id="gate">正在检查登录状态…</div>
+
+  <div id="main" style="display:none">
+    <div class="card">
+      <button class="btn" id="gen">生成注册码</button>
+      <div id="issue">
+        <div class="code-line">
+          <span class="code-big" id="code"></span>
+          <button class="btn ghost sm" id="copy">复制注册链接</button>
+        </div>
+        <div class="url-row"><input id="url" readonly></div>
+        <div class="ttl" id="ttl"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;margin-bottom:8px">
+        <b style="font-size:14.5px">历史注册码</b>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn ghost sm" id="refresh">刷新</button>
+      </div>
+      <table>
+        <thead><tr><th>注册码</th><th>状态</th><th>创建</th><th>到期</th><th>使用人</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" style="display:none">还没有签发过注册码</div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id)
+
+async function api(path, opts) {
+  const res = await fetch(path, opts)
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw Object.assign(new Error(data.error || res.statusText), { status: res.status })
+  return data
+}
+
+function fmtT(ms){ const d = new Date(ms); return d.toLocaleTimeString('zh-CN', { hour12: false }) }
+function fmtLeft(sec){ return String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0') }
+
+let timer = null, expiresAt = 0
+
+function tickTtl() {
+  const left = Math.floor((expiresAt - Date.now()) / 1000)
+  const ttl = $('ttl')
+  if (left <= 0) {
+    ttl.className = 'ttl'
+    ttl.textContent = '⏹ 该码已过期，不可再用（历史列表里已标灰）'
+    clearInterval(timer); timer = null
+    return
+  }
+  ttl.className = 'ttl ok'
+  ttl.textContent = '⏱ 剩余 ' + fmtLeft(left) + '，过期前把链接发给用户'
+}
+
+async function loadList() {
+  const { codes } = await api('/api/admin/codes')
+  const rows = $('rows')
+  rows.innerHTML = ''
+  $('empty').style.display = codes.length ? 'none' : 'block'
+  const NAME = { valid: '有效', used: '已使用', expired: '已过期' }
+  for (const c of codes.slice(0, 50)) {
+    const tr = document.createElement('tr')
+    tr.innerHTML = '<td class="mono">' + c.code + '</td>' +
+      '<td><span class="chip ' + c.status + '">' + NAME[c.status] + '</span></td>' +
+      '<td>' + fmtT(c.created_at) + '</td>' +
+      '<td>' + fmtT(c.expires_at) + '</td>' +
+      '<td>' + (c.used_by ? String(c.used_by).replace(/[&<>]/g, '') : '—') + '</td>'
+    rows.appendChild(tr)
+  }
+}
+
+$('gen').onclick = async () => {
+  try {
+    const d = await api('/api/admin/codes', { method: 'POST' })
+    $('issue').style.display = 'block'
+    $('code').textContent = d.code
+    $('url').value = d.url
+    expiresAt = d.expires_at
+    if (timer) clearInterval(timer)
+    tickTtl()
+    timer = setInterval(tickTtl, 1000)
+    loadList()
+  } catch (e) { alert(e.message) }
+}
+
+$('copy').onclick = async () => {
+  const url = $('url').value
+  try { await navigator.clipboard.writeText(url); $('copy').textContent = '已复制 ✓' }
+  catch (e) { $('url').select(); document.execCommand('copy'); $('copy').textContent = '已复制 ✓' }
+  setTimeout(() => { $('copy').textContent = '复制注册链接' }, 1600)
+}
+
+$('refresh').onclick = loadList
+$('logout').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/' }
+
+;(async () => {
+  try {
+    const me = await api('/api/me')
+    $('who').textContent = '@' + me.username
+    if (!me.admin) {
+      $('gate').textContent = '当前账号不是管理员，仅管理员可签发注册码。'
+      return
+    }
+    $('gate').style.display = 'none'
+    $('main').style.display = 'block'
+    loadList()
+  } catch (e) {
+    $('gate').innerHTML = '请先<a href="/" style="color:var(--accent2)">登录</a>管理员账号后再来本页。'
+  }
+})()
+</script>
+</body>
+</html>

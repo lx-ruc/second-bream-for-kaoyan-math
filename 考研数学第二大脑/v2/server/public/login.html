@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB">
+<title>登录 · 公式背诵</title>
+<style>
+:root{
+  --bg:#F5F7FB; --panel:#FFFFFF; --ink:#1B2437; --ink2:#454F63; --ink3:#8791A6;
+  --line:#E2E7F0; --accent:#A63540; --accent2:#3455A0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  display:flex; align-items:center; justify-content:center; padding:24px 16px;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%; max-width:380px; background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; padding:34px 30px 28px;
+  box-shadow:0 1px 2px rgba(27,36,55,.04),0 12px 32px rgba(27,36,55,.06);
+}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:21px;margin:0 0 4px;font-weight:650}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 22px}
+label{display:block;font-size:12.5px;color:var(--ink2);margin:14px 0 6px}
+input{
+  width:100%;padding:11px 13px;font:inherit;font-size:15px;color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;background:#FBFCFE;outline:0;
+}
+input:focus{border-color:var(--accent2)}
+button{
+  width:100%;margin-top:22px;padding:12px;font:inherit;font-size:15px;font-weight:600;
+  color:#fff;background:var(--accent2);border:0;border-radius:10px;cursor:pointer;
+}
+button:active{transform:scale(.98)}
+.err{color:var(--accent);font-size:13px;margin-top:14px;min-height:20px}
+.foot{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--accent2);text-decoration:none;font-weight:550}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow">Riemann · 公式随身背</div>
+  <h1>登录</h1>
+  <p class="sub">512 条考研数学公式 · 翻卡背记 · 间隔重复</p>
+  <form id="f">
+    <label for="u">用户名</label>
+    <input id="u" name="username" autocomplete="username" required>
+    <label for="p">密码</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">登 录</button>
+    <div class="err" id="err"></div>
+  </form>
+  <div class="foot">还没有账号？本工具凭「注册码」注册，请向管理员索取注册链接。<br>
+    <a href="/register">用注册码注册 →</a></div>
+</div>
+<script>
+document.getElementById('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const err = document.getElementById('err')
+  err.textContent = ''
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        username: document.getElementById('u').value.trim(),
+        password: document.getElementById('p').value,
+      }),
+    })
+    const data = await res.json()
+    if (!res.ok) { err.textContent = data.error || '登录失败'; return }
+    location.href = data.admin ? '/admin' : '/app'
+  } catch (e) { err.textContent = '网络错误，请重试' }
+})
+</script>
+</body>
+</html>
