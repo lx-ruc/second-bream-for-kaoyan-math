@@ -10,7 +10,7 @@ import {
   clearSessionCookie,
   getSession,
 } from '../auth.js'
-import { getUserByUsername, createUser, getCode, claimCode } from '../db.js'
+import { db, getUserByUsername, createUser, getCode, claimCode } from '../db.js'
 
 const USERNAME_RE = /^[\w一-龥-]{3,24}$/
 export const CODE_TTL_MS = 10 * 60 * 1000
@@ -46,6 +46,12 @@ interface RegisterBody {
   code?: string
 }
 
+/** 占码 + 建用户绑成一个事务：建用户若失败（如并发撞用户名），占码一并回滚，不烧码。 */
+const registerTx = db.transaction((code: string, username: string, passwordHash: string) => {
+  if (!claimCode(code, username)) return null
+  return createUser(username, passwordHash)
+})
+
 export async function authRoutes(app: FastifyInstance): Promise<void> {
   app.post<{ Body: RegisterBody }>('/api/register', async (req, reply) => {
     const { username, password, code } = req.body || {}
@@ -71,11 +77,11 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
     if (row.expires_at <= Date.now()) {
       return reply.status(400).send({ error: '注册码已过期（有效期 10 分钟），请向管理员重新索取' })
     }
-    // 原子占码：并发下同一码只有一次 changes===1
-    if (!claimCode(code, username)) {
+    // 占码与建用户同事务：并发下同一码只有一次成功，失败则回滚不烧码
+    const user = registerTx(code, username, hashPassword(password))
+    if (!user) {
       return reply.status(400).send({ error: '注册码刚被使用或已过期' })
     }
-    const user = createUser(username, hashPassword(password))
     setSessionCookie(reply, signSession(user))
     return reply.status(201).send({ username: user.username, admin: !!user.is_admin })
   })
