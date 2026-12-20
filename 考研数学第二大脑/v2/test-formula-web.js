@@ -196,22 +196,19 @@ function ok(name, cond, extra) {
   await mp.goto(URL, { waitUntil: 'load' });
   await mp.waitForTimeout(600);
   const m1 = await mp.evaluate(() => ({
-    statsGrid: getComputedStyle(document.getElementById('stats')).display,
-    kbHintHidden: getComputedStyle(document.querySelector('footer .kb-only')).display === 'none',
-    swipeHint: getComputedStyle(document.querySelector('footer .swipe-only')).display !== 'none',
-    rateKHidden: getComputedStyle(document.querySelector('#rate .k')).display === 'none',
+    bodyLocked: getComputedStyle(document.body).overflow === 'hidden',
+    noPageScroll: document.documentElement.scrollHeight <= window.innerHeight + 1,
     overflowX: document.documentElement.scrollWidth <= window.innerWidth + 1,
     cardH: document.querySelector('.flip-inner').getBoundingClientRect().height,
+    navHidden: getComputedStyle(document.getElementById('stage-nav')).display === 'none',
+    footerHidden: getComputedStyle(document.querySelector('footer')).display === 'none',
+    statsRow: getComputedStyle(document.getElementById('stats')).display === 'flex',
   }));
-  ok('手机：统计条 2×2 网格', m1.statsGrid === 'grid', m1.statsGrid);
-  ok('手机：键盘提示隐藏/滑动提示显示', m1.kbHintHidden && m1.swipeHint, m1);
+  ok('手机：页面锁定不滚动（scrollHeight ≤ 视口）', m1.noPageScroll && m1.bodyLocked, m1);
   ok('手机：无横向溢出', m1.overflowX, m1.overflowX);
-  ok('手机：卡高自适应(>300)', m1.cardH >= 300, m1.cardH);
-  const navBox = await mp.evaluate(() => {
-    const r = document.getElementById('stage-nav').getBoundingClientRect();
-    return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: window.innerHeight };
-  });
-  ok('手机：翻页导航吸底在视口内', navBox.bottom <= navBox.vh && navBox.top > 0, navBox);
+  ok('手机：卡片占满剩余空间（≥340px）', m1.cardH >= 340, m1.cardH);
+  ok('手机：翻页按钮/页脚隐藏，滑动切卡', m1.navHidden && m1.footerHidden, m1);
+  ok('手机：统计压成单行', m1.statsRow, m1);
   // 点按翻面 + 点按自评
   await mp.tap('#flip'); await mp.waitForTimeout(500);
   const m2 = await mp.evaluate(() => FB.S.flipped);
@@ -219,6 +216,22 @@ function ok(name, cond, extra) {
   await mp.tap('#rate .b-known'); await mp.waitForTimeout(300);
   const m3 = await mp.evaluate(() => ({ idx: FB.S.qIndex, stored: Object.keys(JSON.parse(localStorage.getItem('ekb.formulas.html.v1'))).length }));
   ok('手机：点按「记得」评分并前进', m3.idx >= 1 && m3.stored >= 1, m3);
+  // 长注解卡：翻面后内容在卡内滚，页面依然不动
+  const longScroll = await mp.evaluate(() => {
+    let worst = 0;
+    const inner = document.querySelector('.flip-inner');
+    if (inner){
+      const back = inner.querySelector('.face.back');
+      worst = back ? Math.max(0, back.scrollHeight - back.clientHeight) : 0;
+    }
+    return {
+      inCard: worst,
+      pageScroll: document.documentElement.scrollHeight - window.innerHeight,
+      innerMinH: inner ? inner.style.minHeight : 'n/a',
+    };
+  });
+  ok('手机：卡内自适应无 JS 撑高（minHeight 空）', longScroll.innerMinH === '', longScroll);
+  ok('手机：页面零纵向溢出', longScroll.pageScroll <= 1, longScroll);
   // 滑动切卡：左滑下一张、纵向不切
   const swipe = (x0, y0, x1, y1) => mp.evaluate(([a, b, c, d]) => {
     const t = (x, y) => new Touch({ identifier: 1, target: document.body, clientX: x, clientY: y });

@@ -156,50 +156,57 @@ kbd{
   font:11px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;
   border-radius:4px;padding:0 5px;background:var(--panel);
 }
-/* ---------- 手机端 ---------- */
+/* ---------- 手机端：全屏应用壳，页面永不滚动 ---------- */
 .kb-only{display:inline}
 .swipe-only{display:none}
 @media (max-width:640px){
-  .wrap{padding:16px 12px calc(42px + env(safe-area-inset-bottom, 0px))}
-  h1{font-size:20px}
-  h1 small{display:block;margin:5px 0 0}
-  .lede{display:none}            /* 常驻说明让位给卡片，手机寸土寸金 */
-  .eyebrow{margin-bottom:6px}
-  .bar{gap:7px;margin-top:14px}
-  .seg button{padding:7px 11px;font-size:12.5px}
-  .btn{padding:7px 10px;font-size:11.5px}
-  /* 统计 2×2 网格 */
-  .stats{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}
-  .stat{border-right:0;border-bottom:1px solid var(--line);padding:10px 13px}
-  .stat:nth-child(odd){border-right:1px solid var(--line)}
-  .stat:nth-last-child(-n+2){border-bottom:0}
-  .stat b{font-size:17px}
-  /* 卡片 */
-  .flip-inner{min-height:300px}
-  .face{padding:20px 14px}
-  .face .front-title{font-size:17.5px}
-  .face .front-sub{margin-top:10px;font-size:11.5px}
-  .f-main{font-size:14px;padding:2px 0}
-  .f-main .katex-display .katex{font-size:1.02em}
-  .f-note{font-size:12.5px;line-height:1.78;margin-top:10px;padding-top:9px}
-  .rate{gap:7px;margin-top:12px}
-  .rate button{padding:11px 3px;border-radius:10px}
-  .rate button b{font-size:13.5px}
-  .rate button span{font-size:10px;margin-top:1px}
-  .rate button .k{display:none}          /* 「N 天后再见」小注太挤，收掉 */
-  .stage-top{gap:8px}
-  /* 翻页导航吸底：卡片再高也保证「上一张/下一张」随时可点（滑动手势之外的显式入口） */
-  .stage-nav{
-    position:sticky;bottom:calc(6px + env(safe-area-inset-bottom, 0px));
-    gap:8px;padding:7px 6px;border-radius:12px;z-index:5;
-    background:rgba(245,247,251,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  html,body{height:100%;overflow:hidden}          /* 页面层锁死，滚动只发生在卡片/清单内部 */
+  .wrap{
+    height:100vh;height:100dvh;                   /* dvh 优先，老 iOS 回落 vh */
+    display:flex;flex-direction:column;overflow:hidden;
+    padding:10px 12px calc(8px + env(safe-area-inset-bottom, 0px));
   }
-  .stage-nav .hint{display:none}          /* 「空格翻面」提示在触屏无意义 */
-  .search{font-size:16px}                /* ≥16px 防 iOS 聚焦缩放 */
-  .row{padding:10px 12px}
-  .row .t{font-size:13.5px}
-  .row .body{font-size:12.5px}
-  footer{gap:10px;margin-top:30px}
+  .eyebrow{display:none}
+  h1{font-size:16px;margin:0;display:inline}
+  h1 small{font-size:10.5px;margin-left:6px}
+  .lede{display:none}
+  .bar{gap:6px;margin-top:8px}
+  .seg button{padding:6px 10px;font-size:12px}
+  .btn{padding:6px 9px;font-size:11px}
+  /* 统计压成单行四格 */
+  .stats{display:flex;margin-top:8px}
+  .stat{flex:1;min-width:0;padding:6px 6px}
+  .stat b{font-size:15px;line-height:1.2}
+  .stat span{font-size:9px;margin-top:0}
+  .stat em{font-size:9px}
+  .lvdots{display:none}                           /* 单行统计放不下等级点，桌面保留 */
+  /* 舞台吃掉全部剩余空间，卡片内部滚动 */
+  .stage{margin-top:6px;flex:1;min-height:0;display:flex;flex-direction:column}
+  #stage-body{flex:1;min-height:0;display:flex;flex-direction:column}   /* 把高度传给 .flip */
+  .stage-top{font-size:10.5px;gap:6px}
+  .flip{flex:1;min-height:0;margin-top:6px}
+  .flip-inner{min-height:0;height:100%}
+  .face{padding:16px 10px}
+  .face .front-title{font-size:17px}
+  .face .front-sub{margin-top:8px;font-size:11px}
+  .f-main{font-size:13.5px;padding:2px 0}
+  .f-main .katex-display .katex{font-size:1em}
+  .f-note{font-size:12px;line-height:1.7;margin-top:8px;padding-top:8px}
+  .rate{gap:6px;margin-top:8px}
+  .rate button{padding:9px 2px;border-radius:10px}
+  .rate button b{font-size:13px}
+  .rate button span{font-size:9.5px;margin-top:1px}
+  .rate button .k{display:none}
+  .empty{flex:1;min-height:0;margin-top:6px}
+  .stage-nav{display:none!important}              /* 手机端按钮让位给滑动手势，整行省掉 */
+  /* 清单模式：列表区自己滚 */
+  .listwrap{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:6px;overflow:hidden}
+  .search{font-size:16px;padding:8px 10px}        /* ≥16px 防 iOS 聚焦缩放 */
+  #groups{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .row{padding:9px 10px}
+  .row .t{font-size:13px}
+  .row .body{font-size:12px}
+  footer{display:none}                            /* 应用壳里不需要快捷键条 */
   .kb-only{display:none}
   .swipe-only{display:inline}
 }
@@ -527,7 +534,7 @@ function renderCard(){
           '<div class="front-sub">' + (kpHtml || '<span class="kp">—</span>') +
             '<div style="margin-top:8px">' + (r ? '等级 ' + levelOf(r) + ' · 上次 ' + (r.lastChoice === 'known' ? '记得' : r.lastChoice === 'vague' ? '模糊' : '忘了') : '新卡') + '</div>' +
           '</div>' +
-          '<div class="flip-hint">点击翻面<span class="kb-only"> / 空格</span></div>' +
+          '<div class="flip-hint">点击翻面<span class="kb-only"> / 空格</span><span class="swipe-only"> · 左右滑切卡</span></div>' +
         '</div>' +
         '<div class="face back">' +
           '<div class="f-main">' + ktx(e.latex, true) + '</div>' +
@@ -549,14 +556,16 @@ function renderCard(){
   $('stage-counter').textContent = (cardIndex() + 1) + ' / ' + cardTotal();
   $('stage-hint').textContent = S.mode === 'review' ? '到期优先 · 每轮 ' + BATCH + ' 张' : '乱序速览 · 不记进度';
   $('kb-rate').style.display = S.mode === 'review' ? '' : 'none';
-  // 卡高随背面内容自适应：正面通常矮，背面公式+注解可能很长（手机上尤其）。
-  // 超过 640px 的部分在卡内滚动，避免一张长注解把整页撑飞。
-  const inner = document.querySelector('.flip-inner');
-  if (inner){
-    inner.style.minHeight = '';
-    const back = inner.querySelector('.face.back');
-    const need = Math.ceil(back ? back.scrollHeight : 0) + 2;
-    if (need > 340) inner.style.minHeight = Math.min(need, 640) + 'px';
+  // 桌面：卡高随背面内容自适应（超 640px 卡内滚动）。
+  // 手机：全屏应用壳由 flex 撑满，这里不能设 minHeight，否则把页面顶出滚动条。
+  if (window.innerWidth > 640){
+    const inner = document.querySelector('.flip-inner');
+    if (inner){
+      inner.style.minHeight = '';
+      const back = inner.querySelector('.face.back');
+      const need = Math.ceil(back ? back.scrollHeight : 0) + 2;
+      if (need > 340) inner.style.minHeight = Math.min(need, 640) + 'px';
+    }
   }
   updRateHints();
 }
