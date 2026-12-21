@@ -1192,7 +1192,13 @@ window.MathJax = {
     inlineMath: [['$', '$'], ['\\(', '\\)']],
     displayMath: [['$$', '$$'], ['\\[', '\\]']],
     processEscapes: true,
-    macros: { oiint: '\\mathop{\\unicode{x222F}}' }
+    macros: {
+      oiint: '\\mathop{\\unicode{x222F}}',
+      // 禁用 MathJax html 扩展的活跃宏（可注入 <a href="javascript:..."> / style / id）
+      href: '\\text{}', class: '\\text{}', style: '\\text{}', cssId: '\\text{}',
+      htmlId: '\\text{}', htmlClass: '\\text{}', htmlStyle: '\\text{}', htmlData: '\\text{}',
+      require: '\\text{}'
+    }
   },
   svg: { fontCache: 'global' },
   options: { enableMenu: false, enableAssistiveMml: false }
@@ -1336,15 +1342,20 @@ window.MathJax = {
           var yr = kp.years[k];
           for (var m = 0; m < yr.questions.length; m++) {
             var q = yr.questions[m];
+            // 数值字段归一为有限数字，畸形记录直接跳过（后续模板可安全拼接）
+            var qid = Number(q.id), qyear = Number(q.year), qno = Number(q.no);
+            if (!Number.isFinite(qid) || !Number.isFinite(qyear) || !Number.isFinite(qno)) continue;
+            var qscore = Number(q.score) || 0;
+            var qlegacy = Number(q.legacyId) || 0;
             var options = q.options && Object.keys(q.options).length ? q.options : null;
             var atoms = q.syllabusAtoms && q.syllabusAtoms.length ? q.syllabusAtoms : null;
             out.push({
-              id: q.id, legacyId: q.legacyId || 0, year: q.year, no: q.no, type: q.type, score: q.score,
-              stem: q.stem, options: options, answer: q.answer, solution: q.solution,
-              srcPaper: q.srcPaper || '', pending: !!q.pending,
+              id: qid, legacyId: qlegacy, year: qyear, no: qno, type: String(q.type || ''), score: qscore,
+              stem: String(q.stem || ''), options: options, answer: String(q.answer || ''), solution: String(q.solution || ''),
+              srcPaper: q.srcPaper ? String(q.srcPaper) : '', pending: !!q.pending,
               syllabusAtoms: atoms,
-              chapterId: ch.chapterId, chapter: ch.chapter, subject: ch.subject,
-              kpId: kp.kpId, kp: kp.kp
+              chapterId: String(ch.chapterId || ''), chapter: String(ch.chapter || ''), subject: String(ch.subject || ''),
+              kpId: String(kp.kpId || ''), kp: String(kp.kp || '')
             });
           }
         }
@@ -2312,8 +2323,8 @@ window.MathJax = {
     var time = q.seenAt ? formatTime(q.seenAt) : '';
     return '<a class="row" href="' + esc(buildHash(vol, 'q', qParams)) + '">' +
       '<div class="row-top">' +
-        '<span class="row-y">' + row.year + '</span>' +
-        '<span class="row-no">第 ' + row.no + ' 题</span>' +
+        '<span class="row-y">' + esc(row.year) + '</span>' +
+        '<span class="row-no">第 ' + esc(row.no) + ' 题</span>' +
         '<span class="chip">' + esc(row.type) + '</span>' +
         (dueLabel ? '<span class="due-tag' + (dueNow ? ' now' : '') + '">' + esc(dueLabel) + '</span>' : '') +
         (time ? '<span class="row-time">' + esc(time) + '</span>' : '') +
@@ -2524,7 +2535,7 @@ window.MathJax = {
       '<div class="inner">' +
         backHtml +
         '<div class="qbar">' +
-          '<span class="qy">' + q.year + ' · 第 ' + q.no + ' 题</span>' +
+          '<span class="qy">' + esc(q.year) + ' · 第 ' + esc(q.no) + ' 题</span>' +
           '<span class="chip">' + esc(q.type) + '</span>' +
           scoreHtml +
         '</div>' +
@@ -2673,8 +2684,8 @@ window.MathJax = {
       : '';
     var body =
       '<div class="row-top">' +
-        '<span class="row-y">' + row.year + '</span>' +
-        '<span class="row-no">第 ' + row.no + ' 题</span>' +
+        '<span class="row-y">' + esc(row.year) + '</span>' +
+        '<span class="row-no">第 ' + esc(row.no) + ' 题</span>' +
         '<span class="chip">' + esc(row.type) + '</span>' + volsChip + simChip +
       '</div>' +
       '<div class="row-s mtx"' + mkAttr(vol, q.id, 'stem') + '>' + esc(row.snippet) + '</div>' +
@@ -2684,7 +2695,7 @@ window.MathJax = {
       '</div>';
     var href = esc(buildHash(vol, 'q', { id: String(q.id) }));
     if (!pickable) return '<a class="row" href="' + href + '">' + body + '</a>';
-    return '<div class="row row-sel" data-qid="' + q.id + '" data-vol="' + vol + '">' +
+    return '<div class="row row-sel" data-qid="' + esc(q.id) + '" data-vol="' + esc(vol) + '">' +
       '<button type="button" class="rcheck' + (picked ? ' on' : '') + '" data-pick="1" aria-label="加入做题本" aria-pressed="' + (picked ? 'true' : 'false') + '">✓</button>' +
       '<a class="row-a" href="' + href + '">' + body + '</a>' +
     '</div>';
@@ -3398,7 +3409,7 @@ window.MathJax = {
                 '<span class="ex-pi-t">' + esc(it.q.year + ' ' + PAPERS[it.vol].n + ' 第 ' + it.q.no + ' 题 · ' + it.q.type) + '</span>' +
                 '<span class="ex-pi-m mtx"' + mkAttr(it.vol, it.id, 'stem') + '>' + esc(snippet(fixTex(it.q.stem), 56)) + '</span>' +
               '</span>' +
-              '<button type="button" class="ex-pi-x" data-rm="1" data-vol="' + it.vol + '" data-id="' + it.id + '" aria-label="移出已选">×</button>' +
+              '<button type="button" class="ex-pi-x" data-rm="1" data-vol="' + esc(it.vol) + '" data-id="' + esc(it.id) + '" aria-label="移出已选">×</button>' +
             '</div>';
           }).join('')
         : '<div class="ex-hint" style="margin:10px 0 0">还没有选题。在下面「自己选题」里勾选题目，或切到「系统推荐」让系统按错题本、收藏与学习记录推荐一组题。</div>';
@@ -3437,11 +3448,11 @@ window.MathJax = {
       var rows = shown.map(function (q) {
         var on = !!pickedSet[q.id];
         return '<label class="pickrow">' +
-          '<input type="checkbox" data-id="' + q.id + '"' + (on ? ' checked' : '') + '>' +
+          '<input type="checkbox" data-id="' + esc(q.id) + '"' + (on ? ' checked' : '') + '>' +
           '<span class="pickrow-b">' +
             '<span class="pickrow-t mtx"' + mkAttr(eVol, q.id, 'stem') + '>' + esc(snippet(fixTex(q.stem), 96)) + '</span>' +
             '<span class="pickrow-m">' +
-              '<span class="row-y">' + q.year + '</span> 第 ' + q.no + ' 题' +
+              '<span class="row-y">' + esc(q.year) + '</span> 第 ' + esc(q.no) + ' 题' +
               '<span class="chip">' + esc(q.type) + '</span>' +
               '<span class="chip">' + esc(q.kp) + '</span>' +
             '</span>' +
@@ -3543,7 +3554,7 @@ window.MathJax = {
             '<span class="rec-item-t mtx"' + mkAttr(it.vol, it.id, 'stem') + '>' + esc(snippet(fixTex(q.stem), 84)) + '</span>' +
             '<span class="rec-item-m">' +
               '<span class="rec-reason' + (it.kind === 'k' ? ' k' : '') + '">' + esc(it.reason) + '</span>' +
-              '<span class="row-y">' + q.year + '</span> ' + esc(PAPERS[it.vol].n) + ' 第 ' + q.no + ' 题' +
+              '<span class="row-y">' + esc(q.year) + '</span> ' + esc(PAPERS[it.vol].n) + ' 第 ' + esc(q.no) + ' 题' +
               '<span class="chip">' + esc(q.type) + '</span><span class="chip">' + esc(q.kp) + '</span>' +
             '</span>' +
           '</span>' +
@@ -4510,7 +4521,7 @@ window.MathJax = {
           '<button type="button" class="rev-exit" id="btn-exit">退出复习</button>' +
         '</div>' +
         '<div class="qbar">' +
-          '<span class="qy">' + q.year + ' · 第 ' + q.no + ' 题</span>' +
+          '<span class="qy">' + esc(q.year) + ' · 第 ' + esc(q.no) + ' 题</span>' +
           '<span class="chip">' + esc(q.type) + '</span>' +
           (q.score ? '<span class="qs">' + esc(q.score) + ' 分</span>' : '') +
         '</div>' +
