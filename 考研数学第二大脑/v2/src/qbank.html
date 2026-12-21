@@ -797,6 +797,10 @@ a.qm-note:hover { text-decoration: underline; }
   border-radius: var(--radius-lg);
   padding: 30px 34px 36px;
 }
+/* 做题本打印用单列表格：屏幕上看不出表格，打印时由 thead / tfoot / td 承担四边留白，
+   @page 边距为 0，浏览器就不会在页脚打印文档网址 */
+.ws-sheet { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ws-sheet > thead > tr > td, .ws-sheet > tfoot > tr > td, .ws-sheet > tbody > tr > td { padding: 0; vertical-align: top; }
 .ws-head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
 .ws-title { font-family: var(--font-display); font-size: 24px; font-weight: 700; letter-spacing: .04em; }
 .ws-sub { margin-top: 6px; font-size: 12px; color: var(--ink-3); }
@@ -855,7 +859,11 @@ a.qm-note:hover { text-decoration: underline; }
 .ws-ans-row { display: flex; align-items: flex-start; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line-soft); font-size: 13px; line-height: 1.8; break-inside: avoid; page-break-inside: avoid; }
 .ws-ans-row:last-child { border-bottom: 0; }
 .ws-ans-n { flex: none; width: 26px; font-family: var(--font-num); font-weight: 700; }
+.ws-ans-main { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.ws-ans-line { display: flex; align-items: flex-start; gap: 8px; }
+.ws-ans-k { flex: none; width: 30px; padding-top: 3px; font-size: 11px; letter-spacing: .08em; color: var(--ink-3); }
 .ws-ans-v { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ws-sol { flex: 1; min-width: 0; font-size: 13px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
 @media (max-width: 560px) { .rec-strats { grid-template-columns: 1fr 1fr; } }
 /* MathJax 排版后的公式容器：行内随文字基线，长公式不撑破容器 */
 .mtx mjx-container { margin: 0 !important; }
@@ -865,10 +873,15 @@ a.qm-note:hover { text-decoration: underline; }
    MathJax 注入的样式也是 !important，这里用更高的选择器优先级压过它 */
 mjx-container > mjx-assistive-mml, .mtx mjx-assistive-mml { display: none !important; }
 @media print {
-  @page { size: A4; margin: 15mm 14mm 16mm 14mm; }
+  /* 页面边距交给 .ws-sheet 的 thead / tfoot / td：@page margin 为 0 时
+     浏览器（Chrome / Edge 等）不会在纸张页脚打印左下角网址和页码 */
+  @page { size: A4; margin: 0; }
   html, body { background: #fff !important; color: #000 !important; padding: 0 !important; }
   body::before, .topbar, .toast, .no-print { display: none !important; }
   .ws { max-width: none; margin: 0; padding: 0; background: #fff !important; border: 0; border-radius: 0; color: #000 !important; }
+  .ws-sheet > thead > tr > td { height: 15mm; }
+  .ws-sheet > tfoot > tr > td { height: 16mm; }
+  .ws-sheet > tbody > tr > td { padding: 0 14mm; }
   .ws-head { border-bottom-color: #000; }
   .ws-title { font-size: 20pt; }
   .ws-sub, .ws-meta { color: #555 !important; font-size: 9pt; }
@@ -879,7 +892,9 @@ mjx-container > mjx-assistive-mml, .mtx mjx-assistive-mml { display: none !impor
   .ws-q { border-bottom-color: #bbb; }
   .ws-ans { border-top-color: #000; margin-top: 0; padding-top: 0; }
   .ws-ans-t { font-size: 15pt; }
-  .ws-ans-row { font-size: 10.5pt; border-bottom-color: #ccc; }
+  .ws-ans-row { font-size: 10.5pt; border-bottom-color: #ccc; break-inside: auto; page-break-inside: auto; }
+  .ws-ans-k { color: #555 !important; font-size: 9pt; }
+  .ws-sol { font-size: 10pt; line-height: 1.75; }
 }
 
 /* 主导航 */
@@ -3916,10 +3931,10 @@ window.MathJax = {
   var WS_ORDER_LABEL = { year: '按年份（旧→新）', newest: '按年份（新→旧）', type: '按题型' };
   function readWsOpts() {
     var raw = readRaw(WS_OPTS_KEY);
-    var out = { order: 'year', answers: false };
+    var out = { order: 'year', answers: true };
     if (raw && typeof raw === 'object') {
       if (WS_ORDER.indexOf(raw.order) !== -1) out.order = raw.order;
-      out.answers = !!raw.answers;
+      if (typeof raw.answers === 'boolean') out.answers = raw.answers;
     }
     return out;
   }
@@ -3943,6 +3958,34 @@ window.MathJax = {
       if (a.vol !== b.vol) return Number(a.vol) - Number(b.vol);
       return a.id - b.id;
     });
+  }
+
+  /* 做题本卷末的答案与解析：优先用 qbank-tex 的 LaTeX 原文，缺省回退题库纯文本 */
+  function plainAnswerOf(q) {
+    if (q.pending) return '暂无答案';
+    return q.answer || '暂无答案';
+  }
+  function plainSolutionOf(q) {
+    if (q.solution) return q.solution;
+    return q.pending ? '暂无解析（2027 年真题解析尚未收录）。' : '暂无解析';
+  }
+  function wsAnsRow(it, idx) {
+    var q = it.q;
+    var ansTex = texField(it.vol, it.id, 'answer');
+    var solTex = texField(it.vol, it.id, 'solution');
+    var ansText = ansTex ? ansTex : fixTex(plainAnswerOf(q));
+    var solText = solTex ? solTex : fixTex(plainSolutionOf(q));
+    return '<div class="ws-ans-row">' +
+      '<span class="ws-ans-n">' + (idx + 1) + '.</span>' +
+      '<div class="ws-ans-main">' +
+        '<div class="ws-ans-line"><span class="ws-ans-k">答案</span>' +
+          '<span class="ws-ans-v mtx"' + mkAttr(it.vol, it.id, 'answer') + '>' + esc(ansText) + '</span>' +
+        '</div>' +
+        '<div class="ws-ans-line"><span class="ws-ans-k">解析</span>' +
+          '<span class="ws-sol mtx"' + mkAttr(it.vol, it.id, 'solution') + '>' + esc(solText) + '</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
   }
 
   function renderPreview(r) {
@@ -3992,17 +4035,9 @@ window.MathJax = {
 
     var ansHtml = '';
     if (opts.answers) {
-      ansHtml = '<section class="ws-ans" aria-label="参考答案">' +
-        '<div class="ws-ans-t">参考答案</div>' +
-        items.map(function (it, idx) {
-          var q = it.q;
-          var t = texField(it.vol, it.id, 'answer');
-          var plain = q.pending ? '暂无答案' : (q.answer || '');
-          return '<div class="ws-ans-row">' +
-            '<span class="ws-ans-n">' + (idx + 1) + '.</span>' +
-            '<span class="ws-ans-v mtx"' + mkAttr(it.vol, it.id, 'answer') + '>' + esc(t ? t : fixTex(plain)) + '</span>' +
-          '</div>';
-        }).join('') +
+      ansHtml = '<section class="ws-ans" aria-label="参考答案与解析">' +
+        '<div class="ws-ans-t">参考答案与解析</div>' +
+        items.map(wsAnsRow).join('') +
       '</section>';
     }
 
@@ -4020,19 +4055,25 @@ window.MathJax = {
           }).join('') +
         '</span>' +
         '<span class="ws-tools"><label for="ws-order">顺序</label><select id="ws-order" class="ws-select">' + orderOpts + '</select></span>' +
-        '<button type="button" class="btn-s ws-ansbtn' + (opts.answers ? ' on' : '') + '" id="ws-answers" aria-pressed="' + (opts.answers ? 'true' : 'false') + '">' + (opts.answers ? '✓ 已附参考答案' : '附参考答案') + '</button>' +
+        '<button type="button" class="btn-s ws-ansbtn' + (opts.answers ? ' on' : '') + '" id="ws-answers" aria-pressed="' + (opts.answers ? 'true' : 'false') + '">' + (opts.answers ? '✓ 已附答案解析' : '附答案解析') + '</button>' +
         '<button type="button" class="ex-go" id="ws-export">导出 PDF</button>' +
         '<span class="imgtip">点「导出 PDF」后，在打印对话框的「目标」里选「另存为 PDF」</span>' +
       '</div>' +
       '<article class="ws" aria-label="做题本">' +
-        '<header class="ws-head">' +
-          '<div class="ws-title">考研数学真题做题本</div>' +
-          '<div class="ws-sub" id="ws-sub">' + esc(volNames) + ' · ' + esc(rangeText) + ' · 共 ' + items.length + ' 题 · 留白 ' + GAP_LABEL[gap] + '</div>' +
-          '<div class="ws-fill">' +
-            '<span>姓名 <i></i></span><span>日期 <i></i></span><span>用时 <i></i></span><span>得分 <i></i></span>' +
-          '</div>' +
-        '</header>' +
-        body + ansHtml +
+        '<table class="ws-sheet">' +
+          '<thead><tr><td aria-hidden="true"></td></tr></thead>' +
+          '<tfoot><tr><td aria-hidden="true"></td></tr></tfoot>' +
+          '<tbody><tr><td>' +
+            '<header class="ws-head">' +
+              '<div class="ws-title">考研数学真题做题本</div>' +
+              '<div class="ws-sub" id="ws-sub">' + esc(volNames) + ' · ' + esc(rangeText) + ' · 共 ' + items.length + ' 题 · 留白 ' + GAP_LABEL[gap] + '</div>' +
+              '<div class="ws-fill">' +
+                '<span>姓名 <i></i></span><span>日期 <i></i></span><span>用时 <i></i></span><span>得分 <i></i></span>' +
+              '</div>' +
+            '</header>' +
+            body + ansHtml +
+          '</td></tr></tbody>' +
+        '</table>' +
       '</article>';
 
     document.getElementById('ws-export').addEventListener('click', function () {

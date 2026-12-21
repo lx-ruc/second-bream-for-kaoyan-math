@@ -2,7 +2,7 @@
  * 「真题档案室」单文件网页冒烟测试（做题本：自助选题 / 系统推荐 / 预览 / 导出 PDF 流程）。
  * 跑法：node test-qbank-web.js（先在 v2 下 python3 build_qbank.py 产出 dist）
  * 覆盖：新库数据加载与旧 id 迁移、自助勾选、六种推荐策略与范围/题量、换一道/移除/采用与追加、
- *       预览页（留白/顺序/附参考答案/公式排版/标题）、导出 PDF 调用 window.print、本地持久化。
+ *       预览页（留白/顺序/附答案解析/公式排版/标题）、导出 PDF 调用 window.print、本地持久化。
  * Playwright 路径与 test-formula-web.js 同款：插件缓存候选 + 本机 chromium。
  */
 const path = require('path');
@@ -278,17 +278,30 @@ function ok(name, cond, extra) {
   }));
   ok('顺序切换：按年份（新→旧）并存本机', orderRes.stored && orderRes.stored.order === 'newest' && Number(orderRes2.firstY) >= 2025, { stored: orderRes.stored, first: orderRes2.firstY });
 
-  // 附参考答案
-  await page.click('#ws-answers');
-  await page.waitForTimeout(1200);
+  // 卷末默认附参考答案与解析
   const ans = await page.evaluate(() => ({
     has: !!document.querySelector('.ws-ans'),
+    title: document.querySelector('.ws-ans-t') ? document.querySelector('.ws-ans-t').textContent : '',
     rows: document.querySelectorAll('.ws-ans-row').length,
     btn: document.getElementById('ws-answers').textContent,
     card: document.querySelectorAll('.ws-q').length,
     texts: Array.from(document.querySelectorAll('.ws-ans-v')).map(el => el.textContent.trim()),
+    sols: Array.from(document.querySelectorAll('.ws-sol')).map(el => el.textContent.trim()),
+    solMj: document.querySelectorAll('.ws-sol mjx-container').length,
+    solRaw: Array.from(document.querySelectorAll('.ws-sol')).filter(el => /\$/.test(el.textContent)).length,
   }));
-  ok('附参考答案：新增答案段与题数一致、每题为选项字母（2027 未公布标暂无答案）', ans.has && ans.rows === ans.card && /已附参考答案/.test(ans.btn) && ans.texts.every(t => /^([A-D]|暂无答案)$/.test(t)), ans);
+  ok('卷末默认附参考答案与解析：答案/解析行数与题数一致', ans.has && ans.title === '参考答案与解析' && ans.rows === ans.card && ans.sols.length === ans.card && /已附答案解析/.test(ans.btn), { has: ans.has, title: ans.title, rows: ans.rows, card: ans.card, sols: ans.sols.length, btn: ans.btn });
+  ok('答案格式：选项字母（2027 未公布标暂无答案）', ans.texts.length === ans.card && ans.texts.every(t => /^([A-D]|暂无答案)$/.test(t)), ans.texts.slice(0, 5));
+  ok('解析内容：每题有文字、公式已排版且无残留 $', ans.sols.every(t => t.length > 0) && ans.solMj > 0 && ans.solRaw === 0, { solMj: ans.solMj, solRaw: ans.solRaw, first: ans.sols[0] && ans.sols[0].slice(0, 30) });
+
+  // 开关：关闭后再打开，选择存本机
+  await page.click('#ws-answers');
+  await page.waitForTimeout(600);
+  const ansOff = await page.evaluate(() => ({ has: !!document.querySelector('.ws-ans'), btn: document.getElementById('ws-answers').textContent, stored: JSON.parse(localStorage.getItem('ekb.qbank.ws.v1') || 'null') }));
+  await page.click('#ws-answers');
+  await page.waitForTimeout(1200);
+  const ansOn = await page.evaluate(() => ({ has: !!document.querySelector('.ws-ans'), btn: document.getElementById('ws-answers').textContent }));
+  ok('附答案解析开关：可关闭再打开并记住选择', !ansOff.has && ansOff.btn === '附答案解析' && ansOff.stored && ansOff.stored.answers === false && ansOn.has && /已附答案解析/.test(ansOn.btn), { ansOff, ansOn });
 
   // 导出 PDF：点一下 window.print 被调用（打印前公式已就绪）
   await page.click('#ws-export');
