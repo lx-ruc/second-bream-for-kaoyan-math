@@ -1,0 +1,58 @@
+<view class="qb">
+  <view wx:if="{{missing}}" class="empty">没有找到这道题，可能题库数据已更新，请返回重试。</view>
+
+  <block wx:else>
+    <view class="qb-qbar">
+      <text class="qb-qy">{{q.year}} · 第 {{q.no}} 题</text>
+      <text class="chip">{{q.type}}</text>
+      <text wx:if="{{q.srcPaper}}" class="chip">{{q.srcPaper}}</text>
+      <text wx:if="{{q.pending}}" class="chip">暂无答案</text>
+      <text wx:if="{{q.score}}" class="qb-qs">{{q.score}} 分</text>
+    </view>
+
+    <view class="qb-qcard">
+      <text class="qb-stem">{{q.stem}}</text>
+      <view wx:if="{{options.length}}" class="qb-opts">
+        <view wx:for="{{options}}" wx:key="k" class="qb-opt {{item.on ? 'on' : ''}}">
+          <text class="qb-opt-k">{{item.k}}</text>
+          <text class="qb-opt-v">{{item.v}}</text>
+        </view>
+      </view>
+      <view wx:if="{{atoms.length}}" class="qb-atoms">
+        <text class="qb-atoms-k">对应大纲考点</text>
+        <text wx:for="{{atoms}}" wx:key="id" class="qb-atom">{{item.text}}</text>
+      </view>
+    </view>
+
+    <view class="qb-qmeta">
+      <text class="qb-qm-ch">{{q.chapter}}</text>
+      <text class="qb-qm-kp">{{q.kp}}</text>
+    </view>
+
+    <view class="qb-ansbar">
+      <view class="qb-ab {{showAns ? 'on' : ''}}" bindtap="toggleAns">{{showAns ? '收起答案' : '查看答案'}}</view>
+      <view class="qb-ab {{showSol ? 'on' : ''}}" bindtap="toggleSol">{{showSol ? '收起解析' : '查看解析'}}</view>
+    </view>
+
+    <view wx:if="{{showAns}}" class="qb-card">
+      <text class="qb-card-k">答案</text>
+      <text class="qb-ans-t">{{q.answer}}</text>
+    </view>
+
+    <view wx:if="{{showSol}}" class="qb-card">
+      <text class="qb-card-k">解析</text>
+      <text class="qb-sol-t">{{q.solution}}</text>
+    </view>
+
+    <view class="qb-acts">
+      <view class="qb-act {{fav ? 'on' : ''}}" bindtap="toggleFav">{{fav ? '★ 已收藏' : '☆ 收藏'}}</view>
+      <view class="qb-act {{wrong ? 'on' : ''}}" bindtap="toggleWrong">{{wrong ? '✓ 已记错题' : '＋ 记入错题本'}}</view>
+    </view>
+
+    <view class="qb-nav">
+      <view class="qb-nb {{hasPrev ? '' : 'off'}}" bindtap="goPrev">‹ 上一题</view>
+      <view class="qb-nb main" bindtap="goRandom">{{randomMode ? '换一题' : '随机一题'}}</view>
+      <view class="qb-nb {{hasNext ? '' : 'off'}}" bindtap="goNext">下一题 ›</view>
+    </view>
+  </block>
+</view>

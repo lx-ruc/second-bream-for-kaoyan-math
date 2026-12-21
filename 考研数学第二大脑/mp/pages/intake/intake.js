@@ -2,6 +2,7 @@ const E = require('../../utils/engine.js');
 const S = require('../../utils/store.js');
 const IMG = require('../../utils/img.js');
 const OCR = require('../../utils/ocr.js');
+const QB = require('../../utils/qbank.js');
 // 启发层的判据/权重/阈值/免责声明（skill assessment-rubric.json 原样转录）
 const RUBRIC = require('../../data/rubric.js');
 
@@ -276,6 +277,13 @@ Page({
     if (!o) return;
     this.setData({ text: o.stem });
     this.loadKp(o.kp);
+  },
+
+  /** 历年真题库（三卷分包首页）：跟当前卷走。 */
+  goBank() {
+    const vol = this.data.vol || '1';
+    QB.writeVol(wx, vol);
+    wx.navigateTo({ url: QB.homeOf(vol) });
   },
 
   /** 跳到真题详情页（分包）：题干自己想过一遍再看答案与解析，顺序不能反 */

@@ -1,0 +1,88 @@
+<view class="qb">
+  <!-- 顶栏品牌 -->
+  <view class="qb-top">
+    <view class="qb-brand">
+      <view class="qb-logo">真</view>
+      <view class="qb-brand-t">
+        <text class="qb-brand-k">真题档案室</text>
+        <text class="qb-brand-s">{{stats.from}}–{{stats.to}} · {{paperName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 卷别切换 -->
+  <view class="seg">
+    <view wx:for="{{papers}}" wx:key="k" class="item {{vol === item.k ? 'on' : ''}}"
+          data-k="{{item.k}}" bindtap="switchVol">{{item.n}}</view>
+  </view>
+
+  <!-- 英雄区 -->
+  <view class="qb-hero">
+    <text class="qb-hero-k">考研数学真题档案</text>
+    <text class="qb-hero-t">{{stats.from}}–{{stats.to}} 历年真题与解析</text>
+    <text class="qb-hero-d">按章节、考点、年份整理，含答案与完整解析（2027 年扫描版暂无答案）。{{paperName}}共 {{stats.questions}} 道真题。</text>
+    <view class="qb-stats">
+      <view class="qb-stat">
+        <text class="qb-stat-n">{{stats.span}}</text>
+        <text class="qb-stat-u">个年份</text>
+      </view>
+      <view class="qb-stat">
+        <text class="qb-stat-n">{{stats.questions}}</text>
+        <text class="qb-stat-u">道真题</text>
+      </view>
+      <view class="qb-stat">
+        <text class="qb-stat-n">{{stats.chapters}}</text>
+        <text class="qb-stat-u">个章节</text>
+      </view>
+      <view class="qb-stat">
+        <text class="qb-stat-n">{{stats.kps}}</text>
+        <text class="qb-stat-u">个考点</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="qb-tiles">
+    <view class="qb-tile dark" bindtap="goBrowse">
+      <text class="qb-tile-k">按章节考点</text>
+      <text class="qb-tile-t">章节 → 考点 → 题目</text>
+    </view>
+    <view class="qb-tile" bindtap="goSearch">
+      <text class="qb-tile-k">搜索题目</text>
+      <text class="qb-tile-t">题干 · 年份 · 考点</text>
+    </view>
+    <view class="qb-tile" bindtap="goRandom">
+      <text class="qb-tile-k">随机抽一题</text>
+      <text class="qb-tile-t">抽一道真题练手</text>
+    </view>
+    <view class="qb-tile" data-mode="fav" bindtap="goList">
+      <text class="qb-tile-k">我的收藏</text>
+      <text class="qb-tile-t">{{favCount}} 道</text>
+    </view>
+    <view class="qb-tile" data-mode="wrong" bindtap="goList">
+      <text class="qb-tile-k">错题本</text>
+      <text class="qb-tile-t">{{wrongCount}} 道</text>
+    </view>
+    <view class="qb-tile" data-mode="seen" bindtap="goList">
+      <text class="qb-tile-k">学习记录</text>
+      <text class="qb-tile-t">{{seenCount}} 道最近看过</text>
+    </view>
+  </view>
+
+  <!-- 年份书架 -->
+  <view class="qb-sec-row">
+    <text class="qb-sec-t">按年份刷题</text>
+    <text class="qb-sec-s">{{stats.from}}–{{stats.to}} 共 {{stats.span}} 张卷</text>
+  </view>
+  <view class="bk-grid">
+    <view wx:for="{{years}}" wx:key="y" class="bk tn{{item.tone}}" data-y="{{item.y}}" bindtap="goYear">
+      <view class="bk-spine"></view>
+      <view class="bk-cover">
+        <text class="bk-y">{{item.y}}</text>
+        <text class="bk-n">{{item.n}} 题</text>
+      </view>
+      <view class="bk-edge"></view>
+    </view>
+  </view>
+  <text class="qb-foot">数据：{{stats.from}}–{{stats.to}} 考研数学真题 · 章节 / 考点 / 年份三级整理</text>
+</view>

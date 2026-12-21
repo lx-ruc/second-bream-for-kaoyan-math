@@ -1,0 +1,27 @@
+<view class="qb">
+  <view class="qb-head">
+    <text class="qb-kicker">按章节 · 考点</text>
+    <text class="qb-h1">{{paperName}} · {{totalQ}} 题</text>
+    <text class="qb-lede">共 {{chapterCount}} 章 {{kpCount}} 个考点。点开章节，选考点进入题目列表。</text>
+  </view>
+
+  <view wx:for="{{chapters}}" wx:for-item="ch" wx:key="chapterId" class="qb-ch">
+    <view class="qb-ch-head" data-id="{{ch.chapterId}}" bindtap="toggleChap">
+      <view class="qb-ch-l">
+        <text class="qb-ch-sub">{{ch.subject}}</text>
+        <text class="qb-ch-name">{{ch.chapter}}</text>
+      </view>
+      <view class="qb-ch-r">
+        <text class="qb-ch-count">{{ch.questionCount}} 题</text>
+        <text class="qb-ch-act">{{ch.open ? '收起' : '展开'}}</text>
+      </view>
+    </view>
+    <view wx:if="{{ch.open}}" class="qb-kps">
+      <view wx:for="{{ch.kps}}" wx:for-item="kp" wx:key="kpId" class="qb-kp"
+            data-chap="{{ch.chapterId}}" data-kp="{{kp.kpId}}" bindtap="goKp">
+        <text class="qb-kp-name">{{kp.kp}}</text>
+        <text class="qb-kp-count">{{kp.questionCount}} 题 ›</text>
+      </view>
+    </view>
+  </view>
+</view>

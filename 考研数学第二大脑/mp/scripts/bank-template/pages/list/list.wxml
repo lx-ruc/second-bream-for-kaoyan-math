@@ -1,0 +1,27 @@
+<view class="qb">
+  <view class="qb-head">
+    <text class="qb-kicker">{{kicker}}</text>
+    <text class="qb-h1">{{title}}</text>
+    <text class="qb-lede">{{sub}}</text>
+  </view>
+
+  <view wx:if="{{rows.length}}" class="qb-rows">
+    <view wx:for="{{rows}}" wx:key="id" class="qb-row" data-id="{{item.id}}" bindtap="goQuestion">
+      <view class="qb-row-top">
+        <text class="qb-row-y">{{item.year}}</text>
+        <text class="qb-row-no">第 {{item.no}} 题</text>
+        <text class="chip">{{item.type}}</text>
+        <text wx:if="{{item.srcPaper}}" class="chip">{{item.srcPaper}}</text>
+        <text wx:if="{{item.time}}" class="qb-row-time">{{item.time}}</text>
+      </view>
+      <text class="qb-row-s">{{item.snippet}}</text>
+      <view wx:if="{{item.kp}}" class="qb-row-m">
+        <text class="qb-row-c">{{item.chapter}}</text>
+        <text class="qb-row-k">{{item.kp}}</text>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">{{emptyText}}</view>
+
+  <text wx:if="{{more}}" class="qb-more">仅显示前 {{shown}} 条，共 {{total}} 条。</text>
+</view>

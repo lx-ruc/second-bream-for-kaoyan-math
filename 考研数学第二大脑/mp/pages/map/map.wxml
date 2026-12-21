@@ -5,6 +5,14 @@
     <text class="lede">逐考点三个口径并列：近6年（2021-2026）看现在考不考，09-26（2009-2026）看现行大纲下累计考了多少，87-26（1987-2026）看四十年累计——其中 1987-2008 那 22 年是按题面逐题判定补上的，可信度弱一档。{{goneCount}} 个考点近六年已停考，{{totalCount - arcCovered}} 个四十年一次没考。</text>
   </view>
 
+  <view class="bank-entry" bindtap="goBank">
+    <view class="bank-entry-l">
+      <text class="bank-entry-k">历年真题库</text>
+      <text class="bank-entry-t">1987–2026 · 按章节 / 考点 / 年份 / 搜题</text>
+    </view>
+    <text class="bank-entry-a">去刷题 →</text>
+  </view>
+
   <view class="fx-entry" bindtap="goFormula">
     <view class="fx-entry-l">
       <text class="fx-entry-k">公式随身看</text>

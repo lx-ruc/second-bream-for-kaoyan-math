@@ -10,6 +10,14 @@
           data-v="{{item.k}}" bindtap="onVol">{{item.n}}</view>
   </view>
 
+  <view class="bank-entry" bindtap="goBank">
+    <view class="bank-entry-l">
+      <text class="bank-entry-k">历年真题库</text>
+      <text class="bank-entry-t">1987–2026 · 按章节 / 考点 / 年份 / 搜题</text>
+    </view>
+    <text class="bank-entry-a">去刷题 →</text>
+  </view>
+
   <!-- 1. 拍照识题：拍照是主路径，必须一眼看见 -->
   <view class="card shoot">
     <text class="sec">这道题从哪来</text>

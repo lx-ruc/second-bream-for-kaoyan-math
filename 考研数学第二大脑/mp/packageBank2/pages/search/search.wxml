@@ -1,0 +1,41 @@
+<view class="qb">
+  <view class="qb-head">
+    <text class="qb-kicker">搜题</text>
+    <text class="qb-h1">{{paperName}} · 题库搜索</text>
+    <text class="qb-lede">输入题干关键词、年份、题号或考点名称；多个关键词用空格分隔。例如：极限 连续、2024、中值定理。</text>
+  </view>
+
+  <view class="qb-sbox">
+    <input class="qb-sinput" value="{{kw}}" placeholder="输入关键词搜题" confirm-type="search"
+           bindinput="onKw" bindconfirm="run" />
+    <text wx:if="{{kw}}" class="qb-sclear" bindtap="clear">清空</text>
+  </view>
+
+  <view class="qb-types">
+    <text wx:for="{{types}}" wx:key="*this" class="qb-type {{type === item ? 'on' : ''}}"
+          data-t="{{item}}" bindtap="pickType">{{item}}</text>
+  </view>
+
+  <view wx:if="{{searched}}">
+    <text class="qb-sres-t">找到 {{total}} 道题</text>
+    <view wx:if="{{rows.length}}" class="qb-rows">
+      <view wx:for="{{rows}}" wx:key="id" class="qb-row" data-id="{{item.id}}" bindtap="goQuestion">
+        <view class="qb-row-top">
+          <text class="qb-row-y">{{item.year}}</text>
+          <text class="qb-row-no">第 {{item.no}} 题</text>
+          <text class="chip">{{item.type}}</text>
+          <text wx:if="{{item.srcPaper}}" class="chip">{{item.srcPaper}}</text>
+        </view>
+        <text class="qb-row-s">{{item.snippet}}</text>
+        <view wx:if="{{item.kp}}" class="qb-row-m">
+          <text class="qb-row-c">{{item.chapter}}</text>
+          <text class="qb-row-k">{{item.kp}}</text>
+        </view>
+      </view>
+    </view>
+    <view wx:else class="empty">没有匹配的题目，换个关键词或题型试试。</view>
+    <text wx:if="{{more}}" class="qb-more">仅显示前 {{shown}} 条，共 {{total}} 条，请补充关键词缩小范围。</text>
+  </view>
+
+  <view wx:else class="empty">输入关键词后自动搜索，也可以点上方题型筛选。</view>
+</view>

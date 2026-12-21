@@ -1,6 +1,7 @@
 const E = require('../../utils/engine.js');
 const ST = require('../../utils/syllabus-tree.js');
 const DEC = require('../../utils/decade.js');
+const QB = require('../../utils/qbank.js');
 
 const VOLS = [
   { k: '1', n: '数学一' },
@@ -57,6 +58,7 @@ Page({
     const v = e.currentTarget.dataset.v;
     if (v === this.data.vol) return;
     wx.setStorageSync('ekb.vol', v);
+    QB.writeVol(wx, v);
     this.setData({ vol: v, open: '', detail: null });
     this.build(v);
     this.buildDecade(v);
@@ -204,6 +206,13 @@ Page({
   /** 公式随身看（分包页面）。卷别在那边用独立的 ekb.paper，不影响本页 ekb.vol。 */
   goFormula() {
     wx.navigateTo({ url: '/packageFormula/pages/deck/deck' });
+  },
+
+  /** 历年真题库（三卷分包首页）：按当前卷跳对应分包。 */
+  goBank() {
+    const vol = this.data.vol || '1';
+    QB.writeVol(wx, vol);
+    wx.navigateTo({ url: QB.homeOf(vol) });
   },
 
   copyUrl() {

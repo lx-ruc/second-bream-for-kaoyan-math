@@ -1,0 +1,1055 @@
+{
+  "Kf4e5ed03": {
+    "tagline": "行列式是方阵可逆性、秩与特征值判定的共同基础",
+    "related": [
+      "K6df0d75f",
+      "K0aad9364",
+      "K9bda6360"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "基本性质：$\\lvert A^{\\mathrm{T}}\\rvert=\\lvert A\\rvert$，$\\lvert \\lambda A\\rvert=\\lambda^n\\lvert A\\rvert$，$\\lvert AB\\rvert=\\lvert A\\rvert\\lvert B\\rvert$，$\\lvert A^{-1}\\rvert=\\lvert A\\rvert^{-1}$，$\\lvert A^*\\rvert=\\lvert A\\rvert^{n-1}$。",
+          "按行（列）展开：$\\lvert A\\rvert=\\sum_{j=1}^{n}a_{ij}A_{ij}$，$\\textstyle A_{ij}=(-1)^{i+j}M_{ij}$；异行展开之和为零：$\\sum_{j=1}^{n}a_{kj}A_{ij}=0$（$k\\ne i$）。",
+          "伴随矩阵联系：$AA^*=A^*A=\\lvert A\\rvert E$；$\\textstyle A^*$ 的第 $i$ 行第 $j$ 列元素为 $\\textstyle A_{ji}$，即 $\\textstyle A^*$ 由代数余子式转置排成。",
+          "范德蒙德行列式：$\\begin{vmatrix}1&1&\\cdots&1\\\\x_1&x_2&\\cdots&x_n\\\\\\vdots&\\vdots&&\\vdots\\\\x_1^{n-1}&x_2^{n-1}&\\cdots&x_n^{n-1}\\end{vmatrix}=\\prod_{1\\le j<i\\le n}(x_i-x_j)$。",
+          "三角与分块：上（下）三角行列式等于主对角线元素之积；$\\begin{vmatrix}A&B\\\\0&D\\end{vmatrix}=\\lvert A\\rvert\\lvert D\\rvert$，一般分块行列式不能直接拆成 $\\lvert A\\rvert\\lvert D\\rvert-\\lvert B\\rvert\\lvert C\\rvert$。",
+          "行（列）和相等模型：若每行（列）元素之和均为 $s$，把所有列加到第一列，提出公因式 $s$ 后第一列全为 $\\textstyle 1$，再化三角计算。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到具体数字行列式，先用行（列）变换化上三角，或制造行（列）和相等、成比例、零行后再展开。",
+          "见到 $\\textstyle A_{11}+A_{21}+A_{31}$ 型代数余子式之和，把对应列替换为 $(1,1,1)^{\\mathrm{T}}$ 后求行列式；一般 $\\sum_j k_jA_{ij}$ 把第 $i$ 行换为 $(k_1,\\cdots,k_n)$。",
+          "见到 $\\lvert A\\rvert$ 与 $\\textstyle A^*$、$\\textstyle A^{-1}$、$A^{\\mathrm{T}}$ 混合，先统一化为 $\\lvert A\\rvert$ 的幂：$\\lvert A^*\\rvert=\\lvert A\\rvert^{n-1}$、$\\lvert kA\\rvert=k^n\\lvert A\\rvert$。",
+          "见到 $n$ 阶抽象行列式，用按行（列）展开、加边法或递推 $\\textstyle D_n=aD_{n-1}+bD_{n-2}$；爪型行列式用行（列）消元化三角。",
+          "见到含参数行列式等于零的条件，先化三角再令主对角线至少一个因子为零，注意讨论参数取值的各种情形。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\lvert A+B\\rvert\\ne\\lvert A\\rvert+\\lvert B\\rvert$；$\\lvert kA\\rvert=k^n\\lvert A\\rvert$ 的指数是阶数 $n$，$\\lvert A^*\\rvert=\\lvert A\\rvert^{n-1}$ 的指数是 $\\textstyle n-1$，两者不要混淆。",
+          "代数余子式带符号 $\\textstyle (-1)^{i+j}$，且 $\\textstyle a^*_{ij}=A_{ji}$ 下标互换；求 $\\textstyle A^*$ 时不要把余子式按原位置直接排。",
+          "初等行变换中互换两行行列式反号，某行乘 $k$ 需提出因子 $k$，只有倍加变换不改变行列式；非方阵没有行列式。"
+        ]
+      }
+    ]
+  },
+  "K985c2677": {
+    "tagline": "矩阵乘法、转置、逆与初等变换是后续计算的运算基础",
+    "related": [
+      "K6df0d75f",
+      "K0aad9364",
+      "K08a5efb8"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "乘法不交换、不消去：一般 $AB\\ne BA$，$\\textstyle AB=0$ 推不出 $\\textstyle A=0$ 或 $\\textstyle B=0$；但 $(AB)^{\\mathrm{T}}=B^{\\mathrm{T}}A^{\\mathrm{T}}$，$\\textstyle (AB)^{-1}=B^{-1}A^{-1}$。",
+          "转置、伴随与逆：$(A^{\\mathrm{T}})^{\\mathrm{T}}=A$，$(A+B)^{\\mathrm{T}}=A^{\\mathrm{T}}+B^{\\mathrm{T}}$，$(A^*)^*=\\lvert A\\rvert^{n-2}A$，$(A^*)^{-1}=(A^{-1})^*=\\frac{1}{\\lvert A\\rvert}A$。",
+          "初等变换与初等矩阵：对 $A$ 做一次初等行（列）变换等于左（右）乘相应初等矩阵；初等矩阵均可逆，互换、倍乘、倍加三类对应行列式因子分别为 $\\textstyle -1,k,1$。",
+          "方阵幂与多项式：若 $A=P\\Lambda P^{-1}$，则 $A^k=P\\Lambda^kP^{-1}$，$f(A)=Pf(\\Lambda)P^{-1}$；若 $\\textstyle A^2=A$ 则 $\\textstyle A^k=A$，特征值只能为 $\\textstyle 0$ 或 $\\textstyle 1$。",
+          "可交换时才能用二项式：若 $\\textstyle AB=BA$，则 $(A+B)^m=\\sum_{k=0}^{m}C_m^kA^kB^{m-k}$；否则一般不能展开。",
+          "分块矩阵：$\\begin{pmatrix}A&0\\\\0&B\\end{pmatrix}^k=\\begin{pmatrix}A^k&0\\\\0&B^k\\end{pmatrix}$，$\\begin{pmatrix}A&0\\\\0&B\\end{pmatrix}^{-1}=\\begin{pmatrix}A^{-1}&0\\\\0&B^{-1}\\end{pmatrix}$；分块乘法按矩阵乘法规则并注意左右顺序。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到 $\\textstyle AB=0$ 或 $\\textstyle AB=BA$ 的抽象等式，用列向量线性组合表示 $\\textstyle AB$，或移项因式分解为 $\\textstyle (A-E)(B-E)=E$ 等恒等式。",
+          "见到解矩阵方程 $\\textstyle AX+B=C$，先判断 $A$ 可逆再左乘 $\\textstyle A^{-1}$ 得 $\\textstyle X=A^{-1}(C-B)$；若 $A$ 不可逆则设未知元素转化为线性方程组。",
+          "见到求 $\\textstyle A^n$，优先求特征值并对角化，或计算 $\\textstyle A^2,A^3$ 找规律；秩 $\\textstyle 1$ 矩阵 $A=\\alpha\\beta^{\\mathrm{T}}$ 用 $A^n=(\\beta^{\\mathrm{T}}\\alpha)^{n-1}A$。",
+          "见到求逆与初等变换结合，用 $(A\\mid E)\\xrightarrow{\\text{行变换}}(E\\mid A^{-1})$；见到 $\\textstyle PAQ=B$ 可用初等矩阵表示变换或反解。",
+          "见到 $\\textstyle f(A)=0$，用带余除法把 $\\textstyle A^n$ 降次，或由 $f(\\lambda)=0$ 确定 $A$ 的可能特征值再逐一验证。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$(A+B)^{-1}\\ne A^{-1}+B^{-1}$；$\\textstyle (A+B)^2=A^2+AB+BA+B^2$ 仅在 $\\textstyle AB=BA$ 时才等于 $\\textstyle A^2+2AB+B^2$。",
+          "$\\textstyle (AB)^{-1}=B^{-1}A^{-1}$、$(AB)^{\\mathrm{T}}=B^{\\mathrm{T}}A^{\\mathrm{T}}$ 的顺序不能颠倒；$\\textstyle AB=0$ 不说明 $A$ 或 $B$ 为零矩阵。",
+          "由 $\\textstyle A^2=A$ 不能推出 $\\textstyle A=E$ 或 $A$ 可逆，幂等矩阵可能奇异；同理 $\\textstyle A^2=0$ 也不能推出 $\\textstyle A=0$。"
+        ]
+      }
+    ]
+  },
+  "K6df0d75f": {
+    "tagline": "伴随矩阵与逆矩阵的核心恒等式及可逆性判定",
+    "related": [
+      "Kf4e5ed03",
+      "K985c2677",
+      "K0aad9364"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "核心恒等式：$AA^*=A^*A=\\lvert A\\rvert E$；当 $\\lvert A\\rvert\\ne0$ 时 $A^{-1}=\\frac{1}{\\lvert A\\rvert}A^*$，$A^*=\\lvert A\\rvert A^{-1}$。",
+          "可逆的等价条件：$A$ 可逆 $\\iff \\lvert A\\rvert\\ne0 \\iff r(A)=n \\iff$ 特征值均不为 $0 \\iff Ax=0$ 只有零解 $\\iff$ 列（行）向量组线性无关。",
+          "运算性质：$\\textstyle (AB)^{-1}=B^{-1}A^{-1}$，$(A^{\\mathrm{T}})^{-1}=(A^{-1})^{\\mathrm{T}}$，$(kA)^{-1}=\\frac{1}{k}A^{-1}$；$\\lvert A^*\\rvert=\\lvert A\\rvert^{n-1}$，$(A^*)^*=\\lvert A\\rvert^{n-2}A$（$n\\ge2$）。",
+          "伴随矩阵的秩：$r(A^*)=\\begin{cases}n,&r(A)=n\\\\1,&r(A)=n-1\\\\0,&r(A)\\le n-2\\end{cases}$。",
+          "特征值视角：若 $\\lambda\\ne0$ 是 $A$ 的特征值，则 $\\lambda^{-1}$ 是 $\\textstyle A^{-1}$ 的特征值，$\\frac{\\lvert A\\rvert}{\\lambda}$ 是 $\\textstyle A^*$ 的特征值。",
+          "二阶伴随公式：$\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}^{-1}=\\frac{1}{ad-bc}\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$，$A^*=\\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到「$A$ 与 $\\textstyle E-A$ 均可逆」的化简题，把 $\\textstyle E-A$ 整体看作矩阵，利用 $\\textstyle A(E-A)^{-1}$ 等恒等式整理出目标矩阵。",
+          "见到具体 $\\textstyle 2$ 阶或 $\\textstyle 3$ 阶矩阵求逆，$\\textstyle 2$ 阶用主对角互换、副对角变号公式，$\\textstyle 3$ 阶用 $(A\\mid E)$ 行变换或 $A^{-1}=\\frac{1}{\\lvert A\\rvert}A^*$。",
+          "见到抽象多项式等式 $\\textstyle A^2-A-2E=0$，因式分解求逆：由 $\\textstyle A(A-E)=2E$ 得 $A^{-1}=\\frac{1}{2}(A-E)$。",
+          "见到 $\\textstyle r(A)=n-1$ 求 $\\textstyle A^*$ 或 $\\textstyle A^*x=b$，利用 $\\textstyle r(A^*)=1$ 且 $\\textstyle A^*$ 的每行都是 $\\textstyle Ax=0$ 的解；当 $\\lvert A\\rvert\\ne0$ 时 $\\textstyle A^*x=b$ 化为 $\\lvert A\\rvert x=Ab$。",
+          "见到含 $\\textstyle A^{-1}$、$\\textstyle A^*$ 的方程，两边同乘 $A$ 或 $\\lvert A\\rvert$ 消去伴随与逆，化为关于 $A$ 的多项式方程。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle A^*$ 的元素是 $\\textstyle a^*_{ij}=A_{ji}$，即代数余子式要转置排列，不是按原位置直接填入。",
+          "$\\lvert A^*\\rvert=\\lvert A\\rvert^{n-1}$ 与 $(A^*)^*=\\lvert A\\rvert^{n-2}A$ 只对 $n\\ge2$ 使用；$\\textstyle n=1$ 时约定 $\\textstyle A^*=1$，不要套公式。",
+          "$\\textstyle AB=E$ 对同阶方阵可推出 $\\textstyle BA=E$，非方阵只有单侧逆；$\\textstyle AB=AC$ 只有 $A$ 可逆时才能约去 $A$。"
+        ]
+      }
+    ]
+  },
+  "K0aad9364": {
+    "tagline": "秩是描述矩阵行（列）向量组线性无关程度的核心不变量",
+    "related": [
+      "K985c2677",
+      "Kc106a40c",
+      "K7d6f5725"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "等价定义：$\\textstyle r(A)$ 等于行秩、列秩、最高阶非零子式的阶数，也等于行阶梯形中非零行的个数；初等变换不改变秩。",
+          "基本不等式：$0\\le r(A_{m\\times n})\\le\\min\\{m,n\\}$；$r(A+B)\\le r(A)+r(B)$；$r(AB)\\le\\min\\{r(A),r(B)\\}$；若 $\\textstyle AB=0$ 则 $r(A)+r(B)\\le n$。",
+          "可逆变换与转置：$\\textstyle P,Q$ 可逆时 $\\textstyle r(PA)=r(AQ)=r(PAQ)=r(A)$；$r(A^{\\mathrm{T}})=r(A)$，$r(A^{\\mathrm{T}}A)=r(AA^{\\mathrm{T}})=r(A)$。",
+          "分块矩阵：$r\\begin{pmatrix}A&0\\\\0&B\\end{pmatrix}=r(A)+r(B)$；$r\\begin{pmatrix}A&C\\\\0&B\\end{pmatrix}\\ge r(A)+r(B)$，一般取不到等号。",
+          "方程组的秩：$\\textstyle Ax=0$ 的解空间维数为 $\\textstyle n-r(A)$；$\\textstyle Ax=b$ 有解 $\\iff r(A)=r(A,b)$。",
+          "秩 $\\textstyle 1$ 矩阵：若 $A=\\alpha\\beta^{\\mathrm{T}}$（$\\alpha,\\beta$ 非零），则 $\\textstyle r(A)=1$，$A^2=(\\beta^{\\mathrm{T}}\\alpha)A$，$A$ 的特征值为 $\\beta^{\\mathrm{T}}\\alpha$ 与 $\\textstyle 0$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到具体矩阵求秩，用初等行变换化行阶梯形数非零行；含参数时按阶梯形中零行出现的条件分类讨论。",
+          "见到 $\\textstyle AB=0$，立即写出 $r(A)+r(B)\\le n$，并结合 $B$ 的每一列都是 $\\textstyle Ax=0$ 的解来估计 $\\textstyle r(B)$。",
+          "见到 $A$ 列满秩（$\\textstyle r(A)=n$）或 $\\textstyle r(AB)=r(B)$，用 $AB=0\\Rightarrow B=0$，或判断 $B$ 的列向量组能否由 $A$ 的列向量组表示。",
+          "见到分块矩阵求秩，用行（列）变换消去非对角块化为块对角，再数两块秩之和。",
+          "见到 $\\textstyle r(A)=1$，写成 $A=\\alpha\\beta^{\\mathrm{T}}$，立即得 $A^2=(\\beta^{\\mathrm{T}}\\alpha)A$、特征值及 $\\textstyle A^n$。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle r(A+B)$ 只能确定 $r(A+B)\\le r(A)+r(B)$ 与 $r(A+B)\\ge\\lvert r(A)-r(B)\\rvert$，不能想当然地认为等于两者之和或较大者。",
+          "$\\textstyle r(AB)$ 可小于 $\\textstyle r(A)$ 与 $\\textstyle r(B)$；只有 $A$ 列满秩时 $\\textstyle r(AB)=r(B)$，只有 $B$ 行满秩时 $\\textstyle r(AB)=r(A)$。",
+          "块对角矩阵的秩等于两块秩之和，但 $\\begin{pmatrix}A&C\\\\0&B\\end{pmatrix}$ 不一定等于 $\\textstyle r(A)+r(B)$（如 $\\textstyle A=B=0$ 而 $C\\ne0$）；对增广矩阵只能做行变换。"
+        ]
+      }
+    ]
+  },
+  "K7d6f5725": {
+    "tagline": "用线性组合与齐次方程刻画向量组是否线性相关",
+    "related": [
+      "K44eab8b0",
+      "K0aad9364",
+      "Kc106a40c"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "定义：$\\alpha_1,\\cdots,\\alpha_m$ 线性相关 $\\iff$ 存在不全为零的 $k_1,\\cdots,k_m$ 使 $\\sum_{i=1}^{m}k_i\\alpha_i=0$；线性无关 $\\iff$ 只有零解。",
+          "矩阵判定：设 $A=(\\alpha_1,\\cdots,\\alpha_m)$，则线性相关 $\\iff r(A)<m \\iff Ax=0$ 有非零解；线性无关 $\\iff r(A)=m \\iff Ax=0$ 只有零解。",
+          "个数与维数：$m$ 个 $n$ 维向量，若 $\\textstyle m>n$ 必线性相关；若 $\\textstyle m=n$，线性无关 $\\iff \\lvert A\\rvert\\ne0$。",
+          "部分与整体：部分相关则整体相关，整体无关则部分无关；但整体相关不能推出某部分相关。",
+          "添加分量：若 $n$ 维向量组线性无关，则每个向量增加同一个位置的分量后仍线性无关；反之减少分量可能变成线性相关。",
+          "线性组合组的相关性：设 $(\\beta_1,\\cdots,\\beta_s)=(\\alpha_1,\\cdots,\\alpha_m)C$，若 $\\alpha$ 组无关且 $\\textstyle s>m$ 则 $\\beta$ 组必相关；若 $\\textstyle s=m$ 则 $\\beta$ 组无关 $\\iff \\lvert C\\rvert\\ne0$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到具体向量组判相关，按列排成矩阵 $A$ 做初等行变换求 $\\textstyle r(A)$ 并与向量个数比较；含参数时令 $\\textstyle r(A)<m$ 解参数。",
+          "见到「任意两个无关、三个相关」，设 $\\alpha_3=k_1\\alpha_1+k_2\\alpha_2$，再由两两无关推出 $\\textstyle k_1,k_2$ 均不为零。",
+          "见到 $\\alpha_1+\\alpha_2,\\alpha_2+\\alpha_3,\\alpha_3+\\alpha_1$ 型组合，写出过渡矩阵 $C$ 判断 $\\lvert C\\rvert$ 是否为零。",
+          "见到证明线性无关，设 $\\sum k_i\\alpha_i=0$，两边同乘矩阵或用已知无关组表出，构造齐次方程组并由系数行列式非零得 $\\textstyle k_i=0$。",
+          "见到 $A$ 的列向量组相关与 $\\textstyle Ax=0$ 有非零解互推，直接转化为方程组求解或求基础解系。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "线性相关是「存在」一组不全为零的系数，线性无关是「任意」不全为零的系数都不成立；两两无关不保证整体无关。",
+          "$\\textstyle m>n$ 必相关，但 $m\\le n$ 也可能相关（含零向量、成比例向量或线性组合关系）。",
+          "整体相关不能推出部分相关；增删向量会改变相关性，证无关时不要丢掉系数全为零这一步。"
+        ]
+      }
+    ]
+  },
+  "K44eab8b0": {
+    "tagline": "向量组等价、极大无关组与矩阵方程有解的判定",
+    "related": [
+      "K7d6f5725",
+      "K0aad9364",
+      "Kc106a40c"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "$\\beta$ 可由 $\\alpha_1,\\cdots,\\alpha_m$ 线性表示 $\\iff r(\\alpha_1,\\cdots,\\alpha_m)=r(\\alpha_1,\\cdots,\\alpha_m,\\beta) \\iff Ax=\\beta$ 有解。",
+          "向量组 $B$ 可由 $A$ 线性表示 $\\iff r(A)=r(A,B) \\iff AX=B$ 有解；此时 $r(B)\\le r(A)$。",
+          "向量组等价：$\\textstyle A,B$ 可互相线性表示 $\\iff r(A)=r(B)=r(A,B)$；等价向量组秩相等，但秩相等不一定等价。",
+          "极大无关组：秩为 $r$ 的向量组中任意 $r$ 个线性无关的向量构成极大无关组，其余向量可由它唯一线性表示；极大无关组不唯一但个数唯一。",
+          "矩阵方程 $\\textstyle AX=B$ 有解 $\\iff r(A)=r(A,B)$；若 $A$ 列满秩且 $\\textstyle AX=B$ 有解，则 $X$ 唯一。",
+          "过渡矩阵：若 $(\\beta_1,\\cdots,\\beta_n)=(\\alpha_1,\\cdots,\\alpha_n)C$，则 $C$ 的第 $j$ 列是 $\\beta_j$ 在基 $\\alpha$ 下的坐标；$C$ 可逆时两组等价。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到判断 $\\beta$ 能否由 $\\alpha_i$ 表示，构造增广矩阵 $(A\\mid\\beta)$ 化行阶梯形，比较 $\\textstyle r(A)$ 与 $r(A,\\beta)$ 并写出表示式。",
+          "见到 $\\gamma$ 既能由 $\\alpha$ 表示又能由 $\\beta$ 表示，解 $(A,-B)\\begin{pmatrix}x\\\\y\\end{pmatrix}=0$，取一组解代入 $\\textstyle Ax$ 即得 $\\gamma$。",
+          "见到「$A$ 的列向量组可由 $B$ 的列向量组表示」，即 $\\textstyle AX=B$ 有解，转化为 $\\textstyle r(B)=r(B,A)$ 并推出 $r(A)\\le r(B)$。",
+          "见到求极大无关组，把向量按列排成矩阵化行最简形，主元列对应原向量为极大无关组，非主元列给出表示系数。",
+          "见到基变换与坐标变换，写出过渡矩阵 $C$，坐标满足 $\\textstyle x=Cy$，注意变换方向与系数顺序。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle r(A)=r(B)$ 不能推出 $\\textstyle A,B$ 等价，必须再验证 $\\textstyle r(A,B)=r(A)$，即其中一组能由另一组线性表示。",
+          "极大无关组不唯一而秩唯一；行变换后主元列要回到原向量组中取，不能取变换后的列向量。",
+          "向量组表示与方程组有解要对应正确：表示系数是方程 $Ax=\\beta$ 的解，不要漏写增广矩阵或只看 $\\textstyle r(A)$。"
+        ]
+      }
+    ]
+  },
+  "K03ab3791": {
+    "tagline": "内积、长度、夹角与正交化：施密特方法与正交矩阵",
+    "related": [
+      "K7d6f5725",
+      "K44eab8b0",
+      "Kf29397bf"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "内积与长度：$(\\alpha,\\beta)=\\alpha^{\\mathrm{T}}\\beta=\\sum_{i=1}^{n}a_ib_i$，$(\\alpha,\\alpha)=\\lVert\\alpha\\rVert^2\\ge0$；$(\\alpha,\\beta)=0$ 称正交，$\\cos\\theta=\\frac{(\\alpha,\\beta)}{\\lVert\\alpha\\rVert\\lVert\\beta\\rVert}$。",
+          "正交性质：两两正交的非零向量组必线性无关；内积对称且对第一变元线性：$(\\lambda\\alpha+\\mu\\beta,\\gamma)=\\lambda(\\alpha,\\gamma)+\\mu(\\beta,\\gamma)$。",
+          "施密特正交化：$\\beta_1=\\alpha_1$，$\\beta_2=\\alpha_2-\\frac{(\\alpha_2,\\beta_1)}{(\\beta_1,\\beta_1)}\\beta_1$，$\\beta_3=\\alpha_3-\\frac{(\\alpha_3,\\beta_1)}{(\\beta_1,\\beta_1)}\\beta_1-\\frac{(\\alpha_3,\\beta_2)}{(\\beta_2,\\beta_2)}\\beta_2$，再单位化 $\\gamma_i=\\frac{\\beta_i}{\\lVert\\beta_i\\rVert}$。",
+          "正交矩阵：方阵 $A$ 满足 $A^{\\mathrm{T}}A=E \\iff A^{-1}=A^{\\mathrm{T}} \\iff$ 列（行）向量组为标准正交组 $\\iff \\lvert A\\rvert=\\pm1$；正交变换保持内积与长度。",
+          "矩阵内积：$(A\\alpha)^{\\mathrm{T}}(A\\beta)=\\alpha^{\\mathrm{T}}(A^{\\mathrm{T}}A)\\beta$；实对称矩阵不同特征值的特征向量相互正交。",
+          "正交投影：$\\alpha$ 在子空间 $W$ 上的最佳逼近 $\\beta\\in W$ 满足 $\\alpha-\\beta$ 与 $W$ 中所有向量正交。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到 $\\beta$ 与 $\\alpha_1,\\cdots,\\alpha_m$ 均正交，写成 $A^{\\mathrm{T}}\\beta=0$（$A$ 的列为 $\\alpha_i$），即求齐次方程组的解空间。",
+          "见到 $\\alpha_1,\\cdots,\\alpha_n$ 为标准正交基且 $\\beta=\\sum k_i\\alpha_i$，用内积求坐标 $k_i=(\\beta,\\alpha_i)$，且 $\\lVert\\beta\\rVert^2=\\sum k_i^2$。",
+          "见到要求正交向量组，用施密特正交化；题目只要求正交则不必单位化，要求规范正交组再单位化。",
+          "见到 $\\gamma=\\sum k_i\\alpha_i$ 满足 $\\gamma^{\\mathrm{T}}\\alpha_i=\\beta^{\\mathrm{T}}\\alpha_i$，写成 $\\textstyle Gk=b$，其中 $G_{ij}=(\\alpha_i,\\alpha_j)$，解方程组求 $k$。",
+          "见到正交矩阵 $Q$ 的运算，利用 $Q^{-1}=Q^{\\mathrm{T}}$、$Q^{\\mathrm{T}}Q=E$ 化简 $Q^{\\mathrm{T}}AQ$ 或验证对称性。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "施密特公式分母是已正交化向量 $\\beta_j$ 的内积 $(\\beta_j,\\beta_j)$，分子是当前向量与 $\\beta_j$ 的内积，不要用原向量 $\\alpha_j$。",
+          "只有两两正交的非零向量组才线性无关；$\\lvert A\\rvert=\\pm1$ 只是正交矩阵的必要条件，如 $\\begin{pmatrix}1&1\\\\0&1\\end{pmatrix}$ 行列式为 $\\textstyle 1$ 却非正交。",
+          "正交矩阵要求列向量标准正交（单位长度），只正交不单位化不是正交矩阵；实对称矩阵同重根的特征向量需再施密特正交化。"
+        ]
+      }
+    ]
+  },
+  "Kc106a40c": {
+    "tagline": "齐次与非齐次线性方程组解的判定、通解结构与公共解",
+    "related": [
+      "K0aad9364",
+      "K7d6f5725",
+      "K44eab8b0"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "齐次 $\\textstyle Ax=0$：有非零解 $\\iff r(A)<n$；只有零解 $\\iff r(A)=n$；解空间维数为 $\\textstyle n-r(A)$，基础解系含 $\\textstyle n-r(A)$ 个线性无关解向量。",
+          "非齐次 $\\textstyle Ax=b$：有解 $\\iff r(A)=r(A,b)$；唯一解 $\\iff r(A)=r(A,b)=n$；无穷多解 $\\iff r(A)=r(A,b)<n$。",
+          "通解结构：$x=\\eta^*+k_1\\xi_1+\\cdots+k_{n-r}\\xi_{n-r}$，其中 $\\eta^*$ 是 $\\textstyle Ax=b$ 的一个特解，$\\xi_i$ 是 $\\textstyle Ax=0$ 的基础解系。",
+          "解的性质：若 $\\eta_1,\\eta_2$ 是 $\\textstyle Ax=b$ 的解，则 $\\eta_1-\\eta_2$ 是 $\\textstyle Ax=0$ 的解；$\\sum c_i\\eta_i$ 是 $\\textstyle Ax=b$ 的解 $\\iff \\sum c_i=1$，是 $\\textstyle Ax=0$ 的解 $\\iff \\sum c_i=0$。",
+          "几何解释：三个未知数时，$\\textstyle Ax=b$ 的解对应三张平面的交点、交线或不相交；$\\textstyle r(A)=r(A,b)=3$ 交于一点，$\\textstyle r(A)=r(A,b)=2$ 交于一条直线。",
+          "矩阵方程：$AB=0 \\iff B$ 的每一列都是 $\\textstyle Ax=0$ 的解，故 $r(B)\\le n-r(A)$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到含参数方程组，先对系数矩阵做行变换化阶梯形，按参数取值讨论 $\\textstyle r(A)$ 与 $\\textstyle r(A,b)$，再写基础解系和通解。",
+          "见到两个方程组同解或求公共解，联立两方程组解公共部分，或验证 $r(A)=r(B)=r\\begin{pmatrix}A\\\\B\\end{pmatrix}$。",
+          "见到已知解的结构反求参数或矩阵，用 $A\\eta_i=b$、$A\\xi_j=0$ 列线性条件，再结合秩与维数验证。",
+          "见到 $\\textstyle Ax=b$ 与 $\\textstyle Ax=0$ 的解的线性组合问题，先检查系数和是 $\\textstyle 1$ 还是 $\\textstyle 0$，再逐项验证方程是否成立。",
+          "见到向量组线性表示与方程组互化：$\\beta$ 可由 $\\alpha_i$ 表示 $\\iff (\\alpha_1,\\cdots,\\alpha_m)x=\\beta$ 有解。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle r(A)=r(A,b)$ 只保证有解，不能说明解的个数，必须与未知数个数 $n$ 比较；齐次方程组行数小于列数时必有非零解。",
+          "基础解系的自由未知量取主元列以外的变量，逐个取 $(1,0,\\cdots)$ 型；写通解时不要漏掉特解 $\\eta^*$。",
+          "对增广矩阵只能做初等行变换，不能做列变换；$\\textstyle Ax=b$ 的通解中任意常数必须乘在齐次解向量上。"
+        ]
+      }
+    ]
+  },
+  "K9bda6360": {
+    "tagline": "特征值、特征向量定义与 $A$ 的多项式、逆、伴随矩阵的特征值关系",
+    "related": [
+      "K08a5efb8",
+      "K985c2677",
+      "K6df0d75f"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "定义：$A\\alpha=\\lambda\\alpha$（$\\alpha\\ne0$），$\\lambda$ 为特征值，$\\alpha$ 为对应特征向量；特征方程为 $\\lvert\\lambda E-A\\rvert=0$。",
+          "迹与行列式：$\\sum_{i=1}^{n}\\lambda_i=\\operatorname{tr}(A)$，$\\prod_{i=1}^{n}\\lambda_i=\\lvert A\\rvert$；$A$ 可逆 $\\iff$ 特征值均不为 $\\textstyle 0$。",
+          "特征值的运算：若 $A\\alpha=\\lambda\\alpha$，则 $A^k\\alpha=\\lambda^k\\alpha$，$f(A)\\alpha=f(\\lambda)\\alpha$，$A^{-1}\\alpha=\\lambda^{-1}\\alpha$，$A^*\\alpha=\\frac{\\lvert A\\rvert}{\\lambda}\\alpha$。",
+          "特征向量的性质：属于不同特征值的特征向量线性无关；属于 $\\lambda$ 的全部特征向量是 $(\\lambda E-A)x=0$ 的非零解，其线性无关个数为 $n-r(\\lambda E-A)$。",
+          "相似不变量：相似矩阵有相同的特征值、迹、行列式、秩；但特征向量一般不相同。",
+          "实对称矩阵：特征值全为实数，不同特征值的特征向量相互正交，且必可正交对角化。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到具体矩阵求特征值与特征向量，先解 $\\lvert\\lambda E-A\\rvert=0$，再对每个 $\\lambda$ 解 $(\\lambda E-A)x=0$ 并写出基础解系。",
+          "见到由 $A$ 的特征值求 $\\textstyle f(A)$、$\\textstyle A^{-1}$、$\\textstyle A^*$ 的特征值，直接用 $\\lambda$ 的相应表达式，不必先求矩阵。",
+          "见到 $A\\alpha=\\alpha+\\beta$，$A^2\\alpha=\\alpha+2\\beta$ 型，将第一式代入第二式得 $A\\beta=\\beta$，再定 $\\alpha,\\beta$ 与特征向量的关系。",
+          "见到 $\\textstyle f(A)=0$，推特征值满足 $f(\\lambda)=0$，再用迹与行列式确定特征值及其重数。",
+          "见到含参数矩阵的特征值重根，令 $\\lvert\\lambda_0E-A\\rvert=0$ 并利用重根条件（因式分解或求导）求参数。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "特征向量必须非零，$(\\lambda E-A)x=0$ 的零解不是特征向量；写出全部特征向量时要取基础解系的非零线性组合。",
+          "特征值的代数重数与几何重数不一定相等；重根时需检验 $n-r(\\lambda E-A)$ 是否等于重数才能判断可对角化。",
+          "$A^{\\mathrm{T}}$ 与 $A$ 特征值相同但特征向量一般不共享；不同特征值的特征向量不能混用，$\\alpha$ 必须与对应 $\\lambda$ 配对。"
+        ]
+      }
+    ]
+  },
+  "K08a5efb8": {
+    "tagline": "相似判定、对角化条件与实对称矩阵正交对角化",
+    "related": [
+      "K9bda6360",
+      "Kf29397bf",
+      "K985c2677"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "相似定义：存在可逆 $P$ 使 $\\textstyle P^{-1}AP=B$，称 $A$ 与 $B$ 相似，记 $A\\sim B$；相似具有反身性、对称性、传递性。",
+          "相似不变量：若 $A\\sim B$，则 $\\lvert A\\rvert=\\lvert B\\rvert$、$\\operatorname{tr}(A)=\\operatorname{tr}(B)$、$\\textstyle r(A)=r(B)$、特征值相同，且 $A^k\\sim B^k$、$f(A)\\sim f(B)$。",
+          "可对角化条件：$n$ 阶 $A$ 可对角化 $\\iff A$ 有 $n$ 个线性无关的特征向量 $\\iff$ 每个特征值的几何重数等于代数重数 $\\iff$ 有 $n$ 个不同特征值时必可对角化。",
+          "对角化步骤：求特征值 $\\lambda_i$ 与线性无关特征向量 $\\xi_i$，令 $P=(\\xi_1,\\cdots,\\xi_n)$，则 $P^{-1}AP=\\operatorname{diag}(\\lambda_1,\\cdots,\\lambda_n)$。",
+          "实对称矩阵：存在正交矩阵 $Q$ 使 $Q^{\\mathrm{T}}AQ=Q^{-1}AQ=\\Lambda$；不同特征值的特征向量已正交，同重根的用施密特正交化再单位化。",
+          "应用：$A^k=P\\Lambda^kP^{-1}$，$f(A)=Pf(\\Lambda)P^{-1}$；实对称矩阵的不同特征值对应的特征子空间相互正交。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到判断能否对角化，先求特征值及重数，对每个重根计算 $n-r(\\lambda_iE-A)$ 与重数比较。",
+          "见到判断两矩阵是否相似，先比行列式、迹、秩、特征值；都可对角化且特征值相同则相似，否则还需比较特征向量结构。",
+          "见到求 $\\textstyle A^n$ 或 $\\textstyle A^{100}$，可对角化时用 $A^n=P\\Lambda^nP^{-1}$；不可对角化时用 $A^n=(A-\\lambda E+\\lambda E)^n$ 二项式展开或找递推。",
+          "见到实对称矩阵求正交矩阵 $Q$，按特征值分组，同组特征向量施密特正交化，再全部单位化组成 $Q$。",
+          "见到数列递推 $\\alpha_n=A\\alpha_{n-1}$，构造 $A$ 并求其特征值与特征向量，用 $A^n=P\\Lambda^nP^{-1}$ 求通项。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$P^{-1}AP=\\Lambda$ 中 $P$ 的列向量顺序必须与 $\\Lambda$ 中特征值的顺序一致；$P$ 不唯一但必须可逆。",
+          "有重特征值不一定不能对角化，关键是几何重数是否等于代数重数；可对角化不表示可逆，特征值可以为 $\\textstyle 0$。",
+          "相似 $\\textstyle P^{-1}AP=B$ 与合同 $P^{\\mathrm{T}}AP=B$ 不同；一般矩阵相似对角化不能把 $\\textstyle P^{-1}$ 换成 $P^{\\mathrm{T}}$，只有实对称矩阵的正交矩阵才满足 $Q^{\\mathrm{T}}=Q^{-1}$。"
+        ]
+      }
+    ]
+  },
+  "Kf29397bf": {
+    "tagline": "二次型的矩阵表示、标准形、惯性指数与正定性判定",
+    "related": [
+      "K08a5efb8",
+      "K9bda6360",
+      "Kc106a40c"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "矩阵表示：$f(x_1,\\cdots,x_n)=x^{\\mathrm{T}}Ax$，$A$ 为实对称矩阵；主对角线为平方项系数，$\\textstyle a_{ij}$（$\\textstyle i<j$）是交叉项 $\\textstyle x_ix_j$ 系数的一半。",
+          "标准形与规范形：可逆变换 $\\textstyle x=Cy$ 化 $f=\\sum d_iy_i^2$ 或规范形 $\\sum_{i=1}^{p}y_i^2-\\sum_{j=1}^{q}y_j^2$；$p$ 为正惯性指数，$q$ 为负惯性指数，$\\textstyle r=p+q$。",
+          "惯性定理：可逆线性变换不改变正、负惯性指数；对实对称矩阵，$p$ 为正特征值个数，$q$ 为负特征值个数。",
+          "正定判定：$f$ 正定 $\\iff A$ 的特征值全大于 $0 \\iff A$ 的各阶顺序主子式全大于 $0 \\iff A$ 与 $E$ 合同。",
+          "正交变换化标准形：求 $A$ 的特征值与正交单位特征向量，令 $\\textstyle x=Qy$，则 $f=\\sum\\lambda_iy_i^2$；正交变换保持几何形状。",
+          "合同关系：实对称矩阵 $\\textstyle A,B$ 合同 $\\iff$ 存在可逆 $C$ 使 $C^{\\mathrm{T}}AC=B \\iff A,B$ 的正、负惯性指数分别相同。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到二次型写矩阵，平方项系数放主对角线，交叉项系数除以 $\\textstyle 2$ 放对称位置，如 $\\textstyle 4x_1x_2$ 对应 $\\textstyle a_{12}=a_{21}=2$。",
+          "见到求正惯性指数，可数正特征值个数，或用配方法化标准形，或用合同变换化对角，不必求特征向量。",
+          "见到含参数二次型正定，用顺序主子式 $\\Delta_k>0$ 列不等式组求参数范围；负定则用奇数阶主子式为负、偶数阶为正或特征值全负。",
+          "见到 $\\textstyle f=0$ 或曲面类型，先化标准形看正负惯性指数与特征值符号，再判断椭球面、柱面、双曲面等形状。",
+          "见到求可逆变换 $\\textstyle x=Cy$，用配方法或正交变换；题目要求正交变换时必须正交化并单位化特征向量。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "交叉项系数要除以 $\\textstyle 2$ 写入矩阵，如 $\\textstyle 4x_1x_2$ 的 $\\textstyle a_{12}=2$；漏除 $\\textstyle 2$ 会导致特征值与标准形全错。",
+          "正定矩阵必须是实对称矩阵；顺序主子式全正只适用于实对称矩阵的判定，且要检查各阶主子式而非只有 $\\lvert A\\rvert>0$。",
+          "正交变换给出的是相似标准形（系数为特征值），可逆变换给出的是合同标准形；惯性指数相同不代表矩阵相似或相等。"
+        ]
+      }
+    ]
+  },
+  "K47371bad": {
+    "tagline": "事件关系、条件概率、全概率与贝叶斯公式及独立性",
+    "related": [
+      "Kd4e81b07",
+      "Kc05f6ab7",
+      "Kdd18caea"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "事件运算与德摩根律：$A-B=A\\bar{B}$，$\\overline{A\\cup B}=\\bar{A}\\bar{B}$，$\\overline{AB}=\\bar{A}\\cup\\bar{B}$；互不相容即 $AB=\\varnothing$。",
+          "加法公式：$P(A\\cup B)=P(A)+P(B)-P(AB)$；三事件 $P(A\\cup B\\cup C)=P(A)+P(B)+P(C)-P(AB)-P(AC)-P(BC)+P(ABC)$。",
+          "条件概率：$P(B\\mid A)=\\frac{P(AB)}{P(A)}$（$\\textstyle P(A)>0$），乘法公式 $P(AB)=P(A)P(B\\mid A)$；$P(A\\bar{B}\\mid C)=P(A\\mid C)-P(AB\\mid C)$。",
+          "全概率与贝叶斯：$P(B)=\\sum_{i=1}^{n}P(A_i)P(B\\mid A_i)$；$P(A_k\\mid B)=\\frac{P(A_k)P(B\\mid A_k)}{\\sum_iP(A_i)P(B\\mid A_i)}$，其中 $\\textstyle A_i$ 为完备事件组。",
+          "独立性：$\\textstyle A,B$ 独立 $\\iff P(AB)=P(A)P(B) \\iff P(B\\mid A)=P(B)$（$\\textstyle P(A)>0$）；此时 $A$ 与 $\\bar{B}$、$\\bar{A}$ 与 $B$、$\\bar{A}$ 与 $\\bar{B}$ 均独立。",
+          "古典与伯努利：$P(A)=\\frac{m}{n}$；$n$ 重独立试验恰好发生 $k$ 次的概率为 $\\textstyle C_n^kp^k(1-p)^{n-k}$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到「至少有一个发生」用对立事件 $P(A\\cup B)=1-P(\\bar{A}\\bar{B})$，独立时为 $1-P(\\bar{A})P(\\bar{B})$；「恰好一个发生」为 $P(A\\bar{B})+P(\\bar{A}B)$。",
+          "见到已知 $P(A\\bar{B})$、$P(\\bar{A}B)$、$P(A\\cup B)$ 求概率，设 $\\textstyle P(A)=x$、$\\textstyle P(B)=y$ 联立方程，再用独立性条件 $\\textstyle P(AB)=xy$ 或互斥条件 $\\textstyle P(AB)=0$。",
+          "见到「由结果反推原因」型（多个车间、多类产品、多阶段抽取），用贝叶斯公式：设完备事件组，算各分支联合概率后归一化。",
+          "见到条件概率求「至少/恰好」事件，先把所求事件写成交并差，再除以条件事件的概率；独立时分子直接用概率乘积。",
+          "见到不放回抽取用乘法公式逐次相乘；独立重复试验用伯努利公式；几何概型用长度、面积或体积之比。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "互斥与独立不同：若 $\\textstyle P(A)>0$、$\\textstyle P(B)>0$ 且 $AB=\\varnothing$，则 $\\textstyle A,B$ 一定不独立；独立事件可以同时发生。",
+          "两两独立不能推出相互独立，三事件相互独立还需 $\\textstyle P(ABC)=P(A)P(B)P(C)$；$\\textstyle P(A-B)=P(A)-P(AB)$ 不是 $\\textstyle P(A)-P(B)$。",
+          "贝叶斯公式分母是全概率 $\\textstyle P(B)$，不要漏项；条件概率 $P(B\\mid A)$ 与 $P(A\\mid B)$ 方向不同，不能混用。"
+        ]
+      }
+    ]
+  },
+  "Kd4e81b07": {
+    "tagline": "分布函数、常见分布与随机变量函数的分布",
+    "related": [
+      "K47371bad",
+      "Kc05f6ab7",
+      "Ke7c5c2eb"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "分布函数：$F(x)=P\\{X\\le x\\}$，单调不减、右连续，$F(-\\infty)=0$、$F(+\\infty)=1$；$P\\{a<X\\le b\\}=F(b)-F(a)$。",
+          "离散型：分布律 $p_k=P\\{X=x_k\\}$ 满足 $\\sum_kp_k=1$；二项分布 $\\textstyle B(n,p)$ 的 $P\\{X=k\\}=C_n^kp^k(1-p)^{n-k}$，泊松分布 $P\\{X=k\\}=\\frac{\\lambda^k}{k!}e^{-\\lambda}$。",
+          "连续型：$F(x)=\\int_{-\\infty}^{x}f(t)\\,\\mathrm{d}t$，$\\textstyle f(x)=F'(x)$；均匀分布 $\\textstyle U(a,b)$ 的密度为 $\\frac{1}{b-a}$；指数分布 $f(x)=\\lambda e^{-\\lambda x}$（$\\textstyle x>0$），$F(x)=1-e^{-\\lambda x}$。",
+          "正态分布：$X\\sim N(\\mu,\\sigma^2)$ 的密度为 $\\frac{1}{\\sqrt{2\\pi}\\sigma}e^{-\\frac{(x-\\mu)^2}{2\\sigma^2}}$；标准化 $Z=\\frac{X-\\mu}{\\sigma}\\sim N(0,1)$，$P\\{a<X\\le b\\}=\\Phi\\left(\\frac{b-\\mu}{\\sigma}\\right)-\\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right)$。",
+          "函数分布：离散型逐个计算 $P\\{Y=g(x_k)\\}$ 并合并相同值；连续型若 $g$ 严格单调，则 $f_Y(y)=f_X(h(y))\\lvert h'(y)\\rvert$，$\\textstyle h=g^{-1}$。",
+          "泊松近似：$n$ 大、$p$ 小、$np=\\lambda$ 适中时，$C_n^kp^k(1-p)^{n-k}\\approx\\frac{\\lambda^k}{k!}e^{-\\lambda}$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求分布函数或分布律，先确定 $X$ 的取值范围，再逐段求概率；分段函数要写全并验证右连续与归一性。",
+          "见到密度含参数，用 $\\int_{-\\infty}^{+\\infty}f(x)\\,\\mathrm{d}x=1$ 求参数，再积分求 $F$ 或区间概率。",
+          "见到 $\\textstyle Y=g(X)$ 求密度，先划分 $g$ 的单调区间：单调段套反函数公式并相加，非单调段用分布函数法 $F_Y(y)=P\\{g(X)\\le y\\}$ 解不等式。",
+          "见到正态概率计算，先标准化为 $Z$，用 $\\Phi$ 表示并利用 $\\Phi(-x)=1-\\Phi(x)$；注意 $P\\{X\\le a\\}=\\Phi\\left(\\frac{a-\\mu}{\\sigma}\\right)$。",
+          "见到「$n$ 次独立试验至少成功一次」，设成功次数 $X\\sim B(n,p)$，用 $\\textstyle 1-(1-p)^n$ 或泊松近似计算。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "分布函数右连续，离散型 $P\\{X=x\\}=F(x)-F(x-0)$；连续型单点概率为零，$P\\{a<X\\le b\\}$ 与 $P\\{a\\le X\\le b\\}$ 相同。",
+          "非单调的 $\\textstyle g(X)$ 不能直接套 $f_X(h(y))\\lvert h'(y)\\rvert$，必须按单调区间分段求和并注意 $g$ 的值域。",
+          "正态标准化分母是 $\\sigma$ 不是 $\\sigma^2$；泊松近似要求 $n$ 大、$p$ 小，二项分布 $\\textstyle np(1-p)$ 较大时改用正态近似。"
+        ]
+      }
+    ]
+  },
+  "Kc05f6ab7": {
+    "tagline": "联合分布、联合密度、边缘与独立性，以及二维随机变量函数的分布",
+    "related": [
+      "Kd4e81b07",
+      "K73a33992",
+      "K9310ed2f"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "联合分布函数：$F(x,y)=P\\{X\\le x,Y\\le y\\}$，对 $\\textstyle x,y$ 分别单调不减、右连续；$F(x,-\\infty)=F(-\\infty,y)=0$，$F(+\\infty,+\\infty)=1$，且矩形区域的概率非负。",
+          "离散型：联合分布律 $p_{ij}=P\\{X=x_i,Y=y_j\\}$ 满足 $\\sum_i\\sum_jp_{ij}=1$；边缘分布律 $p_{i\\cdot}=\\sum_jp_{ij}$、$p_{\\cdot j}=\\sum_ip_{ij}$。",
+          "连续型：$f(x,y)\\ge0$，$\\int_{-\\infty}^{+\\infty}\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}x\\mathrm{d}y=1$，$P\\{(X,Y)\\in D\\}=\\iint_Df(x,y)\\,\\mathrm{d}x\\mathrm{d}y$，$f=\\frac{\\partial^2F}{\\partial x\\partial y}$。",
+          "独立性：$\\textstyle X,Y$ 独立 $\\iff F(x,y)=F_X(x)F_Y(y)$ 对一切 $\\textstyle x,y$ 成立 $\\iff f(x,y)=f_X(x)f_Y(y)$（连续型几乎处处）$\\iff p_{ij}=p_{i\\cdot}p_{\\cdot j}$（离散型）。",
+          "二维正态：$(X,Y)\\sim N(\\mu_1,\\mu_2;\\sigma_1^2,\\sigma_2^2;\\rho)$ 的边缘仍为正态，$\\textstyle X,Y$ 独立 $\\iff \\rho=0$；二维均匀在区域 $D$ 上密度为 $\\frac{1}{S_D}$。",
+          "函数分布：$F_Z(z)=P\\{g(X,Y)\\le z\\}$ 画区域积分；$\\textstyle X,Y$ 独立时 $\\textstyle Z=X+Y$ 的密度 $f_Z(z)=\\int_{-\\infty}^{+\\infty}f_X(x)f_Y(z-x)\\,\\mathrm{d}x$，$Z=\\max\\{X,Y\\}$ 有 $\\textstyle F_Z(z)=F_X(z)F_Y(z)$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到联合密度含未知常数，用归一性 $\\iint f\\,\\mathrm{d}x\\mathrm{d}y=1$ 求常数；非零区域要由题目条件正确限定积分上下限。",
+          "见到求 $P\\{(X,Y)\\in D\\}$，画出 $f$ 的非零区域与 $D$ 的交集，再化累次积分；被积函数为常数时只需算交集面积。",
+          "见到 $\\textstyle Z=g(X,Y)$ 求分布，用分布函数法画区域 $g(x,y)\\le z$；独立时求和或卷积，$Z=\\max$、$\\min$ 用分布函数乘积公式。",
+          "见到判断独立性，先求边缘密度，再检验 $\\textstyle f(x,y)=f_X(x)f_Y(y)$ 对一切成立，或比较非零区域是否为矩形与边缘乘积。",
+          "见到二维正态的线性组合仍服从正态，求 $\\textstyle aX+bY$ 的分布只需算期望与方差；注意独立等价于 $\\rho=0$ 仅对二维正态成立。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "连续型独立要求 $\\textstyle f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立；二维均匀在圆盘、三角形等非矩形区域上不独立，不要误以为密度为常数就独立。",
+          "分布函数法求 $\\textstyle Z=g(X,Y)$ 时，必须将 $g(x,y)\\le z$ 与 $f$ 的非零区域取交集，注意对 $z$ 分段讨论，不能漏掉边界情形。",
+          "联合分布函数不是两个边缘分布函数的乘积；二维正态的边缘均值方差与 $\\rho$ 无关，$\\rho=0$ 才独立。"
+        ]
+      }
+    ]
+  },
+  "K73a33992": {
+    "tagline": "由联合求边缘、条件分布与条件概率密度的计算及条件分布的应用",
+    "related": [
+      "Kc05f6ab7",
+      "K6efd3443",
+      "K9310ed2f"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "边缘分布：$F_X(x)=F(x,+\\infty)$，$f_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}y$；离散型 $p_{i\\cdot}=\\sum_jp_{ij}$；$F_Y(y)=F(+\\infty,y)$，$f_Y(y)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}x$。",
+          "条件分布律：$P\\{X=x_i\\mid Y=y_j\\}=\\frac{p_{ij}}{p_{\\cdot j}}$（$p_{\\cdot j}>0$）；条件密度 $f_{X\\mid Y}(x\\mid y)=\\frac{f(x,y)}{f_Y(y)}$（$\\textstyle f_Y(y)>0$）。",
+          "条件分布函数：$F_{X\\mid Y}(x\\mid y)=\\frac{\\int_{-\\infty}^{x}f(u,y)\\,\\mathrm{d}u}{f_Y(y)}$；$P\\{a<X\\le b\\mid Y=y\\}=\\frac{\\int_a^bf(x,y)\\,\\mathrm{d}x}{f_Y(y)}$。",
+          "乘法公式：$f(x,y)=f_X(x)f_{Y\\mid X}(y\\mid x)=f_Y(y)f_{X\\mid Y}(x\\mid y)$；条件密度对 $x$ 积分为 $\\textstyle 1$，本身是一个密度函数。",
+          "混合型：$X$ 离散、$Y$ 连续时先求条件密度 $f_{Y\\mid X}(y\\mid x_i)$ 再积分；$X$ 连续、$Y$ 离散时用 $P\\{Y=y_j\\mid X=x\\}=\\frac{f(x,y_j)}{f_X(x)}$。",
+          "独立判据：$\\textstyle X,Y$ 独立 $\\iff f_{X\\mid Y}(x\\mid y)=f_X(x)$（或 $F_{X\\mid Y}(x\\mid y)=F_X(x)$），即条件分布与无条件分布相同。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求条件密度 $f_{X\\mid Y}(x\\mid y)$，先求边缘 $\\textstyle f_Y(y)$（积分时把 $y$ 当常数，上下限可能含 $y$），再相除并写明 $\\textstyle x,y$ 的取值范围。",
+          "见到求 $P\\{Y>c\\mid X=x\\}$ 或 $Y$ 在 $\\textstyle X=x$ 下的条件分布，把 $\\textstyle X=x$ 代入联合密度并归一化，再对 $y$ 积分。",
+          "见到「$Y\\mid X=x\\sim U(x,1)$」型条件分布，先写 $f_{Y\\mid X}(y\\mid x)$，再乘 $\\textstyle f_X(x)$ 得联合密度，进而求边缘或数字特征。",
+          "见到区域型联合密度（如 $\\textstyle 0<x<1$、$\\textstyle x<y<1$），求条件密度时注意 $x$ 的限制来自 $y$ 的范围，如 $\\textstyle 0<x<y$。",
+          "见到条件分布与独立性混合题，比较条件密度与边缘密度是否相等；相等则独立，不等则说明条件分布随条件取值变化。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "求边缘密度时积分限可能依赖另一个变量，如 $f_X(x)=\\int_0^xf(x,y)\\,\\mathrm{d}y$，必须按联合密度的非零区域定限。",
+          "条件密度只在 $\\textstyle f_Y(y)>0$ 的 $y$ 上有定义，且 $f_{X\\mid Y}(x\\mid y)$ 关于 $x$ 积分为 $\\textstyle 1$，不要对 $y$ 积分去验证。",
+          "条件分布不能简单用边缘分布的乘积；已知 $\\textstyle Y=y$ 这类零概率事件要用条件密度的极限定义，不能直接套 $\\textstyle P(AB)/P(A)$。"
+        ]
+      }
+    ]
+  },
+  "K6efd3443": {
+    "tagline": "联合分布表与联合密度的边缘化、条件分布及独立性验证",
+    "related": [
+      "Kc05f6ab7",
+      "K73a33992",
+      "Kd4e81b07"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "离散型联合分布表：每行求和得 $p_{i\\cdot}=P\\{X=x_i\\}$，每列求和得 $p_{\\cdot j}=P\\{Y=y_j\\}$；条件分布律 $P\\{X=x_i\\mid Y=y_j\\}=\\frac{p_{ij}}{p_{\\cdot j}}$。",
+          "连续型边缘：$f_X(x)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}y$，$f_Y(y)=\\int_{-\\infty}^{+\\infty}f(x,y)\\,\\mathrm{d}x$；积分限由联合密度的非零区域决定。",
+          "独立性：离散型对所有 $\\textstyle i,j$ 有 $p_{ij}=p_{i\\cdot}p_{\\cdot j}$；连续型 $\\textstyle f(x,y)=f_X(x)f_Y(y)$ 几乎处处成立；独立时联合分布函数等于边缘分布函数之积。",
+          "由条件定联合：$f(x,y)=f_X(x)f_{Y\\mid X}(y\\mid x)$；离散型 $p_{ij}=p_{i\\cdot}p_{j\\mid i}$；条件密度的支撑范围依赖于条件变量。",
+          "条件概率的积分表达：$P\\{a<X<b\\mid Y=y\\}=\\frac{\\int_a^bf(x,y)\\,\\mathrm{d}x}{f_Y(y)}$；离散条件 $P\\{Y\\le y\\mid X=x_i\\}$ 由条件分布律求和或对条件密度积分。",
+          "独立等价刻画：$\\textstyle X,Y$ 独立 $\\iff$ 条件分布等于无条件分布（在边缘密度为正处）；若条件分布随条件取值改变，则一定不独立。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到联合分布律表格，先用归一性补齐未知概率，再按行、列求和得边缘分布，最后做除法得条件分布。",
+          "见到给定 $Y\\mid X=x\\sim U(x,1)$ 与 $\\textstyle f_X(x)$，先写 $f(x,y)=f_X(x)f_{Y\\mid X}(y\\mid x)$，再积分求 $\\textstyle f_Y$ 或 $P\\{X+Y>1\\}$。",
+          "见到判断独立，必须对一切 $\\textstyle x,y$ 验证乘积等式；若 $f$ 的非零区域不是矩形，或边缘乘积在区域外不为零，通常不独立。",
+          "见到 $Z=\\max\\{X,Y\\}$ 或 $\\min\\{X,Y\\}$ 的分布，独立时用 $F_{\\max}(z)=F_X(z)F_Y(z)$ 与 $F_{\\min}(z)=1-(1-F_X(z))(1-F_Y(z))$。",
+          "见到一个离散一个连续的混合题型，按条件取值分成离散求和与积分乘积的形式，不要直接套连续条件密度公式。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "验证独立性时只看某一格 $p_{ij}=p_{i\\cdot}p_{\\cdot j}$ 不充分，必须所有格子都满足；边缘分布相同也不代表联合分布相同。",
+          "非矩形区域的二维均匀密度虽是常数，但 $\\textstyle X,Y$ 通常不独立；边缘密度乘积在区域边界处与联合密度不一致。",
+          "条件分布要在条件事件概率或条件密度大于零处定义；求完条件密度后应检查它对条件变量积分为 $\\textstyle 1$。"
+        ]
+      }
+    ]
+  },
+  "Ke7c5c2eb": {
+    "tagline": "期望与方差的定义、性质、常见分布数字特征及随机变量函数的期望",
+    "related": [
+      "Kd4e81b07",
+      "K9310ed2f",
+      "Kc05f6ab7"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "期望：离散型 $E(X)=\\sum x_ip_i$，连续型 $E(X)=\\int_{-\\infty}^{+\\infty}xf(x)\\,\\mathrm{d}x$；随机变量函数 $E[g(X)]=\\sum g(x_k)p_k$ 或 $\\int g(x)f(x)\\,\\mathrm{d}x$，不必先求 $\\textstyle g(X)$ 的分布。",
+          "二维函数期望：$E[g(X,Y)]=\\int_{-\\infty}^{+\\infty}\\int_{-\\infty}^{+\\infty}g(x,y)f(x,y)\\,\\mathrm{d}x\\mathrm{d}y$；线性性 $\\textstyle E(aX+bY+c)=aE(X)+bE(Y)+c$ 总成立。",
+          "方差：$\\textstyle D(X)=E[(X-E(X))^2]=E(X^2)-[E(X)]^2$；$\\textstyle D(aX+b)=a^2D(X)$，$D(X)=0 \\iff X$ 几乎处处为常数。",
+          "独立与方差：若 $\\textstyle X,Y$ 独立，则 $D(X\\pm Y)=D(X)+D(Y)$；一般情形 $D(X\\pm Y)=D(X)+D(Y)\\pm2\\operatorname{Cov}(X,Y)$。",
+          "常见分布：$\\textstyle B(n,p)$ 有 $\\textstyle E=np$、$\\textstyle D=np(1-p)$；$P(\\lambda)$ 有 $E=D=\\lambda$；$\\textstyle U(a,b)$ 有 $E=\\frac{a+b}{2}$、$D=\\frac{(b-a)^2}{12}$；$E(\\lambda)$ 有 $E=\\frac{1}{\\lambda}$、$D=\\frac{1}{\\lambda^2}$；$N(\\mu,\\sigma^2)$ 有 $E=\\mu$、$D=\\sigma^2$。",
+          "切比雪夫不等式：$P\\{\\lvert X-E(X)\\rvert\\ge\\varepsilon\\}\\le\\frac{D(X)}{\\varepsilon^2}$；等价地 $P\\{\\lvert X-E(X)\\rvert<\\varepsilon\\}\\ge1-\\frac{D(X)}{\\varepsilon^2}$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求 $\\textstyle E[g(X)]$ 或 $\\textstyle E[g(X,Y)]$，直接对密度积分或对分布律求和，先确认非零区域与被积函数的奇偶性。",
+          "见到求方差，先算 $\\textstyle E(X)$ 与 $\\textstyle E(X^2)$，用 $\\textstyle D(X)=E(X^2)-[E(X)]^2$；含参数时先由归一性定参数。",
+          "见到 $\\textstyle D(aX+bY)$ 型，展开为 $a^2D(X)+b^2D(Y)+2ab\\operatorname{Cov}(X,Y)$；独立时协方差为零。",
+          "见到 $\\textstyle E[(X+t)^2]$ 的最小值问题，写成 $\\textstyle D(X)+[E(X)+t]^2$，在 $\\textstyle t=-E(X)$ 处取最小值 $\\textstyle D(X)$。",
+          "见到标准化变量 $Y=\\frac{X-\\mu}{\\sigma}$，直接用 $\\textstyle E(Y)=0$、$\\textstyle D(Y)=1$，或由线性性质算一般线性变换的期望方差。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle D(X+Y)=D(X)+D(Y)$ 仅在 $\\textstyle X,Y$ 独立（或不相关）时成立；一般要加 $2\\operatorname{Cov}(X,Y)$，且 $\\textstyle D(X-Y)$ 加变减。",
+          "$\\textstyle E(XY)=E(X)E(Y)$ 仅独立或协方差为零时成立，且不能推出独立；$E(X^2)\\ne[E(X)]^2$，两者之差才是方差。",
+          "指数分布的期望是 $\\frac{1}{\\lambda}$ 不是 $\\lambda$；期望存在的条件是被积函数绝对收敛，$\\textstyle D(X)=0$ 表示几乎处处为常数。"
+        ]
+      }
+    ]
+  },
+  "K9310ed2f": {
+    "tagline": "协方差、相关系数计算，线性相关程度与不相关、独立的辨析",
+    "related": [
+      "Ke7c5c2eb",
+      "Kc05f6ab7",
+      "Kd4e81b07"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "协方差：$\\operatorname{Cov}(X,Y)=E[(X-E(X))(Y-E(Y))]=E(XY)-E(X)E(Y)$；$\\operatorname{Cov}(X,X)=D(X)$，$\\operatorname{Cov}(aX+b,cY+d)=ac\\operatorname{Cov}(X,Y)$。",
+          "双线性：$\\operatorname{Cov}(X+Y,Z)=\\operatorname{Cov}(X,Z)+\\operatorname{Cov}(Y,Z)$；$\\operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y)$；$D\\left(\\sum_{i=1}^{n}X_i\\right)=\\sum_{i=1}^{n}D(X_i)+2\\sum_{1\\le i<j\\le n}\\operatorname{Cov}(X_i,X_j)$。",
+          "相关系数：$\\rho_{XY}=\\frac{\\operatorname{Cov}(X,Y)}{\\sqrt{D(X)D(Y)}}$，满足 $\\lvert\\rho_{XY}\\rvert\\le1$；$\\rho_{XY}=0$ 称不相关。",
+          "线性相关：$\\lvert\\rho_{XY}\\rvert=1 \\iff$ 存在常数 $a\\ne0,b$ 使 $P\\{Y=aX+b\\}=1$；$\\rho_{XY}>0$ 正相关，$\\rho_{XY}<0$ 负相关。",
+          "独立与不相关：独立 $\\Rightarrow$ 不相关，反之不成立；但对二维正态分布，独立 $\\iff \\rho_{XY}=0$。",
+          "条件期望求协方差：$E(XY)=E[XE(Y\\mid X)]=E[YE(X\\mid Y)]$，适合已知条件分布的题目。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求 $\\operatorname{Cov}(X,Y)$，先求 $\\textstyle E(X)$、$\\textstyle E(Y)$、$\\textstyle E(XY)$，用 $\\textstyle E(XY)-E(X)E(Y)$；$\\textstyle E(XY)$ 可由联合密度或条件期望求得。",
+          "见到「$Y\\mid X=x\\sim U(x,1)$，求 $\\operatorname{Cov}(X,Y)$」，先算 $E(Y\\mid X)=\\frac{x+1}{2}$，再用 $E(XY)=E[XE(Y\\mid X)]$。",
+          "见到 $\\textstyle D(aX+bY)$ 在 $\\textstyle a^2+b^2=1$ 下的最值，写成二次型 $(a,b)\\begin{pmatrix}D(X)&\\operatorname{Cov}(X,Y)\\\\\\operatorname{Cov}(X,Y)&D(Y)\\end{pmatrix}\\begin{pmatrix}a\\\\b\\end{pmatrix}$，最值为该矩阵的特征值极值。",
+          "见到判断独立与不相关，先看联合分布能否分解为边缘乘积（独立），再算协方差是否为零（不相关）；二维正态时二者等价。",
+          "见到 $\\rho_{XY}=\\pm1$，说明几乎处处线性相关，设 $\\textstyle Y=aX+b$，用期望方差及协方差求 $\\textstyle a,b$。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "不相关只说明没有线性关系，不代表独立；反例：$X\\sim U(-1,1)$ 与 $\\textstyle Y=X^2$ 不相关但不独立；只有二维正态时两者等价。",
+          "协方差有量纲，相关系数无量纲且取值在 $\\textstyle -1$ 到 $\\textstyle 1$ 之间；$D(X-Y)=D(X)+D(Y)-2\\operatorname{Cov}(X,Y)$ 的符号易错。",
+          "协方差为零等价于 $\\textstyle E(XY)=E(X)E(Y)$，不能由此推出独立；独立则协方差必为零，反之不成立。"
+        ]
+      }
+    ]
+  },
+  "Kdd18caea": {
+    "tagline": "切比雪夫不等式、大数定律的依概率收敛与中心极限定理的近似计算",
+    "related": [
+      "Ke7c5c2eb",
+      "K47371bad",
+      "Ka49fc39e"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "切比雪夫不等式：$P\\{\\lvert X-E(X)\\rvert\\ge\\varepsilon\\}\\le\\frac{D(X)}{\\varepsilon^2}$；只依赖期望与方差，用于估计概率上界。",
+          "依概率收敛：$X_n\\xrightarrow{P}a \\iff$ 对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P\\{\\lvert X_n-a\\rvert<\\varepsilon\\}=1$。",
+          "辛钦大数定律：$\\textstyle X_i$ 独立同分布且 $E(X_i)=\\mu$ 存在，则 $\\bar{X}=\\frac{1}{n}\\sum_{i=1}^{n}X_i\\xrightarrow{P}\\mu$。",
+          "切比雪夫大数定律：$\\textstyle X_i$ 独立且方差有公共上界，则 $\\frac{1}{n}\\sum_{i=1}^{n}X_i\\xrightarrow{P}\\frac{1}{n}\\sum_{i=1}^{n}E(X_i)$；伯努利大数定律是特例。",
+          "列维-林德伯格定理：$\\textstyle X_i$ 独立同分布，$E(X_i)=\\mu$、$D(X_i)=\\sigma^2>0$，则 $\\frac{\\sum_{i=1}^{n}X_i-n\\mu}{\\sqrt{n}\\sigma}\\xrightarrow{d}N(0,1)$，$P\\left\\{\\frac{\\sum X_i-n\\mu}{\\sqrt{n}\\sigma}\\le x\\right\\}\\to\\Phi(x)$。",
+          "棣莫弗-拉普拉斯定理：$X\\sim B(n,p)$ 时 $\\frac{X-np}{\\sqrt{np(1-p)}}\\xrightarrow{d}N(0,1)$，$P\\{a<X\\le b\\}\\approx\\Phi\\left(\\frac{b-np}{\\sqrt{np(1-p)}}\\right)-\\Phi\\left(\\frac{a-np}{\\sqrt{np(1-p)}}\\right)$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到用切比雪夫不等式估计 $P\\{\\lvert\\bar{X}-\\mu\\rvert\\ge\\varepsilon\\}$，先算 $E(\\bar{X})=\\mu$、$D(\\bar{X})=\\frac{\\sigma^2}{n}$，代入 $\\frac{D(\\bar{X})}{\\varepsilon^2}$。",
+          "见到 $P\\left\\{\\left\\lvert\\frac{1}{n}\\sum X_i^2-\\mu_2\\right\\rvert\\ge\\varepsilon\\right\\}$ 的上界，先算 $E(X_i^2)=\\mu_2$、$D(X_i^2)=\\mu_4-\\mu_2^2$，再用 $\\frac{D(X_i^2)}{n\\varepsilon^2}$。",
+          "见到「样本量 $n$ 至少多大」，令切比雪夫上界不超过允许概率，解不等式取整数；也可用中心极限定理近似反解 $n$。",
+          "见到中心极限定理近似概率，先标准化：$P\\{\\sum X_i\\le a\\}\\approx\\Phi\\left(\\frac{a-n\\mu}{\\sqrt{n}\\sigma}\\right)$；二项分布用 $\\mu=np$、$\\sigma^2=np(1-p)$。",
+          "见到近似方法选择：$n$ 大 $p$ 小求稀有事件用泊松近似，$n$ 大且 $\\textstyle np$ 较大用正态近似；泊松分布 $\\lambda$ 大时也可用 $N(\\lambda,\\lambda)$ 近似。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "中心极限定理给出的是标准化和的分布近似正态，不是 $\\textstyle X_n$ 本身服从正态；标准化分母是 $\\sqrt{n}\\sigma$，不是 $n\\sigma$。",
+          "切比雪夫不等式只是上界估计，可能很松，不能把概率等同于 $\\frac{D(X)}{\\varepsilon^2}$；使用条件是对任意 $\\varepsilon>0$。",
+          "大数定律要求独立同分布且期望存在（辛钦），或方差有界（切比雪夫）；泊松近似要求 $n\\to\\infty$、$p\\to0$、$np\\to\\lambda$，不可对任意 $\\textstyle n,p$ 使用。"
+        ]
+      }
+    ]
+  },
+  "Ka49fc39e": {
+    "tagline": "总体、样本、统计量，样本均值与样本方差及三大抽样分布",
+    "related": [
+      "Kd4e81b07",
+      "K8a172232",
+      "Kdd18caea"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "简单随机样本：$X_1,\\cdots,X_n$ 独立且与总体 $X$ 同分布；统计量不含未知参数；样本均值 $\\bar{X}=\\frac{1}{n}\\sum_{i=1}^{n}X_i$，样本方差 $S^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(X_i-\\bar{X})^2$。",
+          "样本数字特征：$E(\\bar{X})=\\mu$，$D(\\bar{X})=\\frac{\\sigma^2}{n}$，$E(S^2)=\\sigma^2$；且 $\\sum_{i=1}^{n}(X_i-\\bar{X})^2=(n-1)S^2$。",
+          "正态总体抽样分布：若 $X\\sim N(\\mu,\\sigma^2)$，则 $\\bar{X}\\sim N\\left(\\mu,\\frac{\\sigma^2}{n}\\right)$，$\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$，$\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$，且 $\\bar{X}$ 与 $\\textstyle S^2$ 独立。",
+          "三大分布定义：$\\chi^2(n)=\\sum_{i=1}^{n}Z_i^2$（$\\textstyle Z_i$ 独立标准正态）；$t(n)=\\frac{Z}{\\sqrt{Y/n}}$（$Z\\sim N(0,1)$，$Y\\sim\\chi^2(n)$ 独立）；$F(m,n)=\\frac{U/m}{V/n}$（$U\\sim\\chi^2(m)$，$V\\sim\\chi^2(n)$ 独立）。",
+          "分布性质：$E(\\chi^2(n))=n$，$D(\\chi^2(n))=2n$；$t$ 分布关于 $\\textstyle 0$ 对称，$t_{1-\\alpha}(n)=-t_{\\alpha}(n)$；$\\textstyle F(m,n)$ 的倒数为 $\\textstyle F(n,m)$。",
+          "两个正态总体：$\\bar{X}-\\bar{Y}\\sim N\\left(\\mu_1-\\mu_2,\\frac{\\sigma_1^2}{n}+\\frac{\\sigma_2^2}{m}\\right)$；方差相等未知时 $\\frac{(\\bar{X}-\\bar{Y})-(\\mu_1-\\mu_2)}{S_w\\sqrt{\\frac{1}{n}+\\frac{1}{m}}}\\sim t(n+m-2)$，其中 $S_w^2=\\frac{(n-1)S_1^2+(m-1)S_2^2}{n+m-2}$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求统计量的期望方差，用 $E(\\bar{X})=\\mu$、$D(\\bar{X})=\\frac{\\sigma^2}{n}$、$E(S^2)=\\sigma^2$，并把 $\\sum(X_i-\\bar{X})^2$ 换为 $\\textstyle (n-1)S^2$。",
+          "见到正态总体样本的函数求分布，把 $\\bar{X}$ 标准化，把 $(n-1)S^2/\\sigma^2$ 化为 $\\chi^2(n-1)$，再用 $\\bar{X}$ 与 $\\textstyle S^2$ 独立拼 $t$ 统计量。",
+          "见到 $t$ 或 $F$ 统计量，按定义拼成「标准正态除以 $\\sqrt{\\chi^2/\\text{自由度}}$」或「两个 $\\chi^2$ 之比」，检查独立性并确定自由度。",
+          "见到两个样本比较均值或方差，分别构造 $\\chi^2$、$t$、$F$ 统计量；方差未知但相等用合并方差 $\\textstyle S_w^2$，自由度 $\\textstyle n+m-2$。",
+          "见到求常数 $c$ 使统计量服从指定分布，用 $c$ 调整分子分母的尺度与自由度，使形式符合定义。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "样本方差分母是 $\\textstyle n-1$ 不是 $n$；$\\frac{\\sum(X_i-\\mu)^2}{\\sigma^2}\\sim\\chi^2(n)$，而 $\\frac{\\sum(X_i-\\bar{X})^2}{\\sigma^2}=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$。",
+          "$\\bar{X}$ 与 $\\textstyle S^2$ 独立只在正态总体下成立；$t$ 统计量分母是 $S/\\sqrt{n}$，不要写成 $\\sigma/\\sqrt{n}$。",
+          "$F$ 分布不对称，分位数关系为 $F_{1-\\alpha}(m,n)=\\frac{1}{F_{\\alpha}(n,m)}$；$\\chi^2$ 分布也不对称，只有 $t$ 分布对称。"
+        ]
+      }
+    ]
+  },
+  "K8a172232": {
+    "tagline": "无偏性、有效性与一致性的判定及无偏估计量的构造",
+    "related": [
+      "K70469a27",
+      "K7d53cf39",
+      "Ka49fc39e"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "无偏性：若 $E(\\hat{\\theta})=\\theta$ 对一切 $\\theta$ 成立，称 $\\hat{\\theta}$ 是 $\\theta$ 的无偏估计；$E(\\hat{\\theta})-\\theta$ 称为偏差。",
+          "样本矩的无偏性：$E(\\bar{X})=\\mu$；$E(S^2)=\\sigma^2$，其中 $S^2=\\frac{1}{n-1}\\sum_{i=1}^{n}(X_i-\\bar{X})^2$；而 $S_n^2=\\frac{1}{n}\\sum(X_i-\\bar{X})^2$ 有 $E(S_n^2)=\\frac{n-1}{n}\\sigma^2$，不是无偏估计。",
+          "线性运算：若 $E(\\hat{\\theta}_1)=\\theta_1$、$E(\\hat{\\theta}_2)=\\theta_2$，则 $E(a\\hat{\\theta}_1+b\\hat{\\theta}_2)=a\\theta_1+b\\theta_2$；但 $E(\\hat{\\theta}^2)=D(\\hat{\\theta})+[E(\\hat{\\theta})]^2\\ne[E(\\hat{\\theta})]^2$。",
+          "有效性：在两个无偏估计 $\\hat{\\theta}_1,\\hat{\\theta}_2$ 中，若 $D(\\hat{\\theta}_1)<D(\\hat{\\theta}_2)$，则称 $\\hat{\\theta}_1$ 比 $\\hat{\\theta}_2$ 有效。",
+          "一致性：若对任意 $\\varepsilon>0$，$\\lim_{n\\to\\infty}P\\{\\lvert\\hat{\\theta}_n-\\theta\\rvert<\\varepsilon\\}=1$，则 $\\hat{\\theta}_n$ 是 $\\theta$ 的一致估计；无偏且 $D(\\hat{\\theta}_n)\\to0$ 时必为一致估计。",
+          "均方误差：$E[(\\hat{\\theta}-\\theta)^2]=D(\\hat{\\theta})+[E(\\hat{\\theta})-\\theta]^2$；无偏估计的均方误差等于其方差。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到求常数 $c$ 使 $c\\hat{\\theta}$ 为无偏估计，令 $E(c\\hat{\\theta})=cE(\\hat{\\theta})=\\theta$ 解出 $c$；如 $U(0,\\theta)$ 中 $E(X_{(n)})=\\frac{n}{n+1}\\theta$，故 $\\frac{n+1}{n}X_{(n)}$ 是 $\\theta$ 的无偏估计。",
+          "见到判断 $a\\bar{X}+b$ 或线性组合是否无偏，利用期望线性性 $E(a\\bar{X}+b)=a\\mu+b$，令其等于目标参数列方程。",
+          "见到比较两个无偏估计的有效性，分别求方差，方差小者更有效；若二者都有偏，改用均方误差 $E[(\\hat{\\theta}-\\theta)^2]$ 比较。",
+          "见到证明一致性，用切比雪夫不等式或大数定律证明依概率收敛；已知无偏时只需验证 $D(\\hat{\\theta}_n)\\to0$。",
+          "见到求无偏估计的均方误差最小值，写出 $E[(\\hat{\\theta}-\\theta)^2]$ 关于系数的二次函数，用配方或求导求极值。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "$\\textstyle S^2$ 是 $\\sigma^2$ 的无偏估计，但 $S$ 不是 $\\sigma$ 的无偏估计（$E(S)\\ne\\sigma$）；非线性变换一般不保持无偏性。",
+          "无偏估计不唯一，无偏也不等于有效；有偏估计可能均方误差更小，比较估计量时要说明按什么标准。",
+          "由 $E(\\hat{\\theta})=\\theta$ 不能推出 $E(g(\\hat{\\theta}))=g(\\theta)$，尤其 $E(\\hat{\\theta}^2)\\ne\\theta^2$；估计量的方差必须单独计算。"
+        ]
+      }
+    ]
+  },
+  "K70469a27": {
+    "tagline": "矩估计与最大似然估计的步骤、似然函数构造及参数求解",
+    "related": [
+      "K8a172232",
+      "K7d53cf39",
+      "Ka49fc39e"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "矩估计：用样本矩替换总体矩，令 $E(X)=\\frac{1}{n}\\sum_{i=1}^{n}X_i$、$E(X^2)=\\frac{1}{n}\\sum_{i=1}^{n}X_i^2$（或 $\\textstyle D(X)=S^2$）解出参数；有几个参数列几个方程。",
+          "最大似然原理：似然函数 $L(\\theta)=\\prod_{i=1}^{n}f(x_i;\\theta)$（离散型为 $\\prod_{i=1}^{n}P\\{X=x_i\\}$），使 $L(\\theta)$ 最大的 $\\hat{\\theta}$ 为最大似然估计。",
+          "对数似然：$\\ln L(\\theta)=\\sum_{i=1}^{n}\\ln f(x_i;\\theta)$；可导时令 $\\frac{\\mathrm{d}\\ln L}{\\mathrm{d}\\theta}=0$ 求驻点并验证最大值，多参数时令各偏导数等于零联立。",
+          "边界与支撑：若 $\\ln L(\\theta)$ 关于 $\\theta$ 单调，最大值在参数空间边界取到；对 $U(0,\\theta)$，由样本取值范围 $0<x_i<\\theta$ 得 $\\hat{\\theta}=\\max\\{X_i\\}=X_{(n)}$。",
+          "不变性：若 $\\hat{\\theta}$ 是 $\\theta$ 的最大似然估计，则 $g(\\hat{\\theta})$ 是 $g(\\theta)$ 的最大似然估计（$g$ 为函数）；矩估计一般不具有此性质。",
+          "常见结果：指数分布（均值为 $\\theta$）的 $\\hat{\\theta}=\\bar{X}$；$\\textstyle B(1,p)$ 的 $\\hat{p}=\\bar{X}$；$P(\\lambda)$ 的 $\\hat{\\lambda}=\\bar{X}$；$N(\\mu,\\sigma^2)$ 的 $\\hat{\\mu}=\\bar{X}$、$\\hat{\\sigma}^2=\\frac{1}{n}\\sum_{i=1}^{n}(X_i-\\bar{X})^2$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到单参数总体，矩估计直接令 $\\bar{X}=E(X)$ 解参数；双参数时再令 $\\frac{1}{n}\\sum X_i^2=E(X^2)$ 联立（不要用样本方差代替二阶原点矩）。",
+          "见到写似然函数，先写联合密度 $\\prod f(x_i;\\theta)$，同时写出样本取值范围（示性函数），再取对数求导。",
+          "见到给出分布函数 $\\textstyle F(t)$ 含参数，先求密度 $\\textstyle f(t)=F'(t)$ 再构造似然；多参数时分别对每个参数求偏导联立。",
+          "见到截尾、分组或「直到第 $k$ 个失效停止」的寿命试验，先求观测量的分布（次序统计量），再写似然，不能直接套原始样本公式。",
+          "见到均匀分布 $U(0,\\theta)$ 或 $U(\\theta,\\theta+1)$，不对参数求驻点，而由样本取值范围写约束，取边界 $\\textstyle X_{(n)}$ 或 $\\textstyle X_{(1)}$。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "似然函数不能丢掉样本取值范围，否则 $U(0,\\theta)$ 的最大似然估计会求错；最大似然估计必须在参数空间内。",
+          "矩估计的二阶矩是 $\\frac{1}{n}\\sum X_i^2$，不是 $\\frac{1}{n-1}\\sum(X_i-\\bar{X})^2$；矩估计代入的是总体矩与样本矩的对应关系。",
+          "求导得到的是驻点，要验证最大值；导数无零点时最大值可能在边界；最大似然估计不一定无偏，函数变换用不变性但无偏性不保持。"
+        ]
+      }
+    ]
+  },
+  "Kaba21415": {
+    "tagline": "置信区间的含义、正态总体均值与方差的置信区间公式与查表计算",
+    "related": [
+      "K5a0f1e07",
+      "Kd13c825d",
+      "Ka49fc39e"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "置信区间：若 $P\\{\\hat{\\theta}_1<\\theta<\\hat{\\theta}_2\\}=1-\\alpha$，称 $(\\hat{\\theta}_1,\\hat{\\theta}_2)$ 为置信度 $1-\\alpha$ 的双侧置信区间；记 $z_\\alpha$ 为上侧 $\\alpha$ 分位数，即 $P\\{Z>z_\\alpha\\}=\\alpha$，$\\Phi(z_{\\alpha/2})=1-\\frac{\\alpha}{2}$。",
+          "单正态均值（$\\sigma^2$ 已知）：$\\left(\\bar{X}-z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}},\\bar{X}+z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}\\right)$。",
+          "单正态均值（$\\sigma^2$ 未知）：$\\left(\\bar{X}-t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}},\\bar{X}+t_{\\alpha/2}(n-1)\\frac{S}{\\sqrt{n}}\\right)$。",
+          "单正态方差（$\\mu$ 未知）：$\\left(\\frac{(n-1)S^2}{\\chi^2_{\\alpha/2}(n-1)},\\frac{(n-1)S^2}{\\chi^2_{1-\\alpha/2}(n-1)}\\right)$；若 $\\mu$ 已知，将 $\\textstyle (n-1)S^2$ 换成 $\\sum(X_i-\\mu)^2$、自由度换成 $n$，得 $\\left(\\frac{\\sum(X_i-\\mu)^2}{\\chi^2_{\\alpha/2}(n)},\\frac{\\sum(X_i-\\mu)^2}{\\chi^2_{1-\\alpha/2}(n)}\\right)$。",
+          "两个正态总体：均值差 $\\mu_1-\\mu_2$ 在方差已知时用 $z$，方差未知但相等时用 $\\textstyle t(n+m-2)$ 与合并方差 $\\textstyle S_w^2$；方差比 $\\frac{\\sigma_1^2}{\\sigma_2^2}$ 用 $\\textstyle F(n-1,m-1)$ 构造区间。",
+          "区间长度：$\\sigma$ 已知时双侧区间长度为 $2z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$；样本量越大、置信水平越低，区间越短。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到「已知样本均值与置信上限求双侧置信区间」，利用双侧区间关于 $\\bar{X}$ 对称：下限 $=2\\bar{X}-$ 上限。",
+          "见到正态总体、$\\sigma$ 已知求 $\\mu$ 的区间，套 $z$ 公式并查表：置信度 $\\textstyle 0.95$ 用 $\\textstyle 1.96$，$\\textstyle 0.90$ 用 $\\textstyle 1.645$，注意是 $z_{\\alpha/2}$。",
+          "见到 $\\sigma$ 未知且小样本，用 $t_{\\alpha/2}(n-1)$，自由度是 $\\textstyle n-1$；大样本时可用 $z$ 近似。",
+          "见到方差或标准差区间，用 $\\chi^2$ 分布的两个分位数：左端点分母取较大的 $\\chi^2_{\\alpha/2}$，右端点分母取较小的 $\\chi^2_{1-\\alpha/2}$。",
+          "见到两个总体均值差或方差比，先判断方差已知/未知、相等/不等，再选 $z$、$t$ 或 $F$ 统计量并写对自由度。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "置信区间是随机区间，$1-\\alpha$ 表示区间覆盖真值的置信度，不能说参数 $\\theta$ 落入某个已算出区间的概率为 $1-\\alpha$。",
+          "方差的置信区间不对称，两个端点对应的 $\\chi^2$ 分位数容易写反；$\\chi^2$ 与 $t$、$F$ 分位数均按上侧分位数定义。",
+          "置信度提高（$1-\\alpha$ 变大）区间变宽；样本量增大区间按 $\\frac{1}{\\sqrt{n}}$ 缩短，二者是精度与可靠性的权衡。"
+        ]
+      }
+    ]
+  },
+  "Kd13c825d": {
+    "tagline": "假设检验的基本思想、两类错误、拒绝域与正态总体均值方差的检验",
+    "related": [
+      "K5a0f1e08",
+      "Kaba21415",
+      "K5a0f1e07"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "基本步骤：提出原假设 $\\textstyle H_0$ 与备择假设 $\\textstyle H_1$；选检验统计量（在 $\\textstyle H_0$ 下分布已知）；给定显著性水平 $\\alpha$ 确定拒绝域；由样本观测值判断是否拒绝 $\\textstyle H_0$。",
+          "两类错误：第一类错误（弃真）概率 $\\alpha=P\\{\\text{拒绝}H_0\\mid H_0\\text{为真}\\}$；第二类错误（取伪）概率 $\\beta=P\\{\\text{接受}H_0\\mid H_1\\text{为真}\\}$；样本量固定时 $\\alpha$ 与 $\\beta$ 此消彼长。",
+          "正态均值检验（$\\sigma^2$ 已知）：$Z=\\frac{\\bar{X}-\\mu_0}{\\sigma/\\sqrt{n}}$；双侧拒绝域 $\\lvert Z\\rvert\\ge z_{\\alpha/2}$，右侧 $Z\\ge z_\\alpha$，左侧 $Z\\le-z_\\alpha$。",
+          "正态均值检验（$\\sigma^2$ 未知）：$t=\\frac{\\bar{X}-\\mu_0}{S/\\sqrt{n}}\\sim t(n-1)$；单侧用 $t_\\alpha(n-1)$，双侧用 $t_{\\alpha/2}(n-1)$。",
+          "复合原假设：检验 $H_0:\\mu\\le\\mu_0$ 对 $H_1:\\mu>\\mu_0$ 时，显著性水平在边界 $\\mu=\\mu_0$ 处计算，拒绝域由 $\\textstyle H_1$ 的方向确定为右侧。",
+          "方差检验：$H_0:\\sigma^2=\\sigma_0^2$ 用 $\\chi^2=\\frac{(n-1)S^2}{\\sigma_0^2}\\sim\\chi^2(n-1)$；两个正态总体方差比用 $F=\\frac{S_1^2}{S_2^2}\\sim F(n-1,m-1)$。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到选择题问拒绝域形式，先由 $\\textstyle H_1$ 判断单侧还是双侧，再确定统计量及分位点：右侧 $Z\\ge z_\\alpha$，双侧 $\\lvert Z\\rvert\\ge z_{\\alpha/2}$。",
+          "见到给定拒绝域 $W=\\{\\bar{X}\\ge c\\}$ 求显著性水平，在 $\\textstyle H_0$ 边界下算 $P\\{\\bar{X}\\ge c\\}$，即 $\\alpha=P\\{\\text{拒绝}H_0\\mid\\mu=\\mu_0\\}$。",
+          "见到求第二类错误 $\\beta$，在指定的 $\\textstyle H_1$ 真值下算 $P\\{\\text{接受}H_0\\}$，即拒绝域补集对应的概率；功效为 $1-\\beta$。",
+          "见到检验均值或方差，按方差已知/未知、一个/两个总体选 $Z$、$t$、$\\chi^2$、$F$ 统计量，并写清自由度。",
+          "见到双侧检验与置信区间的关系，利用 $H_0:\\mu=\\mu_0$ 不被拒绝等价于 $\\mu_0$ 落在置信度 $1-\\alpha$ 的置信区间内。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "接受 $\\textstyle H_0$ 不等于 $\\textstyle H_0$ 为真，只表示样本没有充分证据拒绝它；复合原假设的 $\\alpha$ 在参数边界处取到。",
+          "单侧检验用 $z_\\alpha$（或 $t_\\alpha$），双侧用 $z_{\\alpha/2}$（或 $t_{\\alpha/2}$）；拒绝域方向由 $\\textstyle H_1$ 决定，不由 $\\textstyle H_0$ 决定。",
+          "检验均值时 $\\sigma^2$ 未知必须用 $t$ 统计量；检验方差时分母是假设值 $\\sigma_0^2$（或 $\\sigma_0$），不要与样本方差混淆。"
+        ]
+      }
+    ]
+  },
+  "K7d53cf39": {
+    "tagline": "参数估计总览：点估计的评价标准（无偏、有效、一致）与方法选择",
+    "related": [
+      "K8a172232",
+      "K70469a27",
+      "K5a0f1e07"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "点估计：用样本构造统计量 $\\hat{\\theta}(X_1,\\cdots,X_n)$ 估计未知参数 $\\theta$；常用方法为矩估计与最大似然估计，估计量是随机变量，估计值是其观测值。",
+          "评价标准：无偏性 $E(\\hat{\\theta})=\\theta$；有效性指无偏估计中方差较小；一致性指 $\\hat{\\theta}\\xrightarrow{P}\\theta$；均方误差 $E[(\\hat{\\theta}-\\theta)^2]$ 综合偏差与方差。",
+          "无偏与均方误差：$E[(\\hat{\\theta}-\\theta)^2]=D(\\hat{\\theta})+[E(\\hat{\\theta})-\\theta]^2$；无偏估计的均方误差等于方差，有偏估计可能均方误差更小。",
+          "矩估计步骤：将总体矩用样本矩替换，$E(X^k)\\to\\frac{1}{n}\\sum_{i=1}^{n}X_i^k$，列方程解出参数，必要时只用前 $k$ 阶矩。",
+          "最大似然步骤：写似然函数 $L(\\theta)$，取对数 $\\ln L(\\theta)$，求导或利用单调性求最大值；多参数时求偏导联立。",
+          "方法比较：矩估计计算简单但未必有效；最大似然估计具有不变性，但未必无偏、方差表现也可能欠佳，需按评价标准具体分析。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到「求参数的矩估计与最大似然估计并判断无偏性」综合题，分别按两套步骤求解，再算期望并作比较。",
+          "见到求偏差修正，先算 $E(\\hat{\\theta})$，再乘常数或加常数项使期望等于真值，如 $c\\hat{\\theta}$ 令 $c=\\frac{\\theta}{E(\\hat{\\theta})}$。",
+          "见到比较两个估计量，先求无偏性，若都无偏再比方差；若都有偏则比较均方误差 $D(\\hat{\\theta})+[E(\\hat{\\theta})-\\theta]^2$。",
+          "见到证明一致性，用大数定律证明依概率收敛，或由切比雪夫不等式配合方差趋于零完成证明。",
+          "见到两个样本（来自不同总体但参数相关），写出联合似然为两个样本密度之积，统一对公共参数求导或列矩方程。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "无偏性讨论的是估计量的期望，不是某次观测的估计值；样本实现值与参数真值的差不能当作随机误差直接求期望。",
+          "有效性的比较以无偏为前提，有偏估计之间不能直接说方差小更有效，应改用均方误差。",
+          "矩估计与最大似然估计不一定相同，最大似然估计也不一定无偏（如 $U(0,\\theta)$ 的 $\\textstyle X_{(n)}$），要按题目要求的估计方法作答。"
+        ]
+      }
+    ]
+  },
+  "K5a0f1e07": {
+    "tagline": "区间估计的枢轴量构造、单侧置信限与样本容量及精度控制",
+    "related": [
+      "Kaba21415",
+      "Kd13c825d",
+      "Ka49fc39e"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "枢轴量法：构造含样本与待估参数 $\\theta$、分布已知且不依赖其他未知参数的随机变量 $G(X_1,\\cdots,X_n;\\theta)$；由 $P\\{a<G<b\\}=1-\\alpha$ 解出 $\\theta$ 的范围。",
+          "双侧与单侧：双侧置信区间由 $P\\{\\theta_L<\\theta<\\theta_U\\}=1-\\alpha$ 给出；单侧置信限只要求 $P\\{\\theta>\\theta_L\\}=1-\\alpha$ 或 $P\\{\\theta<\\theta_U\\}=1-\\alpha$。",
+          "常见枢轴量：$\\sigma^2$ 已知时 $Z=\\frac{\\bar{X}-\\mu}{\\sigma/\\sqrt{n}}\\sim N(0,1)$；$\\sigma^2$ 未知时 $t=\\frac{\\bar{X}-\\mu}{S/\\sqrt{n}}\\sim t(n-1)$；方差用 $\\chi^2=\\frac{(n-1)S^2}{\\sigma^2}\\sim\\chi^2(n-1)$。",
+          "单侧置信限：$\\sigma$ 已知时 $\\mu$ 的置信下限为 $\\bar{X}-z_\\alpha\\frac{\\sigma}{\\sqrt{n}}$，置信上限为 $\\bar{X}+z_\\alpha\\frac{\\sigma}{\\sqrt{n}}$；单侧用 $\\alpha$ 分位数而非 $\\alpha/2$。",
+          "样本容量：$\\sigma$ 已知时双侧区间半长为 $z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$，要求误差不超过 $d$ 时 $n\\ge\\left(\\frac{z_{\\alpha/2}\\sigma}{d}\\right)^2$，样本容量向上取整。",
+          "大样本近似：$n$ 较大时由中心极限定理 $\\bar{X}$ 近似正态，用 $S$ 代替 $\\sigma$ 构造近似区间；$\\textstyle 0$-$\\textstyle 1$ 分布参数 $p$ 用 $\\hat{p}=\\bar{X}$ 近似。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到单侧置信限，先判断求上限还是下限，再选分位数 $z_\\alpha$（不是 $z_{\\alpha/2}$）并按方向写 $\\bar{X}\\pm z_\\alpha\\frac{\\sigma}{\\sqrt{n}}$。",
+          "见到指数分布总体求均值 $\\theta$ 的区间，利用 $2n\\bar{X}/\\theta\\sim\\chi^2(2n)$ 构造枢轴量，不能直接套正态 $t$ 公式。",
+          "见到求样本容量 $n$ 至少多少，由允许误差 $d\\ge z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ 解 $n$ 并向上取整；若求单侧容量，则用 $z_\\alpha$。",
+          "见到两个总体的均值差或方差比区间，选枢轴量 $z$、$t$、$F$ 并写出对应区间，自由度按两个样本量确定。",
+          "见到给区间求参数或分位点，利用区间中点等于 $\\bar{X}$、半长等于 $z_{\\alpha/2}\\frac{\\sigma}{\\sqrt{n}}$ 反解 $\\sigma$、$n$ 或 $\\alpha$。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "单侧区间用 $z_\\alpha$、$t_\\alpha$，双侧才用 $z_{\\alpha/2}$、$t_{\\alpha/2}$；上下侧分位数的正负号与方向不要弄反。",
+          "置信区间不是「参数落入区间的概率区间」：真值固定、区间随机，$1-\\alpha$ 是重复抽样下区间覆盖真值的频率意义。",
+          "样本容量要向上取整，且精度随 $1/\\sqrt{n}$ 改善；小样本且 $\\sigma$ 未知必须用 $t$ 分布，不能用正态近似替代。"
+        ]
+      }
+    ]
+  },
+  "K5a0f1e08": {
+    "tagline": "历史真题中的假设检验：拒绝域、两类错误与检验统计量的选择",
+    "related": [
+      "Kd13c825d",
+      "K5a0f1e07",
+      "Kaba21415"
+    ],
+    "sections": [
+      {
+        "title": "核心结论与公式",
+        "items": [
+          "假设检验四要素：原假设 $\\textstyle H_0$、备择假设 $\\textstyle H_1$、检验统计量与拒绝域 $W$；样本统计量落入 $W$ 则拒绝 $\\textstyle H_0$，否则接受 $\\textstyle H_0$。",
+          "显著性水平：$\\alpha=P\\{\\text{拒绝}H_0\\mid H_0\\text{为真}\\}$；对复合原假设（如 $H_0:\\mu\\le\\mu_0$），$\\alpha$ 在边界 $\\mu=\\mu_0$ 处取到。",
+          "拒绝域与备择方向一致：$H_1:\\mu>\\mu_0$ 取右尾 $Z\\ge z_\\alpha$；$H_1:\\mu<\\mu_0$ 取左尾 $Z\\le-z_\\alpha$；$H_1:\\mu\\ne\\mu_0$ 取双尾 $\\lvert Z\\rvert\\ge z_{\\alpha/2}$。",
+          "两类错误与功效：弃真概率 $\\alpha$，取伪概率 $\\beta$；功效 $=1-\\beta=P\\{\\text{拒绝}H_0\\mid H_1\\text{为真}\\}$；在 $\\textstyle H_1$ 真值固定时，$\\alpha$ 增大则 $\\beta$ 减小。",
+          "统计量汇总：均值 $\\sigma$ 已知用 $Z$；$\\sigma$ 未知用 $\\textstyle t(n-1)$；方差用 $\\chi^2(n-1)$；两个方差比用 $\\textstyle F(n-1,m-1)$；两个均值差在方差未知但相等时用 $\\textstyle t(n+m-2)$。",
+          "检验与置信区间对偶：双侧检验 $H_0:\\mu=\\mu_0$ 在水平 $\\alpha$ 下不拒绝，等价于 $\\mu_0$ 落在置信度 $1-\\alpha$ 的置信区间内。"
+        ]
+      },
+      {
+        "title": "常见题型与方法",
+        "items": [
+          "见到给定拒绝域 $W=\\{\\bar{X}\\ge c\\}$ 求 $\\alpha$，在 $\\textstyle H_0$ 边界下算 $P\\{\\bar{X}\\ge c\\}$；求 $\\beta$，在指定的 $\\textstyle H_1$ 真值下算 $P\\{\\bar{X}<c\\}$。",
+          "见到「$\\mu=11.5$ 时犯第二类错误的概率」，如 $\\textstyle n=16$、$\\sigma=2$、$W=\\{\\bar{X}\\ge11\\}$，则 $\\beta=P\\{\\bar{X}<11\\mid\\mu=11.5\\}=\\Phi\\left(\\frac{11-11.5}{0.5}\\right)=\\Phi(-1)$。",
+          "见到选择题判断拒绝域，由 $\\textstyle H_1$ 方向与统计量分布确定形式，如 $Z\\ge z_\\alpha$ 或 $t\\ge t_\\alpha(n-1)$，注意方差是否已知。",
+          "见到检验结论与置信区间互推，用区间是否包含 $\\mu_0$ 判断是否拒绝，或由拒绝结论反推临界值。",
+          "见到两个总体均值或方差比较，先判方差已知或未知、相等或不等，再选 $t$ 或 $F$ 检验并写对自由度。"
+        ]
+      },
+      {
+        "title": "易错提醒",
+        "items": [
+          "「接受 $\\textstyle H_0$」只是没有足够证据拒绝，不等于证明了 $\\textstyle H_0$；$\\textstyle H_0$ 通常含等号，单侧检验的 $\\alpha$ 在边界参数处计算。",
+          "第二类错误 $\\beta$ 必须在指定的 $\\textstyle H_1$ 参数值下计算，不能只由 $\\textstyle H_0$ 确定；增大样本量可同时减小 $\\alpha$ 与 $\\beta$。",
+          "单侧与双侧分位数不可混用（如把 $z_\\alpha$ 写成 $z_{\\alpha/2}$）；$t$ 检验自由度为 $\\textstyle n-1$，两个样本时为 $\\textstyle n+m-2$。"
+        ]
+      }
+    ]
+  }
+}

@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
- * 生成按「章节 → 考点 → 年份 → 题目 + 答案 + 解析」组织的 1987–2026 题库 JSON。
+ * 旧题库（1987–2026，旧题 id）归档构建脚本——已被 build-qbank-from-jsonlib.cjs 取代，勿再用于小程序。
+ *
+ * 2026-12-21 起小程序真题库主数据切到新 JSON 库（data/external/zhenti-jsonlib/），由
+ * build-qbank-from-jsonlib.cjs 重建；本脚本只在需要复现旧库归档（匹配旧 id / 考点分类 /
+ * [图：描述] 占位）时运行，产物写到带 archive 的名字，不会覆盖现行题库。
  *
  * 输出：
- *   data/external/qbank-by-chapter.json          三卷合并（顶层 papers: 数学一/二/三）
- *   data/external/qbank-by-chapter/数学一.json   分卷文件（便于小程序按卷加载）
- *   data/external/qbank-by-chapter/数学二.json
- *   data/external/qbank-by-chapter/数学三.json
+ *   data/external/qbank-archive-by-chapter.json          三卷合并（顶层 papers: 数学一/二/三）
+ *   data/external/qbank-archive-by-chapter/数学一.json   分卷文件
+ *   data/external/qbank-archive-by-chapter/数学二.json
+ *   data/external/qbank-archive-by-chapter/数学三.json
  *
  * 数据来源：
  *   1987–2008：anno-1987.json / anno-1987-solutions.json / anno-1987-labels.json
@@ -16,7 +20,7 @@
  *
  * 文本：全部转成可直接在 WXML <text> 显示的 Unicode 纯文本（见 lib/tex-to-plain.cjs）。
  *
- * 用法：node data/tools/build-qbank-by-chapter.cjs [--out <目录>] [--no-split]
+ * 用法：node data/tools/build-qbank-archive.cjs [--out <目录>] [--no-split]
  */
 'use strict';
 
@@ -429,7 +433,7 @@ function main() {
 
   // 每卷独立文件
   if (!NO_SPLIT) {
-    const splitDir = path.join(OUT_DIR, 'qbank-by-chapter');
+    const splitDir = path.join(OUT_DIR, 'qbank-archive-by-chapter');
     fs.mkdirSync(splitDir, { recursive: true });
     for (const paper of PAPERS) {
       const p = path.join(splitDir, paper.name + '.json');
@@ -451,7 +455,7 @@ function main() {
     papers: papersOut,
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
-  const combinedPath = path.join(OUT_DIR, 'qbank-by-chapter.json');
+  const combinedPath = path.join(OUT_DIR, 'qbank-archive-by-chapter.json');
   fs.writeFileSync(combinedPath, JSON.stringify(combined), 'utf8');
   console.log('✓ ' + combinedPath + '  ' + (fs.statSync(combinedPath).size / 1024).toFixed(0) + ' KB（三卷合计 ' + grandTotal + ' 题）');
 }

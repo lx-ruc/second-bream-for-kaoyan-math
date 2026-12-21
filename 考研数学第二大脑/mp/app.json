@@ -26,6 +26,36 @@
       "pages": [
         "pages/deck/deck"
       ]
+    },
+    {
+      "root": "packageBank1",
+      "pages": [
+        "pages/home/home",
+        "pages/browse/browse",
+        "pages/list/list",
+        "pages/question/question",
+        "pages/search/search"
+      ]
+    },
+    {
+      "root": "packageBank2",
+      "pages": [
+        "pages/home/home",
+        "pages/browse/browse",
+        "pages/list/list",
+        "pages/question/question",
+        "pages/search/search"
+      ]
+    },
+    {
+      "root": "packageBank3",
+      "pages": [
+        "pages/home/home",
+        "pages/browse/browse",
+        "pages/list/list",
+        "pages/question/question",
+        "pages/search/search"
+      ]
     }
   ],
   "window": {
