@@ -1,11 +1,20 @@
 ---
-name: kaoyan-math-similar
-description: 考研数学真题相似度分析与刷题推荐。当用户发来一道考研数学题（数一/数二/数三，文字、LaTeX 或图片），问「这道题值得刷吗」「和真题像不像 / 相似度多少」「有没有类似的真题」「推荐几道同类题练习」「这题考什么 / 难度如何」，或者想按考点批量刷真题时，必须使用本技能：基于内置的 1987–2026 年考研数学真题库（2827 道，含答案与解析），先检索相似真题，再判断题目是否值得刷，并推荐一批同类真题供练习。即使没有明说“真题”“相似度”，只要是评估一道考研数学题的含金量、判断要不要花时间做、找替代练习题，也应触发。
+name: kaoyan-math-zhenti-daquan
+slug: kaoyan-math-zhenti-daquan
+display_name: 考研数学真题大全
+displayName: 考研数学真题大全
+version: 1.0.0
+summary: 内置 1987–2026 考研数学一/二/三 2761 道真题（含答案与解析）：输入题目检索相似真题、判断值不值得刷，并批量推荐同类真题练习。
+description: 考研数学真题相似度分析与刷题推荐。当用户发来一道考研数学题（数一/数二/数三，文字、LaTeX 或图片），问「这道题值得刷吗」「和真题像不像 / 相似度多少」「有没有类似的真题」「推荐几道同类题练习」「这题考什么 / 难度如何」，或者想按考点批量刷真题时，必须使用本技能：基于内置的 1987–2026 年考研数学一/二/三 2761 道真题库（含答案与解析），先检索相似真题，再判断题目是否值得刷，并推荐一批同类真题供练习。即使没有明说“真题”“相似度”，只要是评估一道考研数学题的含金量、判断要不要花时间做、找替代练习题，也应触发。
+tags: [考研数学, 考研真题, 刷题推荐, 数学一, 数学二, 数学三]
+license: MIT
+author: lixin
+
 ---
 
 # 考研数学真题相似度分析 & 刷题推荐
 
-内置题库：`data/qbank.json`，来自本仓库 1987–2026 年考研数学一/二/三真题（2827 道；其中 2027 扫描版 66 道待补答案，默认排除），每题带章节、考点（kp）、题型、分值、LaTeX 题面/选项/答案/解析。
+内置题库：`data/qbank.json`，来自本仓库 1987–2026 年考研数学一/二/三真题（共 2827 道：1987–2026 有效 2761 道；2027 扫描版 66 道待补答案，默认排除），每题带章节、考点（kp）、题型、分值、LaTeX 题面/选项/答案/解析。
 
 ## 检索脚本
 
@@ -16,20 +25,20 @@ description: 考研数学真题相似度分析与刷题推荐。当用户发来�
 cat > /tmp/kaoyan-q.txt <<'EOF'
 （把用户题目贴在这里，纯文本或 LaTeX 均可）
 EOF
-node ~/.claude/skills/kaoyan-math-similar/scripts/find_similar.mjs \
+node ~/.claude/skills/kaoyan-math-zhenti-daquan/scripts/find_similar.mjs \
   --query-file /tmp/kaoyan-q.txt --paper 数学二 --top 8 --full
 
 # 2) 短题目可直接透传
-node ~/.claude/skills/kaoyan-math-similar/scripts/find_similar.mjs \
+node ~/.claude/skills/kaoyan-math-zhenti-daquan/scripts/find_similar.mjs \
   --query "求幂级数 ∑ x^n/n 的收敛域与和函数" --paper 数学三 --top 6 --full
 
 # 3) 只有考点、没有题目：按考点直接推荐
-node ~/.claude/skills/kaoyan-math-similar/scripts/find_similar.mjs \
+node ~/.claude/skills/kaoyan-math-zhenti-daquan/scripts/find_similar.mjs \
   --kp "变限积分" --paper 数学二 --top 6 --full
 
 # 4) 查考点名 / 统计
-node ~/.claude/skills/kaoyan-math-similar/scripts/find_similar.mjs --list-kps --paper 数学二
-node ~/.claude/skills/kaoyan-math-similar/scripts/find_similar.mjs --stats
+node ~/.claude/skills/kaoyan-math-zhenti-daquan/scripts/find_similar.mjs --list-kps --paper 数学二
+node ~/.claude/skills/kaoyan-math-zhenti-daquan/scripts/find_similar.mjs --stats
 ```
 
 参数：`--paper`（数学一/数学二/数学三，可省略=全卷检索）、`--kp`（考点名或 kpId 子串过滤）、`--from/--to`（默认 1987–2026）、`--top`（1–50）、`--full`（输出完整解析）、`--json`（机器可读）、`--include-pending`（包含 2027 待补题，一般不用）。
