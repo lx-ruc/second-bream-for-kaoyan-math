@@ -1,9 +1,18 @@
 /**
- * HTTP 小工具：取客户端 IP（支持反代 X-Forwarded-For）与内存滑动窗口限流。
+ * HTTP 小工具：取客户端 IP 与内存滑动窗口限流。
+ *
+ * 客户端 IP 默认只信 socket 对端地址（req.ip），不信任 X-Forwarded-For——
+ * 否则公开端口上任何人都能伪造请求头绕过限流。只有明确配置 TRUST_PROXY=1
+ * 且服务确实藏在可信反代后面时才启用 XFF。
  */
 export function clientIp(req: { headers: Record<string, unknown>; ip?: string }): string {
-  const xff = req.headers['x-forwarded-for']
-  if (typeof xff === 'string' && xff.length) return xff.split(',')[0].trim()
+  if (process.env.TRUST_PROXY === '1') {
+    const xff = req.headers['x-forwarded-for']
+    if (typeof xff === 'string' && xff.length) {
+      const last = xff.split(',').map((s) => s.trim()).filter(Boolean).at(-1)
+      if (last) return last
+    }
+  }
   return req.ip || 'unknown'
 }
 
@@ -11,24 +20,32 @@ export interface RateLimiter {
   allow(key: string): boolean
 }
 
-/** 每 key 在 windowMs 内最多 max 次。用于公网匿名入口的防刷护栏。 */
+const MAX_BUCKETS = 5000
+
+/** 每 key 在 windowMs 内最多 max 次。桶数量有硬上限，内存不会随伪造 key 无限增长。 */
 export function createRateLimiter(max: number, windowMs: number): RateLimiter {
   const hits = new Map<string, number[]>()
   return {
     allow(key: string): boolean {
       const now = Date.now()
-      const list = (hits.get(key) ?? []).filter((t) => now - t < windowMs)
+      let list = hits.get(key)
+      if (list) {
+        // 重建数组并移到 Map 末尾，保持 LRU 顺序
+        list = list.filter((t) => now - t < windowMs)
+        hits.delete(key)
+      } else {
+        list = []
+        if (hits.size >= MAX_BUCKETS) {
+          const oldest = hits.keys().next().value
+          if (oldest !== undefined) hits.delete(oldest)
+        }
+      }
       if (list.length >= max) {
         hits.set(key, list)
         return false
       }
       list.push(now)
       hits.set(key, list)
-      if (hits.size > 5000) {
-        for (const [k, v] of hits) {
-          if (v.length === 0 || now - v[v.length - 1] >= windowMs) hits.delete(k)
-        }
-      }
       return true
     },
   }
