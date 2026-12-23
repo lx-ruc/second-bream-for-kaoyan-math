@@ -23,14 +23,7 @@ resolve_repo_root() {
 EXCLUDES=(
   ':(exclude)kaoyan-Math-2.0'
   ':(exclude,glob)**/.env'
-  ':(exclude,glob)**/node_modules/**'
-  ':(exclude)node_modules/**'
-  ':(exclude,glob)**/.playwright-mcp/**'
-  ':(exclude).playwright-mcp/**'
-  ':(exclude,glob)**/.DS_Store'
-  ':(exclude,glob)**/*.zip'
-  ':(exclude).workbuddy/applications.yaml'
-  ':(exclude,glob).wbapp_*.genie'
+  ':(exclude).env'
 )
 
 is_forbidden_path() {
