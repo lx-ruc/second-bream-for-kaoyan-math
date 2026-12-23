@@ -29,11 +29,16 @@ import {
   type RedeemRow,
 } from '../db.js'
 import { newCode, normalizeCode } from '../codes.js'
+import { clientIp, createRateLimiter } from '../net.js'
 
 const MAX_BATCH = 200
 const MAX_MAX_USES = 1_000_000
 const MAX_NOTE_LEN = 100
 const MAX_TTL_DAYS = 3650
+
+/** 匿名接口限流：状态查询 120 次/分钟/IP；开通 20 次/10 分钟/IP（防撞码与刷接口）。 */
+const statusLimiter = createRateLimiter(120, 60 * 1000)
+const redeemLimiter = createRateLimiter(20, 10 * 60 * 1000)
 
 type RedeemState =
   | { status: 'notfound' }
@@ -82,6 +87,9 @@ interface CreateRedeemBody {
 export async function redeemRoutes(app: FastifyInstance): Promise<void> {
   /** 落地页状态查询：只暴露是否可用与剩余次数，不泄露备注/使用人。 */
   app.get<{ Querystring: { code?: string } }>('/api/redeem-status', async (req, reply) => {
+    if (!statusLimiter.allow(clientIp(req))) {
+      return reply.status(429).send({ error: '请求过于频繁，请稍后再试' })
+    }
     const code = normalizeCode(req.query.code)
     if (!code) return reply.status(400).send({ error: '缺少 code' })
     const state = redeemState(getRedeemCode(code))
@@ -91,6 +99,9 @@ export async function redeemRoutes(app: FastifyInstance): Promise<void> {
 
   /** 激活码开通账号：校验通过后占次 + 建用户 + 写会话 Cookie。 */
   app.post<{ Body: RedeemBody }>('/api/redeem', async (req, reply) => {
+    if (!redeemLimiter.allow(clientIp(req))) {
+      return reply.status(429).send({ error: '尝试过于频繁，请稍后再试' })
+    }
     const code = normalizeCode(req.body?.code)
     const username = normalizeUsername(String(req.body?.username || ''))
     const password = req.body?.password
@@ -101,9 +112,7 @@ export async function redeemRoutes(app: FastifyInstance): Promise<void> {
       return reply.status(400).send({ error: pErr || '密码需 6-72 位' })
     }
     if (!code) return reply.status(400).send({ error: '请填写激活码' })
-    if (getUserByUsername(username)) {
-      return reply.status(409).send({ error: '用户名已被占用，请换一个' })
-    }
+    // 先验激活码，再报用户名是否被占：没有有效激活码的人无法探测用户名存在性
     const state = redeemState(getRedeemCode(code))
     if (state.status === 'notfound') {
       return reply.status(400).send({ error: '激活码不存在，请确认链接是否完整或联系卖家' })
@@ -113,6 +122,9 @@ export async function redeemRoutes(app: FastifyInstance): Promise<void> {
     }
     if (state.status === 'exhausted') {
       return reply.status(400).send({ error: '激活码已被使用，请联系卖家' })
+    }
+    if (getUserByUsername(username)) {
+      return reply.status(409).send({ error: '用户名已被占用，请换一个' })
     }
     const user = redeemTx(code, username, hashPassword(password))
     if (!user) {

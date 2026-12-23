@@ -90,7 +90,8 @@ button:active:not(:disabled){transform:scale(.98)}
 const $ = (id) => document.getElementById(id)
 const ttl = $('ttl'), btn = $('btn'), err = $('err')
 const params = new URLSearchParams(location.search)
-const stockEmpty = params.get('stock') === 'empty'
+const stock = params.get('stock')
+const stockBlocked = stock === 'empty' || stock === 'busy'
 const code = (params.get('code') || '').trim().toUpperCase()
 $('c').value = code
 $('codeShow').textContent = code || '暂未分配'
@@ -103,7 +104,10 @@ const REASONS = {
 }
 
 async function checkCode() {
-  if (stockEmpty) {
+  if (stockBlocked) {
+    $('soldout').textContent = stock === 'busy'
+      ? '点击过于频繁，请稍等几分钟后再试或联系卖家。'
+      : '当前激活码已发放完，请稍后刷新重试或联系卖家。'
     $('soldout').style.display = 'block'
     ttl.style.display = 'none'
     btn.disabled = true

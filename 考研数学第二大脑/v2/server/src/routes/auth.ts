@@ -14,6 +14,7 @@ import {
   passwordError,
 } from '../auth.js'
 import { db, getUserByUsername, createUser, getCode, claimCode } from '../db.js'
+import { clientIp } from '../net.js'
 
 export const CODE_TTL_MS = 10 * 60 * 1000
 
@@ -21,13 +22,6 @@ export const CODE_TTL_MS = 10 * 60 * 1000
 const LOGIN_WINDOW_MS = 10 * 60 * 1000
 const LOGIN_MAX_FAILS = 8
 const loginFails = new Map<string, number[]>()
-
-function clientIp(req: { headers: Record<string, unknown>; ip?: string }): string {
-  // 前面若有反代，取 X-Forwarded-For 第一段；直连时用 socket 对端地址
-  const xff = req.headers['x-forwarded-for']
-  if (typeof xff === 'string' && xff.length) return xff.split(',')[0].trim()
-  return req.ip || 'unknown'
-}
 
 function tooManyFails(ip: string): boolean {
   const now = Date.now()

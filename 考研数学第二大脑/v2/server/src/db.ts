@@ -40,14 +40,19 @@ CREATE TABLE IF NOT EXISTS redeem_codes (
   last_used_at INTEGER,
   last_used_by TEXT,
   note TEXT,
-  reserved_until INTEGER
+  reserved_until INTEGER,
+  reserved_by TEXT
 );
 `)
 
-// 老库补列（redeem_codes 早于 reserved_until 上线）
+// 老库补列（redeem_codes 早于 reserved_until / reserved_by 上线）
 const redeemCols = db.prepare<[], { name: string }>('PRAGMA table_info(redeem_codes)').all()
-if (!redeemCols.some((c) => c.name === 'reserved_until')) {
+const redeemColNames = new Set(redeemCols.map((c) => c.name))
+if (!redeemColNames.has('reserved_until')) {
   db.exec('ALTER TABLE redeem_codes ADD COLUMN reserved_until INTEGER')
+}
+if (!redeemColNames.has('reserved_by')) {
+  db.exec('ALTER TABLE redeem_codes ADD COLUMN reserved_by TEXT')
 }
 
 export interface UserRow {
@@ -76,6 +81,8 @@ export interface RedeemRow {
   last_used_at: number | null
   last_used_by: string | null
   note: string | null
+  reserved_until: number | null
+  reserved_by: string | null
 }
 
 const stmtCountUsers = db.prepare<number[], { n: number }>('SELECT COUNT(*) AS n FROM users')
@@ -109,13 +116,13 @@ const stmtListRedeems = db.prepare<[], RedeemRow>(
 )
 const stmtClaimRedeem = db.prepare(
   `UPDATE redeem_codes
-   SET used_count = used_count + 1, last_used_at = ?, last_used_by = ?, reserved_until = NULL
+   SET used_count = used_count + 1, last_used_at = ?, last_used_by = ?, reserved_until = NULL, reserved_by = NULL
    WHERE code = ?
      AND (expires_at IS NULL OR expires_at > ?)
      AND (max_uses = 0 OR used_count < max_uses)`,
 )
 const stmtReleaseReservations = db.prepare(
-  'UPDATE redeem_codes SET reserved_until = NULL WHERE reserved_until IS NOT NULL AND reserved_until <= ?',
+  'UPDATE redeem_codes SET reserved_until = NULL, reserved_by = NULL WHERE reserved_until IS NOT NULL AND reserved_until <= ?',
 )
 const stmtPickRandomRedeem = db.prepare<[number, number], { code: string } | undefined>(
   `SELECT code FROM redeem_codes
@@ -127,7 +134,16 @@ const stmtPickRandomRedeem = db.prepare<[number, number], { code: string } | und
    LIMIT 1`,
 )
 const stmtReserveRedeem = db.prepare(
-  'UPDATE redeem_codes SET reserved_until = ? WHERE code = ? AND used_count < max_uses AND (reserved_until IS NULL OR reserved_until <= ?)',
+  'UPDATE redeem_codes SET reserved_until = ?, reserved_by = ? WHERE code = ? AND used_count < max_uses AND (reserved_until IS NULL OR reserved_until <= ?)',
+)
+const stmtFindReservedRedeem = db.prepare<[string, number, number], { code: string } | undefined>(
+  `SELECT code FROM redeem_codes
+   WHERE reserved_by = ?
+     AND reserved_until > ?
+     AND (expires_at IS NULL OR expires_at > ?)
+     AND (max_uses = 0 OR used_count < max_uses)
+   ORDER BY reserved_until DESC
+   LIMIT 1`,
 )
 
 export function countUsers(): number {
@@ -189,15 +205,21 @@ export function claimRedeemCode(code: string, username: string): boolean {
  * 同一时刻不会把同一个码发给两位买家；预留过期自动释放，可再次发出。
  * 返回 null 表示库存已发完。
  */
-const allocateRedeemTx = db.transaction((reserveMs: number): string | null => {
+const allocateRedeemTx = db.transaction((reserveMs: number, reservedBy: string | null): string | null => {
   const now = Date.now()
   stmtReleaseReservations.run(now)
   const pick = stmtPickRandomRedeem.get(now, now)
   if (!pick) return null
-  const info = stmtReserveRedeem.run(now + reserveMs, pick.code, now)
+  const info = stmtReserveRedeem.run(now + reserveMs, reservedBy, pick.code, now)
   return info.changes === 1 ? pick.code : null
 })
 
-export function allocateRedeemCode(reserveMs: number): string | null {
-  return allocateRedeemTx(reserveMs)
+export function allocateRedeemCode(reserveMs: number, reservedBy: string | null = null): string | null {
+  return allocateRedeemTx(reserveMs, reservedBy)
+}
+
+/** 同一台设备（预留令牌）刷新/重复点击时，优先返回它已预留的同一个码，避免反复消耗库存。 */
+export function findReservedRedeemCode(reservedBy: string): string | null {
+  const now = Date.now()
+  return stmtFindReservedRedeem.get(reservedBy, now, now)?.code ?? null
 }

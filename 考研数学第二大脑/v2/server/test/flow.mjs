@@ -221,12 +221,17 @@ try {
 
   const hit1 = await fetch(BASE + '/redeem', { redirect: 'manual' })
   const loc1 = hit1.headers.get('location') || ''
+  const reserveCookie = cookieOf(hit1)
   const hit2 = await fetch(BASE + '/redeem', { redirect: 'manual' })
   const loc2 = hit2.headers.get('location') || ''
   ok('持久链接每次点击 → 302 到随机一次性验证码且不重复',
     hit1.status === 302 && /^\/redeem\?code=[A-Z0-9]{12}$/.test(loc1) &&
     hit2.status === 302 && /^\/redeem\?code=[A-Z0-9]{12}$/.test(loc2) && loc1 !== loc2,
     { loc1, loc2 })
+  const hitAgain = await fetch(BASE + '/redeem', { redirect: 'manual', headers: { cookie: reserveCookie } })
+  ok('同一设备刷新/重复点击返回已预留的同一个验证码（不重复占库存）',
+    reserveCookie.startsWith('rres=') && hitAgain.headers.get('location') === loc1,
+    { reserveCookie, again: hitAgain.headers.get('location'), loc1 })
   const alloc1 = loc1.split('code=')[1]
   const alloc2 = loc2.split('code=')[1]
 
@@ -279,6 +284,13 @@ try {
   })
   ok('缺激活码 → 400', missingCode.res.status === 400, missingCode.body)
 
+  const enumProbe = await j('/api/redeem', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code: 'ZZZZZZZZZZZZ', username: 'admin', password: 'pass-123' }),
+  })
+  ok('无效激活码不暴露用户名是否存在（先验码后验名）',
+    enumProbe.res.status === 400 && /激活码不存在/.test(enumProbe.body.error), enumProbe.body)
+
   // 过期激活码：直接改库把 expires_at 改为过去
   const stock2 = await j('/api/admin/redeem-codes', {
     method: 'POST', headers: { cookie: adminCookie, 'Content-Type': 'application/json' },
@@ -309,6 +321,17 @@ try {
   const exhaustedPage = await fetch(BASE + '/redeem?stock=empty')
   const exhaustedHtml = await exhaustedPage.text()
   ok('缺货页渲染', exhaustedPage.status === 200 && exhaustedHtml.includes('stock') && exhaustedHtml.includes('发放完'))
+
+  // 单 IP 新分配限流：已消耗 2 次（hit1/hit2），再连点 5 次新设备，第 7 次应被限流到 busy
+  let busySeen = false
+  for (let i = 0; i < 5; i++) {
+    const r = await fetch(BASE + '/redeem', { redirect: 'manual' })
+    if (r.headers.get('location') === '/redeem?stock=busy') busySeen = true
+  }
+  const busyPage = await fetch(BASE + '/redeem?stock=busy')
+  const busyHtml = await busyPage.text()
+  ok('单 IP 分配限流 → stock=busy 且提示页可渲染',
+    busySeen && busyPage.status === 200 && busyHtml.includes('频繁'), { busySeen })
 
   // ---- 页面可渲染 ----
   const loginPage = await fetch(BASE + '/')
