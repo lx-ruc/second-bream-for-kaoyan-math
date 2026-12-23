@@ -5,10 +5,14 @@ description: 代码自动同步与自动提交。每次打开项目时优先检�
 
 # git-auto-sync — 打开项目先同步、改完代码自动提交
 
-本仓库（`/Users/lixin/liman`，remote `origin` 走 `ssh://git@ssh.github.com:443/...`）的自动同步规则。脚本在 `.claude/skills/git-auto-sync/scripts/`（已软链到 `~/.claude/skills/git-auto-sync`），并用项目 `.claude/settings.json` 挂了两个 hook，由 Claude Code 自动触发：
+本仓库（`/Users/lixin/liman`，remote `origin` 走 `ssh://git@ssh.github.com:443/...`）的自动同步规则。脚本在 `.claude/skills/git-auto-sync/scripts/`（已软链到 `~/.claude/skills/git-auto-sync`）。两个 hook 同时注册在**用户全局** `~/.claude/settings.json`（绝对路径，从任意子目录启动都能触发）和**项目** `.claude/settings.json`（随仓库迁移）里：
 
 - **SessionStart hook**（`hook-session-start.sh` → `sync-on-open.sh`）：每次打开/恢复项目时 `git fetch`，落后则 `pull --rebase --autostash`，领先则 `git push`，把状态摘要注入本轮上下文。**会话开始后若看到 `git-auto-sync:` 提示，先确认同步结果；若提示失败/冲突，先处理再继续用户任务。**
 - **Stop hook**（`hook-stop.sh` → `auto-commit-push.sh`）：每次回复结束（代码改完）自动 `git add` + commit + push。有变更才提交，无变更不产生空提交。
+
+两个 hook 只在 `CLAUDE_PROJECT_DIR` 位于 `/Users/lixin/liman` 下时生效（其他项目安静退出），每次执行结果追加到 `~/.git-auto-sync.log`，可据此确认自动触发已生效。
+
+> 注意：Claude Code 在会话启动时快照 hooks，修改 settings 后需**重开会话**（或在 `/hooks` 里确认）才会开始自动触发。
 
 ## 手动用法（hook 未触发、或需要自定义提交说明时）
 
