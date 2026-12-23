@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F7FB">
+<title>激活 · 公式背诵</title>
+<style>
+:root{
+  --bg:#F5F7FB; --panel:#FFFFFF; --ink:#1B2437; --ink2:#454F63; --ink3:#8791A6;
+  --line:#E2E7F0; --accent:#A63540; --accent2:#3455A0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  display:flex; align-items:center; justify-content:center; padding:24px 16px;
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%; max-width:390px; background:var(--panel); border:1px solid var(--line);
+  border-radius:16px; padding:34px 30px 28px;
+  box-shadow:0 1px 2px rgba(27,36,55,.04),0 12px 32px rgba(27,36,55,.06);
+}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:21px;margin:0 0 4px;font-weight:650}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 10px}
+.perks{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.perks span{font-size:11.5px;color:var(--accent2);background:#EFF3FB;padding:2px 9px;border-radius:99px}
+.code-box{
+  margin:14px 0 4px; padding:12px 14px; border-radius:12px; background:#F7F9FC;
+  border:1px dashed #C9D3E4; text-align:center;
+}
+.code-box .lbl{font-size:11.5px;color:var(--ink3);letter-spacing:.08em;margin-bottom:4px}
+.code-box .val{
+  font-family:ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:.14em;
+  font-weight:700; color:var(--accent2); word-break:break-all;
+}
+.ttl{
+  display:none; margin:12px 0 0; padding:9px 13px; border-radius:10px; font-size:13px;
+  background:#EFF3FB; color:var(--accent2); font-weight:600; text-align:center;
+}
+.ttl.bad{background:#FAEFF1;color:var(--accent);font-weight:550}
+label{display:block;font-size:12.5px;color:var(--ink2);margin:14px 0 6px}
+input{
+  width:100%;padding:11px 13px;font:inherit;font-size:15px;color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;background:#FBFCFE;outline:0;
+}
+input:focus{border-color:var(--accent2)}
+input.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase}
+button{
+  width:100%;margin-top:22px;padding:12px;font:inherit;font-size:15px;font-weight:600;
+  color:#fff;background:var(--accent2);border:0;border-radius:10px;cursor:pointer;
+}
+button:disabled{background:#B9C3D6;cursor:not-allowed}
+button:active:not(:disabled){transform:scale(.98)}
+.err{color:var(--accent);font-size:13px;margin-top:14px;min-height:20px}
+.foot{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--accent2);text-decoration:none;font-weight:550}
+.soldout{display:none;margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#FAEFF1;color:var(--accent);font-size:13.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow">Riemann · 公式随身背</div>
+  <h1>开通公式背诵</h1>
+  <p class="sub">考研数学二 · 512 条高频公式，按考点分组，支持搜索与随机抽查</p>
+  <div class="perks"><span>512 条公式</span><span>按考点分组</span><span>随机抽查</span><span>手机/电脑可用</span></div>
+  <div class="code-box">
+    <div class="lbl">你的激活码</div>
+    <div class="val" id="codeShow">— — —</div>
+  </div>
+  <div class="ttl" id="ttl"></div>
+  <div class="soldout" id="soldout">当前激活码已发放完，请稍后刷新重试或联系卖家。</div>
+  <form id="f">
+    <input id="c" class="code" type="hidden" autocomplete="off">
+    <label for="u">设置用户名</label>
+    <input id="u" required autocomplete="username" placeholder="2-24 个字符，中英文/数字/下划线">
+    <label for="p">设置密码</label>
+    <input id="p" type="password" required autocomplete="new-password" placeholder="6-72 位">
+    <label for="p2">确认密码</label>
+    <input id="p2" type="password" required autocomplete="new-password">
+    <button type="submit" id="btn">激活并开始背诵</button>
+    <div class="err" id="err"></div>
+  </form>
+  <div class="foot">已有账号？<a href="/">直接登录 →</a></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id)
+const ttl = $('ttl'), btn = $('btn'), err = $('err')
+const params = new URLSearchParams(location.search)
+const stockEmpty = params.get('stock') === 'empty'
+const code = (params.get('code') || '').trim().toUpperCase()
+$('c').value = code
+$('codeShow').textContent = code || '暂未分配'
+
+const REASONS = {
+  notfound: '激活码不存在，请确认链接是否完整或联系卖家',
+  used: '该激活码已被使用（一次一码），请联系卖家',
+  exhausted: '该激活码已被使用（一次一码），请联系卖家',
+  expired: '该激活码已过期，请联系卖家',
+}
+
+async function checkCode() {
+  if (stockEmpty) {
+    $('soldout').style.display = 'block'
+    ttl.style.display = 'none'
+    btn.disabled = true
+    return
+  }
+  if (!code) {
+    ttl.className = 'ttl bad'
+    ttl.style.display = 'block'
+    ttl.textContent = '缺少激活码，请通过卖家提供的链接进入'
+    btn.disabled = true
+    return
+  }
+  try {
+    const res = await fetch('/api/redeem-status?code=' + encodeURIComponent(code))
+    const data = await res.json()
+    if (data.valid) {
+      ttl.className = 'ttl'
+      ttl.style.display = 'block'
+      ttl.textContent = data.unlimited
+        ? '通用激活码，有效'
+        : '一次性激活码有效，注册成功后立即失效'
+      btn.disabled = false
+    } else {
+      ttl.className = 'ttl bad'
+      ttl.style.display = 'block'
+      ttl.textContent = REASONS[data.reason] || '激活码不可用'
+      btn.disabled = true
+    }
+  } catch (e) { /* 网络抖动不打断填写 */ }
+}
+
+checkCode()
+
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  err.textContent = ''
+  if ($('p').value !== $('p2').value) { err.textContent = '两次输入的密码不一致'; return }
+  btn.disabled = true
+  try {
+    const res = await fetch('/api/redeem', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        code: code,
+        username: $('u').value.trim(),
+        password: $('p').value,
+      }),
+    })
+    const data = await res.json()
+    if (!res.ok) { err.textContent = data.error || '激活失败'; btn.disabled = false; checkCode(); return }
+    btn.textContent = '激活成功，正在进入…'
+    location.href = '/app'
+  } catch (e) { err.textContent = '网络错误，请重试'; btn.disabled = false }
+})
+</script>
+</body>
+</html>

@@ -1,21 +1,11 @@
 /**
  * 管理 API：生成注册码（返回完整注册链接）、注册码列表。仅管理员。
  */
-import crypto from 'node:crypto'
 import type { FastifyInstance } from 'fastify'
-import { requireAuth, requireAdmin, type Session } from '../auth.js'
+import { requireAuth, requireAdmin } from '../auth.js'
 import { insertCode, listCodes } from '../db.js'
+import { newCode } from '../codes.js'
 import { CODE_TTL_MS } from './auth.js'
-
-// Crockford Base32：去掉 0/O/1/I 易混字符
-const ALPHABET = '23456789ABCDEFGHJKMNPQRSTVWXYZ'
-
-function newCode(len = 12): string {
-  const bytes = crypto.randomBytes(len)
-  let out = ''
-  for (let i = 0; i < len; i++) out += ALPHABET[bytes[i] % ALPHABET.length]
-  return out
-}
 
 export async function adminRoutes(app: FastifyInstance): Promise<void> {
   app.post(

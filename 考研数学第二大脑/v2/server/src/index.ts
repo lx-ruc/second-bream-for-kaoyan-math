@@ -8,6 +8,7 @@ import { countUsers, createUser } from './db.js'
 import { hashPassword } from './auth.js'
 import { authRoutes } from './routes/auth.js'
 import { adminRoutes } from './routes/admin.js'
+import { redeemRoutes } from './routes/redeem.js'
 import { pageRoutes } from './routes/pages.js'
 
 const app = Fastify({ logger: true })
@@ -30,6 +31,7 @@ app.setNotFoundHandler((_request, reply) => {
 
 await app.register(authRoutes)
 await app.register(adminRoutes)
+await app.register(redeemRoutes)
 await app.register(pageRoutes)
 
 // 管理员 bootstrap：只在建库第一次（用户表为空）时生效
