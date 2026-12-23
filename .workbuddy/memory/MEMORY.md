@@ -3,7 +3,7 @@
 ## 仓库与协作
 - **本机开发目录：`/Users/lixin/liman`**（2026-11-30 从 `/Users/lixin/WorkBuddy/第二大脑` 整体 mv 过来，原目录已空）。所有脚本/路径引用以此为准。
 - 远程：`ssh://git@ssh.github.com:443/lx-ruc/second-bream-for-kaoyan-math.git`（**必须 443**，22 端口不通；走 https 要先清掉失效的 `http.proxy`）
-- 多机开发：**每次动手前先 `git pull`**；**提交时全量提交**（含 `.workbuddy/memory/`），另一台机器的 WorkBuddy 靠仓库延续上下文；**每次有更新都提交并推送到 GitHub**（用户 2026-12-21 要求，不攒本地）。
+- 多机开发：**每次动手前先 `git pull`**；**提交时全量提交**（含 `.workbuddy/memory/`），另一台机器的 WorkBuddy 靠仓库延续上下文；**每次有更新都提交并推送到 GitHub**（用户 2026-12-21 要求，不攒本地）。 已用 `git-auto-sync` skill + `.claude/settings.json` hooks 自动化：SessionStart 检查/拉取最新，Stop 自动提交推送（排除 `kaoyan-Math-2.0/`、`.env` 等）。
 - 语料来源：作者本人的腾讯文档空间（三卷真题索引 / 75 篇逐题精讲 / 「为你代研」考频表），非爬取。
 
 ## 产品
