@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>黎曼考研刷题 · 详情页 1 真题相似度 1080x1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --grid:rgba(124,110,84,.13);
+    --ink:#171614;
+    --ink-soft:#4A463C;
+    --red:#B23A2C;
+    --red-soft:#C95748;
+    --coral:#E27E66;
+    --mint:#9CE4B8;
+    --mint-soft:#BCEECF;
+    --green:#43B782;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1440px;overflow:hidden}
+  body{
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size:54px 54px;
+    background-position:-1px -1px;
+    color:var(--ink);
+    font-family:'ZCOOL KuaiLe','HanziPen SC','Wawati SC',cursive;
+    -webkit-font-smoothing:antialiased;
+    filter:saturate(1.02);
+  }
+  body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 95% at 50% 45%, rgba(255,252,240,0) 58%, rgba(196,170,120,.13) 100%);
+  }
+  .stage{position:absolute;inset:0}
+  svg.deco{position:absolute;inset:0;width:1080px;height:1440px;overflow:visible}
+
+  /* 顶部品牌小框与页码 */
+  .brand{position:absolute;left:60px;top:42px;font-size:40px;line-height:1;letter-spacing:2px;color:var(--red)}
+  .brand .ch{display:inline-block}
+  .brand .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .brand .ch:nth-child(4){transform:rotate(-1.5deg)}
+  .brand .ch:nth-child(6){transform:rotate(1.5deg) translateY(2px)}
+  .page-no{position:absolute;right:64px;top:46px;font-size:38px;line-height:1;color:#8B8270;letter-spacing:2px}
+
+  /* 手写大标题 */
+  .title{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-height:1;white-space:nowrap}
+  .title .ch{display:inline-block}
+  .t1{top:108px;font-size:108px}
+  .t1 .ch{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+  .t1 .ch:nth-child(1){transform:rotate(-3deg) translateY(4px)}
+  .t1 .ch:nth-child(2){transform:rotate(1.5deg) translateY(-4px)}
+  .t1 .ch:nth-child(3){transform:rotate(-1.5deg) translateY(3px)}
+  .t1 .ch:nth-child(4){transform:rotate(2.5deg) translateY(-2px)}
+  .t1 .ch:nth-child(5){transform:rotate(-2deg) translateY(3px)}
+  .t1 .ch:nth-child(6){transform:rotate(1.5deg) translateY(-3px)}
+
+  .t2{top:224px;font-size:170px;color:var(--red)}
+  .t2 .ch{-webkit-text-stroke:4px var(--red);paint-order:stroke fill}
+  .t2 .ch:nth-child(1){transform:rotate(-2.5deg) translateY(5px)}
+  .t2 .ch:nth-child(2){transform:rotate(2deg) translateY(-4px)}
+  .t2 .ch:nth-child(3){transform:rotate(-1.5deg) translateY(3px)}
+  .t2 .ch:nth-child(4){transform:rotate(2deg) translateY(-3px)}
+  .t2 .ch:nth-child(5){transform:rotate(-2deg) translateY(4px)}
+
+  .red-sub{position:absolute;left:0;right:0;top:406px;text-align:center;font-size:46px;line-height:1;color:var(--red);white-space:nowrap;letter-spacing:2px}
+  .red-sub .ch{display:inline-block}
+
+  /* 手机模型 */
+  .phone{
+    position:absolute;overflow:hidden;background:#fff;
+    border:10px solid #1B1A17;border-radius:50px;
+    box-shadow:0 26px 54px rgba(72,56,26,.24), 0 2px 0 rgba(255,255,255,.5) inset;
+  }
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .p1{left:64px;top:480px;width:416px;height:876px;transform:rotate(-1.2deg)}
+
+  /* 右侧相似真题卡片 */
+  .sim-card{position:absolute;display:flex;align-items:center;gap:20px;padding:0 32px}
+  .sim-card .pct{font-size:100px;line-height:1;flex:none;min-width:190px}
+  .sim-card .meta{display:flex;flex-direction:column;gap:10px}
+  .sim-card .level{font-size:50px;line-height:1.05}
+  .sim-card .src{font-size:37px;line-height:1.15;color:var(--ink-soft);letter-spacing:.5px}
+  .c1{left:520px;top:500px;width:500px;height:196px}
+  .c1 .pct,.c1 .level{color:var(--red)}
+  .c2{left:520px;top:720px;width:500px;height:196px}
+  .c2 .pct,.c2 .level{color:#D2694F}
+  .c3{left:520px;top:940px;width:500px;height:196px}
+  .c3 .pct{color:#4A463C}
+  .c3 .level{color:var(--ink)}
+
+  .note{position:absolute;left:520px;top:1178px;width:500px;text-align:center;font-size:40px;line-height:1.5;color:var(--ink);white-space:nowrap}
+  .note .hl{position:relative;display:inline-block}
+  .note .hl-bg{position:absolute;left:-8px;right:-8px;bottom:-4px;height:46px;background:#9CE4B8;opacity:.9;z-index:-1;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <svg class="deco" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-sm" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-xs" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <!-- 品牌小框 -->
+    <g filter="url(#rough-sm)" fill="rgba(255,252,240,.6)">
+      <rect x="46" y="34" width="288" height="60" rx="20" stroke="#B23A2C" stroke-width="5"/>
+    </g>
+
+    <!-- 「每道题都标了」下的荧光笔 -->
+    <g filter="url(#rough)" opacity=".9">
+      <path d="M136,180 C300,164 660,158 948,162 L946,204 C700,202 330,212 140,228 Z" fill="#9CE4B8"/>
+    </g>
+
+    <!-- 「真题相似度」红色手绘双圈 -->
+    <g filter="url(#rough)" fill="none" stroke-linecap="round">
+      <ellipse cx="540" cy="316" rx="472" ry="108" stroke="#C45347" stroke-width="8" opacity=".8" transform="rotate(-1.2 540 316)"/>
+      <ellipse cx="544" cy="314" rx="458" ry="98" stroke="#D3685A" stroke-width="5" opacity=".62" transform="rotate(1 544 314)"/>
+    </g>
+
+    <!-- 相似卡片手绘框 -->
+    <g filter="url(#rough-sm)" fill="rgba(255,253,246,.78)">
+      <rect x="524" y="504" width="492" height="188" rx="36" stroke="#1B1A17" stroke-width="6"/>
+      <rect x="524" y="724" width="492" height="188" rx="36" stroke="#1B1A17" stroke-width="5" opacity=".85"/>
+      <rect x="524" y="944" width="492" height="188" rx="36" stroke="#1B1A17" stroke-width="5" opacity=".85"/>
+    </g>
+
+    <!-- 卡片1 左侧红色小勾 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#43B782" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M118,438 L140,462 L188,414"/>
+    </g>
+
+    <!-- 指向手机的红色弯箭头 -->
+    <g filter="url(#rough-sm)" fill="none" stroke="#DB7866" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M512,1040 C494,1052 490,1068 500,1086"/>
+      <path d="M482,1056 L502,1088 L524,1066"/>
+    </g>
+
+    <!-- 左上珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(1040 168) rotate(12) scale(1.05)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+    <!-- 右上绿色三条短划线 -->
+    <g filter="url(#rough-xs)" stroke="#46B98A" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M958,64 L990,32"/>
+      <path d="M980,94 L1018,60"/>
+      <path d="M1000,124 L1028,102"/>
+    </g>
+
+    <!-- 底部绿色对勾 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#43B782" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M366,1228 L390,1254 L440,1204"/>
+    </g>
+
+    <!-- 右下珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="6" stroke-linejoin="round" transform="translate(1002 1322) rotate(-10) scale(.96)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+  </svg>
+
+  <div class="brand">
+    <span class="ch">黎</span><span class="ch">曼</span><span class="ch">考</span><span class="ch">研</span><span class="ch">刷</span><span class="ch">题</span>
+  </div>
+  <div class="page-no">01 / 03</div>
+
+  <div class="title t1">
+    <span class="ch">每</span><span class="ch">道</span><span class="ch">题</span><span class="ch">都</span><span class="ch">标</span><span class="ch">了</span>
+  </div>
+  <div class="title t2">
+    <span class="ch">真</span><span class="ch">题</span><span class="ch">相</span><span class="ch">似</span><span class="ch">度</span>
+  </div>
+  <div class="red-sub">
+    <span class="ch">最</span><span class="ch">接</span><span class="ch">近</span><span class="ch">的</span><span class="ch"> </span><span class="ch">3</span><span class="ch"> </span><span class="ch">道</span><span class="ch">真</span><span class="ch">题</span>
+  </div>
+
+  <!-- 真实练习页截图 -->
+  <div class="phone p1">
+    <img src="小程序截图/day-practice.png" alt="每日一练答题页：题目作答、解析与真题相似度 Top3">
+  </div>
+
+  <!-- 相似真题放大卡片 -->
+  <div class="sim-card c1">
+    <div class="pct">76%</div>
+    <div class="meta">
+      <div class="level">较相似</div>
+      <div class="src">2025 年 · 数三 第 16 题</div>
+    </div>
+  </div>
+  <div class="sim-card c2">
+    <div class="pct">58%</div>
+    <div class="meta">
+      <div class="level">部分相关</div>
+      <div class="src">2023 年 · 数一 第 17 题</div>
+    </div>
+  </div>
+  <div class="sim-card c3">
+    <div class="pct">49%</div>
+    <div class="meta">
+      <div class="level">关联较弱</div>
+      <div class="src">2022 年 · 数一 第 15 题</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <div>按章节、考点和题干比对</div>
+    <div>每题 Top 3 相似真题</div>
+  </div>
+
+</div>
+</body>
+</html>

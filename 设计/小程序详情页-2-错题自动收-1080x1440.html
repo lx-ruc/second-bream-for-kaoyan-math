@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>黎曼考研刷题 · 详情页 2 错题自动收 1080x1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --grid:rgba(124,110,84,.13);
+    --ink:#171614;
+    --ink-soft:#4A463C;
+    --red:#B23A2C;
+    --red-soft:#C95748;
+    --coral:#E27E66;
+    --mint:#9CE4B8;
+    --green:#43B782;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1440px;overflow:hidden}
+  body{
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size:54px 54px;
+    background-position:-1px -1px;
+    color:var(--ink);
+    font-family:'ZCOOL KuaiLe','HanziPen SC','Wawati SC',cursive;
+    -webkit-font-smoothing:antialiased;
+    filter:saturate(1.02);
+  }
+  body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 95% at 50% 45%, rgba(255,252,240,0) 58%, rgba(196,170,120,.13) 100%);
+  }
+  .stage{position:absolute;inset:0}
+  svg.deco{position:absolute;inset:0;width:1080px;height:1440px;overflow:visible}
+
+  .brand{position:absolute;left:60px;top:42px;font-size:40px;line-height:1;letter-spacing:2px;color:var(--red)}
+  .brand .ch{display:inline-block}
+  .brand .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .brand .ch:nth-child(4){transform:rotate(-1.5deg)}
+  .brand .ch:nth-child(6){transform:rotate(1.5deg) translateY(2px)}
+  .page-no{position:absolute;right:64px;top:46px;font-size:38px;line-height:1;color:#8B8270;letter-spacing:2px}
+
+  .title{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-height:1;white-space:nowrap}
+  .title .ch{display:inline-block}
+  .t1{top:98px;font-size:180px;color:var(--red)}
+  .t1 .ch{-webkit-text-stroke:4px var(--red);paint-order:stroke fill}
+  .t1 .ch:nth-child(1){transform:rotate(-2.5deg) translateY(5px)}
+  .t1 .ch:nth-child(2){transform:rotate(2deg) translateY(-4px)}
+  .t1 .ch:nth-child(3){transform:rotate(-1.5deg) translateY(3px)}
+  .t1 .ch:nth-child(4){transform:rotate(2deg) translateY(-3px)}
+  .t1 .ch:nth-child(5){transform:rotate(-2deg) translateY(4px)}
+
+  .red-sub{position:absolute;left:0;right:0;top:304px;text-align:center;font-size:62px;line-height:1;color:var(--red);white-space:nowrap;letter-spacing:1px}
+  .red-sub .ch{display:inline-block}
+  .red-sub .num{font-size:66px;display:inline-block;transform:rotate(3deg) translateY(-2px);padding:0 4px}
+
+  /* 手机模型 */
+  .phone{
+    position:absolute;overflow:hidden;background:#fff;
+    border:10px solid #1B1A17;border-radius:50px;
+    box-shadow:0 26px 54px rgba(72,56,26,.24), 0 2px 0 rgba(255,255,255,.5) inset;
+  }
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .p1{left:72px;top:420px;width:420px;height:885px;transform:rotate(-1.3deg)}
+  .p2{left:588px;top:420px;width:420px;height:885px;transform:rotate(1.3deg)}
+
+  .cap{position:absolute;text-align:center;font-size:52px;line-height:1;white-space:nowrap;color:var(--ink)}
+  .cap .ch{display:inline-block}
+  .cap1{left:52px;width:460px;top:1318px}
+  .cap1 .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .cap1 .ch:nth-child(5){transform:rotate(-2deg) translateY(2px)}
+  .cap2{left:568px;width:460px;top:1318px}
+  .cap2 .ch:nth-child(3){transform:rotate(-2deg) translateY(-2px)}
+  .cap2 .ch:nth-child(6){transform:rotate(2deg) translateY(2px)}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <svg class="deco" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-sm" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-xs" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <!-- 品牌小框 -->
+    <g filter="url(#rough-sm)" fill="rgba(255,252,240,.6)">
+      <rect x="46" y="34" width="288" height="60" rx="20" stroke="#B23A2C" stroke-width="5"/>
+    </g>
+
+    <!-- 「错题自动收」红色手绘双圈 -->
+    <g filter="url(#rough)" fill="none" stroke-linecap="round">
+      <ellipse cx="540" cy="190" rx="492" ry="114" stroke="#C45347" stroke-width="8" opacity=".8" transform="rotate(-1.2 540 190)"/>
+      <ellipse cx="544" cy="188" rx="478" ry="104" stroke="#D3685A" stroke-width="5" opacity=".62" transform="rotate(1 544 188)"/>
+    </g>
+
+    <!-- 「同题连答对 2 次自动移出」下的荧光笔 -->
+    <g filter="url(#rough-sm)" opacity=".9">
+      <path d="M196,352 C360,346 700,344 892,350 L890,374 C700,372 360,374 198,380 Z" fill="#9CE4B8"/>
+    </g>
+
+    <!-- 底部两行说明的荧光笔横线 -->
+    <g filter="url(#rough-sm)" opacity=".9">
+      <path d="M98,1374 C200,1368 360,1368 470,1372 L470,1388 C360,1386 200,1388 100,1392 Z" fill="#8FE0AF"/>
+      <path d="M598,1374 C700,1368 890,1368 1000,1372 L1000,1388 C890,1386 700,1388 600,1392 Z" fill="#8FE0AF"/>
+    </g>
+
+    <!-- 指向左手机的红色弯箭头 -->
+    <g filter="url(#rough-sm)" fill="none" stroke="#DB7866" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M286,388 C258,398 240,416 238,440"/>
+      <path d="M218,420 L238,444 L260,422"/>
+    </g>
+
+    <!-- 左上珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(92 168) rotate(-12) scale(1.15)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+    <!-- 右上珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(1000 168) rotate(14) scale(1.05)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+
+    <!-- 两手机之间的珊瑚色小星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="6" stroke-linejoin="round" transform="translate(540 1096) rotate(-8) scale(.86)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+  </svg>
+
+  <div class="brand">
+    <span class="ch">黎</span><span class="ch">曼</span><span class="ch">考</span><span class="ch">研</span><span class="ch">刷</span><span class="ch">题</span>
+  </div>
+  <div class="page-no">02 / 03</div>
+
+  <div class="title t1">
+    <span class="ch">错</span><span class="ch">题</span><span class="ch">自</span><span class="ch">动</span><span class="ch">收</span>
+  </div>
+  <div class="red-sub">
+    <span class="ch">同</span><span class="ch">题</span><span class="ch">连</span><span class="ch">答</span><span class="ch">对</span><span class="ch"> </span><span class="num">2</span><span class="ch"> </span><span class="ch">次</span><span class="ch">自</span><span class="ch">动</span><span class="ch">移</span><span class="ch">出</span>
+  </div>
+
+  <!-- 真实错题集页截图 -->
+  <div class="phone p1">
+    <img src="小程序截图/wrong.png" alt="错题集页面：按章节整理错题">
+  </div>
+
+  <!-- 真实答题报告页截图 -->
+  <div class="phone p2">
+    <img src="小程序截图/result.png" alt="答题报告页面：正确率、得分与段位">
+  </div>
+
+  <div class="cap cap1">
+    <span class="ch">错</span><span class="ch">题</span><span class="ch">按</span><span class="ch">章</span><span class="ch">节</span><span class="ch">整</span><span class="ch">理</span>
+  </div>
+  <div class="cap cap2">
+    <span class="ch">每</span><span class="ch">轮</span><span class="ch">都</span><span class="ch">有</span><span class="ch">答</span><span class="ch">题</span><span class="ch">报</span><span class="ch">告</span>
+  </div>
+
+</div>
+</body>
+</html>

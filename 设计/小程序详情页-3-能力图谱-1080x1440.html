@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>黎曼考研刷题 · 详情页 3 能力图谱 1080x1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --grid:rgba(124,110,84,.13);
+    --ink:#171614;
+    --ink-soft:#4A463C;
+    --red:#B23A2C;
+    --red-soft:#C95748;
+    --coral:#E27E66;
+    --mint:#9CE4B8;
+    --green:#43B782;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1440px;overflow:hidden}
+  body{
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size:54px 54px;
+    background-position:-1px -1px;
+    color:var(--ink);
+    font-family:'ZCOOL KuaiLe','HanziPen SC','Wawati SC',cursive;
+    -webkit-font-smoothing:antialiased;
+    filter:saturate(1.02);
+  }
+  body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 95% at 50% 45%, rgba(255,252,240,0) 58%, rgba(196,170,120,.13) 100%);
+  }
+  .stage{position:absolute;inset:0}
+  svg.deco{position:absolute;inset:0;width:1080px;height:1440px;overflow:visible}
+
+  .brand{position:absolute;left:60px;top:42px;font-size:40px;line-height:1;letter-spacing:2px;color:var(--red)}
+  .brand .ch{display:inline-block}
+  .brand .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .brand .ch:nth-child(4){transform:rotate(-1.5deg)}
+  .brand .ch:nth-child(6){transform:rotate(1.5deg) translateY(2px)}
+  .page-no{position:absolute;right:64px;top:46px;font-size:38px;line-height:1;color:#8B8270;letter-spacing:2px}
+
+  .title{position:absolute;left:0;right:0;text-align:center;font-weight:400;line-height:1;white-space:nowrap}
+  .title .ch{display:inline-block}
+  .t1{top:98px;font-size:156px}
+  .t1 .ch{-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+  .t1 .ch:nth-child(1){transform:rotate(-2.5deg) translateY(4px)}
+  .t1 .ch:nth-child(2){transform:rotate(1.5deg) translateY(-4px)}
+  .t1 .ch:nth-child(3){transform:rotate(-1.5deg) translateY(3px)}
+  .t1 .ch:nth-child(4){transform:rotate(2deg) translateY(-3px)}
+  .t1 .ch:nth-child(5){transform:rotate(-2deg) translateY(4px)}
+  .t1 .ch:nth-child(6){transform:rotate(1.5deg) translateY(-2px)}
+
+  .t2{top:288px;font-size:96px;color:var(--red)}
+  .t2 .ch{-webkit-text-stroke:3px var(--red);paint-order:stroke fill}
+  .t2 .ch:nth-child(1){transform:rotate(-2deg) translateY(3px)}
+  .t2 .ch:nth-child(2){transform:rotate(1.5deg) translateY(-3px)}
+  .t2 .ch:nth-child(3){transform:rotate(-1deg) translateY(2px)}
+  .t2 .ch:nth-child(4){transform:rotate(2deg) translateY(-2px)}
+  .t2 .ch:nth-child(5){transform:rotate(-1.5deg) translateY(3px)}
+  .t2 .ch:nth-child(6){transform:rotate(1.5deg) translateY(-2px)}
+
+  /* 手机模型 */
+  .phone{
+    position:absolute;overflow:hidden;background:#fff;
+    border:10px solid #1B1A17;border-radius:46px;
+    box-shadow:0 26px 54px rgba(72,56,26,.24), 0 2px 0 rgba(255,255,255,.5) inset;
+  }
+  .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .p1{left:64px;top:424px;width:410px;height:863px;transform:rotate(-1.2deg)}
+  .p2{left:650px;top:474px;width:340px;height:712px;transform:rotate(2deg)}
+
+  .scan-label{position:absolute;left:650px;width:340px;top:400px;text-align:center;font-size:54px;line-height:1;color:var(--red);white-space:nowrap}
+  .scan-label .ch{display:inline-block}
+  .scan-label .ch:nth-child(1){transform:rotate(-2deg) translateY(2px)}
+  .scan-label .ch:nth-child(3){transform:rotate(2deg) translateY(-2px)}
+  .scan-label .ch:nth-child(4){transform:rotate(-1.5deg)}
+
+  .cap{position:absolute;text-align:center;line-height:1;white-space:nowrap;color:var(--ink)}
+  .cap .ch{display:inline-block}
+  .cap1{left:40px;width:460px;top:1302px;font-size:42px}
+  .cap1 .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .cap1 .ch:nth-child(6){transform:rotate(-2deg) translateY(2px)}
+  .cap2{left:40px;width:460px;top:1356px;font-size:40px;color:var(--ink-soft)}
+  .cap3{left:620px;width:400px;top:1222px;font-size:42px}
+  .cap3 .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .cap3 .ch:nth-child(5){transform:rotate(-2deg) translateY(2px)}
+  .cap4{left:600px;width:440px;top:1278px;font-size:36px;color:var(--ink-soft)}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <svg class="deco" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-sm" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-xs" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+
+    <!-- 品牌小框 -->
+    <g filter="url(#rough-sm)" fill="rgba(255,252,240,.6)">
+      <rect x="46" y="34" width="288" height="60" rx="20" stroke="#B23A2C" stroke-width="5"/>
+    </g>
+
+    <!-- 「六维能力图谱」下的荧光笔 -->
+    <g filter="url(#rough)" opacity=".9">
+      <path d="M92,176 C280,162 700,158 990,164 L988,214 C720,210 320,216 96,228 Z" fill="#9CE4B8"/>
+    </g>
+
+    <!-- 「弱项一目了然」红色手绘双圈 -->
+    <g filter="url(#rough)" fill="none" stroke-linecap="round">
+      <ellipse cx="540" cy="336" rx="378" ry="70" stroke="#C45347" stroke-width="7" opacity=".8" transform="rotate(-1 540 336)"/>
+      <ellipse cx="543" cy="334" rx="366" ry="62" stroke="#D3685A" stroke-width="5" opacity=".62" transform="rotate(1 543 334)"/>
+    </g>
+
+    <!-- 能力图谱下方荧光笔横线 -->
+    <g filter="url(#rough-sm)" opacity=".9">
+      <path d="M78,1348 C180,1342 300,1342 400,1346 L400,1360 C300,1358 180,1360 80,1364 Z" fill="#8FE0AF"/>
+    </g>
+
+    <!-- 扫描做题文字下的荧光笔 -->
+    <g filter="url(#rough-sm)" opacity=".9">
+      <path d="M700,448 C760,444 880,444 940,448 L940,460 C880,458 760,458 700,462 Z" fill="#9CE4B8"/>
+    </g>
+
+    <!-- 指向扫描做题的珊瑚色弯箭头 -->
+    <g filter="url(#rough-sm)" fill="none" stroke="#DB7866" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M812,396 C812,384 818,372 832,364"/>
+      <path d="M810,382 L832,364 L838,390"/>
+    </g>
+
+    <!-- 左上珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(84 126) rotate(-12) scale(1.08)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+    <!-- 右上珊瑚色星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(1004 286) rotate(14) scale(1.0)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+
+    <!-- 两手机之间的珊瑚色小星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="6" stroke-linejoin="round" transform="translate(570 1150) rotate(-8) scale(.86)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+  </svg>
+
+  <div class="brand">
+    <span class="ch">黎</span><span class="ch">曼</span><span class="ch">考</span><span class="ch">研</span><span class="ch">刷</span><span class="ch">题</span>
+  </div>
+  <div class="page-no">03 / 03</div>
+
+  <div class="title t1">
+    <span class="ch">六</span><span class="ch">维</span><span class="ch">能</span><span class="ch">力</span><span class="ch">图</span><span class="ch">谱</span>
+  </div>
+  <div class="title t2">
+    <span class="ch">弱</span><span class="ch">项</span><span class="ch">一</span><span class="ch">目</span><span class="ch">了</span><span class="ch">然</span>
+  </div>
+
+  <div class="scan-label">
+    <span class="ch">扫</span><span class="ch">描</span><span class="ch">做</span><span class="ch">题</span>
+  </div>
+
+  <!-- 真实「我的」页面截图 -->
+  <div class="phone p1">
+    <img src="小程序截图/profile.png" alt="我的页面：能力图谱雷达、近 7 天练习与今日目标">
+  </div>
+
+  <!-- 真实扫描做题页截图 -->
+  <div class="phone p2">
+    <img src="小程序截图/scan.png" alt="扫描做题页面：拍照或从相册选题，增强/黑白两种模式">
+  </div>
+
+  <div class="cap cap1">
+    <span class="ch">能</span><span class="ch">力</span><span class="ch">图</span><span class="ch">谱</span><span class="ch"> · </span><span class="ch">近</span><span class="ch"> </span><span class="ch">7</span><span class="ch"> </span><span class="ch">天</span><span class="ch">练</span><span class="ch">习</span>
+  </div>
+  <div class="cap cap2">
+    <span class="ch">今</span><span class="ch">日</span><span class="ch">目</span><span class="ch">标</span><span class="ch"> · </span><span class="ch">错</span><span class="ch">题</span><span class="ch"> · </span><span class="ch">收</span><span class="ch">藏</span>
+  </div>
+
+  <div class="cap cap3">
+    <span class="ch">拍</span><span class="ch">纸</span><span class="ch">题</span><span class="ch"> · </span><span class="ch">转</span><span class="ch">电</span><span class="ch">子</span><span class="ch">版</span>
+  </div>
+  <div class="cap cap4">
+    增强 / 黑白自动去阴影
+  </div>
+
+</div>
+</body>
+</html>
