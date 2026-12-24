@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f9">
+<title>登录 · 黎曼考研刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4acb'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23ffffff'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f2f4f9; --panel:#FFFFFF; --ink:#1a1f36; --ink2:#5c6478; --ink3:#8d97ad;
+  --line:#e6eaf2; --accent:#2b4acb; --accent-soft:#eef2ff; --red:#c0392b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 16px; padding-bottom:max(24px, env(safe-area-inset-bottom));
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%; max-width:390px; background:var(--panel); border:1px solid var(--line);
+  border-radius:18px; padding:32px 26px 24px;
+  box-shadow:0 1px 2px rgba(26,31,54,.04),0 12px 32px rgba(26,31,54,.06);
+}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;font-weight:600}
+h1{font-size:22px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 18px}
+.perks{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.perks span{font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:99px}
+label{display:block;font-size:12.5px;color:var(--ink2);margin:14px 0 6px}
+input{
+  width:100%;padding:12px 13px;font:inherit;font-size:16px;color:var(--ink);
+  border:1px solid var(--line);border-radius:11px;background:#fbfcfe;outline:0;
+}
+input:focus{border-color:var(--accent)}
+button{
+  width:100%;margin-top:22px;padding:13px;font:inherit;font-size:16px;font-weight:600;
+  color:#fff;background:var(--accent);border:0;border-radius:11px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{background:#b9c0d1;cursor:not-allowed}
+.err{color:var(--red);font-size:13px;margin-top:14px;min-height:20px}
+.foot{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow">Riemann · 黎曼考研刷题</div>
+  <h1>登录</h1>
+  <p class="sub">考研数学网页刷题 · 手机和电脑都能用</p>
+  <div class="perks"><span>92 道题</span><span>3 科 14 章</span><span>真题相似度</span><span>错题自动收</span><span>六维能力图谱</span></div>
+  <form id="f">
+    <label for="u">用户名</label>
+    <input id="u" name="username" autocomplete="username" autocapitalize="off" autocorrect="off" required>
+    <label for="p">密码</label>
+    <input id="p" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit" id="btn">登 录</button>
+    <div class="err" id="err"></div>
+  </form>
+  <div class="foot">还没有账号？凭卖家发来的激活链接开通一次一密账号。<br>
+    <a href="/brush/redeem">我已经有激活码 →</a></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id)
+$('f').addEventListener('submit', async (ev) => {
+  ev.preventDefault()
+  const err = $('err'), btn = $('btn')
+  err.textContent = ''
+  btn.disabled = true
+  try {
+    const res = await fetch('/brush/api/login', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: $('u').value.trim(), password: $('p').value }),
+    })
+    const data = await res.json().catch(() => ({}))
+    if (!res.ok) { err.textContent = data.error || '登录失败'; btn.disabled = false; return }
+    location.href = '/brush/app'
+  } catch (e) { err.textContent = '网络错误，请重试'; btn.disabled = false }
+})
+</script>
+</body>
+</html>

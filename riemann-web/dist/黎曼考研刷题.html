@@ -1,0 +1,5062 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f9">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<title>黎曼考研刷题</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4acb'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23ffffff'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<style>/* 黎曼考研刷题 · 网页版（移动端优先，视觉语言与小程序一致） */
+:root{
+  --bg:#f2f4f9;
+  --card:#ffffff;
+  --ink:#1a1f36;
+  --ink2:#5c6478;
+  --ink3:#8d97ad;
+  --ink4:#b9c0d1;
+  --line:#e8ecf5;
+  --line2:#f0f2f7;
+  --primary:#2b4acb;
+  --primary2:#6a8bff;
+  --primary-soft:#eef2ff;
+  --green:#1aa06d;
+  --green-soft:#eaf7f1;
+  --red:#e05555;
+  --red-deep:#d64545;
+  --red-soft:#fdf1f1;
+  --amber:#c97d1e;
+  --amber-soft:#fff6ea;
+  --radius:14px;
+  --tabbar-h:58px;
+  --safe-b:env(safe-area-inset-bottom, 0px);
+  --safe-t:env(safe-area-inset-top, 0px);
+  --shadow:0 2px 12px rgba(26,31,54,.05);
+  --font-num:"DIN Alternate","Bahnschrift","Avenir Next Condensed","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+button:disabled{cursor:not-allowed}
+img{max-width:100%;display:block}
+h1,h2,h3,p{margin:0}
+
+/* ---------- 布局 ---------- */
+#app{width:100%;max-width:480px;margin:0 auto;min-height:100vh}
+.page{min-height:100vh;padding-bottom:calc(var(--tabbar-h) + var(--safe-b) + 22px)}
+.page.no-tab{padding-bottom:calc(96px + var(--safe-b))}
+.page.full{padding-bottom:calc(24px + var(--safe-b))}
+.boot{padding:120px 24px;text-align:center;color:var(--ink3);font-size:14px}
+.boot-err{padding:80px 24px;text-align:center;color:var(--ink2);font-size:14px;line-height:1.8}
+
+/* 子页面顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:calc(var(--safe-t) + 10px) 12px 10px;background:rgba(242,244,249,.94);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.topbar .back{
+  width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;flex:none;font-size:22px;line-height:1;color:var(--ink);
+  padding-bottom:2px;
+}
+.topbar .back:active{transform:scale(.94)}
+.topbar .t-title{font-size:17px;font-weight:700;flex:1;min-width:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar .t-pad{width:36px;flex:none}
+.topbar .t-action{flex:none;font-size:13px;color:var(--primary);font-weight:600;padding:6px 8px;border-radius:8px}
+
+/* ---------- 通用卡片 / 按钮 ---------- */
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.sec-title{font-size:16px;font-weight:700;letter-spacing:.2px}
+.muted{color:var(--ink3)}
+.num{font-family:var(--font-num);font-variant-numeric:tabular-nums}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 18px;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:600;
+  min-height:44px;width:100%;
+}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:disabled{background:var(--ink4)}
+.btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
+.btn.soft{background:var(--primary-soft);color:var(--primary)}
+.btn.sm{padding:7px 12px;min-height:34px;font-size:13px;border-radius:9px;width:auto}
+.btn.danger{background:var(--red)}
+.btn.green{background:var(--green)}
+.chip{display:inline-flex;align-items:center;padding:1px 8px;border-radius:6px;font-size:11px;font-weight:500;line-height:1.6}
+.chip-blue{background:var(--primary-soft);color:var(--primary)}
+.chip-red{background:#fdecec;color:var(--red-deep)}
+.chip-green{background:var(--green-soft);color:var(--green)}
+.chip-amber{background:var(--amber-soft);color:var(--amber)}
+.chip-gray{background:#f4f6fa;color:var(--ink3)}
+
+/* 空态 / 状态卡 */
+.state-card{margin:28px 16px;background:#fff;border-radius:18px;padding:36px 24px;text-align:center;box-shadow:var(--shadow)}
+.state-mark{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;background:var(--green-soft);color:var(--green)}
+.state-title{font-size:17px;font-weight:700;margin-bottom:6px}
+.state-desc{font-size:13.5px;color:var(--ink3);line-height:1.7;margin-bottom:18px}
+.state-card .btn{max-width:220px;margin:0 auto}
+
+/* ---------- 底部导航 ---------- */
+.tabbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;
+  width:100%;max-width:480px;display:flex;
+  padding-bottom:var(--safe-b);background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(26,31,54,.05);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.tab{flex:1;height:var(--tabbar-h);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink3);font-size:11px}
+.tab svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tab.on{color:var(--primary);font-weight:600}
+.tab .badge-dot{position:absolute;margin-left:18px;margin-top:-20px;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:var(--red);color:#fff;font-size:10px;line-height:16px;text-align:center;font-family:var(--font-num)}
+
+/* ---------- 首页 · 题库头部 ---------- */
+.bank-head{background:#fff;padding:calc(var(--safe-t) + 18px) 18px 16px;border-radius:0 0 20px 20px}
+.bank-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bank-title-row{display:flex;align-items:center;gap:8px;min-width:0}
+.bank-title{font-size:21px;font-weight:800;letter-spacing:.3px}
+.bank-tag{padding:1px 7px;border-radius:6px;background:#fdecec;color:var(--red-deep);font-size:11px;font-weight:600}
+.bank-switch{display:inline-flex;align-items:center;gap:2px;padding:5px 10px 5px 12px;border-radius:999px;background:#f5f6fa;color:var(--ink2);font-size:12.5px;flex:none}
+.bank-switch i{font-style:normal;color:var(--ink3);font-size:16px;line-height:1;margin-top:-1px}
+.bank-sub{display:flex;margin-top:12px;align-items:center;justify-content:space-between}
+.bank-sub-text{color:var(--ink3);font-size:12px}
+.bank-day{display:flex;align-items:baseline;color:var(--ink3);font-size:11px}
+.bank-day b{margin:0 4px;color:var(--primary);font-family:var(--font-num);font-size:16px;font-weight:700}
+.bank-bar{height:5px;margin-top:10px;border-radius:99px;background:var(--line2);overflow:hidden}
+.bank-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--primary2));transition:width .3s ease}
+
+/* 每日一练 */
+.daily-card{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 14px 0;padding:15px 14px 15px 16px;border-radius:16px;background:linear-gradient(135deg,#e9eeff 0%,#f5f8ff 100%);border:1px solid #dfe6fb}
+.daily-card:active{transform:scale(.99)}
+.daily-left{min-width:0;flex:1}
+.daily-title-row{display:flex;align-items:center;gap:8px}
+.daily-title{font-size:16px;font-weight:700}
+.daily-badge{padding:1px 7px;border-radius:6px;background:rgba(43,74,203,.1);color:var(--primary);font-size:11px;font-weight:500}
+.daily-meta{display:flex;flex-wrap:wrap;align-items:center;margin-top:5px;color:var(--ink2);font-size:12px;row-gap:2px}
+.daily-meta .dot{margin:0 5px;color:var(--ink4)}
+.daily-meta .score{color:var(--primary);font-weight:600}
+.daily-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.daily-tag{padding:1px 8px;border-radius:6px;background:rgba(255,255,255,.85);color:var(--ink3);font-size:11px}
+.daily-btn{flex:none;display:flex;align-items:center;justify-content:center;min-width:58px;height:32px;border-radius:99px;background:var(--primary);color:#fff;font-size:13px;font-weight:600;padding:0 14px}
+
+/* 工具行 */
+.tool-row{display:flex;margin:12px 14px 0;padding:12px 0;border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+.tool-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--ink2);font-size:11.5px}
+.tool-item:active{opacity:.7}
+.tool-icon{color:var(--primary);font-family:var(--font-num);font-size:19px;font-weight:700;line-height:1.15;min-height:22px;display:flex;align-items:center}
+
+/* 目录 */
+.toc{margin:12px 14px 0;border-radius:16px;background:#fff;overflow:hidden;box-shadow:var(--shadow)}
+.toc-group + .toc-group{border-top:8px solid #f4f6fa}
+.group-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 12px}
+.group-title{font-size:15px;font-weight:700}
+.group-right{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:12px}
+.group-right .arrow{color:var(--ink4);font-size:15px;transition:transform .2s ease;display:inline-block}
+.group-right .arrow.down{transform:rotate(-90deg)}
+.chapter{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 16px;border-top:1px solid #f5f7fb}
+.chapter:active{background:#f8faff}
+.chapter-main{min-width:0}
+.chapter-name-row{display:flex;align-items:center;gap:6px}
+.chapter-name{font-size:14px;color:var(--ink)}
+.chapter-tag{padding:0 5px;border-radius:4px;background:#f4f6fa;color:var(--ink3);font-size:10.5px;flex:none}
+.chapter-rate{display:block;margin-top:2px;color:var(--ink3);font-size:11.5px}
+.chapter-progress{color:var(--ink3);font-family:var(--font-num);font-size:13px;flex:none}
+.chapter-progress.done{color:var(--green);font-weight:700}
+.foot-note{padding:18px 16px 6px;text-align:center;color:var(--ink3);font-size:12px}
+
+/* ---------- 练习页 ---------- */
+.prac-nav{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  padding:calc(var(--safe-t) + 10px) 12px 10px;background:rgba(242,244,249,.95);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.prac-nav .back{width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;line-height:1;padding-bottom:2px;flex:none}
+.prac-center{flex:1;min-width:0;display:flex;align-items:baseline;justify-content:center;gap:6px}
+.prac-title{font-size:16px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prac-index{font-family:var(--font-num);font-size:12.5px;color:var(--ink3);flex:none}
+.mode-switch{display:flex;padding:2px;border-radius:999px;background:#e9ecf4;flex:none}
+.mode-item{padding:4px 11px;border-radius:999px;font-size:12px;color:var(--ink2)}
+.mode-item.on{background:#fff;color:var(--primary);font-weight:700;box-shadow:0 1px 4px rgba(26,31,54,.1)}
+.prac-body{padding:4px 14px 0}
+.q-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.q-head-left{display:flex;align-items:center;gap:8px}
+.q-type{padding:1px 8px;border-radius:6px;background:var(--primary-soft);color:var(--primary);font-size:11.5px;font-weight:600}
+.q-no{font-family:var(--font-num);color:var(--ink3);font-size:14px}
+.session-score{display:flex;align-items:baseline;gap:5px;padding:2px 10px;border-radius:999px;background:var(--primary-soft)}
+.session-score span{font-size:11px;color:var(--ink3)}
+.session-score b{font-family:var(--font-num);font-size:14px;color:var(--primary)}
+.session-score.minus{background:#fdf3f3}
+.session-score.minus b{color:var(--red)}
+.q-card{background:#fff;border-radius:16px;padding:16px 15px;box-shadow:var(--shadow)}
+.q-stem{font-size:16px;line-height:1.8;color:var(--ink)}
+
+/* 数学块（对应小程序 math-block 组件） */
+.mb-line{display:flex;align-items:center;flex-wrap:wrap;margin:5px 0}
+.mb-text{font-size:16px;line-height:1.8;color:var(--ink)}
+.mb-lim-wrap{display:inline-flex;align-items:center;flex-wrap:wrap}
+.mb-lim{display:inline-flex;flex-direction:column;align-items:flex-start;margin-right:4px}
+.mb-lim-word{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:18px;line-height:1.1}
+.mb-lim-sub{font-size:11px;color:var(--ink2);line-height:1.25}
+.mb-lim-body{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:19px;line-height:1.5;margin-left:4px}
+.mb-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 4px}
+.mb-frac-num{padding:1px 6px 3px;font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.3}
+.mb-frac-bar{width:100%;min-width:26px;height:1.5px;background:var(--ink)}
+.mb-frac-den{padding:3px 6px 1px;font-family:"Times New Roman",Georgia,serif;font-size:17px;line-height:1.3}
+.mb-mx{display:inline-flex;align-items:center;vertical-align:middle;margin:6px 0}
+.mb-bracket{font-family:"Times New Roman",Georgia,serif;font-size:34px;font-weight:300;line-height:1;color:var(--ink)}
+.mb-grid{display:inline-flex;flex-direction:column;padding:2px}
+.mb-row{display:flex}
+.mb-cell{padding:2px 10px;font-family:"Times New Roman",Georgia,serif;font-size:17px;text-align:center;min-width:30px}
+.mb-small .mb-text{font-size:14.5px;line-height:1.7}
+.mb-small .mb-lim-body{font-size:16px}
+.mb-small .mb-lim-word{font-size:15px}
+.mb-small .mb-lim-sub{font-size:10px}
+.mb-small .mb-frac-num,.mb-small .mb-frac-den{font-size:14px}
+.mb-small .mb-cell{font-size:14px;padding:1px 7px;min-width:24px}
+.mb-small .mb-bracket{font-size:28px}
+
+/* 选项 */
+.options{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.option{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border-radius:13px;border:1.5px solid #e3e7f1;background:#fff;transition:border-color .15s ease,background .15s ease}
+.option:active{transform:scale(.995)}
+.option .letter{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid #dfe4f0;display:flex;align-items:center;justify-content:center;font-family:var(--font-num);font-size:12.5px;font-weight:700;color:var(--ink3);margin-top:1px;transition:all .15s ease}
+.option .opt-text{flex:1;font-size:15px;line-height:1.6;color:var(--ink);word-break:break-word}
+.option.selected{border-color:var(--primary);background:#f6f8ff}
+.option.selected .letter{border-color:var(--primary);background:var(--primary);color:#fff}
+.option.right{border-color:var(--green);background:#f2fbf7}
+.option.right .letter{border-color:var(--green);background:var(--green);color:#fff}
+.option.wrong{border-color:var(--red);background:#fdf4f4}
+.option.wrong .letter{border-color:var(--red);background:var(--red);color:#fff}
+.recite-tip{margin-top:12px;padding:9px 12px;border-radius:10px;background:var(--amber-soft);color:var(--amber);font-size:12.5px}
+.compare{display:flex;align-items:center;margin-top:14px;padding:12px 6px;background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.compare-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+.compare-item span{font-size:11px;color:var(--ink3)}
+.compare-item b{font-family:var(--font-num);font-size:17px;font-weight:700;color:var(--ink)}
+.compare-item b.right{color:var(--green)}
+.compare-item b.wrong{color:var(--red)}
+.compare-item b.flash{animation:pop .55s ease}
+.compare-div{width:1px;height:24px;background:var(--line)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+.score-note{display:flex;justify-content:space-between;gap:10px;margin-top:10px;padding:0 4px;font-size:12px;color:var(--ink2)}
+.score-note .full{color:var(--ink3);flex:none}
+.analysis{margin-top:12px;background:#fff;border-radius:14px;padding:14px 15px;box-shadow:var(--shadow)}
+.analysis-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.analysis-title{font-size:14px;font-weight:700}
+.analysis-toggle{font-size:12px;color:var(--primary);padding:2px 4px}
+.analysis-text{font-size:14px;line-height:1.8;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.analysis-collapsed{margin-top:12px;background:#fff;border-radius:14px;padding:12px 15px;color:var(--primary);font-size:13px;text-align:center;box-shadow:var(--shadow)}
+
+/* 真题相似度 */
+.similar{margin-top:12px;background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.similar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px}
+.similar-head-left{display:flex;align-items:center;gap:8px;min-width:0}
+.similar-title{font-size:14px;font-weight:700}
+.similar-level{padding:1px 8px;border-radius:6px;font-size:11px;font-weight:600}
+.similar-level.high{background:var(--green-soft);color:var(--green)}
+.similar-level.mid{background:var(--primary-soft);color:var(--primary)}
+.similar-level.low{background:var(--amber-soft);color:var(--amber)}
+.similar-level.weak{background:#f4f6fa;color:var(--ink3)}
+.similar-head-right{display:flex;align-items:center;gap:8px;flex:none}
+.similar-score{font-family:var(--font-num);font-size:19px;font-weight:700;color:var(--primary)}
+.similar-arrow{font-size:12px;color:var(--ink3)}
+.similar-summary{display:block;padding:0 15px 12px;font-size:12.5px;color:var(--ink2)}
+.similar-body{padding:0 15px 12px;border-top:1px dashed var(--line)}
+.similar-item{padding:11px 0;border-bottom:1px dashed var(--line)}
+.similar-item:last-of-type{border-bottom:0}
+.similar-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.similar-item-title{font-size:13px;font-weight:600;color:var(--ink)}
+.similar-item-score{font-family:var(--font-num);font-size:14px;font-weight:700}
+.similar-item-score.high{color:var(--green)}
+.similar-item-score.mid{color:var(--primary)}
+.similar-item-score.low{color:var(--amber)}
+.similar-item-score.weak{color:var(--ink3)}
+.similar-bar{height:5px;margin:6px 0 7px;border-radius:99px;background:#f0f2f7;overflow:hidden}
+.similar-bar i{display:block;height:100%;border-radius:99px}
+.similar-bar i.high{background:var(--green)}
+.similar-bar i.mid{background:var(--primary)}
+.similar-bar i.low{background:var(--amber)}
+.similar-bar i.weak{background:var(--ink4)}
+.similar-stem{display:block;font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.similar-topics{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.similar-topic{padding:1px 7px;border-radius:5px;background:#f4f6fa;color:var(--ink2);font-size:11px}
+.similar-note{display:block;margin-top:10px;font-size:11.5px;color:var(--ink3)}
+
+/* 底部工具栏 */
+.toolbar{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:30;width:100%;max-width:480px;
+  display:flex;align-items:center;gap:4px;padding:8px 12px calc(8px + var(--safe-b));
+  background:rgba(255,255,255,.97);border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(26,31,54,.05);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.tool-btn{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:48px;padding:3px 4px;border-radius:10px;color:var(--ink2);font-size:10.5px}
+.tool-btn:active{background:#f4f6fa}
+.tool-btn b{font-size:17px;line-height:1.15;font-weight:400}
+.tool-btn.fav-on b,.tool-btn.fav-on{color:#f0a92c}
+.tool-prev{margin-left:auto;padding:0 12px;height:40px;border-radius:11px;background:#f4f6fa;color:var(--ink2);font-size:13px;font-weight:600;display:flex;align-items:center;flex:none}
+.tool-main{padding:0 22px;height:44px;border-radius:12px;background:var(--primary);color:#fff;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;min-width:96px}
+.tool-main:active{transform:scale(.97)}
+.tool-main.next{background:var(--primary)}
+.tool-main.finish{background:var(--green)}
+
+/* 答题卡弹层 */
+.mask{position:fixed;inset:0;z-index:40;background:rgba(15,20,40,.45);animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:fixed;left:50%;bottom:0;transform:translateX(-50%);z-index:41;width:100%;max-width:480px;
+  background:#fff;border-radius:20px 20px 0 0;padding:16px 18px calc(18px + var(--safe-b));
+  box-shadow:0 -10px 40px rgba(15,20,40,.18);animation:slideUp .2s ease;
+  max-height:72vh;display:flex;flex-direction:column;
+}
+@keyframes slideUp{from{transform:translate(-50%,24px);opacity:.6}to{transform:translate(-50%,0);opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sheet-title{font-size:16px;font-weight:700}
+.sheet-close{font-size:13px;color:var(--ink3);padding:4px 6px}
+.sheet-legend{display:flex;gap:16px;margin-bottom:12px;font-size:12px;color:var(--ink2)}
+.sheet-legend span{display:inline-flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.ld-right{background:var(--green)}
+.ld-wrong{background:var(--red)}
+.ld-none{background:#e3e7f1}
+.card-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;overflow-y:auto;padding:2px 1px 4px}
+.card-cell{height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-num);font-size:14px;font-weight:600;color:var(--ink2)}
+.card-cell.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.card-cell.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.card-cell.current{box-shadow:0 0 0 2px rgba(43,74,203,.28);border-color:var(--primary)}
+
+/* 通用底部选择面板 */
+.opt-list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.opt-item{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:15px}
+.opt-item.on{border-color:var(--primary);background:#f6f8ff;color:var(--primary);font-weight:700}
+
+/* ---------- 答题报告 ---------- */
+.result-head{background:#fff;padding:calc(var(--safe-t) + 10px) 18px 22px;border-radius:0 0 22px 22px}
+.result-head .r-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.result-head .r-title{font-size:16px;font-weight:700}
+.result-sub{display:block;text-align:center;color:var(--ink3);font-size:12.5px;margin-bottom:6px}
+.score-row{display:flex;flex-direction:column;align-items:center;margin:2px 0 12px}
+.score-row .big{display:flex;align-items:baseline;color:var(--primary)}
+.score-row .big b{font-family:var(--font-num);font-size:64px;line-height:1;font-weight:700;letter-spacing:-1px}
+.score-row .big i{font-style:normal;font-family:var(--font-num);font-size:24px;font-weight:700;margin-left:2px}
+.score-row span{color:var(--ink3);font-size:12px;margin-top:2px}
+.stat-row{display:flex;align-items:center;justify-content:space-around;background:#f7f9fc;border-radius:14px;padding:12px 4px}
+.stat{display:flex;flex-direction:column;align-items:center;gap:1px;flex:1}
+.stat b{font-family:var(--font-num);font-size:19px;font-weight:700;line-height:1.2}
+.stat span{font-size:11px;color:var(--ink3)}
+.stat b.green{color:var(--green)}
+.stat b.red{color:var(--red)}
+.stat b.blue{color:var(--primary)}
+.stat-div{width:1px;height:22px;background:var(--line)}
+.result-body{padding:12px 14px 0;display:flex;flex-direction:column;gap:11px}
+.level-head{display:flex;align-items:center;justify-content:space-between}
+.level-tag{padding:2px 10px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:700}
+.level-rate{font-size:12px;color:var(--ink3);font-family:var(--font-num)}
+.level-comment{margin-top:8px;font-size:14px;line-height:1.7;color:var(--ink2)}
+.rate-bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:12px}
+.rate-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary),var(--primary2))}
+.rate-scale{display:flex;justify-content:space-between;margin-top:4px;font-size:10.5px;color:var(--ink4);font-family:var(--font-num)}
+.score-head{display:flex;align-items:center;justify-content:space-between}
+.score-title{font-size:14px;font-weight:700}
+.rank-chip{padding:1px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:11.5px;font-weight:700}
+.score-main{display:flex;align-items:baseline;gap:4px;margin-top:8px;flex-wrap:wrap}
+.score-main b{font-family:var(--font-num);font-size:30px;line-height:1;font-weight:700;color:var(--ink)}
+.score-main i{font-style:normal;font-size:12px;color:var(--ink3)}
+.score-main span{margin-left:auto;font-size:12px;color:var(--ink3)}
+.rank-bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:10px}
+.rank-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#f0a92c,#f7c948)}
+.rank-tip{display:block;margin-top:7px;font-size:12px;color:var(--ink3)}
+.today-head{display:flex;align-items:center;justify-content:space-between;font-size:14px}
+.today-head b{font-weight:700}
+.today-num{font-family:var(--font-num);font-size:13px;color:var(--primary);font-weight:700}
+.today-bar{height:6px;border-radius:99px;background:var(--line2);overflow:hidden;margin-top:10px}
+.today-bar i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.today-tip{display:block;margin-top:7px;font-size:12px;color:var(--ink3)}
+.result-actions{padding:16px 14px 0;display:flex;flex-direction:column;gap:9px}
+.result-actions .row{display:flex;gap:9px}
+.result-actions .row .btn{flex:1}
+
+/* ---------- 错题集 / 收藏 ---------- */
+.sub-head{padding:calc(var(--safe-t) + 16px) 18px 12px}
+.sub-head .sh-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sh-title{font-size:22px;font-weight:800}
+.sh-rule{font-size:12px;color:var(--red-deep);background:#fdecec;padding:2px 8px;border-radius:6px;font-weight:500}
+.sh-count{font-size:12.5px;color:var(--primary);font-weight:600}
+.sh-sub{display:block;margin-top:4px;font-size:12.5px;color:var(--ink3)}
+.list-wrap{padding:0 14px;display:flex;flex-direction:column;gap:11px}
+.all-card{display:flex;align-items:center;justify-content:space-between;padding:14px 15px;background:#fff;border-radius:14px;box-shadow:var(--shadow)}
+.all-card .t{font-size:15px;font-weight:700}
+.all-card .c{font-size:12px;color:var(--ink3);margin-top:1px}
+.group{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.group-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 14px}
+.group-main{min-width:0}
+.group-name{font-size:14.5px;font-weight:600;color:var(--ink)}
+.group-meta{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:var(--ink3)}
+.group-actions{display:flex;gap:6px;flex:none}
+.mini-btn{padding:6px 10px;border-radius:9px;background:var(--primary-soft);color:var(--primary);font-size:12.5px;font-weight:600;white-space:nowrap}
+.mini-btn.ghost{background:#f4f6fa;color:var(--ink2);border:1px solid var(--line)}
+.mini-btn:active{transform:scale(.96)}
+.detail{border-top:1px solid var(--line2);padding:4px 14px 12px;background:#fbfcfe}
+.detail-item{padding:12px 0;border-bottom:1px dashed var(--line)}
+.detail-item:last-child{border-bottom:0}
+.detail-stem{font-size:14px;color:var(--ink)}
+.detail-options{margin-top:7px;display:flex;flex-direction:column;gap:4px}
+.detail-option{display:flex;gap:7px;align-items:baseline;font-size:13px;color:var(--ink2)}
+.detail-option .dl{font-family:var(--font-num);font-weight:700;color:var(--ink3);font-size:12px;flex:none}
+.detail-option.ans{color:var(--green);font-weight:600}
+.detail-option.ans .dl{color:var(--green)}
+.detail-analysis{display:block;margin-top:8px;font-size:12.5px;line-height:1.7;color:var(--ink2);background:#fff;border-radius:9px;padding:8px 10px;border:1px solid var(--line2)}
+.detail-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:12px}
+.detail-times{color:var(--ink3)}
+.detail-remove{color:var(--red-deep);padding:2px 4px;font-weight:600}
+.foot-actions{padding:4px 14px 0;text-align:center}
+.foot-clear{font-size:12.5px;color:var(--ink3);padding:8px 12px}
+.fav-item{background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:13px 14px}
+.fav-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fav-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.fav-chapter{font-size:12px;color:var(--ink3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav-toggle{font-size:12px;color:var(--primary);flex:none;padding:2px 4px}
+.fav-stem{margin-top:7px;font-size:14.5px}
+.fav-foot{display:flex;align-items:center;justify-content:space-between;margin-top:7px;font-size:12px;color:var(--ink3)}
+.fav-answer{color:var(--green);font-weight:600}
+.fav-detail{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}
+
+/* ---------- 我的 ---------- */
+.hero{background:#fff;padding:calc(var(--safe-t) + 20px) 18px 16px;border-radius:0 0 20px 20px}
+.user-row{display:flex;align-items:center;gap:12px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Times New Roman",Georgia,serif;font-size:28px;font-style:italic;flex:none}
+.user-info{min-width:0}
+.user-name{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.user-desc{display:block;margin-top:2px;font-size:12.5px;color:var(--ink3)}
+.hero .stat-row{margin-top:14px;background:#f7f9fc}
+.profile-body{padding:12px 14px 0;display:flex;flex-direction:column;gap:11px}
+.today-card .today-head{display:flex;align-items:center;justify-content:space-between}
+.today-card .today-title{font-size:14px;font-weight:700}
+.radar-card .radar-head{display:flex;align-items:center;justify-content:space-between}
+.radar-card .radar-title{font-size:15px;font-weight:700}
+.radar-rule{font-size:11.5px;color:var(--primary);background:var(--primary-soft);padding:2px 9px;border-radius:999px;font-weight:600}
+.radar-wrap{position:relative;width:100%;max-width:320px;aspect-ratio:1/1;margin:6px auto 0}
+.radar-wrap canvas{width:100%;height:100%;display:block}
+.radar-label{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;line-height:1.25;pointer-events:none;white-space:nowrap}
+.radar-label .n{font-size:11px;color:var(--ink2)}
+.radar-label .v{font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--primary)}
+.radar-label .v.empty{color:var(--ink4)}
+.radar-foot{margin-top:4px}
+.radar-tip{font-size:11.5px;color:var(--ink3);line-height:1.6}
+.radar-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.radar-tag{padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:600}
+.radar-tag.best{background:var(--green-soft);color:var(--green)}
+.radar-tag.weak{background:var(--amber-soft);color:var(--amber)}
+.week-title{font-size:15px;font-weight:700}
+.chart{display:flex;align-items:flex-end;gap:6px;margin-top:12px;height:120px}
+.chart-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.chart-bar{width:16px;max-width:60%;border-radius:5px 5px 2px 2px;background:#e6e9f2;min-height:3px}
+.chart-bar.on{background:linear-gradient(180deg,var(--primary2),var(--primary))}
+.chart-value{font-family:var(--font-num);font-size:11px;color:var(--ink2)}
+.chart-label{font-size:11px;color:var(--ink3)}
+.menu{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border-top:1px solid var(--line2);font-size:14.5px;width:100%}
+.menu-item:first-child{border-top:0}
+.menu-item:active{background:#f8faff}
+.menu-right{display:flex;align-items:center;gap:6px;color:var(--ink3);font-size:12.5px;flex:none}
+.menu-arrow{color:var(--ink4);font-size:17px;line-height:1}
+.profile-foot{padding:16px 10px 4px;text-align:center;font-size:11.5px;color:var(--ink3)}
+
+/* ---------- 扫描做题 ---------- */
+.scan-wrap{padding:0 14px;display:flex;flex-direction:column;gap:12px}
+.scan-tip{font-size:12.5px;color:var(--ink3);line-height:1.75}
+.scan-stage{border-radius:14px;overflow:hidden;background:#e9ecf4;position:relative;min-height:120px;display:flex;align-items:center;justify-content:center}
+.scan-stage canvas{display:block;max-width:100%;height:auto}
+.scan-placeholder{padding:36px 16px;text-align:center;color:var(--ink3);font-size:13px}
+.scan-modes{display:flex;gap:8px;margin-top:12px}
+.scan-mode{flex:1;padding:9px 0;border-radius:11px;border:1.5px solid var(--line);text-align:center;font-size:13.5px;color:var(--ink2);background:#fff}
+.scan-mode.on{border-color:var(--primary);background:var(--primary-soft);color:var(--primary);font-weight:700}
+.scan-busy{padding:12px;text-align:center;color:var(--ink3);font-size:12.5px}
+.scan-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.scan-thumb{width:calc(50% - 5px);border-radius:12px;overflow:hidden;background:#f4f6fa;border:1px solid var(--line);position:relative}
+.scan-thumb img{width:100%;height:130px;object-fit:cover;display:block}
+.scan-thumb .cap{display:flex;align-items:center;justify-content:space-between;padding:6px 8px;font-size:11px;color:var(--ink3)}
+.scan-thumb .cap b{font-weight:600;color:var(--ink2)}
+
+/* 弹窗 */
+.modal-wrap{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(15,20,40,.48);animation:fade .18s ease}
+.modal{width:100%;max-width:330px;background:#fff;border-radius:18px;padding:20px 18px 16px;box-shadow:0 20px 60px rgba(15,20,40,.28);animation:modalIn .2s ease;max-height:80vh;overflow-y:auto}
+@keyframes modalIn{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-size:16.5px;font-weight:700;margin-bottom:8px;text-align:center}
+.modal .m-body{font-size:14px;line-height:1.75;color:var(--ink2);white-space:pre-wrap;word-break:break-word}
+.modal .m-body.center{text-align:center}
+.modal .m-body ol{margin:0;padding-left:20px}
+.modal-actions{display:flex;gap:9px;margin-top:16px}
+.modal-actions .btn{flex:1}
+.modal-img{width:100%;border-radius:12px;margin-bottom:12px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,8px);z-index:80;
+  padding:9px 16px;border-radius:999px;background:rgba(26,31,54,.9);color:#fff;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:80vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (min-width:481px){
+  body{background:#e9ecf3}
+  #app{background:var(--bg);box-shadow:0 0 0 1px rgba(26,31,54,.04),0 20px 60px rgba(26,31,54,.08)}
+}
+</style>
+</head>
+<body>
+<div id="app"><div class="boot">正在载入题库…</div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="modal-root"></div>
+<input type="file" id="scan-file" accept="image/*" hidden>
+<input type="file" id="import-file" accept="application/json,.json" hidden>
+<script>
+/* 黎曼考研刷题 · 网页版 —— 由 riemann-web/build.mjs 自动生成，请改 riemann-web/src 或 riemann-kaoyan-math/utils 后重新构建 */
+(function () {
+'use strict';
+const __registry = {};
+const __cache = {};
+function __define(name, fn) { __registry[name] = fn; }
+function __resolve(from, req) {
+  if (!req.startsWith('.')) return req.replace(/\.js$/, '');
+  const base = from.split('/').slice(0, -1).join('/');
+  return ((base ? base + '/' : '') + req.replace(/^\.\//, '')).replace(/\.js$/, '');
+}
+function __require(name) {
+  const key = name.replace(/\.js$/, '');
+  if (__cache[key]) return __cache[key].exports;
+  const fn = __registry[key];
+  if (!fn) throw new Error('module not found: ' + key);
+  const module = { exports: {} };
+  __cache[key] = module;
+  fn(module, module.exports, function (req) { return __require(__resolve(key, req)); });
+  return module.exports;
+}
+/* ---- utils/exam-bank ← riemann-kaoyan-math/utils/exam-bank.js ---- */
+__define("utils/exam-bank", function (module, exports, require) {
+/**
+ * 考研数学真题考点摘要库
+ *
+ * 说明：这里存的是历年真题的「考点与题干摘要」，用于和题库题目做相似度比对，
+ * 不是逐字原文。字段含义：
+ *   year     年份
+ *   paper    试卷（1 数一 / 2 数二 / 3 数三）
+ *   no       题号
+ *   score    分值
+ *   type     题型
+ *   chapter  对应章节（与题库 chapter key 对齐）
+ *   topics   考点关键词，参与相似度计算
+ *   stem     题干摘要
+ */
+
+const PAPERS = {
+    1: '数一',
+    2: '数二',
+    3: '数三',
+};
+
+const EXAM_ITEMS = [
+    {
+        id: 'z2024-1-01',
+        year: 2024,
+        paper: 1,
+        no: 1,
+        score: 5,
+        type: '单选',
+        chapter: 'gs1',
+        topics: ['极限', '等价无穷小', '洛必达'],
+        stem: '求 x→0 时含三角函数与指数函数的极限，用等价无穷小替换计算。',
+    },
+    {
+        id: 'z2023-1-02',
+        year: 2023,
+        paper: 1,
+        no: 2,
+        score: 5,
+        type: '单选',
+        chapter: 'gs1',
+        topics: ['连续', '可导', '间断点'],
+        stem: '讨论分段函数在分界点处的连续性与可导性，判断间断点类型。',
+    },
+    {
+        id: 'z2025-3-01',
+        year: 2025,
+        paper: 3,
+        no: 1,
+        score: 5,
+        type: '单选',
+        chapter: 'gs1',
+        topics: ['重要极限', '数列极限'],
+        stem: '计算 1 的无穷次幂型极限，凑第二重要极限。',
+    },
+    {
+        id: 'z2022-1-04',
+        year: 2022,
+        paper: 1,
+        no: 4,
+        score: 5,
+        type: '单选',
+        chapter: 'gs2',
+        topics: ['导数定义', '可导性'],
+        stem: '由导数定义判断函数在一点是否可导，考查左右导数是否相等。',
+    },
+    {
+        id: 'z2024-2-03',
+        year: 2024,
+        paper: 2,
+        no: 3,
+        score: 5,
+        type: '单选',
+        chapter: 'gs2',
+        topics: ['复合函数求导', '切线方程'],
+        stem: '求曲线在指定点处的切线方程，先求导再代点。',
+    },
+    {
+        id: 'z2023-3-05',
+        year: 2023,
+        paper: 3,
+        no: 5,
+        score: 5,
+        type: '填空',
+        chapter: 'gs2',
+        topics: ['极值', '单调性', '拐点'],
+        stem: '求函数的极值点与拐点，用一阶、二阶导数判断。',
+    },
+    {
+        id: 'z2025-1-06',
+        year: 2025,
+        paper: 1,
+        no: 6,
+        score: 5,
+        type: '填空',
+        chapter: 'gs3',
+        topics: ['定积分', '分部积分', '换元'],
+        stem: '计算含指数函数与三角函数的定积分，使用分部积分法。',
+    },
+    {
+        id: 'z2023-1-09',
+        year: 2023,
+        paper: 1,
+        no: 9,
+        score: 5,
+        type: '填空',
+        chapter: 'gs3',
+        topics: ['变上限积分', '求导'],
+        stem: '对变上限积分函数求导，考查复合上限的处理。',
+    },
+    {
+        id: 'z2024-3-08',
+        year: 2024,
+        paper: 3,
+        no: 8,
+        score: 5,
+        type: '填空',
+        chapter: 'gs3',
+        topics: ['反常积分', '收敛性', 'p 积分'],
+        stem: '判断反常积分的敛散性，与 p 积分比较。',
+    },
+    {
+        id: 'z2022-2-10',
+        year: 2022,
+        paper: 2,
+        no: 10,
+        score: 5,
+        type: '填空',
+        chapter: 'gs3',
+        topics: ['定积分应用', '面积', '旋转体'],
+        stem: '求曲线与直线围成图形的面积，建立定积分模型。',
+    },
+    {
+        id: 'z2025-2-07',
+        year: 2025,
+        paper: 2,
+        no: 7,
+        score: 5,
+        type: '填空',
+        chapter: 'gs4',
+        topics: ['偏导数', '全微分'],
+        stem: '求多元函数在指定点处的偏导数与全微分。',
+    },
+    {
+        id: 'z2023-1-12',
+        year: 2023,
+        paper: 1,
+        no: 12,
+        score: 5,
+        type: '填空',
+        chapter: 'gs4',
+        topics: ['二重积分', '交换积分次序'],
+        stem: '交换二重积分的积分次序后计算，考查积分区域画法。',
+    },
+    {
+        id: 'z2024-3-11',
+        year: 2024,
+        paper: 3,
+        no: 11,
+        score: 5,
+        type: '填空',
+        chapter: 'gs4',
+        topics: ['极值', '驻点', '判别法'],
+        stem: '求二元函数的极值，用 AC−B² 判别驻点类型。',
+    },
+    {
+        id: 'z2022-1-13',
+        year: 2022,
+        paper: 1,
+        no: 13,
+        score: 5,
+        type: '填空',
+        chapter: 'gs5',
+        topics: ['幂级数', '收敛半径', '和函数'],
+        stem: '求幂级数的收敛半径与收敛域，写出和函数。',
+    },
+    {
+        id: 'z2025-3-12',
+        year: 2025,
+        paper: 3,
+        no: 12,
+        score: 5,
+        type: '填空',
+        chapter: 'gs5',
+        topics: ['级数敛散性', '比较判别法'],
+        stem: '判断正项级数的敛散性，与 p 级数比较。',
+    },
+    {
+        id: 'z2023-2-14',
+        year: 2023,
+        paper: 2,
+        no: 14,
+        score: 5,
+        type: '填空',
+        chapter: 'gs6',
+        topics: ['微分方程', '通解', '特征方程'],
+        stem: '求解二阶常系数线性齐次微分方程，写特征方程求通解。',
+    },
+    {
+        id: 'z2024-1-16',
+        year: 2024,
+        paper: 1,
+        no: 16,
+        score: 5,
+        type: '填空',
+        chapter: 'gs6',
+        topics: ['一阶线性方程', '初值问题'],
+        stem: '求解一阶线性微分方程并代入初始条件确定特解。',
+    },
+    {
+        id: 'z2022-3-03',
+        year: 2022,
+        paper: 3,
+        no: 3,
+        score: 5,
+        type: '单选',
+        chapter: 'xd1',
+        topics: ['行列式', '方阵', '性质', '倍数'],
+        stem: '由行列式的性质计算 |kA|，考查 k 的幂次。',
+    },
+    {
+        id: 'z2025-1-04',
+        year: 2025,
+        paper: 1,
+        no: 4,
+        score: 5,
+        type: '单选',
+        chapter: 'xd1',
+        topics: ['行列式', '展开', '三角化'],
+        stem: '用行列式按行展开或化为三角形计算三阶行列式。',
+    },
+    {
+        id: 'z2023-1-05',
+        year: 2023,
+        paper: 1,
+        no: 5,
+        score: 5,
+        type: '单选',
+        chapter: 'xd2',
+        topics: ['逆矩阵', '转置', '可逆', '方阵'],
+        stem: '考查逆矩阵与转置的运算关系，以及矩阵可逆的充要条件。',
+    },
+    {
+        id: 'z2024-2-06',
+        year: 2024,
+        paper: 2,
+        no: 6,
+        score: 5,
+        type: '单选',
+        chapter: 'xd2',
+        topics: ['矩阵的秩', '初等变换', '可逆'],
+        stem: '通过初等变换求矩阵的秩，判断矩阵是否可逆。',
+    },
+    {
+        id: 'z2025-3-05',
+        year: 2025,
+        paper: 3,
+        no: 5,
+        score: 5,
+        type: '单选',
+        chapter: 'xd3',
+        topics: ['线性方程组', '基础解系', '解空间'],
+        stem: '求齐次线性方程组的基础解系，考查解空间维数 n−r(A)。',
+    },
+    {
+        id: 'z2022-1-07',
+        year: 2022,
+        paper: 1,
+        no: 7,
+        score: 5,
+        type: '单选',
+        chapter: 'xd3',
+        topics: ['线性相关', '向量组', '秩'],
+        stem: '判断向量组的线性相关性，比较秩与向量个数。',
+    },
+    {
+        id: 'z2024-1-08',
+        year: 2024,
+        paper: 1,
+        no: 8,
+        score: 5,
+        type: '单选',
+        chapter: 'xd4',
+        topics: ['特征值', '相似对角化', '迹'],
+        stem: '由特征值的和与积反推参数，判断矩阵能否相似对角化。',
+    },
+    {
+        id: 'z2023-3-07',
+        year: 2023,
+        paper: 3,
+        no: 7,
+        score: 5,
+        type: '单选',
+        chapter: 'xd4',
+        topics: ['二次型', '正定', '顺序主子式'],
+        stem: '判断二次型的正定性，用顺序主子式或特征值。',
+    },
+    {
+        id: 'z2025-1-10',
+        year: 2025,
+        paper: 1,
+        no: 10,
+        score: 5,
+        type: '填空',
+        chapter: 'gl1',
+        topics: ['条件概率', '独立性', '加法公式'],
+        stem: '由加法公式与条件概率求事件的概率，判断独立性。',
+    },
+    {
+        id: 'z2024-3-14',
+        year: 2024,
+        paper: 3,
+        no: 14,
+        score: 5,
+        type: '填空',
+        chapter: 'gl2',
+        topics: ['常见分布', '期望', '方差'],
+        stem: '计算二项分布或泊松分布的期望与方差。',
+    },
+    {
+        id: 'z2022-1-15',
+        year: 2022,
+        paper: 1,
+        no: 15,
+        score: 5,
+        type: '填空',
+        chapter: 'gl2',
+        topics: ['分布函数', '密度函数', '正态分布'],
+        stem: '由分布函数求概率，考查连续型随机变量与正态标准化。',
+    },
+    {
+        id: 'z2023-1-17',
+        year: 2023,
+        paper: 1,
+        no: 17,
+        score: 5,
+        type: '填空',
+        chapter: 'gl3',
+        topics: ['二维随机变量', '独立性', '边缘分布'],
+        stem: '判断二维随机变量的独立性，比较联合分布与边缘分布。',
+    },
+    {
+        id: 'z2025-3-16',
+        year: 2025,
+        paper: 3,
+        no: 16,
+        score: 5,
+        type: '填空',
+        chapter: 'gl3',
+        topics: ['协方差', '相关系数', '不相关'],
+        stem: '求协方差与相关系数，辨析不相关与独立的关系。',
+    },
+    {
+        id: 'z2024-1-18',
+        year: 2024,
+        paper: 1,
+        no: 18,
+        score: 5,
+        type: '填空',
+        chapter: 'gl4',
+        topics: ['数字特征', '方差性质', '期望线性'],
+        stem: '利用期望的线性性与方差的性质计算随机变量的数字特征。',
+    },
+    {
+        id: 'z2025-2-15',
+        year: 2025,
+        paper: 2,
+        no: 15,
+        score: 5,
+        type: '填空',
+        chapter: 'gl4',
+        topics: ['数字特征', '独立性', '方差'],
+        stem: '两个相互独立的随机变量之和的方差，与不独立情形对比。',
+    },
+];
+
+const EXAM_MAP = {};
+EXAM_ITEMS.forEach((it) => {
+    EXAM_MAP[it.id] = it;
+});
+
+function paperName(paper) {
+    return PAPERS[paper] || '数一';
+}
+
+function getById(id) {
+    return EXAM_MAP[id] || null;
+}
+
+module.exports = {
+    PAPERS,
+    EXAM_ITEMS,
+    EXAM_MAP,
+    paperName,
+    getById,
+};
+
+});
+/* ---- utils/questions ← riemann-kaoyan-math/utils/questions.js ---- */
+__define("utils/questions", function (module, exports, require) {
+/**
+ * 黎曼考研刷题 - 本地题库
+ *
+ * 题目结构：
+ *   id        唯一标识
+ *   subject   科目 key（gaoshu / xiandai / gailv）
+ *   chapter   章节 key
+ *   type      single(单选) | multi(多选) | judge(判断)
+ *   stem      纯文本题干（与 blocks 二选一）
+ *   blocks    结构化题干，支持 tx 文本 / fr 分式 / lim 极限 / mx 矩阵
+ *   options   选项文本数组
+ *   answer    正确选项下标数组
+ *   analysis  解析
+ *   level     难度 1-3
+ */
+
+const SUBJECTS = [
+    {
+        key: 'gaoshu',
+        name: '高等数学',
+        short: '高数',
+        color: '#2B4ACB',
+        desc: '极限 · 微分 · 积分 · 级数',
+    },
+    {
+        key: 'xiandai',
+        name: '线性代数',
+        short: '线代',
+        color: '#7B3FE4',
+        desc: '行列式 · 矩阵 · 方程组',
+    },
+    {
+        key: 'gailv',
+        name: '概率统计',
+        short: '概率',
+        color: '#0E9F6E',
+        desc: '随机变量 · 分布 · 数字特征',
+    },
+];
+
+const CHAPTERS = [
+    { key: 'gs1', subject: 'gaoshu', name: '函数、极限与连续', tag: '基础' },
+    { key: 'gs2', subject: 'gaoshu', name: '一元函数微分学', tag: '核心' },
+    { key: 'gs3', subject: 'gaoshu', name: '一元函数积分学', tag: '核心' },
+    { key: 'gs4', subject: 'gaoshu', name: '多元函数微积分', tag: '重点' },
+    { key: 'gs5', subject: 'gaoshu', name: '无穷级数', tag: '数一/数三' },
+    { key: 'gs6', subject: 'gaoshu', name: '常微分方程', tag: '高频' },
+    { key: 'xd1', subject: 'xiandai', name: '行列式', tag: '基础' },
+    { key: 'xd2', subject: 'xiandai', name: '矩阵', tag: '核心' },
+    { key: 'xd3', subject: 'xiandai', name: '向量与线性方程组', tag: '重点' },
+    { key: 'xd4', subject: 'xiandai', name: '特征值与二次型', tag: '高频' },
+    { key: 'gl1', subject: 'gailv', name: '随机事件与概率', tag: '基础' },
+    { key: 'gl2', subject: 'gailv', name: '一维随机变量', tag: '核心' },
+    { key: 'gl3', subject: 'gailv', name: '多维随机变量', tag: '重点' },
+    { key: 'gl4', subject: 'gailv', name: '数字特征', tag: '高频' },
+];
+
+const QUESTIONS = [
+    /* ================= 高等数学 · 第1章 极限与连续 ================= */
+    {
+        id: 'gs1-01',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '求下列极限：' },
+            { t: 'lim', sub: 'x→0', v: 'sin 3x / x' },
+        ],
+        options: ['0', '1', '3', '不存在'],
+        answer: [2],
+        analysis: 'sin 3x / x = 3 · (sin 3x)/(3x)，而 sin 3x/(3x) → 1，故原式 = 3。',
+        level: 1,
+    },
+    {
+        id: 'gs1-02',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '求下列极限：' },
+            { t: 'lim', sub: 'x→∞', v: '(1 + 2/x)ˣ' },
+        ],
+        options: ['e', 'e²', '2e', '+∞'],
+        answer: [1],
+        analysis: '凑第二重要极限：(1 + 2/x)ˣ = [(1 + 2/x)^(x/2)]² → e²。',
+        level: 2,
+    },
+    {
+        id: 'gs1-03',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        stem: '当 x→0 时，下列无穷小中与 x 等价的是：',
+        options: ['sin x', '1 − cos x', 'ln(1 + x²)', 'eˣ − 1 − x'],
+        answer: [0],
+        analysis: 'sin x ~ x；1 − cos x ~ x²/2；ln(1 + x²) ~ x²；eˣ − 1 − x ~ x²/2。只有 sin x 与 x 等价。',
+        level: 2,
+    },
+    {
+        id: 'gs1-04',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '设 f(x) = (x² − 1)/(x − 1)，x ≠ 1。若 f 在 x = 1 处连续，则 f(1) =' },
+        ],
+        options: ['0', '1', '2', '不存在'],
+        answer: [2],
+        analysis: 'x ≠ 1 时 (x² − 1)/(x − 1) = x + 1，故 lim(x→1) f(x) = 2。令 f(1) = 2 即可连续。',
+        level: 1,
+    },
+    {
+        id: 'gs1-05',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'x = 0 是函数 f(x) = sin x / x 的' }],
+        options: ['可去间断点', '跳跃间断点', '无穷间断点', '振荡间断点'],
+        answer: [0],
+        analysis: 'f 在 x = 0 处无定义，但 lim(x→0) sin x / x = 1 存在，补充定义 f(0) = 1 即连续，属可去间断点。',
+        level: 2,
+    },
+    {
+        id: 'gs1-06',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [{ t: 'lim', sub: 'x→0', v: '(1 − cos x) / x²' }],
+        options: ['1/2', '1', '0', '2'],
+        answer: [0],
+        analysis: '1 − cos x ~ x²/2，故原式 = lim (x²/2)/x² = 1/2。',
+        level: 2,
+    },
+    {
+        id: 'gs1-07',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '设 f(x) = x·sin(1/x)（x ≠ 0），f(0) = 0，则 f 在 x = 0 处' },
+        ],
+        options: ['连续但不可导', '可导且导数为 0', '不连续', '无定义'],
+        answer: [0],
+        analysis: '|f(x)| ≤ |x| → 0，故 f 在 0 处连续；但差商 f(x)/x = sin(1/x) 当 x→0 时无极限，故不可导。',
+        level: 3,
+    },
+    {
+        id: 'gs1-08',
+        subject: 'gaoshu',
+        chapter: 'gs1',
+        type: 'single',
+        blocks: [{ t: 'lim', sub: 'x→0⁺', v: 'x · ln x' }],
+        options: ['0', '−∞', '1', '不存在'],
+        answer: [0],
+        analysis: '写成 ln x/(1/x)，用洛必达法则：(1/x)/(−1/x²) = −x → 0。',
+        level: 3,
+    },
+
+    /* ================= 高等数学 · 第2章 微分学 ================= */
+    {
+        id: 'gs2-01',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 y = x³eˣ，则 y′ =' }],
+        options: ['3x²eˣ', 'x²eˣ(x + 3)', 'x³eˣ', 'eˣ(x³ + 3x² + x)'],
+        answer: [1],
+        analysis: '乘积法则：y′ = 3x²eˣ + x³eˣ = x²eˣ(3 + x)。',
+        level: 1,
+    },
+    {
+        id: 'gs2-02',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '曲线 y = x³ − 3x 的拐点是' }],
+        options: ['(0, 0)', '(1, −2)', '(−1, 2)', '该曲线没有拐点'],
+        answer: [0],
+        analysis: 'y″ = 6x，在 x = 0 两侧变号，y(0) = 0，故拐点为 (0, 0)。注意 (±1, ∓2) 是极值点。',
+        level: 2,
+    },
+    {
+        id: 'gs2-03',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '函数 f(x) = |x| 在 x = 0 处' }],
+        options: ['连续但不可导', '可导且 f′(0) = 0', '不连续', '可导且 f′(0) = 1'],
+        answer: [0],
+        analysis: '左导数 = −1，右导数 = 1，不相等，故不可导；但函数本身连续。',
+        level: 1,
+    },
+    {
+        id: 'gs2-04',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '函数 y = x − ln(1 + x) 在 (−1, +∞) 内的极小值是' }],
+        options: ['0', '1', '−1', '不存在极小值'],
+        answer: [0],
+        analysis: 'y′ = 1 − 1/(1 + x) = x/(1 + x)。(−1, 0) 内 y′ < 0，(0, +∞) 内 y′ > 0，故 x = 0 取极小值 y = 0。',
+        level: 2,
+    },
+    {
+        id: 'gs2-05',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 y = x·arctan x，则 y″(0) =' }],
+        options: ['0', '1', '2', '−1'],
+        answer: [2],
+        analysis: 'y′ = arctan x + x/(1 + x²)；求导得 y″ = 1/(1 + x²) + (1 − x²)/(1 + x²)² = 2/(1 + x²)²，故 y″(0) = 2。',
+        level: 3,
+    },
+    {
+        id: 'gs2-06',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '设 f(x) = x³ + ax² + bx 在 x = 1 处取得极值 −2，则 (a, b) =' },
+        ],
+        options: ['(0, −3)', '(−3, 0)', '(1, −3)', '(0, 3)'],
+        answer: [0],
+        analysis: 'f(1) = 1 + a + b = −2，f′(1) = 3 + 2a + b = 0。解得 a = 0，b = −3，此时 f′(x) = 3x² − 3，x = 1 确为极小值点。',
+        level: 3,
+    },
+    {
+        id: 'gs2-07',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '函数 f(x) = x³ 在 [0, 1] 上满足拉格朗日中值定理结论的 ξ =' },
+        ],
+        options: ['1/3', '√3/3', '1/2', '2/3'],
+        answer: [1],
+        analysis: 'f′(ξ) = 3ξ² = [f(1) − f(0)]/(1 − 0) = 1，得 ξ = 1/√3 = √3/3 ∈ (0, 1)。',
+        level: 2,
+    },
+    {
+        id: 'gs2-08',
+        subject: 'gaoshu',
+        chapter: 'gs2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 y = ln x，当 x = 2、Δx = 0.1 时，微分 dy =' }],
+        options: ['0.05', '0.1', '0.5', '0.025'],
+        answer: [0],
+        analysis: 'dy = (1/x)dx = 0.1/2 = 0.05（这里 dx = Δx = 0.1）。',
+        level: 1,
+    },
+
+    /* ================= 高等数学 · 第3章 积分学 ================= */
+    {
+        id: 'gs3-01',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '计算定积分：' }, { t: 'tx', v: '∫₀¹ x² dx =' }],
+        options: ['1/2', '1/3', '1/4', '1'],
+        answer: [1],
+        analysis: '∫₀¹x²dx = x³/3 |₀¹ = 1/3。',
+        level: 1,
+    },
+    {
+        id: 'gs3-02',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '计算不定积分：' }, { t: 'tx', v: '∫ x·eˣ dx =' }],
+        options: ['eˣ(x + 1) + C', 'eˣ(x − 1) + C', 'x·eˣ + C', 'eˣ(x − 1)'],
+        answer: [1],
+        analysis: '分部积分：∫x eˣdx = x eˣ − ∫eˣdx = eˣ(x − 1) + C。不定积分必须带常数 C。',
+        level: 2,
+    },
+    {
+        id: 'gs3-03',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '求导：' }, { t: 'tx', v: 'd/dx ∫₀ˣ sin t² dt =' }],
+        options: ['sin x²', 'cos x²', '2x·sin x²', 'sin x'],
+        answer: [0],
+        analysis: '变上限积分求导直接替换上限：d/dx ∫₀ˣ f(t)dt = f(x)，故为 sin x²。',
+        level: 2,
+    },
+    {
+        id: 'gs3-04',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '∫ dx / (1 + x²) =' }],
+        options: ['arctan x + C', 'ln(1 + x²) + C', 'arcsin x + C', '1/(1 + x²) + C'],
+        answer: [0],
+        analysis: '基本积分公式：∫dx/(1 + x²) = arctan x + C。',
+        level: 1,
+    },
+    {
+        id: 'gs3-05',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '反常积分 ∫₁^∞ dx / xᵖ 收敛的充要条件是' }],
+        options: ['p > 0', 'p ≥ 1', 'p > 1', '0 < p < 1'],
+        answer: [2],
+        analysis: 'p ≠ 1 时原函数为 x^(1−p)/(1−p)，当且仅当 1 − p < 0 即 p > 1 时积分收敛；p = 1 时发散。',
+        level: 2,
+    },
+    {
+        id: 'gs3-06',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '∫₋₁¹ (x³ + 2) dx =' }],
+        options: ['0', '2', '4', '8'],
+        answer: [2],
+        analysis: 'x³ 是奇函数，在对称区间积分为 0；∫₋₁¹2dx = 4。故结果为 4。',
+        level: 2,
+    },
+    {
+        id: 'gs3-07',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '曲线 y = x² 与直线 y = x 所围图形的面积是' }],
+        options: ['1/6', '1/3', '1/2', '1'],
+        answer: [0],
+        analysis: '交点 x = 0, 1。面积 = ∫₀¹(x − x²)dx = 1/2 − 1/3 = 1/6。',
+        level: 2,
+    },
+    {
+        id: 'gs3-08',
+        subject: 'gaoshu',
+        chapter: 'gs3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '若 ∫ f(x)dx = x²eˣ + C，则 f(x) =' }],
+        options: ['2x·eˣ', 'x·eˣ(x + 2)', 'x²eˣ', 'eˣ(x² + 2)'],
+        answer: [1],
+        analysis: '两边求导：f(x) = (x²eˣ)′ = 2xeˣ + x²eˣ = xeˣ(x + 2)。',
+        level: 2,
+    },
+
+    /* ================= 高等数学 · 第4章 多元微积分 ================= */
+    {
+        id: 'gs4-01',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 z = x²y + xy²，则 ∂z/∂x =' }],
+        options: ['2xy + y²', 'x² + 2xy', '2x + y²', '2xy'],
+        answer: [0],
+        analysis: '对 x 求偏导时把 y 视为常数：(x²y)′ = 2xy，(xy²)′ = y²，故为 2xy + y²。',
+        level: 1,
+    },
+    {
+        id: 'gs4-02',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 z = e^(xy)，在点 (1, 0) 处 ∂z/∂y =' }],
+        options: ['0', '1', 'e', 'x·e^(xy)'],
+        answer: [1],
+        analysis: '∂z/∂y = x·e^(xy)，代入 (1, 0) 得 1·e⁰ = 1。',
+        level: 2,
+    },
+    {
+        id: 'gs4-03',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '设 D: 0 ≤ x ≤ 1，0 ≤ y ≤ 2，则 ∬_D dxdy =' },
+        ],
+        options: ['1', '2', '3', '4'],
+        answer: [1],
+        analysis: '被积函数为 1 时二重积分等于区域面积：1 × 2 = 2。',
+        level: 1,
+    },
+    {
+        id: 'gs4-04',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 z = x² + y²，在点 (1, 1) 处的全微分 dz =' }],
+        options: ['2dx + 2dy', 'dx + dy', '2dx', '4'],
+        answer: [0],
+        analysis: 'dz = 2x dx + 2y dy，代入 (1, 1) 得 dz = 2dx + 2dy。',
+        level: 2,
+    },
+    {
+        id: 'gs4-05',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '函数 z = x² − y² 的驻点 (0, 0) 是' }],
+        options: ['极小值点', '极大值点', '鞍点', '不是驻点'],
+        answer: [2],
+        analysis: 'z_xx = 2，z_yy = −2，z_xy = 0，AC − B² = −4 < 0，故为鞍点。',
+        level: 3,
+    },
+    {
+        id: 'gs4-06',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '交换积分次序：∫₀¹dx ∫₀ˣ f(x, y)dy =' },
+        ],
+        options: [
+            '∫₀¹dy ∫₀ʸ f(x, y)dx',
+            '∫₀¹dy ∫_y¹ f(x, y)dx',
+            '∫₀¹dy ∫₀¹ f(x, y)dx',
+            '∫₀ˣdy ∫₀¹ f(x, y)dx',
+        ],
+        answer: [1],
+        analysis: '积分区域是 0 ≤ y ≤ x ≤ 1 的三角形。先对 x 积分时，y 从 0 到 1，x 从 y 到 1。',
+        level: 3,
+    },
+    {
+        id: 'gs4-07',
+        subject: 'gaoshu',
+        chapter: 'gs4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '可微函数 z = f(x, y) 在某点取得极值的必要条件是' }],
+        options: ['f_x = f_y = 0', 'f_x > 0', 'f_xy = 0', 'f_x = f_y ≠ 0'],
+        answer: [0],
+        analysis: '极值点若为内点且偏导存在，则两个一阶偏导都为 0（驻点）。这只是必要条件，还需二阶判别。',
+        level: 2,
+    },
+
+    /* ================= 高等数学 · 第5章 无穷级数 ================= */
+    {
+        id: 'gs5-01',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '级数 ∑(n=1→∞) 1/2ⁿ 的和为' }],
+        options: ['1', '2', '1/2', '发散'],
+        answer: [0],
+        analysis: '等比级数，首项 1/2，公比 1/2，和 = (1/2)/(1 − 1/2) = 1。',
+        level: 1,
+    },
+    {
+        id: 'gs5-02',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'p 级数 ∑1/nᵖ 收敛的充要条件是' }],
+        options: ['p > 0', 'p > 1', 'p < 1', 'p ≥ 1'],
+        answer: [1],
+        analysis: 'p 级数当且仅当 p > 1 时收敛；p = 1 即调和级数发散。',
+        level: 1,
+    },
+    {
+        id: 'gs5-03',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '级数 ∑(n=1→∞) (−1)ⁿ/n' }],
+        options: ['绝对收敛', '条件收敛', '发散', '无法判断'],
+        answer: [1],
+        analysis: '∑1/n 发散，但交错级数满足莱布尼茨条件（1/n 单调递减趋于 0），故条件收敛。',
+        level: 2,
+    },
+    {
+        id: 'gs5-04',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '幂级数 ∑ xⁿ/n! 的收敛半径 R =' }],
+        options: ['0', '1', 'e', '+∞'],
+        answer: [3],
+        analysis: '由比值法，aₙ₊₁/aₙ = 1/(n + 1) → 0，故对任意 x 都收敛，R = +∞（其和为 eˣ）。',
+        level: 2,
+    },
+    {
+        id: 'gs5-05',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '幂级数 ∑(n=0→∞) xⁿ 的收敛域是' }],
+        options: ['(−1, 1)', '[−1, 1]', '(−1, 1]', '(−∞, +∞)'],
+        answer: [0],
+        analysis: 'R = 1；x = 1 与 x = −1 时通项不趋于 0，端点都发散，故收敛域为开区间 (−1, 1)。',
+        level: 2,
+    },
+    {
+        id: 'gs5-06',
+        subject: 'gaoshu',
+        chapter: 'gs5',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '级数 ∑(n=1→∞) (−1)ⁿ⁻¹ / √n' }],
+        options: ['绝对收敛', '条件收敛', '发散', '收敛且和为 0'],
+        answer: [1],
+        analysis: '∑1/√n 是 p = 1/2 的 p 级数，发散；而 1/√n 单调递减趋于 0，由莱布尼茨定理交错级数收敛，故条件收敛。',
+        level: 2,
+    },
+
+    /* ================= 高等数学 · 第6章 常微分方程 ================= */
+    {
+        id: 'gs6-01',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '微分方程 y′ = 2x 的通解是' }],
+        options: ['y = x² + C', 'y = 2x + C', 'y = x²', 'y = 2x² + C'],
+        answer: [0],
+        analysis: '直接积分：y = ∫2x dx = x² + C。',
+        level: 1,
+    },
+    {
+        id: 'gs6-02',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '微分方程 y″ − y = 0 的通解是' }],
+        options: [
+            'y = C₁eˣ + C₂e⁻ˣ',
+            'y = C₁cos x + C₂sin x',
+            'y = C₁eˣ + C₂',
+            'y = (C₁ + C₂x)eˣ',
+        ],
+        answer: [0],
+        analysis: '特征方程 r² − 1 = 0，r = ±1，故通解 y = C₁eˣ + C₂e⁻ˣ。',
+        level: 2,
+    },
+    {
+        id: 'gs6-03',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '满足 y′ + y = 0，y(0) = 1 的解是' }],
+        options: ['y = e⁻ˣ', 'y = eˣ', 'y = 1 − x', 'y = −eˣ'],
+        answer: [0],
+        analysis: '通解 y = Ce⁻ˣ，由 y(0) = 1 得 C = 1，故 y = e⁻ˣ。',
+        level: 1,
+    },
+    {
+        id: 'gs6-04',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '一阶线性方程 y′ − y = x 的通解是' }],
+        options: ['y = Ceˣ − x − 1', 'y = Ceˣ + x', 'y = Ce⁻ˣ + x', 'y = Ceˣ − x'],
+        answer: [0],
+        analysis: '由 y = eˣ(C + ∫x·e⁻ˣdx)，而 ∫x e⁻ˣdx = −(x + 1)e⁻ˣ，得 y = Ceˣ − x − 1。',
+        level: 3,
+    },
+    {
+        id: 'gs6-05',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '方程 y′ = y² 满足 y(0) = 1 的特解是' }],
+        options: ['y = 1/(1 − x)', 'y = 1/(1 + x)', 'y = eˣ', 'y = x + 1'],
+        answer: [0],
+        analysis: '分离变量 dy/y² = dx，得 −1/y = x + C；由 y(0) = 1 得 C = −1，故 y = 1/(1 − x)。',
+        level: 3,
+    },
+    {
+        id: 'gs6-06',
+        subject: 'gaoshu',
+        chapter: 'gs6',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '方程 y″ − 3y′ + 2y = 0 的特征根是' }],
+        options: ['1 和 2', '−1 和 −2', '3 和 2', '1 和 −2'],
+        answer: [0],
+        analysis: '特征方程 r² − 3r + 2 = 0，即 (r − 1)(r − 2) = 0，故 r₁ = 1，r₂ = 2。',
+        level: 1,
+    },
+
+    /* ================= 线性代数 · 第1章 行列式 ================= */
+    {
+        id: 'xd1-01',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '计算二阶行列式：' },
+            { t: 'mx', bar: '|', rows: [['2', '1'], ['1', '3']] },
+        ],
+        options: ['5', '7', '6', '1'],
+        answer: [0],
+        analysis: '2 × 3 − 1 × 1 = 6 − 1 = 5。',
+        level: 1,
+    },
+    {
+        id: 'xd1-02',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A 是 3 阶方阵且 |A| = 2，则 |2A| =' }],
+        options: ['4', '8', '16', '2'],
+        answer: [2],
+        analysis: 'k 乘 n 阶方阵时每个元素都乘 k，故 |kA| = kⁿ|A| = 2³ × 2 = 16。',
+        level: 2,
+    },
+    {
+        id: 'xd1-03',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '|Aᵀ| 与 |A| 的关系是' }],
+        options: ['相等', '互为倒数', '互为相反数', '没有确定关系'],
+        answer: [0],
+        analysis: '行列式转置不变：|Aᵀ| = |A|。',
+        level: 1,
+    },
+    {
+        id: 'xd1-04',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '上（下）三角行列式的值等于' }],
+        options: ['主对角线元素之积', '0', '1', '副对角线元素之积'],
+        answer: [0],
+        analysis: '三角行列式等于主对角线上各元素之积，这是计算行列式最常用的化简目标。',
+        level: 1,
+    },
+    {
+        id: 'xd1-05',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '行列式某一行乘以 k 后，行列式的值' }],
+        options: ['变为原来的 k 倍', '不变', '变为原来的 k² 倍', '变为原来的 kⁿ 倍'],
+        answer: [0],
+        analysis: '行列式对每一行都是线性的，单独一行乘 k 则整体乘 k（与 |kA| = kⁿ|A| 不同）。',
+        level: 2,
+    },
+    {
+        id: 'xd1-06',
+        subject: 'xiandai',
+        chapter: 'xd1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '计算三阶行列式：' },
+            { t: 'mx', bar: '|', rows: [['1', '0', '0'], ['0', '2', '0'], ['0', '0', '3']] },
+        ],
+        options: ['0', '6', '1', '3'],
+        answer: [1],
+        analysis: '这是对角行列式，值等于主对角线之积 1 × 2 × 3 = 6。',
+        level: 1,
+    },
+
+    /* ================= 线性代数 · 第2章 矩阵 ================= */
+    {
+        id: 'xd2-01',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A 可逆，则 (Aᵀ)⁻¹ =' }],
+        options: ['A⁻¹', '(A⁻¹)ᵀ', 'Aᵀ', '|A|·A⁻¹'],
+        answer: [1],
+        analysis: '由 (Aᵀ)(A⁻¹)ᵀ = (A⁻¹A)ᵀ = E，故 (Aᵀ)⁻¹ = (A⁻¹)ᵀ。',
+        level: 2,
+    },
+    {
+        id: 'xd2-02',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A 为 n 阶可逆矩阵，则 |A⁻¹| =' }],
+        options: ['|A|', '1/|A|', '−|A|', '|A|ⁿ⁻¹'],
+        answer: [1],
+        analysis: '由 AA⁻¹ = E 取行列式：|A||A⁻¹| = 1，故 |A⁻¹| = 1/|A|。',
+        level: 2,
+    },
+    {
+        id: 'xd2-03',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A 为 3 阶矩阵且 r(A) = 2，则 |A| =' }],
+        options: ['0', '2', '1', '不能确定'],
+        answer: [0],
+        analysis: 'n 阶矩阵满秩（r = n）才可逆、行列式非零；r(A) = 2 < 3，故 |A| = 0。',
+        level: 2,
+    },
+    {
+        id: 'xd2-04',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A² = A，则 A 的特征值只能是' }],
+        options: ['0 或 1', '1 或 −1', '只能是 0', '只能是 1'],
+        answer: [0],
+        analysis: '由 A² = A 得 λ² = λ，即 λ(λ − 1) = 0，故 λ = 0 或 1。',
+        level: 2,
+    },
+    {
+        id: 'xd2-05',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'multi',
+        blocks: [{ t: 'tx', v: 'n 阶方阵 A 可逆的充要条件有（多选）' }],
+        options: ['|A| ≠ 0', 'r(A) = n', 'A 的列向量组线性无关', 'A 的特征值全为 0'],
+        answer: [0, 1, 2],
+        analysis: 'A 可逆 ⟺ 满秩 ⟺ 行列式非零 ⟺ 列（行）向量组线性无关 ⟺ 特征值全不为 0。全为 0 恰好是可逆的反面。',
+        level: 2,
+    },
+    {
+        id: 'xd2-06',
+        subject: 'xiandai',
+        chapter: 'xd2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '(AB)ᵀ =' }],
+        options: ['AᵀBᵀ', 'BᵀAᵀ', 'AB', 'BA'],
+        answer: [1],
+        analysis: '转置反序：(AB)ᵀ = BᵀAᵀ，这是矩阵运算中最容易写错的一条。',
+        level: 1,
+    },
+
+    /* ================= 线性代数 · 第3章 向量与方程组 ================= */
+    {
+        id: 'xd3-01',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'n 元齐次线性方程组 Ax = 0 有非零解的充要条件是' }],
+        options: ['r(A) < n', 'r(A) = n', 'r(A) > n', 'r(A) = 0'],
+        answer: [0],
+        analysis: '齐次方程组总有零解，有非零解当且仅当未知量个数大于秩，即 r(A) < n。',
+        level: 2,
+    },
+    {
+        id: 'xd3-02',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'n 元非齐次方程组 Ax = b 有唯一解的条件是' }],
+        options: ['r(A) = r(A|b) = n', 'r(A) = r(A|b) < n', 'r(A) < r(A|b)', 'r(A) = n − 1'],
+        answer: [0],
+        analysis: '有解要求 r(A) = r(A|b)；唯一解再要求秩等于未知量个数 n。若秩小于 n 则有无穷多解。',
+        level: 2,
+    },
+    {
+        id: 'xd3-03',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '3 个 3 维向量 α₁, α₂, α₃ 线性相关的充要条件是' }],
+        options: ['秩小于 3', '秩等于 3', '行列式不为 0', '两两成比例'],
+        answer: [0],
+        analysis: '3 个 3 维向量线性相关 ⟺ 构成的方阵奇异 ⟺ 行列式为 0 ⟺ 秩 < 3。「两两成比例」只是相关的充分条件之一。',
+        level: 2,
+    },
+    {
+        id: 'xd3-04',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'n 元齐次方程组 Ax = 0 的解空间维数是' }],
+        options: ['n − r(A)', 'r(A)', 'm − r(A)', 'm'],
+        answer: [0],
+        analysis: '基础解系含 n − r(A) 个解向量，即解空间维数为 n − r(A)。',
+        level: 2,
+    },
+    {
+        id: 'xd3-05',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '若向量组 (I) 可由向量组 (II) 线性表示，则' },
+        ],
+        options: ['r(I) ≤ r(II)', 'r(I) ≥ r(II)', 'r(I) = r(II)', '两者秩无关'],
+        answer: [0],
+        analysis: '能被表示说明 (I) 的极大无关组可由 (II) 表示，故 r(I) ≤ r(II)。',
+        level: 3,
+    },
+    {
+        id: 'xd3-06',
+        subject: 'xiandai',
+        chapter: 'xd3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '任意 4 个 3 维向量必定' }],
+        options: ['线性相关', '线性无关', '秩为 4', '无法判断'],
+        answer: [0],
+        analysis: '向量组的秩不超过维数 3，而向量个数 4 > 3，故必线性相关。',
+        level: 2,
+    },
+
+    /* ================= 线性代数 · 第4章 特征值与二次型 ================= */
+    {
+        id: 'xd4-01',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '矩阵 A 的特征值是' },
+            { t: 'mx', bar: '[', rows: [['2', '1'], ['0', '3']] },
+        ],
+        options: ['2 和 3', '2 和 0', '3 和 1', '1 和 6'],
+        answer: [0],
+        analysis: '上三角矩阵的特征值就是主对角线元素，即 2 和 3。',
+        level: 1,
+    },
+    {
+        id: 'xd4-02',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'n 阶矩阵全部特征值之和等于' }],
+        options: ['矩阵的迹', '矩阵的行列式', '矩阵的秩', '0'],
+        answer: [0],
+        analysis: 'Σλᵢ = tr(A)，∏λᵢ = |A|。这两个恒等式是解参数题的关键。',
+        level: 2,
+    },
+    {
+        id: 'xd4-03',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '关于实对称矩阵，下列说法正确的是' }],
+        options: [
+            '特征值都是实数，不同特征值对应的特征向量相互正交',
+            '一定可逆',
+            '特征值全部为正',
+            '一定是单位矩阵',
+        ],
+        answer: [0],
+        analysis: '实对称矩阵必可正交对角化：特征值为实数，属于不同特征值的特征向量正交。但它可能有零特征值（不可逆），也可能有负特征值。',
+        level: 3,
+    },
+    {
+        id: 'xd4-04',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '若 λ 是 A 的特征值，则 λ² 是下列哪个矩阵的特征值？' }],
+        options: ['2A', 'A²', 'A⁻¹', 'Aᵀ'],
+        answer: [1],
+        analysis: '由 Ax = λx 得 A²x = λ²x，故 λ² 是 A² 的特征值。',
+        level: 2,
+    },
+    {
+        id: 'xd4-05',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '二次型 f = x₁² + 2x₂² + 3x₃² 是' }],
+        options: ['正定', '半正定', '不定', '负定'],
+        answer: [0],
+        analysis: '矩阵 diag(1, 2, 3) 的各阶顺序主子式 1, 2, 6 全为正，故正定。',
+        level: 1,
+    },
+    {
+        id: 'xd4-06',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '若 A 与 B 相似，则二者必定有' }],
+        options: ['相同的特征多项式', '相同的特征向量', '完全相同的元素', '相同的转置矩阵'],
+        answer: [0],
+        analysis: '相似矩阵有相同的特征多项式，从而特征值、迹、行列式、秩都相同，但特征向量一般不同。',
+        level: 2,
+    },
+    {
+        id: 'xd4-07',
+        subject: 'xiandai',
+        chapter: 'xd4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '3 阶矩阵 A 的特征值为 1, 2, 3，则 |A| =' }],
+        options: ['6', '5', '0', '3'],
+        answer: [0],
+        analysis: '行列式等于特征值之积：1 × 2 × 3 = 6。',
+        level: 1,
+    },
+
+    /* ================= 概率统计 · 第1章 随机事件与概率 ================= */
+    {
+        id: 'gl1-01',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '加法公式 P(A ∪ B) =' }],
+        options: [
+            'P(A) + P(B) − P(AB)',
+            'P(A) + P(B)',
+            'P(A)P(B)',
+            'P(A) + P(B) + P(AB)',
+        ],
+        answer: [0],
+        analysis: '容斥原理：并集概率等于各自概率之和减去交集概率，避免把 AB 算两次。',
+        level: 1,
+    },
+    {
+        id: 'gl1-02',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '事件 A 与 B 相互独立的充要条件是' }],
+        options: [
+            'P(AB) = P(A)P(B)',
+            'P(A|B) = P(B)',
+            'P(A ∪ B) = P(A) + P(B)',
+            'A 与 B 互不相容',
+        ],
+        answer: [0],
+        analysis: '独立性定义为 P(AB) = P(A)P(B)。注意独立与互斥不是一回事，除非有一个为零概率事件。',
+        level: 1,
+    },
+    {
+        id: 'gl1-03',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '同时掷两枚均匀骰子，点数之和为 7 的概率是' }],
+        options: ['1/6', '1/9', '1/12', '5/36'],
+        answer: [0],
+        analysis: '样本点共 36 个，和为 7 的有 (1,6)(2,5)(3,4)(4,3)(5,2)(6,1) 共 6 个，故概率 6/36 = 1/6。',
+        level: 2,
+    },
+    {
+        id: 'gl1-04',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '已知 P(A) = 0.5，P(B) = 0.4，P(A ∪ B) = 0.7，则 P(A|B) =' },
+        ],
+        options: ['0.2', '0.4', '0.5', '0.8'],
+        answer: [2],
+        analysis: '由加法公式 P(AB) = 0.5 + 0.4 − 0.7 = 0.2；再 P(A|B) = P(AB)/P(B) = 0.2/0.4 = 0.5。',
+        level: 3,
+    },
+    {
+        id: 'gl1-05',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 A₁, A₂, …, Aₙ 为完备事件组，则全概率公式为 P(B) =' }],
+        options: [
+            '∑ P(Aᵢ)P(B|Aᵢ)',
+            'P(A)P(B)',
+            '∑ P(Aᵢ)',
+            'P(B|A)P(A)',
+        ],
+        answer: [0],
+        analysis: '全概率公式按原因分解：P(B) = Σ P(Aᵢ)P(B|Aᵢ)。它是贝叶斯公式的分母。',
+        level: 2,
+    },
+    {
+        id: 'gl1-06',
+        subject: 'gailv',
+        chapter: 'gl1',
+        type: 'judge',
+        blocks: [{ t: 'tx', v: '判断：若 A ⊂ B，则 P(A) ≤ P(B)。' }],
+        options: ['正确', '错误'],
+        answer: [0],
+        analysis: '概率具有单调性：子事件概率不超过包含它的母事件。因为 P(B) = P(A) + P(B − A)。',
+        level: 1,
+    },
+
+    /* ================= 概率统计 · 第2章 一维随机变量 ================= */
+    {
+        id: 'gl2-01',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'X ~ U(0, 1) 的概率密度为' }],
+        options: ['f(x) = 1（0 < x < 1），其余为 0', 'f(x) = x', 'f(x) = 1/2', 'f(x) = e⁻ˣ'],
+        answer: [0],
+        analysis: '区间 (0,1) 上均匀分布的密度为常数 1/(1 − 0) = 1，区间外为 0。',
+        level: 1,
+    },
+    {
+        id: 'gl2-02',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'X 服从参数为 λ 的指数分布，则 E(X) =' }],
+        options: ['1/λ', 'λ', '1/λ²', 'λ²'],
+        answer: [0],
+        analysis: '指数分布 E(X) = 1/λ，D(X) = 1/λ²。',
+        level: 1,
+    },
+    {
+        id: 'gl2-03',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 X ~ N(μ, σ²)，则 (X − μ)/σ 服从' }],
+        options: ['N(0, 1)', 'N(μ, σ²)', 'U(0, 1)', 'E(1)'],
+        answer: [0],
+        analysis: '标准化：减去期望再除以标准差，得到标准正态分布 N(0, 1)。',
+        level: 1,
+    },
+    {
+        id: 'gl2-04',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '分布函数 F(x) 一定满足' }],
+        options: [
+            'F(−∞) = 0，F(+∞) = 1',
+            'F(x) 单调递减',
+            'F(x) 处处连续',
+            'F(0) = 0',
+        ],
+        answer: [0],
+        analysis: '分布函数单调不减、右连续，且两端极限为 0 和 1。离散型分布函数有跳跃点，不一定连续。',
+        level: 2,
+    },
+    {
+        id: 'gl2-05',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'X ~ B(n, p)，则 D(X) =' }],
+        options: ['np', 'np(1 − p)', 'np²', 'p(1 − p)'],
+        answer: [1],
+        analysis: '二项分布 E(X) = np，D(X) = np(1 − p)。',
+        level: 1,
+    },
+    {
+        id: 'gl2-06',
+        subject: 'gailv',
+        chapter: 'gl2',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'X ~ P(λ)（泊松分布），则 E(X) + D(X) =' }],
+        options: ['λ', '2λ', 'λ²', 'λ + λ²'],
+        answer: [1],
+        analysis: '泊松分布的期望与方差都等于 λ，故和为 2λ。',
+        level: 2,
+    },
+
+    /* ================= 概率统计 · 第3章 多维随机变量 ================= */
+    {
+        id: 'gl3-01',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '连续型 (X, Y) 相互独立的充要条件是' }],
+        options: [
+            'f(x, y) = f_X(x)·f_Y(y)',
+            'Cov(X, Y) = 0',
+            'X 与 Y 不相关',
+            'E(XY) = E(X)E(Y)',
+        ],
+        answer: [0],
+        analysis: '独立要求联合密度等于边缘密度之积。后三项只等价于不相关，弱于独立。',
+        level: 2,
+    },
+    {
+        id: 'gl3-02',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '对任意随机变量 X, Y，必有 E(X + Y) =' }],
+        options: ['E(X) + E(Y)', 'E(X)·E(Y)', 'E(X) + E(Y) + Cov(X, Y)', 'E(XY)'],
+        answer: [0],
+        analysis: '期望的线性性无条件成立，不需要独立性。方差才需要独立（或不相关）才有 D(X + Y) = D(X) + D(Y)。',
+        level: 1,
+    },
+    {
+        id: 'gl3-03',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '相关系数 ρ_XY 的取值范围是' }],
+        options: ['[−1, 1]', '[0, 1]', '全体实数', '(−1, 1)'],
+        answer: [0],
+        analysis: '由柯西—施瓦茨不等式，|ρ_XY| ≤ 1；取到 ±1 当且仅当 X 与 Y 以概率 1 线性相关。',
+        level: 2,
+    },
+    {
+        id: 'gl3-04',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '设 (X, Y) 服从二维正态分布，则 X 与 Y 独立的充要条件是' },
+        ],
+        options: ['ρ = 0', 'E(X) = E(Y)', 'D(X) = D(Y)', 'X 与 Y 同分布'],
+        answer: [0],
+        analysis: '二维正态分布有特殊性：不相关即独立，故 ρ = 0 就是独立的充要条件。',
+        level: 3,
+    },
+    {
+        id: 'gl3-05',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'Cov(X, Y) =' }],
+        options: [
+            'E(XY) − E(X)E(Y)',
+            'E(XY)',
+            'D(X)·D(Y)',
+            'E(X + Y)',
+        ],
+        answer: [0],
+        analysis: '协方差的计算式：Cov(X, Y) = E(XY) − E(X)E(Y)。',
+        level: 1,
+    },
+    {
+        id: 'gl3-06',
+        subject: 'gailv',
+        chapter: 'gl3',
+        type: 'single',
+        blocks: [
+            { t: 'tx', v: '(X, Y) 在平面区域 D 上服从均匀分布，G ⊂ D，则 P((X, Y) ∈ G) =' },
+        ],
+        options: [
+            'G 的面积 / D 的面积',
+            'G 的面积',
+            'D 的面积',
+            '1 / D 的面积',
+        ],
+        answer: [0],
+        analysis: '二维均匀分布下，概率等于面积比，这是几何概型在二维的推广。',
+        level: 2,
+    },
+
+    /* ================= 概率统计 · 第4章 数字特征 ================= */
+    {
+        id: 'gl4-01',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'D(aX + b) =' }],
+        options: ['a²D(X)', 'aD(X) + b', 'a²D(X) + b', 'D(X)'],
+        answer: [0],
+        analysis: '方差对平移不变（常数 b 不影响波动），系数提出时要平方，故 D(aX + b) = a²D(X)。',
+        level: 1,
+    },
+    {
+        id: 'gl4-02',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '方差的计算公式 D(X) =' }],
+        options: [
+            'E(X²) − [E(X)]²',
+            'E(X²)',
+            '[E(X)]²',
+            'E(X²) + [E(X)]²',
+        ],
+        answer: [0],
+        analysis: '常用结论：方差 = 平方的期望 − 期望的平方。',
+        level: 1,
+    },
+    {
+        id: 'gl4-03',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '若 X 与 Y 相互独立，则 D(X + Y) =' }],
+        options: [
+            'D(X) + D(Y)',
+            'D(X) + D(Y) + 2Cov(X, Y)',
+            'D(X)·D(Y)',
+            'D(X) − D(Y)',
+        ],
+        answer: [0],
+        analysis: '独立则协方差为 0，故 D(X + Y) = D(X) + D(Y)。更一般的公式是加上 2Cov(X, Y)。',
+        level: 1,
+    },
+    {
+        id: 'gl4-04',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'E(aX + b) =' }],
+        options: ['aE(X) + b', 'aE(X)', 'E(X) + b', 'a²E(X) + b'],
+        answer: [0],
+        analysis: '期望的线性性：E(aX + b) = aE(X) + b，不需要独立性。',
+        level: 1,
+    },
+    {
+        id: 'gl4-05',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: '设 E(X) = 1，D(X) = 2，则 E(X²) =' }],
+        options: ['3', '2', '1', '0'],
+        answer: [0],
+        analysis: '由 D(X) = E(X²) − [E(X)]² 得 E(X²) = 2 + 1² = 3。',
+        level: 2,
+    },
+    {
+        id: 'gl4-06',
+        subject: 'gailv',
+        chapter: 'gl4',
+        type: 'single',
+        blocks: [{ t: 'tx', v: 'X ~ B(10, 0.5)，则 E(X) =' }],
+        options: ['5', '2.5', '10', '0.5'],
+        answer: [0],
+        analysis: 'E(X) = np = 10 × 0.5 = 5（方差为 np(1 − p) = 2.5）。',
+        level: 1,
+    },
+];
+
+/* ---------- 索引与查询 ---------- */
+
+const QUESTION_MAP = {};
+QUESTIONS.forEach((q) => {
+    QUESTION_MAP[q.id] = q;
+});
+
+const CHAPTER_MAP = {};
+CHAPTERS.forEach((c) => {
+    CHAPTER_MAP[c.key] = c;
+});
+
+function blockToPlain(b) {
+    if (b.t === 'tx') return b.v;
+    if (b.t === 'fr') return '(' + b.n + ')/(' + b.d + ')';
+    if (b.t === 'lim') return 'lim(' + b.sub + ') ' + b.v;
+    if (b.t === 'mx') return '矩阵 ' + b.rows.map((r) => r.join(' ')).join(' ; ');
+    return '';
+}
+
+/** 把题目规范化为页面可直接渲染的结构 */
+function decorate(q) {
+    if (!q) return null;
+    const blocks = q.blocks && q.blocks.length
+        ? q.blocks
+        : [{ t: 'tx', v: q.stem || '' }];
+    const plain = blocks.map(blockToPlain).join(' ');
+    return {
+        id: q.id,
+        subject: q.subject,
+        chapter: q.chapter,
+        type: q.type,
+        typeText: q.type === 'multi' ? '多选题' : q.type === 'judge' ? '判断题' : '单选题',
+        blocks: blocks,
+        plain: plain,
+        options: q.options || [],
+        answer: q.answer || [],
+        analysis: q.analysis || '',
+        level: q.level || 2,
+    };
+}
+
+function getByChapter(chapterKey) {
+    return QUESTIONS.filter((q) => q.chapter === chapterKey).map(decorate);
+}
+
+function getById(id) {
+    return decorate(QUESTION_MAP[id]);
+}
+
+function getByIds(ids) {
+    return ids.map((id) => decorate(QUESTION_MAP[id])).filter(Boolean);
+}
+
+function getChapters(subjectKey) {
+    const list = subjectKey
+        ? CHAPTERS.filter((c) => c.subject === subjectKey)
+        : CHAPTERS.slice();
+    return list.map((c) => ({
+        key: c.key,
+        name: c.name,
+        tag: c.tag,
+        subject: c.subject,
+        total: QUESTIONS.filter((q) => q.chapter === c.key).length,
+    }));
+}
+
+function shuffle(list) {
+    const arr = list.slice();
+    for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const t = arr[i];
+        arr[i] = arr[j];
+        arr[j] = t;
+    }
+    return arr;
+}
+
+/** 随机抽题，可按科目或全局 */
+function getRandom(subjectKey, count) {
+    let pool = QUESTIONS;
+    if (subjectKey) pool = pool.filter((q) => q.subject === subjectKey);
+    return shuffle(pool).slice(0, count || 10).map(decorate);
+}
+
+function getWrongPool() {
+    return QUESTIONS.map(decorate);
+}
+
+const CN_NUM = ['一', '二', '三', '四', '五', '六'];
+
+/**
+ * 题库目录：按科目分组，返回「第 X 部分 · 科目」+ 章节。
+ * bank 为 'all' 时展示全部科目，否则只展示该科目。
+ */
+function getToc(bank) {
+    const subs = !bank || bank === 'all'
+        ? SUBJECTS
+        : SUBJECTS.filter((s) => s.key === bank);
+    return subs.map((s, i) => ({
+        key: s.key,
+        title: '第' + CN_NUM[i] + '部分 ' + s.name,
+        short: s.short,
+        chapters: CHAPTERS.filter((c) => c.subject === s.key).map((c) => ({
+            key: c.key,
+            name: c.name,
+            tag: c.tag,
+            subject: c.subject,
+            total: QUESTIONS.filter((q) => q.chapter === c.key).length,
+        })),
+    }));
+}
+
+/** 某题库范围内的题目总数 */
+function countBank(bank) {
+    if (!bank || bank === 'all') return QUESTIONS.length;
+    return QUESTIONS.filter((q) => q.subject === bank).length;
+}
+
+/**
+ * 六维能力图
+ * 每个维度都必须能从「作答记录」里算出真实数值，口径如下：
+ *
+ *  计算能力  计算密集型章节（积分、多元、微分方程、行列式、矩阵）的已答正确率
+ *  解题能力  全部已答题的综合正确率
+ *  知识储备  考点覆盖率 = 已答去重题数 ÷ 题库总题数
+ *  应变能力  最近 7 天作答的题目正确率，反映临场状态
+ *  选填能力  基础与中档题（难度 1–2）的正确率
+ *  大题能力  综合难题（难度 3）的正确率
+ *
+ * 顺序即雷达图顺时针顺序，从正上方开始。
+ */
+const CALC_CHAPTERS = ['gs3', 'gs4', 'gs6', 'xd1', 'xd2'];
+const RECENT_DAYS = 7;
+
+const RADAR_AXES = [
+    { key: 'calc', name: '计算能力' },
+    { key: 'solve', name: '解题能力' },
+    { key: 'knowledge', name: '知识储备' },
+    { key: 'adapt', name: '应变能力' },
+    { key: 'objective', name: '选填能力' },
+    { key: 'subjective', name: '大题能力' },
+];
+
+/** 每个维度的口径说明，页面「算法」弹窗直接用这段 */
+const RADAR_RULES = [
+    { name: '计算能力', desc: '积分、多元、微分方程、行列式、矩阵这些计算密集章节的已答题正确率' },
+    { name: '解题能力', desc: '全部已答题的综合正确率，最直接的对错表现' },
+    { name: '知识储备', desc: '已答过的题目数 ÷ 题库总题数，反映复习覆盖面' },
+    { name: '应变能力', desc: '最近 7 天作答的题目正确率，反映近期临场状态' },
+    { name: '选填能力', desc: '基础与中档题（难度 1–2）的正确率' },
+    { name: '大题能力', desc: '综合难题（难度 3）的正确率' },
+];
+
+function rateOf(done, right) {
+    return done ? Math.round((right / done) * 100) : 0;
+}
+
+/** 按作答记录计算六维能力值，返回 6 项 { key, name, value, done, total, empty } */
+function calcAbility(records) {
+    const map = records || {};
+    const now = Date.now();
+    const cutoff = now - RECENT_DAYS * 86400000;
+
+    const acc = {
+        calc: { done: 0, right: 0 },
+        solve: { done: 0, right: 0 },
+        knowledge: { done: 0 },
+        adapt: { done: 0, right: 0 },
+        objective: { done: 0, right: 0 },
+        subjective: { done: 0, right: 0 },
+    };
+    const bankSize = QUESTIONS.length;
+    const pool = { calc: 0, objective: 0, subjective: 0 };
+    let covered = 0;
+
+    QUESTIONS.forEach((item) => {
+        const rec = map[item.id];
+        const isCalc = CALC_CHAPTERS.indexOf(item.chapter) >= 0;
+        const isHard = (item.level || 2) >= 3;
+
+        // 各维度的题目总量（与是否作答无关）
+        if (isCalc) pool.calc += 1;
+        if (isHard) pool.subjective += 1;
+        else pool.objective += 1;
+
+        if (!rec) return;
+        covered += 1;
+
+        const right = !!rec.r;
+        acc.solve.done += 1;
+        if (right) acc.solve.right += 1;
+
+        if (isCalc) {
+            acc.calc.done += 1;
+            if (right) acc.calc.right += 1;
+        }
+
+        if (isHard) {
+            acc.subjective.done += 1;
+            if (right) acc.subjective.right += 1;
+        } else {
+            acc.objective.done += 1;
+            if (right) acc.objective.right += 1;
+        }
+
+        if ((rec.t || 0) >= cutoff) {
+            acc.adapt.done += 1;
+            if (right) acc.adapt.right += 1;
+        }
+    });
+
+    acc.knowledge.done = covered;
+
+    return RADAR_AXES.map((axis) => {
+        if (axis.key === 'knowledge') {
+            return {
+                key: axis.key,
+                name: axis.name,
+                value: bankSize ? Math.round((covered / bankSize) * 100) : 0,
+                done: covered,
+                total: bankSize,
+                empty: covered === 0,
+            };
+        }
+        if (axis.key === 'adapt') {
+            // 应变能力按最近 7 天的作答量做样本说明
+            return {
+                key: axis.key,
+                name: axis.name,
+                value: rateOf(acc.adapt.done, acc.adapt.right),
+                done: acc.adapt.done,
+                total: covered,
+                empty: acc.adapt.done === 0,
+            };
+        }
+        const a = acc[axis.key];
+        return {
+            key: axis.key,
+            name: axis.name,
+            value: rateOf(a.done, a.right),
+            done: a.done,
+            total: axis.key === 'solve' ? bankSize : pool[axis.key],
+            empty: a.done === 0,
+        };
+    });
+}
+
+module.exports = {
+    SUBJECTS,
+    CHAPTERS,
+    QUESTIONS,
+    QUESTION_MAP,
+    CHAPTER_MAP,
+    RADAR_AXES,
+    RADAR_RULES,
+    CALC_CHAPTERS,
+    decorate,
+    getByChapter,
+    getById,
+    getByIds,
+    getChapters,
+    getRandom,
+    getWrongPool,
+    getToc,
+    countBank,
+    calcAbility,
+    shuffle,
+};
+
+});
+/* ---- utils/similarity ← riemann-kaoyan-math/utils/similarity.js ---- */
+__define("utils/similarity", function (module, exports, require) {
+/**
+ * 题目与真题的相似度分析
+ *
+ * 思路（全部可解释，不依赖任何模型服务）：
+ *  1. 文本覆盖度：把题干拆成「中文二元组 + 英文/数字词」，用 IDF 加权，
+ *     计算真题摘要里的信息有多少比例被这道题覆盖。
+ *  2. 考点重合度：真题标注的考点关键词有多少出现在题干与选项里。
+ *  3. 章节归属：同章节满分，同科目但不同章节给部分分。
+ *
+ * 总分 = 100 × (0.55 × 章节归属 + 0.30 × 考点重合 + 0.15 × 文本覆盖)
+ *
+ * 权重这样分配的原因：题库里有大量「纯公式题干」（例如只写 lim sin3x/x），
+ * 没有任何中文词，文本比对天然吃亏；真正决定像不像真题的是它考的是不是同一个章节、
+ * 同一批考点。所以章节与考点占主导，文本覆盖只作为加分项。
+ */
+
+const bank = require('./exam-bank');
+
+/* ---------------- 分词 ---------------- */
+
+const SEP = /[\s，。、；：？！“”‘’（）()《》【】,.;:?!"'\-—…·]/;
+
+function tokenize(text) {
+    const src = String(text || '').toLowerCase();
+    const tokens = [];
+
+    // 英文与数字
+    const words = src.match(/[a-z0-9]+/g) || [];
+    for (let i = 0; i < words.length; i += 1) tokens.push(words[i]);
+
+    // 中文按二元组切分
+    const segs = src.split(SEP);
+    for (let s = 0; s < segs.length; s += 1) {
+        const seg = segs[s].replace(/[^\u4e00-\u9fa5]/g, '');
+        for (let i = 0; i + 1 < seg.length; i += 1) {
+            tokens.push(seg.substr(i, 2));
+        }
+        if (seg.length === 1) tokens.push(seg);
+    }
+    return tokens;
+}
+
+function countMap(tokens) {
+    const map = {};
+    for (let i = 0; i < tokens.length; i += 1) {
+        const t = tokens[i];
+        map[t] = (map[t] || 0) + 1;
+    }
+    return map;
+}
+
+/* ---------------- 索引 ---------------- */
+
+let INDEX = null;
+
+function buildIndex() {
+    const docs = bank.EXAM_ITEMS.map((item) => {
+        const text = item.stem + ' ' + (item.topics || []).join(' ');
+        const tokens = tokenize(text);
+        return {
+            item: item,
+            tokens: tokens,
+            tf: countMap(tokens),
+        };
+    });
+
+    // 文档频率
+    const df = {};
+    docs.forEach((doc) => {
+        const seen = {};
+        doc.tokens.forEach((t) => {
+            if (seen[t]) return;
+            seen[t] = 1;
+            df[t] = (df[t] || 0) + 1;
+        });
+    });
+
+    const total = docs.length;
+    const idf = {};
+    Object.keys(df).forEach((t) => {
+        idf[t] = Math.log((total + 1) / (df[t] + 1)) + 1;
+    });
+
+    // 每条真题的加权词表（去重后取权重）
+    docs.forEach((doc) => {
+        const weights = {};
+        Object.keys(doc.tf).forEach((t) => {
+            weights[t] = (idf[t] || 1) * (1 + Math.log(doc.tf[t]));
+        });
+        doc.weights = weights;
+        let sum = 0;
+        Object.keys(weights).forEach((t) => {
+            sum += weights[t];
+        });
+        doc.sumWeight = sum || 1;
+    });
+
+    INDEX = { docs: docs, idf: idf };
+    return INDEX;
+}
+
+function getIndex() {
+    return INDEX || buildIndex();
+}
+
+/* ---------------- 打分 ---------------- */
+
+function chapterScore(question, item) {
+    if (question.chapter === item.chapter) return 1;
+    if (question.chapter && item.chapter) {
+        const prefix = question.chapter.slice(0, 2);
+        if (item.chapter.slice(0, 2) === prefix) return 0.55;
+    }
+    return 0.12;
+}
+
+/**
+ * 考点命中：按命中比例给分，并做轻微上浮，避免「只命中 1 个」被压得过低。
+ * 命中 1/3 → 0.55，2/3 → 0.81，3/3 → 1
+ */
+function topicScore(questionText, item) {
+    const topics = item.topics || [];
+    if (!topics.length) return 0;
+    let hit = 0;
+    topics.forEach((t) => {
+        if (questionText.indexOf(t) >= 0) hit += 1;
+    });
+    if (!hit) return 0;
+    const ratio = hit / topics.length;
+    return Math.min(1, Math.pow(ratio, 0.55));
+}
+
+function textCoverage(qWeights, qSet, doc) {
+    let covered = 0;
+    Object.keys(doc.weights).forEach((t) => {
+        if (qSet[t]) covered += doc.weights[t];
+    });
+    return Math.min(1, covered / doc.sumWeight);
+}
+
+function levelOf(score) {
+    if (score >= 82) return { key: 'high', text: '高度相似' };
+    if (score >= 70) return { key: 'mid', text: '较相似' };
+    if (score >= 56) return { key: 'low', text: '部分相关' };
+    return { key: 'weak', text: '关联较弱' };
+}
+
+/**
+ * 计算某道题与真题库的相似度
+ * @param {object} question 题目（需要 plain/options/subject/chapter）
+ * @param {number} limit 返回前 N 条
+ */
+function analyze(question, limit) {
+    if (!question) return { list: [], top: null };
+    const index = getIndex();
+
+    const questionText = [question.plain || '']
+        .concat(question.options || [])
+        .concat(question.analysis || '')
+        .join(' ');
+    const qTokens = tokenize(questionText);
+    const qSet = {};
+    qTokens.forEach((t) => {
+        qSet[t] = 1;
+    });
+    const qTf = countMap(qTokens);
+
+    const scored = index.docs.map((doc) => {
+        const text = textCoverage(qTf, qSet, doc);
+        const chap = chapterScore(question, doc.item);
+        const topic = topicScore(questionText, doc.item);
+
+        const raw = 0.55 * chap + 0.3 * topic + 0.15 * text;
+        const score = Math.max(0, Math.min(100, Math.round(raw * 100)));
+
+        return {
+            id: doc.item.id,
+            year: doc.item.year,
+            paper: doc.item.paper,
+            paperName: bank.paperName(doc.item.paper),
+            no: doc.item.no,
+            scoreWeight: doc.item.score,
+            chapter: doc.item.chapter,
+            topics: doc.item.topics || [],
+            stem: doc.item.stem,
+            score: score,
+            level: levelOf(score).key,
+            levelText: levelOf(score).text,
+            detail: {
+                text: Math.round(text * 100),
+                topic: Math.round(topic * 100),
+                chapter: Math.round(chap * 100),
+            },
+        };
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    const list = scored.slice(0, limit || 3);
+    return { list: list, top: list[0] || null };
+}
+
+module.exports = {
+    tokenize: tokenize,
+    analyze: analyze,
+    levelOf: levelOf,
+};
+
+});
+/* ---- utils/score ← riemann-kaoyan-math/utils/score.js ---- */
+__define("utils/score", function (module, exports, require) {
+/**
+ * 答题计分规则
+ *
+ * 每题按难度给满分：基础 10 分、强化 15 分、冲刺 20 分。
+ *   答对  得该题满分；若这题之前做错过，再额外 +5「纠错奖励」
+ *   答错  扣 5 分（累计总分最低为 0，不会变成负数）
+ *
+ * 累计总分决定段位，段位只和总分有关，和做题数量无关。
+ */
+
+const LEVEL_SCORE = { 1: 10, 2: 15, 3: 20 };
+const WRONG_PENALTY = 5;
+const FIX_BONUS = 5;
+
+const RANKS = [
+    { key: 'start', name: '起步', min: 0, desc: '刚开始，先把第一章刷完' },
+    { key: 'base', name: '筑基', min: 80, desc: '手感在建立，继续保持' },
+    { key: 'advance', name: '进阶', min: 200, desc: '基础扎实，可以攻重点章节' },
+    { key: 'master', name: '精通', min: 400, desc: '大部分考点已拿下' },
+    { key: 'sprint', name: '冲刺', min: 700, desc: '状态很好，主攻错题和难题' },
+    { key: 'ashore', name: '上岸', min: 1000, desc: '这个水平放考场上很稳' },
+];
+
+/** 某题的满分 */
+function fullScoreOf(question) {
+    const lv = (question && question.level) || 2;
+    return LEVEL_SCORE[lv] || 15;
+}
+
+/**
+ * 计算一次作答的得分
+ * @param {object} question 题目（需要 level）
+ * @param {boolean} isCorrect 本次是否答对
+ * @param {object} prevRecord 该题的历史记录 { r, n }，用于判断是否为纠错
+ * @returns {{ delta:number, base:number, bonus:number, penalty:number, text:string, type:string }}
+ */
+function calcAnswerScore(question, isCorrect, prevRecord) {
+    const base = fullScoreOf(question);
+    if (isCorrect) {
+        const isFix = !!(prevRecord && prevRecord.r === 0);
+        const bonus = isFix ? FIX_BONUS : 0;
+        const delta = base + bonus;
+        return {
+            delta: delta,
+            base: base,
+            bonus: bonus,
+            penalty: 0,
+            text: '+' + delta,
+            type: isFix ? 'fix' : 'right',
+            tip: isFix ? '纠错成功，额外 +' + FIX_BONUS : '基础分 +' + base,
+        };
+    }
+    return {
+        delta: -WRONG_PENALTY,
+        base: base,
+        bonus: 0,
+        penalty: WRONG_PENALTY,
+        text: '−' + WRONG_PENALTY,
+        type: 'wrong',
+        tip: '答错扣 ' + WRONG_PENALTY + ' 分，正确答案见解析',
+    };
+}
+
+/** 由累计总分推段位与进度 */
+function rankOf(totalScore) {
+    const total = Math.max(0, Number(totalScore) || 0);
+    let index = 0;
+    for (let i = 0; i < RANKS.length; i += 1) {
+        if (total >= RANKS[i].min) index = i;
+    }
+    const current = RANKS[index];
+    const next = RANKS[index + 1] || null;
+    const span = next ? next.min - current.min : 0;
+    const progress = next
+        ? Math.min(100, Math.round(((total - current.min) / span) * 100))
+        : 100;
+    return {
+        key: current.key,
+        name: current.name,
+        desc: current.desc,
+        min: current.min,
+        next: next ? next.name : '',
+        nextMin: next ? next.min : 0,
+        remain: next ? Math.max(0, next.min - total) : 0,
+        progress: progress,
+        level: index + 1,
+        maxLevel: RANKS.length,
+    };
+}
+
+module.exports = {
+    LEVEL_SCORE,
+    WRONG_PENALTY,
+    FIX_BONUS,
+    RANKS,
+    fullScoreOf,
+    calcAnswerScore,
+    rankOf,
+};
+
+});
+/* ---- utils/image-proc ← riemann-kaoyan-math/utils/image-proc.js ---- */
+__define("utils/image-proc", function (module, exports, require) {
+/**
+ * 扫描件图像处理（纯函数，不依赖 wx / canvas）
+ *
+ * 输入都是 Uint8ClampedArray 形式的灰度数组（每个像素 0-255），
+ * 或者 canvas 的 RGBA 像素数组，方便在页面里直接复用。
+ */
+
+/** RGBA → 灰度 */
+function toGray(data) {
+    const len = data.length;
+    const gray = new Uint8ClampedArray(len / 4);
+    for (let i = 0, j = 0; i < len; i += 4, j += 1) {
+        gray[j] = (data[i] * 0.299 + data[i + 1] * 0.587 + data[i + 2] * 0.114) | 0;
+    }
+    return gray;
+}
+
+/** 灰度 → RGBA，统一不透明 */
+function toRGBA(gray) {
+    const out = new Uint8ClampedArray(gray.length * 4);
+    for (let i = 0, j = 0; i < gray.length; i += 1, j += 4) {
+        const g = gray[i];
+        out[j] = g;
+        out[j + 1] = g;
+        out[j + 2] = g;
+        out[j + 3] = 255;
+    }
+    return out;
+}
+
+function histogram(gray) {
+    const hist = new Uint32Array(256);
+    for (let i = 0; i < gray.length; i += 1) hist[gray[i]] += 1;
+    return hist;
+}
+
+/**
+ * 对比度拉伸（去灰底、去阴影）
+ * 统计直方图，裁掉两端各 ratio 比例的极端像素，再把中间区间线性拉到 0-255。
+ */
+function stretch(gray, ratio) {
+    const cut = (ratio === undefined ? 0.02 : ratio) * gray.length;
+    const hist = histogram(gray);
+    let low = 0;
+    let high = 255;
+    let acc = 0;
+    for (let v = 0; v < 256; v += 1) {
+        acc += hist[v];
+        if (acc > cut) {
+            low = v;
+            break;
+        }
+    }
+    acc = 0;
+    for (let v = 255; v >= 0; v -= 1) {
+        acc += hist[v];
+        if (acc > cut) {
+            high = v;
+            break;
+        }
+    }
+    const span = Math.max(1, high - low);
+    for (let i = 0; i < gray.length; i += 1) {
+        const v = ((gray[i] - low) * 255) / span;
+        gray[i] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    return gray;
+}
+
+/** 大津法求阈值 */
+function otsu(gray) {
+    const hist = histogram(gray);
+    const total = gray.length;
+    let sum = 0;
+    for (let v = 0; v < 256; v += 1) sum += v * hist[v];
+
+    let sumB = 0;
+    let wB = 0;
+    let best = 0;
+    let threshold = 128;
+    for (let v = 0; v < 256; v += 1) {
+        wB += hist[v];
+        if (!wB) continue;
+        const wF = total - wB;
+        if (!wF) break;
+        sumB += v * hist[v];
+        const mB = sumB / wB;
+        const mF = (sum - sumB) / wF;
+        const between = wB * wF * (mB - mF) * (mB - mF);
+        if (between > best) {
+            best = between;
+            threshold = v;
+        }
+    }
+    return threshold;
+}
+
+/** 二值化：纸面变白、字迹变黑 */
+function binarize(gray, threshold) {
+    const t = typeof threshold === 'number' ? threshold : otsu(gray);
+    for (let i = 0; i < gray.length; i += 1) {
+        gray[i] = gray[i] > t ? 255 : 0;
+    }
+    return gray;
+}
+
+/**
+ * 一步到位：输入 RGBA 像素数组与模式，返回处理后的 RGBA
+ * mode: 'original' | 'enhance' | 'binary'
+ */
+function processRGBA(data, mode) {
+    if (mode === 'original') return data;
+    const gray = toGray(data);
+    if (mode === 'binary') binarize(gray);
+    else stretch(gray);
+    return toRGBA(gray);
+}
+
+module.exports = {
+    toGray: toGray,
+    toRGBA: toRGBA,
+    stretch: stretch,
+    otsu: otsu,
+    binarize: binarize,
+    processRGBA: processRGBA,
+};
+
+});
+/* ---- src/lib.js ---- */
+/* ===== lib.js：全局工具、弹窗、动作表 ===== */
+'use strict';
+
+const Actions = {};
+const Views = {};
+const Ui = {
+  bankKey: 'all',
+  collapsed: {},
+  wrongExpanded: '',
+  favExpanded: '',
+  scanExpanded: '',
+  todayList: [],
+  todayKey: '',
+  // 练习页状态
+  practice: null,
+  practiceMode: 'practice',
+  showSimilar: false,
+  showAnalysis: true,
+  showCard: false,
+  cardFlash: '',
+  yesterday: '',
+  // 扫描页状态
+  scan: { hasImage: false, mode: 'enhance', canvas: null, ctx: null, original: null, bitmapW: 0, bitmapH: 0, srcImage: null, busy: false, previewSrc: '', previewId: '' },
+};
+
+const App = {
+  user: null,
+  store: null,
+  mod: null,
+  route: { name: 'home', params: {} },
+};
+
+function esc(v) {
+  return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function showToast(msg, ms) {
+  const t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => t.classList.remove('show'), ms || 1800);
+}
+
+function modalRoot() { return document.getElementById('modal-root'); }
+
+let modalResolve = null;
+let sheetResolve = null;
+
+function settleModal(v) {
+  const f = modalResolve;
+  modalResolve = null;
+  sheetResolve = null;
+  modalRoot().innerHTML = '';
+  if (f) f(v);
+}
+
+function settleSheet(v) {
+  const f = sheetResolve;
+  sheetResolve = null;
+  modalResolve = null;
+  modalRoot().innerHTML = '';
+  if (f) f(v);
+}
+
+/** 确认弹窗：返回 Promise<boolean> */
+function confirmModal(opts) {
+  return new Promise((resolve) => {
+    modalResolve = resolve;
+    const title = opts.title || '提示';
+    const content = opts.content || '';
+    const danger = !!opts.danger;
+    modalRoot().innerHTML =
+      '<div class="modal-wrap" data-act="modal-cancel">' +
+        '<div class="modal">' +
+          '<h3>' + esc(title) + '</h3>' +
+          '<div class="m-body center">' + esc(content) + '</div>' +
+          '<div class="modal-actions">' +
+            '<button class="btn ghost" data-act="modal-cancel">' + esc(opts.cancelText || '取消') + '</button>' +
+            '<button class="btn ' + (danger ? 'danger' : '') + '" data-act="modal-ok">' + esc(opts.confirmText || '确定') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  });
+}
+
+/** 信息弹窗（仅「知道了」） */
+function infoModal(opts) {
+  modalResolve = null;
+  modalRoot().innerHTML =
+    '<div class="modal-wrap" data-act="modal-cancel">' +
+      '<div class="modal">' +
+        '<h3>' + esc(opts.title || '') + '</h3>' +
+        '<div class="m-body' + (opts.center ? ' center' : '') + '">' + (opts.bodyHtml || '') + '</div>' +
+        '<div class="modal-actions"><button class="btn" data-act="modal-ok">' + esc(opts.buttonText || '知道了') + '</button></div>' +
+      '</div>' +
+    '</div>';
+}
+
+/** 底部单选面板：返回 Promise<value|null> */
+function optionSheet(opts) {
+  return new Promise((resolve) => {
+    sheetResolve = resolve;
+    const items = (opts.options || []).map((o) => {
+      const on = o.value === opts.current;
+      return '<button class="opt-item' + (on ? ' on' : '') + '" data-act="sheet-pick" data-value="' + esc(String(o.value)) + '">' +
+        '<span>' + esc(o.label) + '</span>' + (on ? '<span>✓</span>' : '') + '</button>';
+    }).join('');
+    modalRoot().innerHTML =
+      '<div class="mask" data-act="sheet-cancel"></div>' +
+      '<div class="sheet"><div class="sheet-head"><span class="sheet-title">' + esc(opts.title || '') + '</span>' +
+      '<button class="sheet-close" data-act="sheet-cancel">取消</button></div>' +
+      '<div class="opt-list">' + items + '</div></div>';
+  });
+}
+
+/** 图片预览弹窗（我的扫描件） */
+function imageModal(opts) {
+  modalRoot().innerHTML =
+    '<div class="modal-wrap" data-act="modal-cancel">' +
+      '<div class="modal">' +
+        '<img class="modal-img" src="' + esc(opts.src) + '" alt="扫描件预览">' +
+        '<div class="m-body center" style="font-size:12px">' + esc(opts.caption || '') + '</div>' +
+        '<div class="modal-actions">' +
+          '<button class="btn ghost" data-act="modal-ok">关闭</button>' +
+          '<button class="btn danger" data-act="scan-del" data-id="' + esc(opts.id) + '">删除</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+}
+
+async function api(path, opts) {
+  const merged = Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts || {});
+  const res = await fetch(path, merged);
+  let data = null;
+  try { data = await res.json(); } catch (e) { data = null; }
+  if (!res.ok) {
+    const err = new Error((data && data.error) || ('请求失败（' + res.status + '）'));
+    err.status = res.status;
+    throw err;
+  }
+  return data;
+}
+
+/* ---------- 全局点击代理 ---------- */
+document.addEventListener('click', (ev) => {
+  const t = ev.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+  if (act === 'modal-ok') { settleModal(true); return; }
+  if (act === 'modal-cancel') {
+    if (t.classList.contains('modal-wrap') && ev.target !== t) return;
+    settleModal(false);
+    return;
+  }
+  if (act === 'sheet-pick') { settleSheet(t.dataset.value); return; }
+  if (act === 'sheet-cancel') {
+    if (t.classList.contains('mask') && ev.target !== t) return;
+    settleSheet(null);
+    return;
+  }
+  const fn = Actions[act];
+  if (!fn) return;
+  ev.preventDefault();
+  Promise.resolve(fn(t, ev)).catch((err) => {
+    if (err && err.status === 401) { location.href = '/brush/'; return; }
+    showToast((err && err.message) || '操作失败，请重试');
+  });
+});
+
+/* ---- src/math-render.js ---- */
+/* ===== math-render.js：把题目 blocks 渲染成 HTML（对应小程序 math-block 组件） ===== */
+
+/** blocks: [{t:'tx'|'lim'|'fr'|'mx', ...}]，返回 HTML 字符串（所有字段均已转义） */
+function renderBlocks(blocks, size) {
+  const arr = Array.isArray(blocks) ? blocks : [];
+  const small = size === 'small' ? ' mb-small' : '';
+  const lines = arr.map((b) => {
+    const t = b && b.t;
+    if (t === 'lim') {
+      return '<div class="mb-line"><span class="mb-lim-wrap">' +
+        '<span class="mb-lim"><span class="mb-lim-word">lim</span><span class="mb-lim-sub">' + esc(b.sub || '') + '</span></span>' +
+        '<span class="mb-lim-body">' + esc(b.v || '') + '</span>' +
+      '</span></div>';
+    }
+    if (t === 'fr') {
+      return '<div class="mb-line"><span class="mb-frac">' +
+        '<span class="mb-frac-num">' + esc(b.n || '') + '</span>' +
+        '<span class="mb-frac-bar"></span>' +
+        '<span class="mb-frac-den">' + esc(b.d || '') + '</span>' +
+      '</span></div>';
+    }
+    if (t === 'mx') {
+      const left = b.bar === '[' ? '[' : '|';
+      const right = b.bar === '[' ? ']' : '|';
+      const rows = (b.rows || []).map((row) => (
+        '<span class="mb-row">' + (row || []).map((cell) => '<span class="mb-cell">' + esc(cell) + '</span>').join('') + '</span>'
+      )).join('');
+      return '<div class="mb-line"><span class="mb-mx">' +
+        '<span class="mb-bracket">' + left + '</span>' +
+        '<span class="mb-grid">' + rows + '</span>' +
+        '<span class="mb-bracket">' + right + '</span>' +
+      '</span></div>';
+    }
+    return '<div class="mb-line"><span class="mb-text">' + esc(b.v || '') + '</span></div>';
+  }).join('');
+  return '<div class="mb' + small + '">' + lines + '</div>';
+}
+
+/* ---- src/store-web.js ---- */
+/* ===== store-web.js：浏览器本地数据层（store.js 的 web 版） =====
+ * 与小程序 utils/store.js 同语义：作答记录、错题本（连对 2 次自动移出）、收藏、计分、打卡。
+ * 存储用 localStorage，并按登录用户名分命名空间（同一浏览器切账号互不串数据）。
+ * 所有方法返回 { data, error }，不会 reject。
+ */
+function createWebStore(ns) {
+  const K = {
+    records: ns + 'records.v1',
+    wrong: ns + 'wrong.v1',
+    favorite: ns + 'favorite.v1',
+    stats: ns + 'stats.v1',
+    scans: ns + 'scans.v1',
+  };
+  const OK = (data) => ({ data: data, error: null });
+  const FAIL = (error) => ({ data: null, error: error });
+
+  function read(key, fallback) {
+    try {
+      const raw = window.localStorage.getItem(key);
+      if (raw === null || raw === undefined || raw === '') return fallback;
+      return JSON.parse(raw);
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function write(key, value) {
+    try {
+      window.localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function dateKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function todayKey() { return dateKey(new Date()); }
+
+  /* ---------- 作答记录 ---------- */
+
+  function getRecords() {
+    const map = read(K.records, {});
+    if (!map || typeof map !== 'object' || Array.isArray(map)) return OK({});
+    return OK(map);
+  }
+
+  function getRecord(id) {
+    const res = getRecords();
+    if (res.error) return null;
+    return res.data[id] || null;
+  }
+
+  /** 记录一次作答；同一道题连续答对 2 次，从错题本移出。 */
+  function markAnswered(questionId, correct) {
+    if (!questionId) return FAIL('INVALID_ID');
+    const res = getRecords();
+    if (res.error) return FAIL('CLIENT_EXCEPTION');
+    const map = Object.assign({}, res.data);
+    const prev = map[questionId] || { n: 0, sr: 0 };
+    const streakRight = correct ? (prev.sr || 0) + 1 : 0;
+    map[questionId] = {
+      r: correct ? 1 : 0,
+      t: Date.now(),
+      n: (prev.n || 0) + 1,
+      sr: streakRight,
+    };
+    if (!write(K.records, map)) return FAIL('CLIENT_EXCEPTION');
+
+    if (streakRight >= 2) {
+      const wrong = read(K.wrong, []);
+      if (Array.isArray(wrong) && wrong.some((it) => it.id === questionId)) {
+        write(K.wrong, wrong.filter((it) => it.id !== questionId));
+      }
+    }
+    return OK(map[questionId]);
+  }
+
+  /* ---------- 错题本 ---------- */
+
+  function getWrongList() {
+    const list = read(K.wrong, []);
+    if (!Array.isArray(list)) return OK([]);
+    return OK(list);
+  }
+
+  function addWrong(questionId, meta) {
+    if (!questionId) return FAIL('INVALID_ID');
+    const list = getWrongList();
+    const arr = (list.data || []).slice();
+    const idx = arr.findIndex((it) => it.id === questionId);
+    const now = Date.now();
+    if (idx >= 0) {
+      arr[idx] = Object.assign({}, arr[idx], {
+        count: (arr[idx].count || 1) + 1,
+        lastAt: now,
+        chapter: (meta && meta.chapter) || arr[idx].chapter,
+        subject: (meta && meta.subject) || arr[idx].subject,
+      });
+    } else {
+      arr.unshift({
+        id: questionId,
+        subject: (meta && meta.subject) || '',
+        chapter: (meta && meta.chapter) || '',
+        count: 1,
+        createdAt: now,
+        lastAt: now,
+      });
+    }
+    if (!write(K.wrong, arr)) return FAIL('CLIENT_EXCEPTION');
+    return OK(arr);
+  }
+
+  function removeWrong(questionId) {
+    if (!questionId) return FAIL('INVALID_ID');
+    const list = getWrongList();
+    const arr = list.data || [];
+    const next = arr.filter((it) => it.id !== questionId);
+    if (next.length === arr.length) return FAIL('NOT_FOUND_OR_FORBIDDEN');
+    if (!write(K.wrong, next)) return FAIL('CLIENT_EXCEPTION');
+    return OK(next);
+  }
+
+  function clearWrong() {
+    if (!write(K.wrong, [])) return FAIL('CLIENT_EXCEPTION');
+    return OK([]);
+  }
+
+  /* ---------- 收藏 ---------- */
+
+  function getFavoriteList() {
+    const list = read(K.favorite, []);
+    if (!Array.isArray(list)) return OK([]);
+    return OK(list);
+  }
+
+  function isFavorite(questionId) {
+    return (getFavoriteList().data || []).some((it) => it.id === questionId);
+  }
+
+  function toggleFavorite(questionId, meta) {
+    if (!questionId) return FAIL('INVALID_ID');
+    const arr = (getFavoriteList().data || []).slice();
+    const idx = arr.findIndex((it) => it.id === questionId);
+    let added = false;
+    if (idx >= 0) {
+      arr.splice(idx, 1);
+    } else {
+      arr.unshift({
+        id: questionId,
+        subject: (meta && meta.subject) || '',
+        chapter: (meta && meta.chapter) || '',
+        createdAt: Date.now(),
+      });
+      added = true;
+    }
+    if (!write(K.favorite, arr)) return FAIL('CLIENT_EXCEPTION');
+    return OK({ added: added, list: arr });
+  }
+
+  /* ---------- 统计与计分 ---------- */
+
+  function defaultStats() {
+    return { streakDays: 0, lastDay: '', dailyGoal: 20, dailyMap: {}, totalScore: 0, scoreMap: {} };
+  }
+
+  function getStats() {
+    const s = read(K.stats, null);
+    if (!s || typeof s !== 'object') return OK(defaultStats());
+    const merged = Object.assign(defaultStats(), s);
+    if (!merged.dailyMap || typeof merged.dailyMap !== 'object') merged.dailyMap = {};
+    if (!merged.scoreMap || typeof merged.scoreMap !== 'object') merged.scoreMap = {};
+    if (typeof merged.totalScore !== 'number') merged.totalScore = 0;
+    return OK(merged);
+  }
+
+  function addScore(delta) {
+    const d = Number(delta) || 0;
+    const res = getStats();
+    if (res.error) return FAIL('CLIENT_EXCEPTION');
+    const stats = res.data;
+    const today = todayKey();
+    stats.totalScore = Math.max(0, (stats.totalScore || 0) + d);
+    stats.scoreMap[today] = (stats.scoreMap[today] || 0) + d;
+    if (!write(K.stats, stats)) return FAIL('CLIENT_EXCEPTION');
+    return OK({ total: stats.totalScore, today: stats.scoreMap[today], delta: d });
+  }
+
+  function getScoreSummary() {
+    const res = getStats();
+    if (res.error) return { total: 0, today: 0 };
+    const stats = res.data;
+    return { total: stats.totalScore || 0, today: stats.scoreMap[todayKey()] || 0 };
+  }
+
+  /** 每日打卡计数（每次提交 +1；首次当天提交时更新连续坚持天数） */
+  function touchToday() {
+    const stats = getStats().data;
+    const today = todayKey();
+    stats.dailyMap[today] = (stats.dailyMap[today] || 0) + 1;
+    if (stats.lastDay !== today) {
+      const y = new Date();
+      y.setDate(y.getDate() - 1);
+      stats.streakDays = stats.lastDay === dateKey(y) ? (stats.streakDays || 0) + 1 : 1;
+      stats.lastDay = today;
+    }
+    write(K.stats, stats);
+    return OK(stats);
+  }
+
+  function setDailyGoal(goal) {
+    const g = Number(goal);
+    if (!g || g <= 0 || g > 500) return FAIL('INVALID_PAYLOAD');
+    const stats = getStats().data;
+    stats.dailyGoal = g;
+    if (!write(K.stats, stats)) return FAIL('CLIENT_EXCEPTION');
+    return OK(stats);
+  }
+
+  function getTodayDone() {
+    const res = getStats();
+    return res.error ? 0 : (res.data.dailyMap[todayKey()] || 0);
+  }
+
+  function getSummary() {
+    const map = getRecords().data || {};
+    const ids = Object.keys(map);
+    let right = 0;
+    ids.forEach((id) => { if (map[id] && map[id].r) right += 1; });
+    const done = ids.length;
+    return { done: done, right: right, rate: done ? Math.round((right / done) * 100) : 0, records: map };
+  }
+
+  function getWeekSeries() {
+    const map = getStats().data.dailyMap || {};
+    const out = [];
+    const names = ['日', '一', '二', '三', '四', '五', '六'];
+    for (let i = 6; i >= 0; i -= 1) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      const key = dateKey(d);
+      out.push({ key: key, label: names[d.getDay()], value: map[key] || 0 });
+    }
+    let max = 1;
+    out.forEach((o) => { if (o.value > max) max = o.value; });
+    return out.map((o) => ({ key: o.key, label: o.label, value: o.value, percent: Math.round((o.value / max) * 100) }));
+  }
+
+  function clearRecords() {
+    if (!write(K.records, {})) return FAIL('CLIENT_EXCEPTION');
+    const keep = getStats().data;
+    keep.streakDays = 0;
+    keep.lastDay = '';
+    keep.dailyMap = {};
+    keep.totalScore = 0;
+    keep.scoreMap = {};
+    if (!write(K.stats, keep)) return FAIL('CLIENT_EXCEPTION');
+    return OK(true);
+  }
+
+  /* ---------- 扫描件（图片以 dataURL 存在本机浏览器） ---------- */
+
+  function getScanList() {
+    const list = read(K.scans, []);
+    if (!Array.isArray(list)) return OK([]);
+    return OK(list);
+  }
+
+  function addScan(item) {
+    if (!item || !item.dataUrl) return FAIL('INVALID_PAYLOAD');
+    const arr = (getScanList().data || []).slice();
+    const record = {
+      id: 'scan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+      dataUrl: item.dataUrl,
+      mode: item.mode || 'enhance',
+      width: item.width || 0,
+      height: item.height || 0,
+      note: item.note || '',
+      createdAt: Date.now(),
+    };
+    arr.unshift(record);
+    if (!write(K.scans, arr)) return FAIL('STORAGE_FULL');
+    return OK(record);
+  }
+
+  function removeScan(id) {
+    if (!id) return FAIL('INVALID_ID');
+    const arr = getScanList().data || [];
+    const next = arr.filter((it) => it.id !== id);
+    if (next.length === arr.length) return FAIL('NOT_FOUND_OR_FORBIDDEN');
+    if (!write(K.scans, next)) return FAIL('CLIENT_EXCEPTION');
+    return OK(next);
+  }
+
+  /* ---------- 备份导出 / 导入 ---------- */
+
+  function exportAll() {
+    return {
+      app: 'riemann-brush-web',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      user: decodeURIComponent(ns),
+      records: getRecords().data,
+      wrong: getWrongList().data,
+      favorite: getFavoriteList().data,
+      stats: getStats().data,
+    };
+  }
+
+  /** 校验并导入备份：只保留合法字段，非法条目直接丢弃，整体结构不对则拒绝。 */
+  function importAll(raw, validIds) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return FAIL('INVALID_BACKUP');
+    if (raw.app !== 'riemann-brush-web') return FAIL('INVALID_BACKUP');
+    const has = (id) => validIds.has(id);
+    const records = {};
+    const srcRecords = raw.records && typeof raw.records === 'object' && !Array.isArray(raw.records) ? raw.records : {};
+    Object.keys(srcRecords).forEach((id) => {
+      const r = srcRecords[id];
+      if (!has(id) || !r || typeof r !== 'object') return;
+      records[id] = {
+        r: r.r ? 1 : 0,
+        t: Number.isFinite(Number(r.t)) ? Number(r.t) : Date.now(),
+        n: Number.isFinite(Number(r.n)) ? Math.max(1, Math.floor(Number(r.n))) : 1,
+        sr: Number.isFinite(Number(r.sr)) ? Math.max(0, Math.floor(Number(r.sr))) : 0,
+      };
+    });
+    const wrong = [];
+    (Array.isArray(raw.wrong) ? raw.wrong : []).forEach((it) => {
+      if (!it || !has(it.id) || wrong.some((w) => w.id === it.id)) return;
+      wrong.push({
+        id: it.id,
+        subject: typeof it.subject === 'string' ? it.subject : '',
+        chapter: typeof it.chapter === 'string' ? it.chapter : '',
+        count: Number.isFinite(Number(it.count)) ? Math.max(1, Math.floor(Number(it.count))) : 1,
+        createdAt: Number.isFinite(Number(it.createdAt)) ? Number(it.createdAt) : Date.now(),
+        lastAt: Number.isFinite(Number(it.lastAt)) ? Number(it.lastAt) : Date.now(),
+      });
+    });
+    const favorite = [];
+    (Array.isArray(raw.favorite) ? raw.favorite : []).forEach((it) => {
+      if (!it || !has(it.id) || favorite.some((f) => f.id === it.id)) return;
+      favorite.push({
+        id: it.id,
+        subject: typeof it.subject === 'string' ? it.subject : '',
+        chapter: typeof it.chapter === 'string' ? it.chapter : '',
+        createdAt: Number.isFinite(Number(it.createdAt)) ? Number(it.createdAt) : Date.now(),
+      });
+    });
+    const s = raw.stats && typeof raw.stats === 'object' && !Array.isArray(raw.stats) ? raw.stats : {};
+    const cleanMap = (m) => {
+      const out = {};
+      if (m && typeof m === 'object' && !Array.isArray(m)) {
+        Object.keys(m).forEach((k) => {
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Number.isFinite(Number(m[k]))) out[k] = Number(m[k]);
+        });
+      }
+      return out;
+    };
+    const goal = Number(s.dailyGoal);
+    const stats = {
+      streakDays: Number.isFinite(Number(s.streakDays)) ? Math.max(0, Math.floor(Number(s.streakDays))) : 0,
+      lastDay: typeof s.lastDay === 'string' ? s.lastDay : '',
+      dailyGoal: goal >= 1 && goal <= 500 ? Math.floor(goal) : 20,
+      dailyMap: cleanMap(s.dailyMap),
+      totalScore: Math.max(0, Number(s.totalScore) || 0),
+      scoreMap: cleanMap(s.scoreMap),
+    };
+    const n = Object.keys(records).length + wrong.length + favorite.length;
+    if (n === 0 && raw.records === undefined && raw.stats === undefined) return FAIL('INVALID_BACKUP');
+    write(K.records, records);
+    write(K.wrong, wrong);
+    write(K.favorite, favorite);
+    write(K.stats, stats);
+    return OK({ records: Object.keys(records).length, wrong: wrong.length, favorite: favorite.length });
+  }
+
+  return {
+    getRecords: getRecords,
+    getRecord: getRecord,
+    markAnswered: markAnswered,
+    getWrongList: getWrongList,
+    addWrong: addWrong,
+    removeWrong: removeWrong,
+    clearWrong: clearWrong,
+    getFavoriteList: getFavoriteList,
+    isFavorite: isFavorite,
+    toggleFavorite: toggleFavorite,
+    getStats: getStats,
+    touchToday: touchToday,
+    setDailyGoal: setDailyGoal,
+    getTodayDone: getTodayDone,
+    getSummary: getSummary,
+    addScore: addScore,
+    getScoreSummary: getScoreSummary,
+    getWeekSeries: getWeekSeries,
+    clearRecords: clearRecords,
+    getScanList: getScanList,
+    addScan: addScan,
+    removeScan: removeScan,
+    exportAll: exportAll,
+    importAll: importAll,
+    todayKey: todayKey,
+  };
+}
+
+/* ---- src/views-shared.js ---- */
+/* ===== views-shared.js：跨页面共用的小组件与动作 ===== */
+
+const ICONS = {
+  book: '<svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a3 3 0 0 1 3 3v15a3 3 0 0 0-3-3H4.5A2.5 2.5 0 0 1 2 15.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a3 3 0 0 0-3 3v15a3 3 0 0 1 3-3h5.5a2.5 2.5 0 0 0 2.5-2.5z"/></svg>',
+  bookmark: '<svg viewBox="0 0 24 24"><path d="M6.5 3h11a1 1 0 0 1 1 1v17l-6.5-4L5.5 21V4a1 1 0 0 1 1-1z"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>',
+};
+
+const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const LEVEL_TEXT = ['', '基础', '强化', '冲刺'];
+const MODE_NAMES = { original: '原图', enhance: '增强', binary: '黑白' };
+
+function go(hash) {
+  if (location.hash === hash) renderRoute();
+  else location.hash = hash;
+}
+
+function tabbar(active) {
+  const wrongCount = App.store ? App.store.getWrongList().data.length : 0;
+  const badge = wrongCount > 0 ? '<span class="badge-dot">' + esc(wrongCount > 99 ? '99+' : wrongCount) + '</span>' : '';
+  return '<nav class="tabbar" aria-label="底部导航">' +
+    '<button class="tab' + (active === 'home' ? ' on' : '') + '" data-act="tab" data-href="#/home">' + ICONS.book + '<span>刷题</span></button>' +
+    '<button class="tab' + (active === 'wrong' ? ' on' : '') + '" data-act="tab" data-href="#/wrong">' + ICONS.bookmark + badge + '<span>错题集</span></button>' +
+    '<button class="tab' + (active === 'profile' ? ' on' : '') + '" data-act="tab" data-href="#/profile">' + ICONS.user + '<span>我的</span></button>' +
+  '</nav>';
+}
+
+function topbar(title, opts) {
+  const o = opts || {};
+  const backAct = o.backAct || 'nav-back';
+  const right = o.rightHtml || '<span class="t-pad"></span>';
+  return '<header class="topbar">' +
+    '<button class="back" data-act="' + esc(backAct) + '" aria-label="返回">‹</button>' +
+    '<div class="t-title">' + esc(title) + '</div>' +
+    right +
+  '</header>';
+}
+
+function subjectShort(key) {
+  const s = App.mod.Q.SUBJECTS.filter((x) => x.key === key)[0];
+  return s ? s.short : '';
+}
+
+function chapterName(key) {
+  const c = App.mod.Q.CHAPTER_MAP[key];
+  return c ? c.name : '';
+}
+
+function formatScore(value) {
+  if (!value) return '0';
+  return value > 0 ? '+' + value : '−' + Math.abs(value);
+}
+
+/** 开启一轮练习（章节 / 每日一练 / 随机 / 错题重练 / 收藏练习） */
+function startPractice(payload) {
+  if (!payload || !payload.list || !payload.list.length) {
+    showToast('暂无可练题目');
+    return;
+  }
+  Ui.practice = {
+    title: payload.title || '章节练习',
+    subtitle: payload.subtitle || '',
+    list: payload.list,
+    mode: payload.mode || 'chapter',
+    backTo: payload.backTo || '#/home',
+    index: 0,
+    answers: {},
+    sessionScore: 0,
+  };
+  Ui.practiceMode = 'practice';
+  Ui.showSimilar = false;
+  Ui.showAnalysis = true;
+  Ui.showCard = false;
+  go('#/practice');
+}
+
+function resultOf(p, item) {
+  const done = p.answers[item.id];
+  if (done) return done.correct ? 'right' : 'wrong';
+  const rec = App.store.getRecord(item.id);
+  if (!rec) return 'none';
+  return rec.r ? 'right' : 'wrong';
+}
+
+function buildCardItems(p) {
+  return p.list.map((item, i) => ({
+    index: i,
+    no: i + 1,
+    status: resultOf(p, item),
+    current: i === p.index,
+  }));
+}
+
+function countResults(p) {
+  let right = 0;
+  let wrong = 0;
+  p.list.forEach((item) => {
+    const st = resultOf(p, item);
+    if (st === 'right') right += 1;
+    else if (st === 'wrong') wrong += 1;
+  });
+  return { right: right, wrong: wrong };
+}
+
+function formatDateTime(ts) {
+  const d = new Date(ts);
+  const p = (n) => (n < 10 ? '0' + n : String(n));
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日 ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+Object.assign(Actions, {
+  tab(t) { location.hash = t.dataset.href; },
+  'nav-back'() {
+    if (history.length > 1) history.back();
+    else go('#/home');
+  },
+});
+
+/* ---- src/views-home.js ---- */
+/* ===== views-home.js：首页（题库目录） ===== */
+
+const BANK_OPTIONS = [
+  { key: 'all', name: '全部题库' },
+  { key: 'gaoshu', name: '高等数学' },
+  { key: 'xiandai', name: '线性代数' },
+  { key: 'gailv', name: '概率统计' },
+];
+
+/** 考研初试按 12 月倒数第二个周六估算，仅作倒计时氛围（与小程序一致） */
+function calcCountdown() {
+  const now = new Date();
+  const year = now.getFullYear();
+  for (let y = year; y <= year + 1; y += 1) {
+    const sat = new Date(y, 11, 31);
+    while (sat.getDay() !== 6) sat.setDate(sat.getDate() - 1);
+    sat.setDate(sat.getDate() - 7);
+    const start = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate());
+    if (start.getTime() > now.getTime()) {
+      return { days: Math.ceil((start.getTime() - now.getTime()) / 86400000), year: y };
+    }
+  }
+  return { days: 0, year: year };
+}
+
+/** 今日一练：优先没做过的题，凑满 10 道；都做完了就从题库随机 10 道 */
+function buildTodayList(records, bankKey) {
+  const Q = App.mod.Q;
+  const inBank = (item) => bankKey === 'all' || item.subject === bankKey;
+  const fresh = Q.QUESTIONS.filter((item) => inBank(item) && !records[item.id]);
+  let picked = Q.shuffle(fresh).slice(0, 10);
+  if (!picked.length) picked = Q.shuffle(Q.QUESTIONS.filter(inBank)).slice(0, 10);
+  return picked.map((item) => Q.decorate(item));
+}
+
+function buildHomeData() {
+  const Q = App.mod.Q;
+  const store = App.store;
+  const bankKey = Ui.bankKey;
+  const records = store.getSummary().records;
+
+  const toc = Q.getToc(bankKey).map((group) => {
+    const chapters = group.chapters.map((c) => {
+      const list = Q.getByChapter(c.key);
+      let done = 0;
+      let right = 0;
+      list.forEach((item) => {
+        const rec = records[item.id];
+        if (rec) {
+          done += 1;
+          if (rec.r) right += 1;
+        }
+      });
+      return Object.assign({}, c, {
+        done: done,
+        right: right,
+        rate: done ? Math.round((right / done) * 100) : 0,
+        finished: done >= list.length,
+      });
+    });
+    let gDone = 0;
+    let gTotal = 0;
+    chapters.forEach((c) => { gDone += c.done; gTotal += c.total; });
+    return { key: group.key, title: group.title, chapters: chapters, done: gDone, total: gTotal };
+  });
+
+  const totalAll = Q.countBank(bankKey);
+  let doneAll = 0;
+  let rightAll = 0;
+  Q.QUESTIONS.forEach((item) => {
+    if (bankKey !== 'all' && item.subject !== bankKey) return;
+    const rec = records[item.id];
+    if (rec) {
+      doneAll += 1;
+      if (rec.r) rightAll += 1;
+    }
+  });
+
+  return {
+    toc: toc,
+    totalAll: totalAll,
+    doneAll: doneAll,
+    rightAll: rightAll,
+    togetherPercent: totalAll > 0 ? Math.round((doneAll * 100) / totalAll) : 0,
+  };
+}
+
+function renderHome() {
+  const store = App.store;
+  const d = buildHomeData();
+  const stats = store.getStats().data;
+  const streak = stats.streakDays || 0;
+  const todayDone = store.getTodayDone();
+  const scoreSum = store.getScoreSummary();
+  const scoreText = formatScore(scoreSum.today);
+  const wrongCount = store.getWrongList().data.length;
+  const favCount = store.getFavoriteList().data.length;
+  const countdown = calcCountdown();
+  const bankName = BANK_OPTIONS.filter((b) => b.key === Ui.bankKey).map((b) => b.name)[0] || '全部题库';
+  Ui.todayList = buildTodayList(store.getRecords().data, Ui.bankKey);
+
+  const tocHtml = d.toc.map((group) => {
+    const collapsed = !!Ui.collapsed[group.key];
+    const chaptersHtml = collapsed ? '' : group.chapters.map((c) => (
+      '<button class="chapter" data-act="home-chapter" data-key="' + esc(c.key) + '">' +
+        '<span class="chapter-main">' +
+          '<span class="chapter-name-row"><span class="chapter-name">' + esc(c.name) + '</span><span class="chapter-tag">' + esc(c.tag) + '</span></span>' +
+          '<span class="chapter-rate">正确率：' + c.rate + '%</span>' +
+        '</span>' +
+        '<span class="chapter-progress' + (c.finished ? ' done' : '') + '">' + c.done + '/' + c.total + '</span>' +
+      '</button>'
+    )).join('');
+    return '<div class="toc-group">' +
+      '<button class="group-head" data-act="home-group" data-key="' + esc(group.key) + '">' +
+        '<span class="group-title">' + esc(group.title) + '</span>' +
+        '<span class="group-right"><span class="num">' + group.done + '/' + group.total + '</span><span class="arrow' + (collapsed ? ' down' : '') + '">⌄</span></span>' +
+      '</button>' +
+      chaptersHtml +
+    '</div>';
+  }).join('');
+
+  return '<div class="page">' +
+    '<section class="bank-head">' +
+      '<div class="bank-top">' +
+        '<div class="bank-title-row"><h1 class="bank-title">' + esc(bankName) + '</h1><span class="bank-tag">27版</span></div>' +
+        '<button class="bank-switch" data-act="home-bank">切换题库<i>›</i></button>' +
+      '</div>' +
+      '<div class="bank-sub">' +
+        '<span class="bank-sub-text">正确率（答对 ' + d.rightAll + ' / 已答 ' + d.doneAll + ' / 共 ' + d.totalAll + '）</span>' +
+        (countdown.days > 0 ? '<span class="bank-day">距考试<b>' + countdown.days + '</b>天</span>' : '') +
+      '</div>' +
+      '<div class="bank-bar"><i style="width:' + d.togetherPercent + '%"></i></div>' +
+    '</section>' +
+
+    '<button class="daily-card" data-act="home-daily">' +
+      '<span class="daily-left">' +
+        '<span class="daily-title-row"><span class="daily-title">每日一练</span><span class="daily-badge">10 题训练营</span></span>' +
+        '<span class="daily-meta">' +
+          '<span>累计坚持 ' + streak + ' 天</span><span class="dot">·</span>' +
+          '<span>今日已练 ' + todayDone + ' 题</span><span class="dot">·</span>' +
+          '<span class="score">今日 ' + esc(scoreText) + ' 分</span>' +
+        '</span>' +
+        '<span class="daily-tags"><span class="daily-tag">难度适中</span><span class="daily-tag">预计 5 分钟</span><span class="daily-tag">共 ' + d.totalAll + ' 题</span></span>' +
+      '</span>' +
+      '<span class="daily-btn">开始</span>' +
+    '</button>' +
+
+    '<div class="tool-row">' +
+      '<button class="tool-item" data-act="home-random"><span class="tool-icon">∞</span><span>随机练习</span></button>' +
+      '<button class="tool-item" data-act="tab" data-href="#/wrong"><span class="tool-icon">' + wrongCount + '</span><span>错题集</span></button>' +
+      '<button class="tool-item" data-act="home-fav"><span class="tool-icon">' + favCount + '</span><span>我的收藏</span></button>' +
+      '<button class="tool-item" data-act="home-scan"><span class="tool-icon">▣</span><span>扫描做题</span></button>' +
+    '</div>' +
+
+    '<div class="toc">' + tocHtml + '</div>' +
+    '<div class="foot-note">题目覆盖数一数二数三公共考点，解析逐题精讲</div>' +
+  '</div>' + tabbar('home');
+}
+
+Object.assign(Actions, {
+  async 'home-bank'() {
+    const v = await optionSheet({
+      title: '切换题库',
+      options: BANK_OPTIONS.map((b) => ({ value: b.key, label: b.name })),
+      current: Ui.bankKey,
+    });
+    if (v && v !== Ui.bankKey) {
+      Ui.bankKey = v;
+      Ui.collapsed = {};
+      renderRoute();
+    }
+  },
+  'home-group'(t) {
+    const key = t.dataset.key;
+    Ui.collapsed[key] = !Ui.collapsed[key];
+    renderRoute();
+  },
+  'home-chapter'(t) {
+    const key = t.dataset.key;
+    const list = App.mod.Q.getByChapter(key);
+    if (!list.length) { showToast('该章节暂无题目'); return; }
+    startPractice({
+      title: chapterName(key) || '章节练习',
+      subtitle: list.length + ' 题',
+      list: list,
+      mode: 'chapter',
+    });
+  },
+  'home-daily'() {
+    const streak = App.store.getStats().data.streakDays || 0;
+    startPractice({
+      title: '每日一练',
+      subtitle: '10 题 · 坚持第 ' + (streak + 1) + ' 天',
+      list: (Ui.todayList || []).slice(),
+      mode: 'daily',
+    });
+  },
+  'home-random'() {
+    const list = App.mod.Q.getRandom(Ui.bankKey === 'all' ? '' : Ui.bankKey, 10);
+    startPractice({ title: '随机练习', subtitle: '10 题 · 打乱顺序模拟考场', list: list, mode: 'random' });
+  },
+  'home-fav'() { go('#/favorite'); },
+  'home-scan'() { go('#/scan'); },
+});
+
+Views.home = { render: renderHome };
+
+/* ---- src/views-practice.js ---- */
+/* ===== views-practice.js：答题页（练题 / 背题、计分、解析、真题相似度、答题卡） ===== */
+
+function practiceSimilarHtml(sim) {
+  const top = sim.top;
+  if (!top) return '';
+  const items = Ui.showSimilar ? sim.list.map((it) => (
+    '<div class="similar-item">' +
+      '<div class="similar-item-head">' +
+        '<span class="similar-item-title">' + it.year + ' ' + esc(it.paperName) + ' · 第 ' + it.no + ' 题</span>' +
+        '<span class="similar-item-score ' + esc(it.level) + '">' + it.score + '%</span>' +
+      '</div>' +
+      '<div class="similar-bar"><i class="' + esc(it.level) + '" style="width:' + Math.max(0, Math.min(100, it.score)) + '%"></i></div>' +
+      '<span class="similar-stem">' + esc(it.stem) + '</span>' +
+      '<div class="similar-topics">' + (it.topics || []).map((t) => '<span class="similar-topic">' + esc(t) + '</span>').join('') + '</div>' +
+    '</div>'
+  )).join('') +
+  '<span class="similar-note">按章节归属、考点关键词与题干特征比对，仅供复习参考</span>' : '';
+
+  return '<div class="similar">' +
+    '<button class="similar-head" data-act="prac-similar">' +
+      '<span class="similar-head-left"><span class="similar-title">真题相似度</span><span class="similar-level ' + esc(top.level) + '">' + esc(top.levelText) + '</span></span>' +
+      '<span class="similar-head-right"><span class="similar-score">' + top.score + '%</span><span class="similar-arrow">' + (Ui.showSimilar ? '收起' : '展开') + '</span></span>' +
+    '</button>' +
+    '<span class="similar-summary">最接近 ' + top.year + ' 年' + esc(top.paperName) + '第 ' + top.no + ' 题（' + top.scoreWeight + ' 分）</span>' +
+    (Ui.showSimilar ? '<div class="similar-body">' + items + '</div>' : '') +
+  '</div>';
+}
+
+function renderPractice() {
+  const p = Ui.practice;
+  if (!p) return '<div class="boot">正在返回题库…</div>';
+  const q = p.list[p.index];
+  if (!q) return '<div class="boot">题目加载失败</div>';
+
+  const mode = Ui.practiceMode;
+  const done = p.answers[q.id];
+  const reveal = mode === 'recite' || !!done;
+  const picked = done ? done.picked : (Ui.pendingPick || []);
+  const answer = (q.answer || []).slice().sort((a, b) => a - b);
+  const isAns = (i) => answer.indexOf(i) >= 0;
+  const isSel = (i) => picked.indexOf(i) >= 0;
+
+  const optionsHtml = (q.options || []).map((text, i) => {
+    let state = '';
+    if (reveal) {
+      if (isAns(i)) state = 'right';
+      else if (isSel(i)) state = 'wrong';
+    } else if (isSel(i)) {
+      state = 'selected';
+    }
+    return '<button class="option ' + state + '" data-act="prac-option" data-key="' + i + '"' + (reveal ? ' disabled' : '') + '>' +
+      '<span class="letter">' + (LETTERS[i] || String(i + 1)) + '</span>' +
+      '<span class="opt-text">' + esc(text) + '</span>' +
+    '</button>';
+  }).join('');
+
+  const rightAnswerText = answer.map((i) => LETTERS[i]).join('');
+  const myAnswerText = (done ? done.picked : []).map((i) => LETTERS[i]).join('');
+  const counts = countResults(p);
+  const isFav = App.store.isFavorite(q.id);
+  const isMulti = q.type === 'multi';
+  const isLast = p.index === p.list.length - 1;
+  const inRecite = mode === 'recite';
+  const submitted = inRecite ? false : !!done;
+  const scoreUtil = App.mod.score;
+  const flash = Ui.cardFlash === q.id ? ' flash' : '';
+
+  let afterHtml = '';
+  if (submitted) {
+    afterHtml += '<div class="compare">' +
+      '<div class="compare-item"><span>正确答案</span><b class="right">' + rightAnswerText + '</b></div>' +
+      '<div class="compare-div"></div>' +
+      '<div class="compare-item"><span>你的答案</span><b class="' + (done.correct ? 'right' : 'wrong') + '">' + myAnswerText + '</b></div>' +
+      '<div class="compare-div"></div>' +
+      '<div class="compare-item"><span>本题得分</span><b class="' + (done.delta < 0 ? 'wrong' : done.delta > 0 ? 'right' : '') + flash + '">' + esc(done.text) + '</b></div>' +
+    '</div>' +
+    '<div class="score-note"><span>' + esc(done.tip) + '</span><span class="full">满分 ' + scoreUtil.fullScoreOf(q) + ' 分</span></div>';
+  }
+  if ((submitted || inRecite) && Ui.showAnalysis) {
+    afterHtml += '<div class="analysis">' +
+      '<div class="analysis-head"><span class="analysis-title">解析</span><button class="analysis-toggle" data-act="prac-analysis">收起</button></div>' +
+      '<div class="analysis-text">' + esc(q.analysis || '暂无解析') + '</div>' +
+    '</div>';
+  } else if (submitted) {
+    afterHtml += '<button class="analysis-collapsed" data-act="prac-analysis" style="width:100%">展开解析 ›</button>';
+  }
+
+  const sim = App.mod.sim.analyze(q, 3);
+  afterHtml += practiceSimilarHtml(sim);
+
+  const mainBtn = (mode === 'practice' && !done)
+    ? '<button class="tool-main" data-act="prac-submit">提交</button>'
+    : '<button class="tool-main ' + (isLast ? 'finish' : 'next') + '" data-act="prac-next">' + (isLast ? '完成' : '下一题') + '</button>';
+
+  let cardSheet = '';
+  if (Ui.showCard) {
+    const items = buildCardItems(p);
+    cardSheet = '<div class="mask" data-act="prac-card-close"></div>' +
+      '<div class="sheet" role="dialog" aria-label="答题卡">' +
+        '<div class="sheet-head"><span class="sheet-title">答题卡</span><button class="sheet-close" data-act="prac-card-close">关闭</button></div>' +
+        '<div class="sheet-legend">' +
+          '<span><i class="legend-dot ld-right"></i>答对 ' + counts.right + '</span>' +
+          '<span><i class="legend-dot ld-wrong"></i>答错 ' + counts.wrong + '</span>' +
+          '<span><i class="legend-dot ld-none"></i>未答</span>' +
+        '</div>' +
+        '<div class="card-grid">' +
+          items.map((it) => '<button class="card-cell' + (it.status === 'right' ? ' right' : it.status === 'wrong' ? ' wrong' : '') + (it.current ? ' current' : '') + '" data-act="prac-jump" data-index="' + it.index + '">' + it.no + '</button>').join('') +
+        '</div>' +
+      '</div>';
+  }
+
+  return '<div class="page no-tab full" style="padding-bottom:calc(96px + var(--safe-b) + 12px)">' +
+    '<header class="prac-nav">' +
+      '<button class="back" data-act="prac-back" aria-label="返回">‹</button>' +
+      '<div class="prac-center"><span class="prac-title">' + esc(p.title) + '</span><span class="prac-index">' + (p.index + 1) + '/' + p.list.length + '</span></div>' +
+      '<div class="mode-switch">' +
+        '<button class="mode-item' + (!inRecite ? ' on' : '') + '" data-act="prac-mode" data-mode="practice">练题</button>' +
+        '<button class="mode-item' + (inRecite ? ' on' : '') + '" data-act="prac-mode" data-mode="recite">背题</button>' +
+      '</div>' +
+    '</header>' +
+    '<div class="prac-body">' +
+      '<div class="q-head">' +
+        '<div class="q-head-left"><span class="q-type">' + esc(q.typeText) + '</span><span class="q-no">' + (p.index + 1) + '.</span></div>' +
+        '<div class="session-score' + (p.sessionScore < 0 ? ' minus' : '') + '"><span>本轮</span><b>' + esc(formatScore(p.sessionScore)) + '</b></div>' +
+      '</div>' +
+      '<div class="q-card">' +
+        '<div class="q-stem">' + renderBlocks(q.blocks) + '</div>' +
+        '<div class="options">' + optionsHtml + '</div>' +
+        (inRecite ? '<div class="recite-tip">背题模式：答案已标出，适合快速过题记忆</div>' : '') +
+      '</div>' +
+      afterHtml +
+      '<div style="height:6px"></div>' +
+    '</div>' +
+    '<div class="toolbar">' +
+      '<button class="tool-btn' + (isFav ? ' fav-on' : '') + '" data-act="prac-fav"><b>' + (isFav ? '★' : '☆') + '</b><span>收藏</span></button>' +
+      '<button class="tool-btn" data-act="prac-card"><b>▤</b><span>答题卡</span></button>' +
+      '<button class="tool-btn" data-act="prac-analysis"><b>≡</b><span>解析</span></button>' +
+      (p.index > 0 ? '<button class="tool-prev" data-act="prac-prev">上一题</button>' : '<span style="margin-left:auto"></span>') +
+      mainBtn +
+    '</div>' +
+    cardSheet +
+  '</div>';
+}
+
+function goQuestion(i) {
+  const p = Ui.practice;
+  if (!p) return;
+  p.index = i;
+  Ui.showCard = false;
+  Ui.showAnalysis = true;
+  Ui.showSimilar = false;
+  Ui.pendingPick = [];
+  Ui.cardFlash = '';
+  renderRoute();
+  window.scrollTo(0, 0);
+}
+
+function submitAnswer(selected) {
+  const p = Ui.practice;
+  if (!p) return;
+  const q = p.list[p.index];
+  const store = App.store;
+  const scoreUtil = App.mod.score;
+  const answer = (q.answer || []).slice().sort((a, b) => a - b);
+  const s = selected.slice().sort((a, b) => a - b);
+  const isCorrect = s.length === answer.length && s.every((v, i) => v === answer[i]);
+
+  const prev = store.getRecord(q.id);
+  const sc = scoreUtil.calcAnswerScore(q, isCorrect, prev);
+
+  p.answers[q.id] = { picked: s, correct: isCorrect, delta: sc.delta, text: sc.text, tip: sc.tip };
+  store.markAnswered(q.id, isCorrect);
+  store.touchToday();
+  store.addScore(sc.delta);
+  if (!isCorrect) {
+    store.addWrong(q.id, { subject: q.subject, chapter: q.chapter });
+  }
+  p.sessionScore += sc.delta;
+  Ui.pendingPick = [];
+  Ui.cardFlash = q.id;
+  renderRoute();
+  setTimeout(() => { if (Ui.cardFlash === q.id) Ui.cardFlash = ''; }, 650);
+  if (navigator.vibrate) { try { navigator.vibrate(isCorrect ? 12 : 24); } catch (e) { /* 忽略 */ } }
+}
+
+function finishPractice() {
+  const p = Ui.practice;
+  if (!p) return;
+  const counts = countResults(p);
+  const answered = counts.right + counts.wrong;
+  const params = new URLSearchParams({
+    total: String(answered),
+    correct: String(counts.right),
+    wrong: String(counts.wrong),
+    score: String(p.sessionScore),
+    title: p.title || '练习',
+  });
+  Ui.practice = null;
+  Ui.showCard = false;
+  go('#/result?' + params.toString());
+}
+
+Object.assign(Actions, {
+  async 'prac-back'() {
+    const p = Ui.practice;
+    const back = (p && p.backTo) || '#/home';
+    if (!p || Object.keys(p.answers).length === 0) {
+      Ui.practice = null;
+      go(back);
+      return;
+    }
+    const ok = await confirmModal({
+      title: '退出练习',
+      content: '已做的题目会计入进度，但不会生成本次练习报告。',
+      confirmText: '退出',
+      danger: true,
+    });
+    if (ok) {
+      Ui.practice = null;
+      go(back);
+    }
+  },
+  'prac-mode'(t) {
+    const mode = t.dataset.mode;
+    if (mode === Ui.practiceMode) return;
+    Ui.practiceMode = mode;
+    Ui.showAnalysis = true;
+    Ui.pendingPick = [];
+    renderRoute();
+  },
+  'prac-option'(t) {
+    const p = Ui.practice;
+    if (!p || Ui.practiceMode === 'recite') return;
+    const q = p.list[p.index];
+    if (p.answers[q.id]) return;
+    const key = Number(t.dataset.key);
+    if (q.type === 'multi') {
+      const next = (Ui.pendingPick || []).slice();
+      const pos = next.indexOf(key);
+      if (pos >= 0) next.splice(pos, 1);
+      else next.push(key);
+      next.sort((a, b) => a - b);
+      Ui.pendingPick = next;
+      renderRoute();
+      return;
+    }
+    submitAnswer([key]);
+  },
+  'prac-submit'() {
+    const p = Ui.practice;
+    if (!p || p.answers[p.list[p.index].id]) return;
+    if (!(Ui.pendingPick || []).length) {
+      showToast('请先选择答案');
+      return;
+    }
+    submitAnswer(Ui.pendingPick.slice());
+  },
+  'prac-next'() {
+    const p = Ui.practice;
+    if (!p) return;
+    if (p.index + 1 >= p.list.length) {
+      if (Ui.practiceMode === 'recite') {
+        showToast('已看完本章');
+        Ui.practice = null;
+        go('#/home');
+        return;
+      }
+      finishPractice();
+      return;
+    }
+    goQuestion(p.index + 1);
+  },
+  'prac-prev'() {
+    const p = Ui.practice;
+    if (!p || p.index === 0) return;
+    goQuestion(p.index - 1);
+  },
+  'prac-fav'() {
+    const p = Ui.practice;
+    if (!p) return;
+    const q = p.list[p.index];
+    const res = App.store.toggleFavorite(q.id, { subject: q.subject, chapter: q.chapter });
+    if (res.error) { showToast('操作失败，请重试'); return; }
+    showToast(res.data.added ? '已收藏' : '已取消收藏');
+    renderRoute();
+  },
+  'prac-card'() { Ui.showCard = true; Ui.cardFlash = ''; renderRoute(); },
+  'prac-card-close'() { Ui.showCard = false; renderRoute(); },
+  'prac-jump'(t) { goQuestion(Number(t.dataset.index) || 0); },
+  'prac-analysis'() { Ui.showAnalysis = !Ui.showAnalysis; renderRoute(); },
+  'prac-similar'() { Ui.showSimilar = !Ui.showSimilar; renderRoute(); },
+});
+
+Views.practice = { render: renderPractice };
+
+/* ---- src/views-result.js ---- */
+/* ===== views-result.js：答题报告 ===== */
+
+function renderResult(params) {
+  const total = Math.max(0, Number(params.total) || 0);
+  const correct = Math.max(0, Number(params.correct) || 0);
+  const wrong = params.wrong !== undefined ? Math.max(0, Number(params.wrong) || 0) : Math.max(0, total - correct);
+  const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+  const title = params.title || '章节练习';
+  const sessionScore = Number(params.score) || 0;
+
+  let level = '待加强';
+  let comment = '这些题对应的考点值得再回看一遍解析。';
+  if (accuracy >= 90) {
+    level = '非常稳';
+    comment = '这个正确率放到考场上很稳，保持手感就行。';
+  } else if (accuracy >= 75) {
+    level = '较扎实';
+    comment = '基础没问题，把错题吃透再冲一波。';
+  } else if (accuracy >= 60) {
+    level = '刚及格';
+    comment = '错题对应的知识点要逐个补，别急着开新章节。';
+  }
+
+  const store = App.store;
+  const todayDone = store.getTodayDone();
+  const stats = store.getStats().data;
+  const goal = stats.dailyGoal || 20;
+  const goalPercent = Math.min(100, Math.round((todayDone / goal) * 100));
+  const remain = todayDone >= goal ? 0 : goal - todayDone;
+  const wrongCount = store.getWrongList().data.length;
+  const scoreSum = store.getScoreSummary();
+  const rank = App.mod.score.rankOf(scoreSum.total);
+  const sessionScoreText = formatScore(sessionScore);
+  const avgScore = total ? Math.round((sessionScore / total) * 10) / 10 : 0;
+
+  return '<div class="page full">' +
+    '<header class="topbar">' +
+      '<button class="back" data-act="result-home" aria-label="返回题库">‹</button>' +
+      '<div class="t-title">答题报告</div>' +
+      '<span class="t-pad"></span>' +
+    '</header>' +
+    '<section class="result-head" style="padding-top:2px">' +
+      '<span class="result-sub">' + esc(title) + '</span>' +
+      '<div class="score-row"><div class="big"><b>' + accuracy + '</b><i>%</i></div><span>正确率</span></div>' +
+      '<div class="stat-row">' +
+        '<div class="stat"><b>' + total + '</b><span>试题</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b class="green">' + correct + '</b><span>答对</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b class="red">' + wrong + '</b><span>答错</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b class="' + (sessionScore < 0 ? 'red' : 'blue') + '">' + esc(sessionScoreText) + '</b><span>本轮得分</span></div>' +
+      '</div>' +
+    '</section>' +
+    '<div class="result-body">' +
+      '<div class="card">' +
+        '<div class="level-head"><span class="level-tag">' + esc(level) + '</span><span class="level-rate">' + accuracy + '% · 本次</span></div>' +
+        '<div class="level-comment">' + esc(comment) + '</div>' +
+        '<div class="rate-bar"><i style="width:' + accuracy + '%"></i></div>' +
+        '<div class="rate-scale"><span>0%</span><span>50%</span><span>100%</span></div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="score-head"><span class="score-title">累计得分</span><span class="rank-chip">' + esc(rank.name) + '</span></div>' +
+        '<div class="score-main"><b>' + scoreSum.total + '</b><i>分</i><span>本轮平均每题 ' + avgScore + ' 分</span></div>' +
+        '<div class="rank-bar"><i style="width:' + rank.progress + '%"></i></div>' +
+        '<span class="rank-tip">' + (rank.next ? '还差 ' + rank.remain + ' 分升到「' + esc(rank.next) + '」' : '已达最高段位') + '</span>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="today-head"><b>今日已练</b><span class="today-num">' + todayDone + ' / ' + goal + ' 题</span></div>' +
+        '<div class="today-bar"><i style="width:' + goalPercent + '%"></i></div>' +
+        '<span class="today-tip">' + (remain > 0 ? '再刷 ' + remain + ' 题就完成今日目标' : '今日目标已达成，可以收工了') + '</span>' +
+      '</div>' +
+    '</div>' +
+    '<div class="result-actions">' +
+      '<button class="btn" data-act="result-home">再练一组</button>' +
+      '<div class="row">' +
+        '<button class="btn ghost" data-act="result-wrong">错题集（' + wrongCount + '）</button>' +
+        '<button class="btn ghost" data-act="result-home">返回题库</button>' +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+Object.assign(Actions, {
+  'result-home'() { go('#/home'); },
+  'result-wrong'() { go('#/wrong'); },
+});
+
+Views.result = { render: renderResult };
+
+/* ---- src/views-wrong.js ---- */
+/* ===== views-wrong.js：错题集（按章节整理；同题连答对 2 次自动移出） ===== */
+
+function buildWrongGroups() {
+  const Q = App.mod.Q;
+  const records = App.store.getWrongList().data || [];
+  const buckets = {};
+  records.forEach((rec) => {
+    const item = Q.getById(rec.id);
+    if (!item) return;
+    if (!buckets[item.chapter]) buckets[item.chapter] = [];
+    buckets[item.chapter].push({
+      id: item.id,
+      question: item,
+      count: rec.count || 1,
+      optionsView: (item.options || []).map((text, i) => ({
+        letter: LETTERS[i] || String(i + 1),
+        text: text,
+        isAnswer: (item.answer || []).indexOf(i) >= 0,
+      })),
+    });
+  });
+  const groups = [];
+  Q.CHAPTERS.forEach((c) => {
+    const list = buckets[c.key];
+    if (!list || !list.length) return;
+    groups.push({
+      key: c.key,
+      name: c.name,
+      tag: c.tag,
+      subjectName: subjectShort(c.subject),
+      count: list.length,
+      items: list,
+    });
+  });
+  return groups;
+}
+
+function renderWrong() {
+  const groups = buildWrongGroups();
+  const total = groups.reduce((sum, g) => sum + g.count, 0);
+
+  const head = '<div class="sub-head">' +
+    '<div class="sh-row"><h1 class="sh-title">错题集</h1><span class="sh-rule">同题连答对 2 次自动移出</span></div>' +
+    '<span class="sh-sub">共 ' + total + ' 道错题，按章节整理</span>' +
+  '</div>';
+
+  if (!total) {
+    return '<div class="page">' + head +
+      '<div class="state-card">' +
+        '<div class="state-mark">✓</div>' +
+        '<div class="state-title">错题集是空的</div>' +
+        '<div class="state-desc">做错的题会自动收进这里，答对两次就自动出库。</div>' +
+        '<button class="btn" data-act="wrong-go-practice">去刷题</button>' +
+      '</div>' +
+    '</div>' + tabbar('wrong');
+  }
+
+  const groupsHtml = groups.map((g) => {
+    const expanded = Ui.wrongExpanded === g.key;
+    const detail = expanded ? '<div class="detail">' + g.items.map((it) => (
+      '<div class="detail-item">' +
+        '<div class="detail-stem">' + renderBlocks(it.question.blocks, 'small') + '</div>' +
+        '<div class="detail-options">' + it.optionsView.map((o) => (
+          '<div class="detail-option' + (o.isAnswer ? ' ans' : '') + '"><span class="dl">' + esc(o.letter) + '</span><span>' + esc(o.text) + '</span></div>'
+        )).join('') + '</div>' +
+        '<div class="detail-analysis">' + esc(it.question.analysis || '暂无解析') + '</div>' +
+        '<div class="detail-foot"><span class="detail-times">错 ' + it.count + ' 次</span><button class="detail-remove" data-act="wrong-remove" data-id="' + esc(it.id) + '">移出</button></div>' +
+      '</div>'
+    )).join('') + '</div>' : '';
+
+    return '<div class="group">' +
+      '<div class="group-row">' +
+        '<div class="group-main">' +
+          '<div class="group-name">' + esc(g.name) + '</div>' +
+          '<div class="group-meta"><span class="chip chip-gray">' + esc(g.subjectName) + '</span><span>共 ' + g.count + ' 道</span></div>' +
+        '</div>' +
+        '<div class="group-actions">' +
+          '<button class="mini-btn ghost" data-act="wrong-view" data-key="' + esc(g.key) + '">' + (expanded ? '收起' : '查看错题') + '</button>' +
+          '<button class="mini-btn" data-act="wrong-redo" data-key="' + esc(g.key) + '">重练</button>' +
+        '</div>' +
+      '</div>' +
+      detail +
+    '</div>';
+  }).join('');
+
+  return '<div class="page">' + head +
+    '<div class="list-wrap">' +
+      '<div class="all-card">' +
+        '<div><div class="t">全部错题</div><div class="c">共 ' + total + ' 道</div></div>' +
+        '<button class="mini-btn" data-act="wrong-redo-all">重练错题</button>' +
+      '</div>' +
+      groupsHtml +
+      '<div class="foot-actions"><button class="foot-clear" data-act="wrong-clear">清空错题集</button></div>' +
+    '</div>' +
+  '</div>' + tabbar('wrong');
+}
+
+Object.assign(Actions, {
+  'wrong-go-practice'() { go('#/home'); },
+  'wrong-view'(t) {
+    const key = t.dataset.key;
+    Ui.wrongExpanded = Ui.wrongExpanded === key ? '' : key;
+    renderRoute();
+  },
+  'wrong-redo'(t) {
+    const g = buildWrongGroups().filter((x) => x.key === t.dataset.key)[0];
+    if (!g) return;
+    const list = g.items.map((it) => it.question);
+    startPractice({ title: g.name + ' · 重练', subtitle: list.length + ' 题', list: list, mode: 'wrong', backTo: '#/wrong' });
+  },
+  'wrong-redo-all'() {
+    const groups = buildWrongGroups();
+    const all = [];
+    groups.forEach((g) => g.items.forEach((it) => all.push(it.question)));
+    if (!all.length) { showToast('暂无可练题目'); return; }
+    startPractice({ title: '全部错题 · 重练', subtitle: all.length + ' 题', list: all, mode: 'wrong', backTo: '#/wrong' });
+  },
+  async 'wrong-remove'(t) {
+    const id = t.dataset.id;
+    const ok = await confirmModal({ title: '移出错题集', content: '移出后该题的错题记录将被清除。', confirmText: '移出', danger: true });
+    if (!ok) return;
+    const r = App.store.removeWrong(id);
+    if (r.error) { showToast('操作失败'); return; }
+    showToast('已移出');
+    renderRoute();
+  },
+  async 'wrong-clear'() {
+    const groups = buildWrongGroups();
+    const total = groups.reduce((sum, g) => sum + g.count, 0);
+    if (!total) return;
+    const ok = await confirmModal({ title: '清空错题集', content: '将删除全部 ' + total + ' 道错题记录，且不可恢复。', confirmText: '清空', danger: true });
+    if (!ok) return;
+    App.store.clearWrong();
+    Ui.wrongExpanded = '';
+    renderRoute();
+  },
+});
+
+Views.wrong = { render: renderWrong };
+
+/* ---- src/views-favorite.js ---- */
+/* ===== views-favorite.js：我的收藏 ===== */
+
+function buildFavoriteList() {
+  const Q = App.mod.Q;
+  const records = App.store.getFavoriteList().data || [];
+  return records.map((rec) => {
+    const item = Q.getById(rec.id);
+    if (!item) return null;
+    return {
+      id: item.id,
+      question: item,
+      chapterName: chapterName(item.chapter),
+      subjectName: subjectShort(item.subject),
+      answerLetters: (item.answer || []).map((i) => LETTERS[i]).join(''),
+      optionsView: (item.options || []).map((text, i) => ({
+        letter: LETTERS[i] || String(i + 1),
+        text: text,
+        isAnswer: (item.answer || []).indexOf(i) >= 0,
+      })),
+    };
+  }).filter(Boolean);
+}
+
+function renderFavorite() {
+  const list = buildFavoriteList();
+  const head = topbar('我的收藏', { backAct: 'fav-back' });
+
+  if (!list.length) {
+    return '<div class="page full">' + head +
+      '<div class="state-card">' +
+        '<div class="state-mark" style="background:var(--amber-soft);color:var(--amber)">☆</div>' +
+        '<div class="state-title">还没有收藏</div>' +
+        '<div class="state-desc">刷题时点底部的星标，题目就会出现在这里。</div>' +
+        '<button class="btn" data-act="fav-go-practice">去刷题</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  const itemsHtml = list.map((it) => {
+    const expanded = Ui.favExpanded === it.id;
+    const detail = expanded ? '<div class="fav-detail">' +
+      '<div class="detail-options">' + it.optionsView.map((o) => (
+        '<div class="detail-option' + (o.isAnswer ? ' ans' : '') + '"><span class="dl">' + esc(o.letter) + '</span><span>' + esc(o.text) + '</span></div>'
+      )).join('') + '</div>' +
+      '<div class="detail-analysis">' + esc(it.question.analysis || '暂无解析') + '</div>' +
+      '<div class="detail-foot"><span></span><button class="detail-remove" data-act="fav-remove" data-id="' + esc(it.id) + '">取消收藏</button></div>' +
+    '</div>' : '';
+
+    return '<div class="fav-item">' +
+      '<div class="fav-head">' +
+        '<div class="fav-meta"><span class="chip chip-gray">' + esc(it.subjectName) + '</span><span class="fav-chapter">' + esc(it.chapterName) + '</span></div>' +
+        '<button class="fav-toggle" data-act="fav-toggle" data-id="' + esc(it.id) + '">' + (expanded ? '收起' : '展开') + '</button>' +
+      '</div>' +
+      '<div class="fav-stem">' + renderBlocks(it.question.blocks, 'small') + '</div>' +
+      '<div class="fav-foot"><span>答案 <b class="fav-answer">' + esc(it.answerLetters) + '</b></span></div>' +
+      detail +
+    '</div>';
+  }).join('');
+
+  return '<div class="page full">' + head +
+    '<div class="sub-head" style="padding-top:0"><span class="sh-sub">共 ' + list.length + ' 道 · 重点题标星后集中在这里，复习时优先看</span></div>' +
+    '<div class="list-wrap">' + itemsHtml + '</div>' +
+    '<div style="padding:14px 14px 0"><button class="btn" data-act="fav-practice">练习收藏的 ' + list.length + ' 道题</button></div>' +
+  '</div>';
+}
+
+Object.assign(Actions, {
+  'fav-back'() { go('#/home'); },
+  'fav-go-practice'() { go('#/home'); },
+  'fav-toggle'(t) {
+    const id = t.dataset.id;
+    Ui.favExpanded = Ui.favExpanded === id ? '' : id;
+    renderRoute();
+  },
+  'fav-remove'(t) {
+    const r = App.store.toggleFavorite(t.dataset.id);
+    if (r.error) { showToast('操作失败'); return; }
+    showToast('已取消收藏');
+    Ui.favExpanded = '';
+    renderRoute();
+  },
+  'fav-practice'() {
+    const list = buildFavoriteList().map((it) => it.question);
+    if (!list.length) { showToast('暂无可练题目'); return; }
+    startPractice({ title: '收藏夹练习', subtitle: list.length + ' 题', list: list, mode: 'favorite', backTo: '#/favorite' });
+  },
+});
+
+Views.favorite = { render: renderFavorite };
+
+/* ---- src/views-profile.js ---- */
+/* ===== views-profile.js：我的（六维能力图谱、近 7 天、目标、备份、退出） ===== */
+
+const RADAR_START = -90;
+const RADAR_STEP = 60;
+const RADAR_RINGS = 4;
+
+function buildProfileData() {
+  const Q = App.mod.Q;
+  const store = App.store;
+  const sum = store.getSummary();
+  const stats = store.getStats().data;
+  const goal = stats.dailyGoal || 20;
+  const todayDone = store.getTodayDone();
+  const wrongCount = store.getWrongList().data.length;
+  const favCount = store.getFavoriteList().data.length;
+  const todayScore = store.getScoreSummary().today;
+  const radar = Q.calcAbility(sum.records);
+  const scoreSum = store.getScoreSummary();
+  const rank = App.mod.score.rankOf(scoreSum.total);
+
+  // 只在该维度有足够样本时才参与「最稳 / 待补」的评选
+  const MIN_SAMPLE = 3;
+  const touched = radar.filter((r) => (r.done || 0) >= MIN_SAMPLE);
+  let strongest = null;
+  let weakest = null;
+  touched.forEach((r) => {
+    if (!strongest || r.value > strongest.value) strongest = r;
+    if (!weakest || r.value < weakest.value) weakest = r;
+  });
+
+  return {
+    sum: sum,
+    total: Q.QUESTIONS.length,
+    streakDays: stats.streakDays || 0,
+    todayDone: todayDone,
+    dailyGoal: goal,
+    goalPercent: Math.min(100, Math.round((todayDone / goal) * 100)),
+    wrongCount: wrongCount,
+    favCount: favCount,
+    todayScore: todayScore,
+    radar: radar,
+    scoreSum: scoreSum,
+    rank: rank,
+    strongest: touched.length >= 2 ? strongest : null,
+    weakest: touched.length >= 2 && weakest && strongest && weakest.key !== strongest.key ? weakest : null,
+    week: store.getWeekSeries(),
+    scanCount: store.getScanList().data.length,
+  };
+}
+
+function buildRadarLabels(radar) {
+  return radar.map((axis, i) => {
+    const rad = ((RADAR_START + i * RADAR_STEP) * Math.PI) / 180;
+    return {
+      key: axis.key,
+      name: axis.name,
+      text: axis.empty ? '—' : String(axis.value),
+      empty: !!axis.empty,
+      left: (50 + Math.cos(rad) * 43).toFixed(1),
+      top: (50 + Math.sin(rad) * 43).toFixed(1),
+    };
+  });
+}
+
+/** 在 canvas 上画六维雷达图（与小程序 profile.js 同一套几何与配色） */
+function drawRadar() {
+  const wrap = document.getElementById('radar-wrap');
+  const canvas = document.getElementById('radar-canvas');
+  if (!wrap || !canvas || !App.mod) return;
+  const w = wrap.clientWidth || 300;
+  const h = w;
+  const dpr = Math.min(3, window.devicePixelRatio || 1);
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(h * dpr);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  const radar = App.mod.Q.calcAbility(App.store.getSummary().records);
+  if (!radar || !radar.length) return;
+  const cx = w / 2;
+  const cy = h / 2;
+  const R = Math.min(w, h) * 0.34;
+  const n = radar.length;
+  const pointAt = (index, ratio) => {
+    const rad = ((RADAR_START + index * RADAR_STEP) * Math.PI) / 180;
+    return { x: cx + Math.cos(rad) * R * ratio, y: cy + Math.sin(rad) * R * ratio };
+  };
+
+  ctx.clearRect(0, 0, w, h);
+  for (let ring = 1; ring <= RADAR_RINGS; ring += 1) {
+    const ratio = ring / RADAR_RINGS;
+    ctx.beginPath();
+    for (let i = 0; i < n; i += 1) {
+      const p = pointAt(i, ratio);
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = ring === RADAR_RINGS ? '#dbe1ee' : '#edf0f7';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  for (let i = 0; i < n; i += 1) {
+    const p = pointAt(i, 1);
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(p.x, p.y);
+    ctx.strokeStyle = '#eef1f7';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+  ctx.beginPath();
+  for (let i = 0; i < n; i += 1) {
+    const ratio = Math.max(0.02, Math.min(1, (radar[i].value || 0) / 100));
+    const p = pointAt(i, ratio);
+    if (i === 0) ctx.moveTo(p.x, p.y);
+    else ctx.lineTo(p.x, p.y);
+  }
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(43, 74, 203, 0.16)';
+  ctx.fill();
+  ctx.strokeStyle = '#2b4acb';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  for (let i = 0; i < n; i += 1) {
+    const ratio = Math.max(0.02, Math.min(1, (radar[i].value || 0) / 100));
+    const p = pointAt(i, ratio);
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.strokeStyle = '#2b4acb';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+}
+
+function renderProfile() {
+  const d = buildProfileData();
+  const labels = buildRadarLabels(d.radar);
+  const todayScoreText = formatScore(d.todayScore);
+
+  const weekHtml = d.week.map((w) => {
+    const barH = w.value > 0 ? Math.max(10, w.percent) : 3;
+    return '<div class="chart-col">' +
+      '<div class="chart-wrap"><div class="chart-bar' + (w.value > 0 ? ' on' : '') + '" style="height:' + barH + '%"></div></div>' +
+      '<span class="chart-value">' + w.value + '</span>' +
+      '<span class="chart-label">' + esc(w.label) + '</span>' +
+    '</div>';
+  }).join('');
+
+  const menuBtn = (act, label, desc, extra) => (
+    '<button class="menu-item" data-act="' + esc(act) + '"' + (extra || '') + '>' +
+      '<span>' + esc(label) + '</span>' +
+      '<span class="menu-right">' + esc(desc) + '<span class="menu-arrow">›</span></span>' +
+    '</button>'
+  );
+
+  return '<div class="page">' +
+    '<section class="hero">' +
+      '<div class="user-row">' +
+        '<div class="avatar" aria-hidden="true">∫</div>' +
+        '<div class="user-info">' +
+          '<div class="user-name">' + esc(App.user) + '</div>' +
+          '<span class="user-desc">坚持第 ' + d.streakDays + ' 天 · 已刷 ' + d.sum.done + ' / ' + d.total + ' 题</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="stat-row">' +
+        '<div class="stat"><b>' + d.sum.done + '</b><span>已做</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b>' + d.sum.rate + '%</b><span>正确率</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b>' + d.wrongCount + '</b><span>错题</span></div><div class="stat-div"></div>' +
+        '<div class="stat"><b>' + d.favCount + '</b><span>收藏</span></div>' +
+      '</div>' +
+    '</section>' +
+
+    '<div class="profile-body">' +
+      '<div class="card today-card">' +
+        '<div class="today-head"><span class="today-title">今日目标</span><span class="today-num">' + d.todayDone + ' / ' + d.dailyGoal + ' 题</span></div>' +
+        '<div class="today-bar"><i style="width:' + d.goalPercent + '%"></i></div>' +
+        '<span class="today-tip">今日得分 ' + esc(todayScoreText) + ' 分 · 点下方「每日刷题目标」可调整</span>' +
+      '</div>' +
+
+      '<div class="card radar-card">' +
+        '<div class="radar-head"><span class="radar-title">能力图谱</span><button class="radar-rule" data-act="profile-rules">算法</button></div>' +
+        '<div class="radar-wrap" id="radar-wrap">' +
+          '<canvas id="radar-canvas" aria-label="六维能力雷达图"></canvas>' +
+          labels.map((l) => (
+            '<div class="radar-label" style="left:' + l.left + '%;top:' + l.top + '%">' +
+              '<span class="n">' + esc(l.name) + '</span>' +
+              '<span class="v' + (l.empty ? ' empty' : '') + '">' + esc(l.text) + '</span>' +
+            '</div>'
+          )).join('') +
+        '</div>' +
+        '<div class="radar-foot">' +
+          '<span class="radar-tip">' + (d.sum.done === 0 ? '先刷几道题，六个维度会跟着你的对错表现长出来' : '按刷题记录实时估算，点右上角「算法」看口径') + '</span>' +
+          (d.strongest ? '<div class="radar-tags">' +
+            '<span class="radar-tag best">最稳 · ' + esc(d.strongest.name) + ' ' + d.strongest.value + '</span>' +
+            (d.weakest ? '<span class="radar-tag weak">待补 · ' + esc(d.weakest.name) + ' ' + d.weakest.value + '</span>' : '') +
+          '</div>' : '') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="card">' +
+        '<span class="week-title">近 7 天练习</span>' +
+        '<div class="chart">' + weekHtml + '</div>' +
+      '</div>' +
+
+      '<div class="menu">' +
+        menuBtn('tab', '我的错题集', d.wrongCount + ' 道', ' data-href="#/wrong"') +
+        menuBtn('profile-fav', '我的收藏', d.favCount + ' 道') +
+        menuBtn('profile-scan', '我的扫描件', d.scanCount ? d.scanCount + ' 张' : '拍照扫题') +
+        menuBtn('profile-goal', '每日刷题目标', d.dailyGoal + ' 题 / 天') +
+      '</div>' +
+
+      '<div class="menu">' +
+        menuBtn('profile-export', '导出学习数据', 'JSON 备份') +
+        menuBtn('profile-import', '导入学习数据', '从备份恢复') +
+        menuBtn('profile-reset', '清空做题记录', '可二刷三刷') +
+        menuBtn('profile-about', '关于', 'v1.0.0') +
+        menuBtn('profile-logout', '退出登录', '换账号') +
+      '</div>' +
+
+      '<div class="profile-foot">数据保存在本机浏览器 · 换设备不同步（可在上方导出备份）</div>' +
+    '</div>' +
+  '</div>' + tabbar('profile');
+}
+
+Object.assign(Actions, {
+  'profile-fav'() { go('#/favorite'); },
+  'profile-scan'() { go('#/scan'); },
+  async 'profile-goal'() {
+    const current = String(App.store.getStats().data.dailyGoal || 20);
+    const v = await optionSheet({
+      title: '每日刷题目标',
+      options: [10, 20, 30, 50].map((n) => ({ value: String(n), label: n + ' 题 / 天' })),
+      current: current,
+    });
+    if (!v) return;
+    const r = App.store.setDailyGoal(Number(v));
+    if (r.error) { showToast('设置失败'); return; }
+    showToast('已设为 ' + v + ' 题');
+    renderRoute();
+  },
+  'profile-rules'() {
+    const rules = App.mod.Q.RADAR_RULES || [];
+    const body = rules.map((r, i) => '<div style="margin:5px 0">' + (i + 1) + '. ' + esc(r.name) + '：' + esc(r.desc) + '</div>').join('');
+    infoModal({ title: '能力值怎么算', bodyHtml: body, buttonText: '知道了' });
+  },
+  async 'profile-reset'() {
+    const ok = await confirmModal({
+      title: '清空做题记录',
+      content: '章节进度、正确率和打卡记录会归零，错题集与收藏保留。',
+      confirmText: '清空',
+      danger: true,
+    });
+    if (!ok) return;
+    const r = App.store.clearRecords();
+    if (r.error) { showToast('清空失败'); return; }
+    showToast('已清空');
+    renderRoute();
+  },
+  'profile-about'() {
+    infoModal({
+      title: '关于黎曼考研刷题',
+      center: true,
+      bodyHtml: '<div>考研数学刷题工具，覆盖高等数学、线性代数、概率统计三大科目，共 ' + App.mod.Q.QUESTIONS.length + ' 道题。</div><div style="margin-top:8px">每道题都标注与历年真题的相似度（按章节、考点和题干比对）；错题自动收，同题连答对 2 次自动移出；六维能力图谱跟着刷题记录实时更新。</div><div style="margin-top:8px;color:var(--ink3);font-size:12.5px">所有刷题数据保存在本机浏览器，不上传服务器。</div>',
+      buttonText: '知道了',
+    });
+  },
+  'profile-export'() {
+    const data = App.store.exportAll();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'riemann-progress-' + App.user + '-' + App.store.todayKey() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    showToast('已导出备份文件');
+  },
+  'profile-import'() {
+    const input = document.getElementById('import-file');
+    if (input) { input.value = ''; input.click(); }
+  },
+  async 'profile-logout'() {
+    const ok = await confirmModal({ title: '退出登录', content: '退出后需要重新输入用户名和密码登录；本机进度会保留。', confirmText: '退出登录', danger: true });
+    if (!ok) return;
+    try {
+      await api('/brush/api/logout', { method: 'POST', body: JSON.stringify({}) });
+    } catch (e) { /* 网络异常也照常回登录页 */ }
+    location.href = '/brush/';
+  },
+});
+
+Views.profile = {
+  render: renderProfile,
+  mount() {
+    requestAnimationFrame(() => drawRadar());
+  },
+};
+
+/* ---- src/views-scan.js ---- */
+/* ===== views-scan.js：扫描做题（选图 → 增强 / 黑白 → 保存到我的扫描，全部在本机处理） ===== */
+
+const SCAN_MAX_EDGE = 1600;
+const SCAN_SAVE_EDGE = 1280;
+const SCAN_MODES = [
+  { key: 'original', name: '原图' },
+  { key: 'enhance', name: '增强' },
+  { key: 'binary', name: '黑白' },
+];
+
+function renderScan() {
+  const s = Ui.scan;
+  const scans = App.store.getScanList().data || [];
+  const head = topbar('扫描做题', { backAct: 'scan-back' });
+
+  const stageHtml = s.hasImage
+    ? '<div class="scan-stage" id="scan-stage"></div>' +
+      '<div class="scan-modes">' + SCAN_MODES.map((m) => (
+        '<button class="scan-mode' + (s.mode === m.key ? ' on' : '') + '" data-act="scan-mode" data-mode="' + m.key + '">' + m.name + '</button>'
+      )).join('') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:12px">' +
+        '<button class="btn ghost" data-act="scan-replace">换一张</button>' +
+        '<button class="btn green" data-act="scan-save"' + (s.busy ? ' disabled' : '') + '>' + (s.busy ? '正在处理…' : '保存到我的扫描') + '</button>' +
+      '</div>'
+    : '<button class="btn" data-act="scan-choose" style="margin-top:14px">拍照 / 选择图片</button>';
+
+  const scansHtml = scans.length
+    ? '<div class="scan-list">' + scans.map((sc) => (
+        '<div class="scan-thumb">' +
+          '<img src="' + esc(sc.dataUrl) + '" alt="扫描件" data-act="scan-view" data-id="' + esc(sc.id) + '">' +
+          '<div class="cap"><b>' + esc(MODE_NAMES[sc.mode] || '增强') + '</b><span>' + esc(formatDateTime(sc.createdAt)) + '</span></div>' +
+        '</div>'
+      )).join('') + '</div>'
+    : '<div class="muted" style="font-size:12.5px;margin-top:8px;line-height:1.7">还没有扫描件。保存后的图片会出现在这里，点击可放大预览或删除。</div>';
+
+  return '<div class="page full">' + head +
+    '<div class="scan-wrap">' +
+      '<div class="card">' +
+        '<p class="scan-tip">拍照或从相册选一张纸质题：增强会自动去灰底、去阴影，黑白会转成清晰的黑白稿。图片只在本机处理并保存在当前浏览器里，不上传服务器。</p>' +
+        stageHtml +
+      '</div>' +
+      '<div class="card">' +
+        '<div style="display:flex;align-items:center;justify-content:space-between">' +
+          '<span class="sec-title" style="font-size:15px">我的扫描</span>' +
+          '<span class="muted" style="font-size:12px">共 ' + scans.length + ' 张</span>' +
+        '</div>' +
+        scansHtml +
+      '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+function renderScanCanvas(mode) {
+  const s = Ui.scan;
+  if (!s.ctx || !s.original) return;
+  if (mode === 'original') {
+    s.ctx.putImageData(s.original, 0, 0);
+    return;
+  }
+  // 传副本给图像算法，原始像素保留用于再次切换处理方式
+  const gray = new Uint8ClampedArray(s.original.data);
+  const processed = App.mod.img.processRGBA(gray, mode);
+  const out = new ImageData(processed, s.bitmapW, s.bitmapH);
+  s.ctx.putImageData(out, 0, 0);
+}
+
+function setupScanCanvas(img) {
+  const s = Ui.scan;
+  const natW = img.naturalWidth || img.width || 1;
+  const natH = img.naturalHeight || img.height || 1;
+  const scale = Math.min(1, SCAN_MAX_EDGE / Math.max(natW, natH));
+  const bw = Math.max(1, Math.round(natW * scale));
+  const bh = Math.max(1, Math.round(natH * scale));
+  const canvas = document.createElement('canvas');
+  canvas.width = bw;
+  canvas.height = bh;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  if (!ctx) {
+    s.busy = false;
+    showToast('当前浏览器不支持图片处理');
+    renderRoute();
+    return;
+  }
+  ctx.drawImage(img, 0, 0, bw, bh);
+  let original;
+  try {
+    original = ctx.getImageData(0, 0, bw, bh);
+  } catch (e) {
+    s.busy = false;
+    showToast('图片处理失败，请换一张');
+    renderRoute();
+    return;
+  }
+  s.canvas = canvas;
+  s.ctx = ctx;
+  s.original = original;
+  s.bitmapW = bw;
+  s.bitmapH = bh;
+  s.hasImage = true;
+  s.mode = 'enhance';
+  s.busy = false;
+  renderScanCanvas('enhance');
+  renderRoute();
+}
+
+function loadScanImage(file) {
+  if (!file || !/^image\//.test(file.type || '')) {
+    showToast('请选择图片文件');
+    return;
+  }
+  Ui.scan.busy = true;
+  renderRoute();
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+  img.onload = () => {
+    URL.revokeObjectURL(url);
+    setupScanCanvas(img);
+  };
+  img.onerror = () => {
+    URL.revokeObjectURL(url);
+    Ui.scan.busy = false;
+    showToast('图片读取失败，请换一张');
+    renderRoute();
+  };
+  img.src = url;
+}
+
+function onScanFile(ev) {
+  const input = ev.target;
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (file) loadScanImage(file);
+}
+
+Object.assign(Actions, {
+  'scan-back'() { go('#/home'); },
+  'scan-choose'() {
+    const input = document.getElementById('scan-file');
+    if (input) { input.value = ''; input.click(); }
+  },
+  'scan-replace'() {
+    const input = document.getElementById('scan-file');
+    if (input) { input.value = ''; input.click(); }
+  },
+  'scan-mode'(t) {
+    const s = Ui.scan;
+    const mode = t.dataset.mode;
+    if (!s.hasImage || s.mode === mode) return;
+    s.mode = mode;
+    renderScanCanvas(mode);
+    renderRoute();
+  },
+  'scan-save'() {
+    const s = Ui.scan;
+    if (s.busy || !s.hasImage || !s.canvas) return;
+    s.busy = true;
+    renderRoute();
+    // 另存一份不超过 SCAN_SAVE_EDGE 的 JPEG，避免本地存储爆掉
+    try {
+      const maxEdge = Math.max(s.bitmapW, s.bitmapH);
+      const scale = Math.min(1, SCAN_SAVE_EDGE / maxEdge);
+      const sw = Math.max(1, Math.round(s.bitmapW * scale));
+      const sh = Math.max(1, Math.round(s.bitmapH * scale));
+      const out = document.createElement('canvas');
+      out.width = sw;
+      out.height = sh;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#ffffff';
+      octx.fillRect(0, 0, sw, sh);
+      octx.drawImage(s.canvas, 0, 0, s.bitmapW, s.bitmapH, 0, 0, sw, sh);
+      const dataUrl = out.toDataURL('image/jpeg', 0.82);
+      const r = App.store.addScan({ dataUrl: dataUrl, mode: s.mode, width: sw, height: sh });
+      s.busy = false;
+      if (r.error) {
+        showToast(r.error === 'STORAGE_FULL' ? '本机存储空间不足，请先删除一些扫描件' : '保存失败，请重试', 2400);
+      } else {
+        showToast('已保存到我的扫描');
+      }
+    } catch (e) {
+      s.busy = false;
+      showToast('保存失败，请重试');
+    }
+    renderRoute();
+  },
+  'scan-view'(t) {
+    const id = t.dataset.id;
+    const sc = (App.store.getScanList().data || []).filter((it) => it.id === id)[0];
+    if (!sc) return;
+    imageModal({
+      src: sc.dataUrl,
+      caption: (MODE_NAMES[sc.mode] || '增强') + ' · ' + formatDateTime(sc.createdAt) + ' · ' + sc.width + '×' + sc.height,
+      id: sc.id,
+    });
+  },
+  async 'scan-del'(t) {
+    const id = t.dataset.id;
+    modalRoot().innerHTML = '';
+    const ok = await confirmModal({ title: '删除扫描件', content: '删除后该图片将从本机移除，不可恢复。', confirmText: '删除', danger: true });
+    if (!ok) return;
+    const r = App.store.removeScan(id);
+    if (r.error) { showToast('删除失败'); return; }
+    showToast('已删除');
+    renderRoute();
+  },
+});
+
+Views.scan = {
+  render: renderScan,
+  mount() {
+    const stage = document.getElementById('scan-stage');
+    if (stage && Ui.scan.canvas) stage.appendChild(Ui.scan.canvas);
+  },
+};
+
+/* ---- src/app.js ---- */
+/* ===== app.js：启动、路由、备份导入 ===== */
+
+function parseHash() {
+  const raw = location.hash.replace(/^#\/?/, '');
+  const qIdx = raw.indexOf('?');
+  const name = (qIdx >= 0 ? raw.slice(0, qIdx) : raw) || 'home';
+  const params = {};
+  if (qIdx >= 0) {
+    new URLSearchParams(raw.slice(qIdx + 1)).forEach((v, k) => { params[k] = v; });
+  }
+  return {
+    name: Object.prototype.hasOwnProperty.call(Views, name) ? name : 'home',
+    params: params,
+  };
+}
+
+function renderRoute() {
+  const r = App.route;
+  if (r.name === 'practice' && !Ui.practice) {
+    location.hash = '#/home';
+    return;
+  }
+  const view = Views[r.name] || Views.home;
+  const root = document.getElementById('app');
+  root.innerHTML = view.render(r.params);
+  if (view.mount) view.mount(r.params);
+}
+
+function onRouteChange() {
+  App.route = parseHash();
+  renderRoute();
+  window.scrollTo(0, 0);
+}
+
+async function onImportFile(ev) {
+  const input = ev.target;
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  if (file.size > 2 * 1024 * 1024) {
+    showToast('备份文件过大');
+    return;
+  }
+  let data;
+  try {
+    data = JSON.parse(await file.text());
+  } catch (e) {
+    showToast('备份文件不是有效的 JSON');
+    return;
+  }
+  if (!data || data.app !== 'riemann-brush-web') {
+    showToast('这不是黎曼刷题的备份文件');
+    return;
+  }
+  const ok = await confirmModal({
+    title: '导入学习数据',
+    content: '导入会用备份内容覆盖当前浏览器里的做题记录、错题、收藏与得分，确定继续吗？',
+    confirmText: '覆盖导入',
+    danger: true,
+  });
+  if (!ok) return;
+  const validIds = new Set(App.mod.Q.QUESTIONS.map((q) => q.id));
+  const res = App.store.importAll(data, validIds);
+  if (res.error) {
+    showToast('备份文件内容无效');
+    return;
+  }
+  showToast('已导入：' + res.data.records + ' 题记录、' + res.data.wrong + ' 道错题');
+  renderRoute();
+}
+
+function showBootError(msg) {
+  const root = document.getElementById('app');
+  root.innerHTML = '<div class="boot-err">' + esc(msg) + '</div>';
+}
+
+async function boot() {
+  try {
+    const me = await api('/brush/api/me');
+    if (!me || !me.username) throw new Error('未登录');
+    App.user = me.username;
+  } catch (e) {
+    if (e && e.status === 401) {
+      location.href = '/brush/';
+      return;
+    }
+    showBootError('网络异常，请刷新页面重试。');
+    return;
+  }
+
+  try {
+    App.store = createWebStore('rw:' + encodeURIComponent(App.user) + ':');
+  } catch (e) {
+    showBootError('当前浏览器无法保存本地数据（可能处于无痕模式），请关闭无痕模式后重试。');
+    return;
+  }
+
+  try {
+    App.mod = {
+      Q: __require('utils/questions'),
+      bank: __require('utils/exam-bank'),
+      sim: __require('utils/similarity'),
+      score: __require('utils/score'),
+      img: __require('utils/image-proc'),
+    };
+  } catch (e) {
+    showBootError('题库加载失败，请刷新页面重试。');
+    return;
+  }
+
+  window.addEventListener('hashchange', onRouteChange);
+  window.addEventListener('resize', () => {
+    if (App.route.name === 'profile') drawRadar();
+  });
+  const scanInput = document.getElementById('scan-file');
+  if (scanInput) scanInput.addEventListener('change', onScanFile);
+  const importInput = document.getElementById('import-file');
+  if (importInput) importInput.addEventListener('change', onImportFile);
+
+  if (!location.hash) history.replaceState(null, '', '#/home');
+  onRouteChange();
+}
+
+boot();
+
+})();
+</script>
+</body>
+</html>

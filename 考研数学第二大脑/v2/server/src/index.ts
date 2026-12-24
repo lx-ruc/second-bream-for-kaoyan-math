@@ -10,6 +10,8 @@ import { authRoutes } from './routes/auth.js'
 import { adminRoutes } from './routes/admin.js'
 import { redeemRoutes } from './routes/redeem.js'
 import { pageRoutes } from './routes/pages.js'
+import { brushApiRoutes } from './routes/brush-api.js'
+import { brushPageRoutes } from './routes/brush-pages.js'
 
 const app = Fastify({ logger: true })
 
@@ -33,6 +35,9 @@ await app.register(authRoutes)
 await app.register(adminRoutes)
 await app.register(redeemRoutes)
 await app.register(pageRoutes)
+// 刷题网页版：挂在 /brush 前缀下，独立数据库与 Cookie，与公式背诵互不影响
+await app.register(brushApiRoutes, { prefix: '/brush' })
+await app.register(brushPageRoutes, { prefix: '/brush' })
 
 // 管理员 bootstrap：只在建库第一次（用户表为空）时生效
 if (countUsers() === 0) {

@@ -7,7 +7,9 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "node test/flow.mjs"
+    "test": "node test/flow.mjs",
+    "test:brush": "node test/brush-flow.mjs",
+    "test:all": "node test/flow.mjs && node test/brush-flow.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^11.7.0",
