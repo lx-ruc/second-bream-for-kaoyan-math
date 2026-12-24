@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>黎曼考研刷题 · 小程序封面 1080x1440</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+  :root{
+    --paper:#FBF7EC;
+    --grid:rgba(124,110,84,.13);
+    --ink:#171614;
+    --red:#B23A2C;
+    --red-soft:#C95748;
+    --mint:#9CE4B8;
+    --mint-soft:#BCEECF;
+    --coral:#E27E66;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1440px;overflow:hidden}
+  body{
+    position:relative;
+    background-color:var(--paper);
+    background-image:
+      linear-gradient(var(--grid) 1.5px, transparent 1.5px),
+      linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px);
+    background-size:54px 54px;
+    background-position:-1px -1px;
+    color:var(--ink);
+    font-family:'ZCOOL KuaiLe','HanziPen SC','Wawati SC',cursive;
+    -webkit-font-smoothing:antialiased;
+    filter:saturate(1.02);
+  }
+  /* 纸张轻微暖色暗角 */
+  body::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(120% 95% at 50% 45%, rgba(255,252,240,0) 58%, rgba(196,170,120,.13) 100%);
+  }
+  .stage{position:absolute;inset:0}
+  svg.deco{position:absolute;inset:0;width:1080px;height:1440px;overflow:visible}
+
+  .title{
+    position:absolute;left:0;right:0;text-align:center;
+    font-weight:400;line-height:1;white-space:nowrap;
+    letter-spacing:0;
+  }
+  .title .ch{display:inline-block; -webkit-text-stroke:5px var(--ink); paint-order:stroke fill;}
+  .t1{top:96px;font-size:196px}
+  .t1 .ch:nth-child(1){transform:rotate(-4deg) translateY(6px)}
+  .t1 .ch:nth-child(2){transform:rotate(1.5deg) translateY(-6px)}
+  .t1 .ch:nth-child(3){transform:rotate(-2deg) translateY(4px)}
+  .t1 .ch:nth-child(4){transform:rotate(3deg) translateY(-2px)}
+
+  .t2{top:338px;font-size:166px}
+  .t2 .ch:nth-child(1){transform:rotate(-2deg) translateY(4px)}
+  .t2 .ch:nth-child(2){transform:rotate(1.5deg) translateY(-4px)}
+  .t2 .ch:nth-child(3){transform:rotate(-1.5deg) translateY(2px)}
+  .t2 .ch:nth-child(4){transform:rotate(1deg) translateY(-3px)}
+  .t2 .ch:nth-child(5){transform:rotate(-2.5deg) translateY(5px)}
+
+  .red-main{
+    position:absolute;left:0;right:0;top:738px;text-align:center;
+    font-size:150px;line-height:1;color:var(--red);white-space:nowrap;
+  }
+  .red-main .ch{display:inline-block;-webkit-text-stroke:4px var(--red);paint-order:stroke fill}
+  .red-main .ch:nth-child(1){transform:rotate(-2deg) translateY(3px)}
+  .red-main .ch:nth-child(2){transform:rotate(1.5deg) translateY(-3px)}
+  .red-main .ch:nth-child(3){transform:rotate(-1deg) translateY(2px)}
+  .red-main .ch:nth-child(4){transform:rotate(2deg) translateY(-2px)}
+  .red-main .ch:nth-child(5){transform:rotate(-1.5deg) translateY(4px)}
+
+  .red-sub{
+    position:absolute;left:0;right:0;top:918px;text-align:center;
+    font-size:58px;line-height:1;color:var(--red);white-space:nowrap;
+    letter-spacing:2px;
+  }
+  .red-sub .ch{display:inline-block}
+
+  .subjects{
+    position:absolute;left:0;right:0;top:1068px;display:flex;justify-content:center;align-items:flex-start;
+    gap:0;font-size:114px;line-height:1;white-space:nowrap;
+  }
+  .subj{position:relative;display:inline-flex;padding:0 8px}
+  .subj .ch{display:inline-block}
+  .subj:nth-child(1) .ch:nth-child(1){transform:rotate(-3deg)}
+  .subj:nth-child(1) .ch:nth-child(2){transform:rotate(2deg) translateY(-2px)}
+  .subj:nth-child(3) .ch:nth-child(1){transform:rotate(2deg)}
+  .subj:nth-child(3) .ch:nth-child(2){transform:rotate(-2deg) translateY(2px)}
+  .subj:nth-child(5) .ch:nth-child(1){transform:rotate(-2deg)}
+  .subj:nth-child(5) .ch:nth-child(2){transform:rotate(1.5deg) translateY(-3px)}
+  .slash{display:inline-block;font-size:100px;color:#2A2823;transform:rotate(8deg) translateY(6px);padding:0 6px}
+
+  .box{
+    position:absolute;left:44px;right:44px;top:1264px;height:132px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:78px;line-height:1;color:var(--ink);white-space:nowrap;
+    padding-bottom:6px;
+  }
+  .box .ch{display:inline-block}
+  .box .ch:nth-child(1){transform:rotate(-1.5deg)}
+  .box .ch:nth-child(4){transform:rotate(1.5deg) translateY(-2px)}
+  .box .ch:nth-child(7){transform:rotate(-1deg)}
+  .box .ch:nth-child(10){transform:rotate(2deg)}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- 手绘装饰层 -->
+  <svg class="deco" viewBox="0 0 1080 1440" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="rough" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="2" seed="8" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-sm" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="rough-xs" x="-15%" y="-15%" width="130%" height="130%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="11" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="crayon" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .28 0" result="ga"/>
+        <feComposite in="SourceGraphic" in2="ga" operator="in"/>
+      </filter>
+    </defs>
+
+    <!-- 荧光笔底色：考研数学 背后 -->
+    <g filter="url(#rough)" opacity=".92">
+      <path d="M78,228 C240,182 520,160 998,150 L1000,236 C760,244 330,282 88,310 Z" fill="#9CE4B8"/>
+      <path d="M60,256 C300,214 640,190 1012,186 L1000,250 C700,262 350,290 82,318 Z" fill="#B7EDCB" opacity=".85"/>
+      <path d="M112,146 C300,126 620,110 958,102 L962,140 C660,150 340,168 116,180 Z" fill="#9CE4B8" opacity=".55"/>
+    </g>
+
+    <!-- 红色手绘双圈 -->
+    <g filter="url(#rough)" fill="none" stroke-linecap="round">
+      <ellipse cx="540" cy="845" rx="466" ry="186" stroke="#C45347" stroke-width="9" opacity=".78" transform="rotate(-1.8 540 845)"/>
+      <ellipse cx="540" cy="842" rx="452" ry="172" stroke="#D3685A" stroke-width="6" opacity=".62" transform="rotate(1.4 540 842)"/>
+      <path d="M96,772 C120,846 196,940 300,986" stroke="#D3685A" stroke-width="6" opacity=".55"/>
+    </g>
+
+    <!-- 红色弯箭头 -->
+    <g filter="url(#rough-sm)" fill="none" stroke="#DB7866" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
+      <path d="M108,560 C78,612 84,670 142,704"/>
+      <path d="M110,670 L146,708 L176,666"/>
+    </g>
+
+    <!-- 绿色对勾 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#43B782" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M212,1222 L238,1250 L292,1196"/>
+      <path d="M496,1222 L522,1250 L576,1196"/>
+      <path d="M786,1222 L812,1250 L866,1196"/>
+    </g>
+
+    <!-- 数一/数二/数三 下的荧光笔横线 -->
+    <g filter="url(#rough-sm)" opacity=".9">
+      <path d="M132,1196 C220,1188 330,1188 420,1192 L420,1206 C330,1204 220,1206 134,1212 Z" fill="#8FE0AF"/>
+      <path d="M420,1194 C510,1188 610,1188 700,1192 L700,1206 C610,1204 510,1204 420,1208 Z" fill="#8FE0AF"/>
+      <path d="M706,1192 C800,1186 900,1186 982,1192 L980,1208 C900,1204 800,1206 708,1210 Z" fill="#8FE0AF"/>
+    </g>
+
+    <!-- 底部黑色手绘圆角框 -->
+    <g filter="url(#rough-sm)" fill="none">
+      <rect x="52" y="1268" width="976" height="128" rx="44" stroke="#1B1A17" stroke-width="8"/>
+      <path d="M78,1296 C72,1330 74,1352 92,1374" stroke="#1B1A17" stroke-width="4" opacity=".55"/>
+    </g>
+
+    <!-- 左上珊瑚色手绘星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="7" stroke-linejoin="round" transform="translate(74 82) rotate(-12) scale(1.4)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+    <!-- 右下珊瑚色手绘星星 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="6" stroke-linejoin="round" transform="translate(1000 1004) rotate(14) scale(1.02)">
+      <path d="M0,-30 L8.8,-9.2 L30,-6 L14,8.5 L18.2,29.5 L0,18.5 L-18.2,29.5 L-14,8.5 L-30,-6 L-8.8,-9.2 Z"/>
+    </g>
+
+    <!-- 右上绿色三条短划线 -->
+    <g filter="url(#rough-xs)" stroke="#46B98A" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M978,62 L1012,28"/>
+      <path d="M1000,92 L1040,56"/>
+      <path d="M1020,122 L1050,98"/>
+    </g>
+
+    <!-- 左侧小红点/小星点缀 -->
+    <g filter="url(#rough-xs)" fill="none" stroke="#E27E66" stroke-width="6" stroke-linecap="round">
+      <path d="M74,930 L96,904"/>
+      <path d="M72,898 L104,894"/>
+    </g>
+  </svg>
+
+  <!-- 标题 -->
+  <div class="title t1">
+    <span class="ch">考</span><span class="ch">研</span><span class="ch">数</span><span class="ch">学</span>
+  </div>
+  <div class="title t2">
+    <span class="ch">刷</span><span class="ch">题</span><span class="ch">小</span><span class="ch">程</span><span class="ch">序</span>
+  </div>
+
+  <!-- 红圈主卖点 -->
+  <div class="red-main">
+    <span class="ch">错</span><span class="ch">题</span><span class="ch">自</span><span class="ch">动</span><span class="ch">收</span>
+  </div>
+  <div class="red-sub">
+    <span class="ch">每</span><span class="ch">道</span><span class="ch">题</span><span class="ch">都</span><span class="ch">标</span><span class="ch">了</span><span class="ch">真</span><span class="ch">题</span><span class="ch">相</span><span class="ch">似</span><span class="ch">度</span>
+  </div>
+
+  <!-- 数一 / 数二 / 数三 -->
+  <div class="subjects">
+    <span class="subj"><span class="ch">数</span><span class="ch">一</span></span>
+    <span class="slash">/</span>
+    <span class="subj"><span class="ch">数</span><span class="ch">二</span></span>
+    <span class="slash">/</span>
+    <span class="subj"><span class="ch">数</span><span class="ch">三</span></span>
+  </div>
+
+  <!-- 底部框内文字 -->
+  <div class="box">
+    <span class="ch">黎</span><span class="ch">曼</span><span class="ch">考</span><span class="ch">研</span><span class="ch">刷</span><span class="ch">题</span><span class="ch">小</span><span class="ch">程</span><span class="ch">序</span>
+  </div>
+
+</div>
+</body>
+</html>
