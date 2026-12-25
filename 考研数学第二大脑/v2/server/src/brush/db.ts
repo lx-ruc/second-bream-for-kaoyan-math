@@ -38,6 +38,26 @@ CREATE TABLE IF NOT EXISTS brush_redeem_codes (
   reserved_until INTEGER,
   reserved_by TEXT
 );
+-- 微信扫码验证票据：持久发货链接 → 一次性二维码 → 微信扫码 → 发放激活码
+CREATE TABLE IF NOT EXISTS brush_verify_tickets (
+  token TEXT PRIMARY KEY,
+  device TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  status TEXT NOT NULL DEFAULT 'pending',
+  scanned_at INTEGER,
+  wechat TEXT,
+  issued_at INTEGER,
+  issued_code TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_brush_verify_device ON brush_verify_tickets(device, created_at);
+CREATE INDEX IF NOT EXISTS idx_brush_verify_wechat ON brush_verify_tickets(wechat, issued_at);
+-- 激活码领取绑定：领码的浏览器（bdev Cookie 哈希）才可用该码注册
+CREATE TABLE IF NOT EXISTS brush_code_bindings (
+  code TEXT PRIMARY KEY,
+  device TEXT NOT NULL,
+  bound_at INTEGER NOT NULL
+);
 `)
 
 export interface BrushUserRow {
@@ -152,6 +172,11 @@ const allocateTx = brushDb.transaction((reserveMs: number, reservedBy: string | 
 
 export function allocateBrushRedeemCode(reserveMs: number, reservedBy: string | null = null): string | null {
   return allocateTx(reserveMs, reservedBy)
+}
+
+/** 库存里是否还有当前可发的码（不含已预留/已用/已过期）。 */
+export function hasAvailableBrushRedeemCode(now = Date.now()): boolean {
+  return !!stmtPickRandomRedeem.get(now, now)
 }
 
 /** 同一台设备（预留令牌）重复点击返回它已预留的同一个码，不重复消耗库存。 */

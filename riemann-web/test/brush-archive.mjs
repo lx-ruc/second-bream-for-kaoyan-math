@@ -39,6 +39,10 @@ if (!existsSync(ARCHIVE)) { console.error('缺少 dist/黎曼考研刷题-档案
 
 const PORT = 8794
 const BASE = `http://127.0.0.1:${PORT}`
+/** 模拟微信内置浏览器（扫一扫打开的页面 UA 带 MicroMessenger）。 */
+const WX_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ' +
+  'Mobile/15E148 MicroMessenger/8.0.50(0x1800322d) NetType/WIFI Language/zh_CN'
 const TMP = path.join(os.tmpdir(), 'rw-archive-test-' + process.pid)
 mkdirSync(TMP, { recursive: true })
 mkdirSync(SHOTS, { recursive: true })
@@ -99,11 +103,6 @@ try {
   const stockJson = await stock.json()
   ok('管理员补货 3 个一次性激活码', stock.status === 201 && stockJson.codes.length === 3, stockJson)
 
-  // 走持久发货链接拿第一个码（真实分配链路）
-  const redeemRes = await fetch(BASE + '/brush/redeem', { redirect: 'manual' })
-  const loc = redeemRes.headers.get('location') || ''
-  ok('持久链接 302 到一次性激活码', /^\/brush\/redeem\?code=[A-Z0-9]{12}$/.test(loc), loc)
-
   browser = await chromium.launch({ executablePath: CHROME })
   const ctx = await browser.newContext({
     viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, acceptDownloads: true,
@@ -114,8 +113,35 @@ try {
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message))
   page.on('dialog', (d) => { d.accept().catch(() => {}) })
 
-  /* ================= 1. 激活注册 → 档案室 ================= */
-  await page.goto(BASE + loc, { waitUntil: 'load' })
+  /* ================= 1. 微信扫码验证 → 激活注册 → 档案室 ================= */
+  await page.goto(BASE + '/brush/redeem', { waitUntil: 'load' })
+  await page.waitForSelector('#qrBox[data-url]', { timeout: 10000 })
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#qr img')
+    return !!img && img.complete && img.naturalWidth > 0
+  }, null, { timeout: 10000 })
+  const qrInfo = await page.evaluate(() => {
+    const img = document.querySelector('#qr img')
+    return {
+      url: location.href,
+      verifyUrl: document.getElementById('qrBox').dataset.url,
+      hasImg: !!img,
+      imgLoaded: !!img && img.complete && img.naturalWidth > 0,
+      status: document.getElementById('vstatus').textContent.trim(),
+      codeShown: !!document.querySelector('#codeShow'),
+    }
+  })
+  ok('持久链接先显示微信扫码二维码（PNG 图片），不直接发激活码',
+    /\/brush\/redeem$/.test(qrInfo.url) && /\/brush\/verify\?t=[a-f0-9]{32}$/.test(qrInfo.verifyUrl) &&
+    qrInfo.hasImg && qrInfo.imgLoaded && /等待微信扫码/.test(qrInfo.status) && !qrInfo.codeShown, qrInfo)
+  await shot(page, '00-scan')
+  // 模拟微信「扫一扫」：用微信 UA 打开二维码里的验证地址，原页面轮询到后自动跳转激活页
+  const wxScan = await fetch(qrInfo.verifyUrl, { headers: { 'user-agent': WX_UA } })
+  const wxScanHtml = await wxScan.text()
+  ok('微信扫一扫打开验证地址 → 自动验证成功（无需卖家点确认）', wxScan.status === 200 && wxScanHtml.includes('验证成功'), wxScan.status)
+  await page.waitForURL(/\/brush\/redeem\?code=[A-Z0-9]{12}$/, { timeout: 15000 })
+  const loc = page.url().replace(BASE, '')
+  ok('扫码通过后原页面自动显示一次性激活码', /^\/brush\/redeem\?code=[A-Z0-9]{12}$/.test(loc), loc)
   await page.waitForSelector('#codeShow')
   const redeemInfo = await page.evaluate(() => ({
     url: location.href,

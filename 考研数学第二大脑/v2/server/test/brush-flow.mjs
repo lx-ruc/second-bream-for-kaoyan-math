@@ -90,9 +90,21 @@ try {
   const anonApp = await fetch(BASE + '/brush/app', { redirect: 'manual' })
   ok('未登录访问 /brush/app → 302 回刷题登录页', anonApp.status === 302 && anonApp.headers.get('location') === '/brush/')
 
-  const stockEmpty = await fetch(BASE + '/brush/redeem', { redirect: 'manual' })
-  ok('无库存时持久链接 → 302 缺货页',
-    stockEmpty.status === 302 && stockEmpty.headers.get('location') === '/brush/redeem?stock=empty')
+  const WX_UA =
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ' +
+    'Mobile/15E148 MicroMessenger/8.0.50(0x1800322d) NetType/WIFI Language/zh_CN'
+  const freshDev = (seed) => 'bdev=' + String(seed).padStart(32, '0').slice(-32)
+
+  const redeemLanding = await fetch(BASE + '/brush/redeem')
+  const redeemLandingHtml = await redeemLanding.text()
+  ok('持久链接展示微信扫码验证页（不直接发码）',
+    redeemLanding.status === 200 && redeemLandingHtml.includes('微信扫码验证') &&
+    redeemLandingHtml.includes('/brush/api/verify-ticket') && !/\?code=[A-Z0-9]{12}/.test(redeemLandingHtml))
+
+  const stockEmpty = await post('/brush/api/verify-ticket', {}, freshDev('e1'))
+  ok('无库存时申请扫码票据 → stock_empty（页面提示缺货）', stockEmpty.res.status === 200 && stockEmpty.body.status === 'stock_empty', stockEmpty.body)
+  const stockEmptyPage = await fetch(BASE + '/brush/redeem?stock=empty')
+  ok('缺货提示页可渲染', stockEmptyPage.status === 200 && (await stockEmptyPage.text()).includes('激活码已发放完'))
 
   // ---- 管理员沿用公式账号 ----
   const adminLogin = await post('/api/login', { username: 'admin', password: 'admin-pass-123' })
@@ -112,41 +124,113 @@ try {
     stock.body.codes.every((c) => c.url.endsWith('/brush/redeem?code=' + c.code) && c.max_uses === 1 && c.note === '测试批次'),
     stock.body)
 
-  // ---- 持久链接：一次一密 ----
-  const hit1 = await fetch(BASE + '/brush/redeem', { redirect: 'manual' })
-  const loc1 = hit1.headers.get('location') || ''
-  const reserveCookie = cookieOf(hit1, 'bres')
-  const reserveFull = hit1.headers.get('set-cookie') || ''
-  const hit2 = await fetch(BASE + '/brush/redeem', { redirect: 'manual' })
-  const loc2 = hit2.headers.get('location') || ''
-  ok('持久链接每次点击 → 302 到随机一次性激活码且不重复',
-    hit1.status === 302 && /^\/brush\/redeem\?code=[A-Z0-9]{12}$/.test(loc1) &&
-    hit2.status === 302 && /^\/brush\/redeem\?code=[A-Z0-9]{12}$/.test(loc2) && loc1 !== loc2,
-    { loc1, loc2 })
-  ok('预留 Cookie 限定在 /brush/redeem 路径', /Path=\/brush\/redeem/.test(reserveFull) && reserveCookie.startsWith('bres='), reserveFull)
-  const hitAgain = await fetch(BASE + '/brush/redeem', { redirect: 'manual', headers: { cookie: reserveCookie } })
-  ok('同一设备刷新返回已预留的同一个码（不重复占库存）', hitAgain.headers.get('location') === loc1, { again: hitAgain.headers.get('location'), loc1 })
-  const alloc1 = loc1.split('code=')[1]
-  const alloc2 = loc2.split('code=')[1]
+  // ---- 持久链接：微信扫码验证 → 自动发码 → 绑定领码浏览器 ----
+  const tk1 = await post('/brush/api/verify-ticket', {})
+  const dev1 = cookieOf(tk1.res, 'bdev')
+  const dev1SetCookies = tk1.res.headers.getSetCookie ? tk1.res.headers.getSetCookie() : [tk1.res.headers.get('set-cookie') || '']
+  const dev1Full = dev1SetCookies.find((c) => c.startsWith('bdev=')) || ''
+  ok('申请扫码票据：pending + 二维码图片地址 + 微信验证地址，并种下设备 Cookie bdev',
+    tk1.res.status === 200 && tk1.body.status === 'pending' && /^[a-f0-9]{32}$/.test(tk1.body.token) &&
+    tk1.body.verify_url === BASE + '/brush/verify?t=' + tk1.body.token &&
+    tk1.body.qr_url === '/brush/api/verify-qr?t=' + tk1.body.token,
+    { status: tk1.body.status, url: tk1.body.verify_url, qr: tk1.body.qr_url })
+  const qrPng = await fetch(BASE + tk1.body.qr_url)
+  const qrBytes = Buffer.from(await qrPng.arrayBuffer())
+  ok('二维码图片接口返回 PNG（手机微信可长按识别）',
+    qrPng.status === 200 && /image\/png/.test(qrPng.headers.get('content-type') || '') &&
+    qrBytes.length > 500 && qrBytes.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])),
+    { status: qrPng.status, type: qrPng.headers.get('content-type'), bytes: qrBytes.length })
+  ok('设备 Cookie bdev：HttpOnly、Path=/brush',
+    /^bdev=[a-f0-9]{32}$/.test(dev1) && /Path=\/brush/.test(dev1Full) && /HttpOnly/i.test(dev1Full), dev1Full)
+  const tkAgain = await post('/brush/api/verify-ticket', {}, dev1)
+  ok('同一浏览器刷新复用同一张票据（不重复占库存）',
+    tkAgain.body.token === tk1.body.token && tkAgain.body.status === 'pending', tkAgain.body)
 
-  const redeemPage = await fetch(BASE + loc1)
+  const stPending = await j('/brush/api/verify-status?t=' + tk1.body.token, { headers: { cookie: dev1 } })
+  ok('未扫码前轮询 → pending（不显示激活码）',
+    stPending.res.status === 200 && stPending.body.status === 'pending' && !stPending.body.code, stPending.body)
+  const otherDev = await j('/brush/api/verify-status?t=' + tk1.body.token, { headers: { cookie: freshDev('a1') } })
+  ok('别的设备拿到票据 token 也领不到（403）', otherDev.res.status === 403 && !otherDev.body.code, otherDev.body)
+
+  const plainScan = await fetch(tk1.body.verify_url)
+  const plainScanHtml = await plainScan.text()
+  ok('非微信浏览器打开验证地址 → 提示请用微信扫一扫，不放行',
+    plainScan.status === 200 && plainScanHtml.includes('请用微信') && !plainScanHtml.includes('验证成功'))
+  const stAfterPlain = await j('/brush/api/verify-status?t=' + tk1.body.token, { headers: { cookie: dev1 } })
+  ok('非微信打开后状态仍为 pending', stAfterPlain.body.status === 'pending', stAfterPlain.body)
+
+  const wxScan1 = await fetch(tk1.body.verify_url, { headers: { 'user-agent': WX_UA } })
+  const wxScan1Html = await wxScan1.text()
+  const wx1 = cookieOf(wxScan1, 'bwx')
+  ok('微信内置浏览器扫码 → 自动验证成功（无需卖家点确认）并种下微信 Cookie bwx',
+    wxScan1.status === 200 && wxScan1Html.includes('验证成功') && /^bwx=[a-f0-9]{32}$/.test(wx1), { status: wxScan1.status, cookie: wx1 })
+
+  const st1 = await j('/brush/api/verify-status?t=' + tk1.body.token, { headers: { cookie: dev1 } })
+  const alloc1 = st1.body.code
+  ok('扫码后原页面轮询 → 自动发放一次性激活码', st1.body.status === 'issued' && /^[A-Z0-9]{12}$/.test(alloc1), st1.body)
+  const stReuse = await j('/brush/api/verify-status?t=' + tk1.body.token, { headers: { cookie: dev1 } })
+  ok('重复轮询返回同一个激活码（幂等，不多占库存）',
+    stReuse.body.status === 'issued' && stReuse.body.code === alloc1, stReuse.body)
+
+  const redeemPage = await fetch(BASE + '/brush/redeem?code=' + alloc1)
   const redeemHtml = await redeemPage.text()
   ok('激活落地页渲染（含激活码与表单）',
     redeemPage.status === 200 && redeemHtml.includes('激活') && redeemHtml.includes('一次性激活码') && redeemHtml.includes('/brush/api/redeem'))
 
-  const st1 = await j('/brush/api/redeem-status?code=' + alloc1)
-  ok('分配到的激活码状态 → 有效且剩 1 次', st1.body.valid === true && st1.body.remaining_uses === 1, st1.body)
+  const stAlloc1 = await j('/brush/api/redeem-status?code=' + alloc1)
+  ok('分配到的激活码状态 → 有效且剩 1 次', stAlloc1.body.valid === true && stAlloc1.body.remaining_uses === 1, stAlloc1.body)
 
-  // ---- 激活：撞名/弱密码不烧码，成功即失效 ----
-  const badName = await post('/brush/api/redeem', { code: alloc1, username: 'admin', password: 'pass-123' })
+  // 第二个设备（全新微信）也走一遍扫码 → alloc2，留作库存列表校验
+  const tk2 = await post('/brush/api/verify-ticket', {})
+  const dev2 = cookieOf(tk2.res, 'bdev')
+  const wxScan2 = await fetch(tk2.body.verify_url, { headers: { 'user-agent': WX_UA } })
+  const wx2 = cookieOf(wxScan2, 'bwx')
+  ok('第二个微信扫码 → 验证成功', wxScan2.status === 200 && (await wxScan2.text()).includes('验证成功') && /^bwx=/.test(wx2))
+  const st2 = await j('/brush/api/verify-status?t=' + tk2.body.token, { headers: { cookie: dev2 } })
+  const alloc2 = st2.body.code
+  ok('第二个设备扫码后领到不同的激活码',
+    st2.body.status === 'issued' && /^[A-Z0-9]{12}$/.test(alloc2) && alloc2 !== alloc1, st2.body)
+
+  // 同一微信（bwx）再扫新票据 → 冷却拦截（默认 24 小时只领一次）
+  const dev3 = freshDev('b3')
+  const tk3 = await post('/brush/api/verify-ticket', {}, dev3)
+  const wxRescan = await fetch(tk3.body.verify_url, { headers: { 'user-agent': WX_UA, cookie: wx1 } })
+  const wxRescanHtml = await wxRescan.text()
+  ok('同一个微信 24 小时内再次扫码 → 冷却拦截（不放行）',
+    wxRescan.status === 200 && wxRescanHtml.includes('近期已验证过') &&
+    !wxRescanHtml.includes('验证成功') && !wxRescanHtml.includes('已通过微信扫码验证'), wxRescanHtml.slice(0, 200))
+  const st3 = await j('/brush/api/verify-status?t=' + tk3.body.token, { headers: { cookie: dev3 } })
+  ok('冷却拦截的票据不会发码', st3.body.status === 'pending' && !st3.body.code, st3.body)
+
+  // 过期票据
+  const devExp = freshDev('c4')
+  const tkExp = await post('/brush/api/verify-ticket', {}, devExp)
+  {
+    const Database = (await import(path.join(SERVER, 'node_modules', 'better-sqlite3', 'lib', 'index.js'))).default
+    const db = new Database(BRUSH_DB)
+    db.prepare('UPDATE brush_verify_tickets SET expires_at = ? WHERE token = ?').run(Date.now() - 1000, tkExp.body.token)
+    db.close()
+  }
+  const stExp = await j('/brush/api/verify-status?t=' + tkExp.body.token, { headers: { cookie: devExp } })
+  ok('过期二维码轮询 → expired', stExp.body.status === 'expired' && !stExp.body.code, stExp.body)
+  const expScan = await fetch(tkExp.body.verify_url, { headers: { 'user-agent': WX_UA } })
+  ok('过期二维码微信扫码 → 提示二维码已过期', expScan.status === 200 && (await expScan.text()).includes('二维码已过期'))
+
+  // ---- 激活：撞名/弱密码不烧码，成功即失效；激活码绑定领码浏览器 ----
+  const stolen = await post('/brush/api/redeem', { code: alloc1, username: 'thief1', password: 'thief-pass-1' })
+  ok('把领到的激活码拿到别的浏览器注册 → 403 绑定拦截', stolen.res.status === 403 && /绑定/.test(stolen.body.error), stolen.body)
+  const stAfterStolen = await j('/brush/api/redeem-status?code=' + alloc1)
+  ok('绑定拦截不烧码，激活码仍有效', stAfterStolen.body.valid === true, stAfterStolen.body)
+
+  const badName = await post('/brush/api/redeem', { code: alloc1, username: 'admin', password: 'pass-123' }, dev1)
   ok('保留名 admin 不可注册 → 409 且不烧码', badName.res.status === 409, badName.body)
   const stAfterBadName = await j('/brush/api/redeem-status?code=' + alloc1)
   ok('撞用户名后激活码仍有效', stAfterBadName.body.valid === true, stAfterBadName.body)
 
-  const badPass = await post('/brush/api/redeem', { code: alloc1, username: 'buyer1', password: '123' })
+  const badPass = await post('/brush/api/redeem', { code: alloc1, username: 'buyer1', password: '123' }, dev1)
   ok('激活时密码过短 → 400 且不烧码', badPass.res.status === 400 && /6-72/.test(badPass.body.error), badPass.body)
 
-  const redeemed = await post('/brush/api/redeem', { code: alloc1, username: 'buyer1', password: 'buyer-pass-1' })
+  const redeemed = await post('/brush/api/redeem', { code: alloc1, username: 'buyer1', password: 'buyer-pass-1' }, dev1)
   const buyerCookie = cookieOf(redeemed.res, 'bsess')
   ok('凭激活码开通刷题账号 → 201 且自动登录（bsess，Path=/brush）',
     redeemed.res.status === 201 && buyerCookie.startsWith('bsess=') && /Path=\/brush;/.test(redeemed.res.headers.get('set-cookie') || ''),
@@ -235,15 +319,19 @@ try {
     list.body.codes.find((c) => c.code === expCode)?.status === 'expired',
     list.body.codes)
 
-  // ---- 单 IP 新分配限流：已消耗 2 次（hit1/hit2），再连点 5 次新设备，应被限流到 busy ----
+  // ---- 单 IP 新建票据限流：本 IP 已建 4 张（tk1/tk2/tk3/tkExp），再换新设备连点，应出现 429 busy ----
   let busySeen = false
-  for (let i = 0; i < 5; i++) {
-    const r = await fetch(BASE + '/brush/redeem', { redirect: 'manual' })
-    if (r.headers.get('location') === '/brush/redeem?stock=busy') busySeen = true
+  for (let i = 0; i < 6; i++) {
+    const r = await post('/brush/api/verify-ticket', {}, freshDev('d' + (i + 10)))
+    if (r.res.status === 429 && r.body.status === 'busy') busySeen = true
   }
   const busyPage = await fetch(BASE + '/brush/redeem?stock=busy')
   const busyHtml = await busyPage.text()
-  ok('单 IP 分配限流 → stock=busy 且提示页可渲染', busySeen && busyPage.status === 200 && busyHtml.includes('频繁'), { busySeen })
+  const verifyPage = await fetch(BASE + '/brush/redeem')
+  const verifyHtml = await verifyPage.text()
+  ok('单 IP 新建票据限流 → 429 busy，限流/缺货提示可渲染',
+    busySeen && busyPage.status === 200 && busyHtml.includes('频繁') &&
+    verifyPage.status === 200 && verifyHtml.includes('频繁'), { busySeen })
 
   // ---- 公式背诵原有功能不受影响 ----
   const formulaHome = await fetch(BASE + '/')

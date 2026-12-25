@@ -36,6 +36,10 @@ if (!existsSync(HTML)) { console.error('缺少 dist/黎曼考研刷题.html，�
 
 const PORT = 8793
 const BASE = `http://127.0.0.1:${PORT}`
+/** 模拟微信内置浏览器（扫一扫打开的页面 UA 带 MicroMessenger）。 */
+const WX_UA =
+  'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) ' +
+  'Mobile/15E148 MicroMessenger/8.0.50(0x1800322d) NetType/WIFI Language/zh_CN'
 const TMP = path.join(os.tmpdir(), 'rw-test-' + process.pid)
 mkdirSync(TMP, { recursive: true })
 mkdirSync(SHOTS, { recursive: true })
@@ -103,8 +107,27 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()) })
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message))
 
-  /* ================= 1. 持久发货链接 → 激活页 ================= */
+  /* ================= 1. 持久发货链接 → 微信扫码验证 → 激活页 ================= */
   await page.goto(BASE + '/brush/redeem', { waitUntil: 'load' })
+  await page.waitForSelector('#qrBox[data-url]', { timeout: 10000 })
+  await page.waitForFunction(() => {
+    const img = document.querySelector('#qr img')
+    return !!img && img.complete && img.naturalWidth > 0
+  }, null, { timeout: 10000 })
+  const verifyUrl = await page.getAttribute('#qrBox', 'data-url')
+  const scanInfo = await page.evaluate(() => ({
+    url: location.href,
+    hasImg: !!document.querySelector('#qr img'),
+    status: document.getElementById('vstatus').textContent.trim(),
+  }))
+  ok('持久链接先显示微信扫码二维码（PNG 图片），不直接发码',
+    /\/brush\/redeem$/.test(scanInfo.url) && /\/brush\/verify\?t=[a-f0-9]{32}$/.test(verifyUrl || '') &&
+    scanInfo.hasImg && /等待微信扫码/.test(scanInfo.status), { verifyUrl, ...scanInfo })
+  await page.screenshot({ path: path.join(SHOTS, '00-scan.png'), fullPage: false })
+  const wxScan = await fetch(verifyUrl, { headers: { 'user-agent': WX_UA } })
+  const wxScanHtml = await wxScan.text()
+  ok('微信扫一扫 → 自动验证成功', wxScan.status === 200 && wxScanHtml.includes('验证成功'), wxScan.status)
+  await page.waitForURL(/\/brush\/redeem\?code=[A-Z0-9]{12}$/, { timeout: 15000 })
   await page.waitForSelector('#codeShow')
   const redeemInfo = await page.evaluate(() => ({
     url: location.href,

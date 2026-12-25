@@ -1,7 +1,8 @@
 /**
  * 刷题网页版页面（注册前缀 /brush）：
  *   GET /brush/            登录页
- *   GET /brush/redeem      持久自动发货链接：每次点击分一个一次性激活码；带 code 时是激活落地页
+ *   GET /brush/redeem      持久自动发货链接：展示微信扫码验证页；带 code 时是激活落地页（?stock= 是缺货/限流提示页）
+ *   GET /brush/verify      微信「扫一扫」打开的验证地址：微信内置浏览器访问即自动通过
  *   GET /brush/app         登录墙：有刷题会话才吐出「真题档案室」登录版单文件
  *   GET /brush/mini        登录墙：有刷题会话才吐出小程序同款刷题网页（附赠模式，保留）
  *   GET /brush/admin       管理员自动发货页（沿用公式背诵的管理员登录态）
@@ -15,15 +16,21 @@ import path from 'node:path'
 import { brotliCompressSync, constants as zlibConstants, gzipSync } from 'node:zlib'
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { getBrushSession } from '../brush/auth.js'
-import { allocateBrushRedeemCode, findReservedBrushRedeemCode } from '../brush/db.js'
-import { clientIp, createRateLimiter, readCookie } from '../net.js'
+import {
+  WECHAT_COOKIE,
+  WECHAT_COOLDOWN_MS,
+  TOKEN_RE,
+  getVerifyTicket,
+  hashKey,
+  markTicketScanned,
+  wechatInCooldown,
+} from '../brush/verify.js'
+import { renderWechatVerifyHtml, type WechatVerifyState } from '../brush/wechat-html.js'
+import { readCookie } from '../net.js'
 
-/** 持久自动发货链接每次点击分给买家的激活码预留时长：30 分钟（未注册自动释放）。 */
-const REDEEM_RESERVE_MS = 30 * 60 * 1000
-/** 同一设备靠 Cookie 复用已预留的码，刷新不会多占库存。 */
-const RESERVE_COOKIE = 'bres'
-/** 每个 IP 10 分钟内最多新分配 6 个码，防止单 IP 刷光库存。 */
-const allocLimiter = createRateLimiter(6, 10 * 60 * 1000)
+/** 微信内置浏览器 Cookie：标识这台设备上的微信，用于「同一微信 24 小时内只领一次」。 */
+const WECHAT_COOKIE_MAX_AGE = 365 * 24 * 3600
+const WECHAT_UA_RE = /MicroMessenger/i
 
 /**
  * 登录后写入的「显示名」Cookie：给页面脚本按用户名隔离 localStorage、并在顶栏显示当前账号。
@@ -156,32 +163,61 @@ export async function brushPageRoutes(app: FastifyInstance): Promise<void> {
   })
 
   /**
-   * 持久自动发货链接：每次点击从库存随机分一个一次性激活码，302 到 /brush/redeem?code=XXX。
-   * 同一设备（Cookie 预留令牌）重复点击返回同一个码；单 IP 限流；库存空了/被限流 302 到提示页。
+   * 持久自动发货链接（不带 code）：展示「微信扫码验证」页。买家需用微信扫一扫页面上的二维码，
+   * 扫码通过后原页面自动拿到一次性激活码。带 code 是激活落地页；?stock= 是缺货/限流提示。
    */
   app.get<{ Querystring: { code?: string; stock?: string } }>('/redeem', async (req, reply) => {
+    noStore(reply)
     const hasCode = typeof req.query.code === 'string' && req.query.code.trim().length > 0
-    if (!hasCode && req.query.stock !== 'empty' && req.query.stock !== 'busy') {
-      noStore(reply)
-      const token = readCookie(req.headers.cookie, RESERVE_COOKIE)
-      if (token && /^[a-f0-9]{16}$/.test(token)) {
-        const existing = findReservedBrushRedeemCode(token)
-        if (existing) return reply.redirect(`/brush/redeem?code=${existing}`)
-      }
-      if (!allocLimiter.allow(clientIp(req))) {
-        return reply.redirect('/brush/redeem?stock=busy')
-      }
-      const newToken = crypto.randomBytes(8).toString('hex')
-      const code = allocateBrushRedeemCode(REDEEM_RESERVE_MS, newToken)
-      if (!code) return reply.redirect('/brush/redeem?stock=empty')
+    const hasStockNotice = typeof req.query.stock === 'string' && req.query.stock.length > 0
+    const page = hasCode || hasStockNotice ? 'redeem.html' : 'verify.html'
+    reply.type('text/html; charset=utf-8').send(readPage(page))
+  })
+
+  /**
+   * 微信扫码验证地址（二维码内容）。只有微信内置浏览器（UA 带 MicroMessenger）打开才放行：
+   * 把票据标为已扫码，原页面轮询到后会自动发放激活码；同一个微信在冷却窗口内只能领一次。
+   */
+  app.get<{ Querystring: { t?: string } }>('/verify', async (req, reply) => {
+    noStore(reply)
+    const send = (state: WechatVerifyState, status = 200): FastifyReply =>
+      reply
+        .status(status)
+        .type('text/html; charset=utf-8')
+        .send(renderWechatVerifyHtml(state, Math.round(WECHAT_COOLDOWN_MS / 3600000)))
+
+    const token = String(req.query.t || '').trim()
+    if (!TOKEN_RE.test(token)) return send('invalid', 400)
+    const ticket = getVerifyTicket(token)
+    if (!ticket) return send('invalid', 400)
+
+    const ua = String(req.headers['user-agent'] || '')
+    if (!WECHAT_UA_RE.test(ua)) return send('not_wechat')
+
+    if (ticket.status === 'issued') return send('issued')
+    if (ticket.status === 'scanned') return send('ok')
+
+    const now = Date.now()
+    if (ticket.expires_at <= now) return send('expired')
+
+    const existingWechat = readCookie(req.headers.cookie, WECHAT_COOKIE)
+    const wechatRaw =
+      existingWechat && TOKEN_RE.test(existingWechat) ? existingWechat : crypto.randomBytes(16).toString('hex')
+    if (wechatRaw !== existingWechat) {
       reply.header(
         'set-cookie',
-        `${RESERVE_COOKIE}=${newToken}; Path=/brush/redeem; HttpOnly; SameSite=Lax; Max-Age=${REDEEM_RESERVE_MS / 1000}`,
+        `${WECHAT_COOKIE}=${wechatRaw}; Path=/brush; HttpOnly; SameSite=Lax; Max-Age=${WECHAT_COOKIE_MAX_AGE}`,
       )
-      return reply.redirect(`/brush/redeem?code=${code}`)
     }
-    noStore(reply)
-    reply.type('text/html; charset=utf-8').send(readPage('redeem.html'))
+    const wechatHash = hashKey(wechatRaw)
+    if (wechatInCooldown(wechatHash, now)) return send('cooldown')
+
+    if (markTicketScanned(token, wechatHash, now)) return send('ok')
+    // 并发下可能已被同一微信的另一次请求标为已扫码
+    const fresh = getVerifyTicket(token)
+    if (fresh?.status === 'issued') return send('issued')
+    if (fresh?.status === 'scanned') return send('ok')
+    return send('expired')
   })
 
   // 真题档案室（登录版）：登录墙。无刷题会话 302 回刷题登录页。

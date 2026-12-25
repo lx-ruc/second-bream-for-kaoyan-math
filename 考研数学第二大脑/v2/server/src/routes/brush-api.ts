@@ -8,10 +8,25 @@
  *
  * 管理员沿用公式背诵的管理员账号（fsess + is_admin），刷题买家各自独立存在于 brush_users。
  */
-import type { FastifyInstance } from 'fastify'
+import crypto from 'node:crypto'
+import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify'
 import { requireAuth, requireAdmin } from '../auth.js'
 import { newCode, normalizeCode } from '../codes.js'
-import { clientIp, createRateLimiter } from '../net.js'
+import { clientIp, createRateLimiter, readCookie } from '../net.js'
+import { renderQrPng } from '../brush/qr.js'
+import {
+  DEVICE_COOKIE,
+  WECHAT_COOLDOWN_MS,
+  TOKEN_RE,
+  createVerifyTicket,
+  getVerifyTicket,
+  hashKey,
+  issueCodeForTicket,
+  getCodeBindingDevice,
+  isCodeUsable,
+  latestTicketForDevice,
+  type IssueResult,
+} from '../brush/verify.js'
 import {
   normalizeUsername,
   usernameError,
@@ -32,6 +47,7 @@ import {
   listBrushRedeemCodes,
   insertBrushRedeemCode,
   claimBrushRedeemCode,
+  hasAvailableBrushRedeemCode,
   type BrushRedeemRow,
 } from '../brush/db.js'
 
@@ -49,6 +65,40 @@ const RESERVED_USERNAMES = new Set(
 const statusLimiter = createRateLimiter(120, 60 * 1000)
 const redeemLimiter = createRateLimiter(20, 10 * 60 * 1000)
 const loginLimiter = createRateLimiter(12, 10 * 60 * 1000)
+/** 原页面轮询扫码结果的限流：每 IP 每分钟 120 次（正常 1.5~2 秒轮询一次）。 */
+const verifyStatusLimiter = createRateLimiter(120, 60 * 1000)
+/** 每个 IP 10 分钟内最多新建 6 张扫码票据，防止单 IP 刷光库存。 */
+const allocLimiter = createRateLimiter(6, 10 * 60 * 1000)
+/** 领码浏览器设备 Cookie（bdev）时长：1 年。 */
+const DEVICE_COOKIE_MAX_AGE = 365 * 24 * 3600
+
+interface DeviceIdentity {
+  raw: string
+  hash: string
+}
+
+/** 读已有的设备 Cookie；没有或格式不对就新发一个（bdev，HttpOnly，Path=/brush）。 */
+function ensureDevice(req: FastifyRequest, reply: FastifyReply): DeviceIdentity {
+  const existing = readCookie(req.headers.cookie, DEVICE_COOKIE)
+  if (existing && TOKEN_RE.test(existing)) return { raw: existing, hash: hashKey(existing) }
+  const raw = crypto.randomBytes(16).toString('hex')
+  reply.header(
+    'set-cookie',
+    `${DEVICE_COOKIE}=${raw}; Path=/brush; HttpOnly; SameSite=Lax; Max-Age=${DEVICE_COOKIE_MAX_AGE}`,
+  )
+  return { raw, hash: hashKey(raw) }
+}
+
+function readDevice(req: FastifyRequest): DeviceIdentity | null {
+  const raw = readCookie(req.headers.cookie, DEVICE_COOKIE)
+  if (!raw || !TOKEN_RE.test(raw)) return null
+  return { raw, hash: hashKey(raw) }
+}
+
+function publicOrigin(req: FastifyRequest): string {
+  const host = typeof req.headers.host === 'string' && req.headers.host ? req.headers.host : '127.0.0.1:8000'
+  return `${req.protocol}://${host}`
+}
 
 type RedeemState =
   | { status: 'notfound' }
@@ -127,6 +177,81 @@ export async function brushApiRoutes(app: FastifyInstance): Promise<void> {
     return reply.send({ username: s.username })
   })
 
+  /* ---------------- 微信扫码验证：获得一次性激活码前的关卡 ---------------- */
+
+  /**
+   * 为当前浏览器建/复用一张扫码票据，返回二维码内容（/brush/verify?t=...）与内联 SVG。
+   * 已领过码且码还能用 → 直接返回 issued + code，方便买家刷新后接着注册。
+   */
+  app.post('/api/verify-ticket', async (req, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    const dev = ensureDevice(req, reply)
+    const now = Date.now()
+    const latest = latestTicketForDevice(dev.hash)
+    if (latest) {
+      if (latest.status === 'issued' && latest.issued_code) {
+        if (isCodeUsable(getBrushRedeemCode(latest.issued_code), now)) {
+          return reply.send({ status: 'issued', code: latest.issued_code })
+        }
+      } else if (latest.expires_at > now) {
+        const verifyUrl = `${publicOrigin(req)}/brush/verify?t=${latest.token}`
+        return reply.send({
+          status: latest.status,
+          token: latest.token,
+          expires_at: latest.expires_at,
+          ttl_ms: Math.max(0, latest.expires_at - now),
+          verify_url: verifyUrl,
+          qr_url: `/brush/api/verify-qr?t=${latest.token}`,
+        })
+      }
+    }
+    if (!hasAvailableBrushRedeemCode(now)) return reply.send({ status: 'stock_empty' })
+    if (!allocLimiter.allow(clientIp(req))) {
+      return reply.status(429).send({ status: 'busy', error: '点击过于频繁，请稍等几分钟后再试或联系卖家' })
+    }
+    const ticket = createVerifyTicket(dev.hash)
+    const verifyUrl = `${publicOrigin(req)}/brush/verify?t=${ticket.token}`
+    return reply.send({
+      status: 'pending',
+      token: ticket.token,
+      expires_at: ticket.expires_at,
+      ttl_ms: Math.max(0, ticket.expires_at - now),
+      verify_url: verifyUrl,
+      qr_url: `/brush/api/verify-qr?t=${ticket.token}`,
+    })
+  })
+
+  /** 二维码 PNG 图片：手机端微信可长按图片「识别图中二维码」。 */
+  app.get<{ Querystring: { t?: string } }>('/api/verify-qr', async (req, reply) => {
+    const token = String(req.query.t || '').trim()
+    if (!TOKEN_RE.test(token)) return reply.status(400).send({ error: '无效二维码' })
+    const verifyUrl = `${publicOrigin(req)}/brush/verify?t=${token}`
+    const png = await renderQrPng(verifyUrl)
+    reply.header('Cache-Control', 'no-store')
+    return reply.type('image/png').send(png)
+  })
+
+  /**
+   * 原页面轮询：微信扫码通过后自动发码（绑定到本浏览器设备 Cookie）。
+   * 一定要带 bdev Cookie，且票据属于这台设备；别的设备拿到 token 也领不到。
+   */
+  app.get<{ Querystring: { t?: string } }>('/api/verify-status', async (req, reply) => {
+    reply.header('Cache-Control', 'no-store')
+    if (!verifyStatusLimiter.allow(clientIp(req))) {
+      return reply.status(429).send({ status: 'busy', error: '请求过于频繁，请稍后再试' })
+    }
+    const token = String(req.query.t || '').trim()
+    if (!TOKEN_RE.test(token)) return reply.status(400).send({ status: 'notfound' })
+    const dev = readDevice(req)
+    if (!dev) return reply.status(403).send({ status: 'notfound' })
+    const result: IssueResult = issueCodeForTicket(token, dev.hash)
+    if (result.status === 'notfound') return reply.status(403).send(result)
+    if (result.status === 'cooldown') {
+      return reply.send({ ...result, cooldown_hours: Math.round(WECHAT_COOLDOWN_MS / 3600000) })
+    }
+    return reply.send(result)
+  })
+
   /* ---------------- 一次性激活码 ---------------- */
 
   /** 落地页状态查询：只暴露是否可用与剩余次数，不泄露备注/使用人。 */
@@ -166,6 +291,16 @@ export async function brushApiRoutes(app: FastifyInstance): Promise<void> {
     }
     if (state.status === 'exhausted') {
       return reply.status(400).send({ error: '激活码已被使用，请联系卖家' })
+    }
+    // 扫码领到的码绑定在领码浏览器（bdev）上：把 ?code= 链接转给别人也注册不了
+    const boundDevice = getCodeBindingDevice(code)
+    if (boundDevice) {
+      const dev = readDevice(req)
+      if (!dev || dev.hash !== boundDevice) {
+        return reply.status(403).send({
+          error: '该激活码已绑定领取它的浏览器，请回到领取激活码时的浏览器完成注册',
+        })
+      }
     }
     if (getBrushUserByUsername(username) || RESERVED_USERNAMES.has(username.toLowerCase())) {
       return reply.status(409).send({ error: '用户名已被占用，请换一个' })

@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f9">
+<title>微信扫码验证 · 黎曼刷题 · 真题档案室</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b4acb'/%3E%3Ctext x='32' y='47' font-size='42' font-family='Georgia,serif' font-style='italic' text-anchor='middle' fill='%23ffffff'%3E%E2%88%AB%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f2f4f9; --panel:#FFFFFF; --ink:#1a1f36; --ink2:#5c6478; --ink3:#8d97ad;
+  --line:#e6eaf2; --accent:#2b4acb; --accent-soft:#eef2ff; --red:#c0392b; --red-soft:#fdf1f1;
+  --wx:#07a35a; --wx-soft:#e9f8f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); min-height:100vh;
+  display:flex; align-items:center; justify-content:center;
+  padding:24px 16px; padding-bottom:max(24px, env(safe-area-inset-bottom));
+  font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.card{
+  width:100%; max-width:390px; background:var(--panel); border:1px solid var(--line);
+  border-radius:18px; padding:30px 24px 22px;
+  box-shadow:0 1px 2px rgba(26,31,54,.04), 0 12px 32px rgba(26,31,54,.06);
+}
+.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--accent);margin-bottom:8px;font-weight:600}
+h1{font-size:22px;margin:0 0 4px;font-weight:700}
+.sub{color:var(--ink3);font-size:13px;margin:0 0 10px}
+.perks{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.perks span{font-size:11.5px;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:99px}
+.qr-box{
+  position:relative; margin:16px auto 0; width:236px; max-width:100%; padding:10px;
+  background:#fff; border:1px solid var(--line); border-radius:16px;
+  box-shadow:0 6px 18px rgba(26,31,54,.06);
+}
+.qr-box #qr{display:block; min-height:214px}
+.qr-box #qr img{display:block; width:100%; height:auto; aspect-ratio:1/1; border-radius:8px; -webkit-touch-callout:default}
+.qr-empty{min-height:214px;display:flex;align-items:center;justify-content:center;color:var(--ink3);font-size:13px;text-align:center;padding:0 12px}
+.vstatus{
+  margin:14px 0 0; text-align:center; font-size:14px; font-weight:600; color:var(--ink2);
+  min-height:22px;
+}
+.vstatus.scanning{color:var(--wx)}
+.ttl{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:4px;min-height:20px}
+.msg{
+  display:none; margin:14px 0 0; padding:11px 13px; border-radius:11px; font-size:13.5px; line-height:1.6;
+  background:var(--red-soft); color:var(--red);
+}
+.btn{
+  display:none; width:100%; margin-top:14px; padding:12px; font:inherit; font-size:15px; font-weight:600;
+  color:#fff; background:var(--accent); border:0; border-radius:11px; cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{transform:scale(.98)}
+.hint{font-size:12px;color:var(--ink3);margin:16px 0 0;line-height:1.65}
+.foot{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:var(--ink3)}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}
+@media (prefers-reduced-motion: reduce){ *{transition:none !important} }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="eyebrow">Riemann · 黎曼考研刷题</div>
+  <h1>微信扫码验证</h1>
+  <p class="sub">打开微信「扫一扫」扫描下方二维码，扫码后自动通过并显示激活码，再用激活码注册账号。手机打开本页可长按二维码选择「识别图中二维码」。</p>
+  <div class="perks"><span>微信扫码</span><span>自动通过</span><span>一次一密</span><span>绑定本浏览器</span></div>
+  <div class="qr-box" id="qrBox">
+    <div id="qr"><div class="qr-empty">正在生成二维码…</div></div>
+  </div>
+  <div class="vstatus" id="vstatus" role="status" aria-live="polite">正在生成二维码…</div>
+  <div class="ttl" id="ttl"></div>
+  <div class="msg" id="msg"></div>
+  <button class="btn" id="refresh" type="button">刷新二维码</button>
+  <p class="hint">二维码 5 分钟内有效，一个微信 24 小时内只能验证领取一次。如果没有微信或扫码后一直没反应，请联系卖家。</p>
+  <div class="foot">已有账号？<a href="/brush/">直接登录 →</a></div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id) }
+  var qrBox = $('qrBox'), qr = $('qr'), vstatus = $('vstatus'), ttl = $('ttl'), msg = $('msg'), refresh = $('refresh')
+  var token = '', deadline = 0, tickTimer = null, pollTimer = null, redirected = false
+
+  function stop() {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null }
+    if (pollTimer) { clearInterval(pollTimer); pollTimer = null }
+  }
+
+  function fail(text) {
+    stop()
+    token = ''
+    msg.textContent = text
+    msg.style.display = 'block'
+    refresh.style.display = 'block'
+    vstatus.className = 'vstatus'
+    vstatus.textContent = '需要重新扫码'
+    ttl.textContent = ''
+  }
+
+  function go(code) {
+    if (redirected) return
+    redirected = true
+    stop()
+    vstatus.className = 'vstatus scanning'
+    vstatus.textContent = '验证通过，正在显示激活码…'
+    location.replace('/brush/redeem?code=' + encodeURIComponent(code))
+  }
+
+  function fmt(ms) {
+    var s = Math.max(0, Math.ceil(ms / 1000))
+    var m = Math.floor(s / 60)
+    var r = s % 60
+    return m + ':' + (r < 10 ? '0' + r : r)
+  }
+
+  function startCountdown() {
+    if (tickTimer) clearInterval(tickTimer)
+    var update = function () {
+      var left = deadline - Date.now()
+      if (left <= 0) {
+        fail('二维码已过期，请点击下方按钮刷新后重新扫码')
+        return
+      }
+      ttl.textContent = '二维码剩余有效时间 ' + fmt(left)
+    }
+    update()
+    tickTimer = setInterval(update, 250)
+  }
+
+  function startPolling() {
+    if (pollTimer) clearInterval(pollTimer)
+    pollTimer = setInterval(async function () {
+      if (!token || redirected || Date.now() > deadline) return
+      try {
+        var res = await fetch('/brush/api/verify-status?t=' + encodeURIComponent(token))
+        var data = await res.json().catch(function () { return {} })
+        if (data.status === 'issued' && data.code) { go(data.code); return }
+        if (data.status === 'expired') { fail('二维码已过期，请点击下方按钮刷新后重新扫码'); return }
+        if (data.status === 'stock_empty') { fail('当前激活码已发放完，请稍后刷新重试或联系卖家'); return }
+        if (data.status === 'cooldown') {
+          var hrs = data.cooldown_hours || 24
+          fail('该微信 ' + hrs + ' 小时内已领取过激活码，请勿重复领取；如需为其他设备开通请联系卖家')
+          return
+        }
+        if (data.status === 'notfound') { fail('二维码已失效，请点击下方按钮刷新'); return }
+        if (data.status === 'scanned') {
+          vstatus.className = 'vstatus scanning'
+          vstatus.textContent = '已通过微信验证，正在显示激活码…'
+        }
+      } catch (e) { /* 网络抖动，下一次轮询继续 */ }
+    }, 1500)
+  }
+
+  function showQr(data) {
+    token = data.token
+    deadline = Date.now() + (data.ttl_ms || 300000)
+    qr.innerHTML = ''
+    var img = document.createElement('img')
+    img.alt = '微信扫码验证二维码'
+    img.width = 236
+    img.height = 236
+    img.src = data.qr_url || ('/brush/api/verify-qr?t=' + encodeURIComponent(data.token))
+    qr.appendChild(img)
+    qrBox.dataset.url = data.verify_url || ''
+    msg.style.display = 'none'
+    refresh.style.display = 'none'
+    vstatus.className = 'vstatus'
+    vstatus.textContent = '等待微信扫码…'
+    if (data.status === 'scanned') {
+      vstatus.className = 'vstatus scanning'
+      vstatus.textContent = '已通过微信验证，正在显示激活码…'
+    }
+    startCountdown()
+    startPolling()
+  }
+
+  async function loadTicket() {
+    stop()
+    token = ''
+    msg.style.display = 'none'
+    refresh.style.display = 'none'
+    vstatus.className = 'vstatus'
+    vstatus.textContent = '正在生成二维码…'
+    ttl.textContent = ''
+    if (!qr.querySelector('img')) qr.innerHTML = '<div class="qr-empty">正在生成二维码…</div>'
+    try {
+      var res = await fetch('/brush/api/verify-ticket', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+      var data = await res.json().catch(function () { return {} })
+      if (data.status === 'issued' && data.code) { go(data.code); return }
+      if (res.status === 429 || data.status === 'busy') {
+        fail(data.error || '点击过于频繁，请稍等几分钟后再试或联系卖家')
+        return
+      }
+      if (data.status === 'stock_empty') {
+        fail('当前激活码已发放完，请稍后刷新重试或联系卖家')
+        return
+      }
+      if (!data.token || !data.qr_url) {
+        fail('生成二维码失败，请稍后点击刷新重试')
+        return
+      }
+      showQr(data)
+    } catch (e) {
+      fail('网络错误，请检查网络后点击刷新重试')
+    }
+  }
+
+  refresh.addEventListener('click', loadTicket)
+  loadTicket()
+})()
+</script>
+</body>
+</html>
