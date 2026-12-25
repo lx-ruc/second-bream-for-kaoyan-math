@@ -16,7 +16,9 @@ const TMP = mkdtempSync(path.join(os.tmpdir(), 'brush-flow-'))
 const BRUSH_DB = path.join(TMP, 'brush-test.db')
 const FORMULA_DB = path.join(TMP, 'formula-test.db')
 const FAKE_HTML = path.join(TMP, 'brush-app.html')
-writeFileSync(FAKE_HTML, '<!doctype html><title>黎曼考研刷题</title><div id="boot">刷题测试页 MARKER_RW_92</div>', 'utf-8')
+writeFileSync(FAKE_HTML, '<!doctype html><title>黎曼刷题 · 真题档案室</title><div id="boot">真题档案室测试页 MARKER_QA_ARCHIVE</div>', 'utf-8')
+const FAKE_MINI = path.join(TMP, 'brush-mini.html')
+writeFileSync(FAKE_MINI, '<!doctype html><title>黎曼考研刷题</title><div id="boot">小程序版测试页 MARKER_RW_92</div>', 'utf-8')
 
 let pass = 0, fail = 0
 function ok(name, cond, extra) {
@@ -36,6 +38,7 @@ const child = spawn(path.join(SERVER, 'node_modules', '.bin', 'tsx'), ['src/inde
     FORMULA_DB,
     BRUSH_DB,
     BRUSH_HTML: FAKE_HTML,
+    BRUSH_MINI_HTML: FAKE_MINI,
   },
   stdio: ['ignore', 'pipe', 'pipe'],
 })
@@ -152,9 +155,28 @@ try {
   const buyerMe = await j('/brush/api/me', { headers: { cookie: buyerCookie } })
   const buyerApp = await fetch(BASE + '/brush/app', { headers: { cookie: buyerCookie }, redirect: 'manual' })
   const buyerHtml = await buyerApp.text()
-  ok('激活后直接可进 /brush/app（返回单文件刷题页）',
+  ok('激活后直接可进 /brush/app（返回真题档案室登录版单文件）',
     buyerMe.res.status === 200 && buyerMe.body.username === 'buyer1' &&
-    buyerApp.status === 200 && buyerHtml.includes('MARKER_RW_92'), { me: buyerMe.body, status: buyerApp.status })
+    buyerApp.status === 200 && buyerHtml.includes('MARKER_QA_ARCHIVE'), { me: buyerMe.body, status: buyerApp.status })
+
+  const appSetCookies = buyerApp.headers.getSetCookie ? buyerApp.headers.getSetCookie() : [buyerApp.headers.get('set-cookie') || '']
+  const buserCookie = appSetCookies.find((c) => c.startsWith('buser=')) || ''
+  ok('/brush/app 写入显示名 Cookie buser（非 HttpOnly，Path=/brush，供页面按用户名隔离本地存储）',
+    buserCookie.startsWith('buser=buyer1;') && /Path=\/brush/.test(buserCookie) && !/HttpOnly/i.test(buserCookie), appSetCookies)
+
+  const brApp = await fetch(BASE + '/brush/app', { headers: { cookie: buyerCookie, 'accept-encoding': 'br' } })
+  ok('档案室页面支持 brotli 压缩传输', brApp.status === 200 && brApp.headers.get('content-encoding') === 'br' && (await brApp.text()).includes('MARKER_QA_ARCHIVE'), brApp.headers.get('content-encoding'))
+  const gzApp = await fetch(BASE + '/brush/app', { headers: { cookie: buyerCookie, 'accept-encoding': 'gzip' } })
+  ok('档案室页面支持 gzip 压缩传输', gzApp.status === 200 && gzApp.headers.get('content-encoding') === 'gzip' && (await gzApp.text()).includes('MARKER_QA_ARCHIVE'), gzApp.headers.get('content-encoding'))
+  const etag = buyerApp.headers.get('etag') || ''
+  const notMod = await fetch(BASE + '/brush/app', { headers: { cookie: buyerCookie, 'if-none-match': etag } })
+  ok('档案室页面带 ETag，命中返回 304', etag.startsWith('"') && notMod.status === 304, { etag, status: notMod.status })
+
+  const anonMini = await fetch(BASE + '/brush/mini', { redirect: 'manual' })
+  ok('未登录访问 /brush/mini → 302 回刷题登录页', anonMini.status === 302 && anonMini.headers.get('location') === '/brush/')
+  const miniApp = await fetch(BASE + '/brush/mini', { headers: { cookie: buyerCookie }, redirect: 'manual' })
+  const miniHtml = await miniApp.text()
+  ok('登录后可进 /brush/mini（小程序同款刷题页）', miniApp.status === 200 && miniHtml.includes('MARKER_RW_92'), miniApp.status)
 
   const replayRedeem = await post('/brush/api/redeem', { code: alloc1, username: 'buyer2', password: 'buyer-pass-2' })
   ok('注册成功后同一激活码立即失效（一次一密）',
@@ -187,6 +209,8 @@ try {
   ok('不存在的用户 → 同为 401 统一提示', loginUnknown.res.status === 401 && /用户名或密码错误/.test(loginUnknown.body.error), loginUnknown.body)
   const logout = await fetch(BASE + '/brush/api/logout', { method: 'POST', headers: { cookie: buyerCookie } })
   ok('登出清刷题会话（Max-Age=0）', logout.status === 200 && /bsess=;.*Max-Age=0/.test(logout.headers.get('set-cookie') || ''), logout.headers.get('set-cookie'))
+  const logoutCookies = logout.headers.getSetCookie ? logout.headers.getSetCookie() : [logout.headers.get('set-cookie') || '']
+  ok('登出同时清掉显示名 Cookie buser', logoutCookies.some((c) => /^buser=;/.test(c) && /Max-Age=0/.test(c) && /Path=\/brush/.test(c)), logoutCookies)
 
   // ---- 过期激活码 ----
   const stock2 = await post('/brush/api/admin/redeem-codes', { count: 1, max_uses: 1 }, adminCookie)

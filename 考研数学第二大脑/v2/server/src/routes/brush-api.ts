@@ -21,6 +21,7 @@ import {
   signBrushSession,
   setBrushSessionCookie,
   clearBrushSessionCookie,
+  clearBrushDisplayNameCookie,
   getBrushSession,
 } from '../brush/auth.js'
 import {
@@ -116,6 +117,7 @@ export async function brushApiRoutes(app: FastifyInstance): Promise<void> {
 
   app.post('/api/logout', async (_req, reply) => {
     clearBrushSessionCookie(reply)
+    clearBrushDisplayNameCookie(reply)
     return reply.send({ ok: true })
   })
 

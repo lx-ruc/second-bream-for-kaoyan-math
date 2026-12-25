@@ -69,3 +69,8 @@ export function setBrushSessionCookie(reply: FastifyReply, token: string): void 
 export function clearBrushSessionCookie(reply: FastifyReply): void {
   reply.header('set-cookie', `${BRUSH_COOKIE}=; Path=${COOKIE_PATH}; HttpOnly; SameSite=Lax; Max-Age=0`)
 }
+
+/** 页面用的显示名 Cookie（非 HttpOnly，只做本地存储命名空间与展示），登出时一并清掉。 */
+export function clearBrushDisplayNameCookie(reply: FastifyReply): void {
+  reply.header('set-cookie', `buser=; Path=${COOKIE_PATH}; SameSite=Lax; Max-Age=0`)
+}

@@ -3,7 +3,7 @@
  *
  * 跑法：node test/brush-web.mjs   （在 riemann-web/ 下；先 node build.mjs 产出 dist）
  * 自起一个临时服务（独立临时数据库 + 8793 端口），走真实链路：
- *   持久发货链接 → 一次性激活码 → 激活注册 → /brush/app → 刷题 / 报告 / 错题 / 收藏 / 我的 / 扫描 / 备份 / 退出重登。
+ *   持久发货链接 → 一次性激活码 → 激活注册 → /brush/mini（小程序同款刷题页）→ 刷题 / 报告 / 错题 / 收藏 / 我的 / 扫描 / 备份 / 退出重登。
  * 截图写到 /tmp/rw-shots/ 供人工目检（不进仓库）。
  */
 import { spawn } from 'node:child_process'
@@ -57,7 +57,7 @@ const child = spawn(path.join(SERVER, 'node_modules', '.bin', 'tsx'), ['src/inde
     ADMIN_PASSWORD: 'admin-pass-123',
     FORMULA_DB: path.join(TMP, 'formula.db'),
     BRUSH_DB: path.join(TMP, 'brush.db'),
-    BRUSH_HTML: HTML,
+    BRUSH_MINI_HTML: HTML,
   },
   stdio: ['ignore', 'pipe', 'pipe'],
 })
@@ -120,8 +120,11 @@ try {
   await page.fill('#p', 'pass-1234')
   await page.fill('#p2', 'pass-1234')
   await page.click('#btn')
+  await page.waitForURL(/\/brush\/app(?:\?|#|$)/, { timeout: 8000 })
+  const landedUrl = page.url()
+  await page.goto(BASE + '/brush/mini', { waitUntil: 'load' })
   await page.waitForSelector('.bank-head', { timeout: 8000 })
-  ok('激活成功后自动进入 /brush/app 并渲染首页', page.url().startsWith(BASE + '/brush/app'), page.url())
+  ok('激活成功后自动进入 /brush/app（真题档案室），附赠 /brush/mini 可进入小程序同款刷题页', landedUrl.startsWith(BASE + '/brush/app'), landedUrl)
 
   /* ================= 2. 首页 ================= */
   const home = await page.evaluate(() => ({
@@ -458,6 +461,8 @@ try {
   await page.fill('#u', 'stud1')
   await page.fill('#p', 'pass-1234')
   await page.click('#btn')
+  await page.waitForURL(/\/brush\/app(?:\?|#|$)/, { timeout: 8000 })
+  await page.goto(BASE + '/brush/mini', { waitUntil: 'load' })
   await page.waitForSelector('.bank-head', { timeout: 8000 })
   const afterLogin = await page.evaluate(() => document.querySelector('.chapter[data-key="gs1"] .chapter-progress').textContent)
   ok('重新登录后进度仍在（3/8）', afterLogin === '3/8', afterLogin)
