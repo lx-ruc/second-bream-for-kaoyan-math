@@ -17,6 +17,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { occurrencesOf, papersAndNos, citeQuestion } from './lib_qbank.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const SKILL = path.resolve(HERE, '..')
@@ -224,9 +225,17 @@ function filterCandidates(bank, args, paper, kpMatcher) {
 /* ---------------- 输出 ---------------- */
 
 function formatQuestion(q, rank, extra = {}) {
-  const lines = []
-  const head = `### ${rank}. ${q.year} 年 · ${q.paper} · 第 ${q.no} 题 · ${q.type}${q.score ? `（${q.score} 分）` : ''} · 考点：${q.kp}`
-  lines.push(head)
+  const occ = extra.occurrences || [{ paper: q.paper, no: q.no, score: q.score }]
+  const multi = occ.length > 1
+  const scoreVary = multi && new Set(occ.map((o) => o.score ?? null)).size > 1
+  // 同题多卷（数一/数二/数三都出过这道题）：年份只写一次，所有卷别·题号都写上
+  const cite = multi
+    ? `${q.year} 年 · ` + occ.map((o) => `${o.paper} 第 ${o.no} 题${scoreVary && o.score ? `（${o.score} 分）` : ''}`).join(' / ')
+    : `${q.year} 年 · ${q.paper} 第 ${q.no} 题`
+  const score = !scoreVary && q.score ? `（${q.score} 分）` : ''
+  const head = `### ${rank}. ${cite} · ${q.type}${score} · 考点：${q.kp}`
+  const lines = [head]
+  if (multi) lines.push(`- 同题多卷：这道真题在 ${occ.length} 套试卷都出现（${papersAndNos(bank, q)}），按题库 id 去重只列一条`)
   const sim = extra.similarity !== undefined ? ` · 相关度 ${extra.similarity.toFixed(2)}` : ''
   const flags = []
   if (extra.likelyOriginal) flags.push('⚠️ 疑似原题/高度重合')
@@ -321,9 +330,13 @@ if (args.query) {
   const qCompact = compact(args.query)
   const qUnique = new Set(qTokens)
   const scored = []
+  const seenQids = new Set()
   for (let i = 0; i < bank.questions.length; i++) {
     const q = bank.questions[i]
     if (!candidateIds.has(q.id)) continue
+    if (paper && q.paper !== paper) continue
+    if (seenQids.has(q.id)) continue // 同题多卷只算一条（同 id），卷别·题号在输出里全部列出
+    seenQids.add(q.id)
     const doc = index.docs[i]
     const score = bm25Score(index, doc, qVec.tf)
     if (score <= 0) continue
@@ -348,10 +361,12 @@ if (args.query) {
   const inKp = candidates.slice().sort((a, b) => b.year - a.year || a.no - b.no)
   const picked = []
   const usedStems = new Set()
+  const usedIds = new Set()
   for (const q of inKp) {
     const key = compact(q.stem)
-    if (usedStems.has(key)) continue
+    if (usedStems.has(key) || usedIds.has(q.id)) continue
     usedStems.add(key)
+    usedIds.add(q.id)
     picked.push({ q, score: 0, similarity: 0, likelyOriginal: false })
     if (picked.length >= args.top) break
   }
@@ -367,6 +382,9 @@ if (args.json) {
     count: results.length,
     results: results.map((r) => ({
       id: r.q.id, year: r.q.year, paper: r.q.paper, no: r.q.no, type: r.q.type, score: r.q.score,
+      occurrences: occurrencesOf(bank, r.q).map((o) => ({ year: o.year, paper: o.paper, no: o.no, score: o.score })),
+      papers: occurrencesOf(bank, r.q).map((o) => o.paper),
+      cite: citeQuestion(bank, r.q),
       subject: r.q.subject, chapter: r.q.chapter, kp: r.q.kp, kpId: r.q.kpId,
       stem: r.q.stemTex || r.q.stem, options: Object.keys(r.q.optionsTex || {}).length ? r.q.optionsTex : r.q.options,
       answer: r.q.answerTex || r.q.answer, solution: r.q.solutionTex || r.q.solution,
@@ -389,6 +407,6 @@ if (!results.length) {
 }
 console.log('')
 results.forEach((r, i) => {
-  console.log(formatQuestion(r.q, i + 1, { similarity: r.similarity, likelyOriginal: r.likelyOriginal, full: args.full }))
+  console.log(formatQuestion(r.q, i + 1, { similarity: r.similarity, likelyOriginal: r.likelyOriginal, full: args.full, occurrences: occurrencesOf(bank, r.q) }))
   console.log('')
 })

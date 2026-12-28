@@ -13,6 +13,7 @@ import {
   loadBank, validQuestions, parseArgs, intArg, resolveStatePath, loadState, saveState, nowTs, dateStr,
   gradeObjective, withAttempt, computeMastery, wrongQuestions, seededRandom, shuffleWithRng,
   normalizePaper, fail, questionText, masteryLabel, dayDiff,
+  citeQuestion, citeQuestionCompact,
 } from './lib_qbank.mjs'
 import { chapterWeights, defaultScore } from './study.mjs'
 
@@ -169,7 +170,7 @@ function formatExamMarkdown(exam, { withAnswers = false, showSource = false } = 
       idx += 1
       const q = item.q
       const n = exam.items.indexOf(item) + 1
-      const src = showSource ? ` 〔${q.year} 年${q.paper}第${q.no}题 · ${q.kp}〕` : ''
+      const src = showSource ? ` 〔${citeQuestion(loadBank(), q)} · ${q.kp}〕` : ''
       lines.push(`**${n}.** ${questionText(q)}${src}`)
       lines.push('')
       if (group === '解答题') lines.push('（请写出完整解答过程）')
@@ -213,7 +214,7 @@ function formatExamHtml(exam, { withAnswers = false, showSource = false } = {}) 
       if (item.group !== group) continue
       globalNo += 1
       const q = item.q
-      const src = showSource ? `<span class="src">〔${q.year} 年${q.paper}第${q.no}题 · ${escapeHtml(q.kp)}〕</span>` : ''
+      const src = showSource ? `<span class="src">〔${escapeHtml(citeQuestion(loadBank(), q))} · ${escapeHtml(q.kp)}〕</span>` : ''
       const stem = escapeHtml(q.stemTex || q.stem)
       body.push(`<div class="q"><div class="stem"><b>${globalNo}.</b> ${stem}${src}</div>`)
       const options = q.optionsTex && Object.keys(q.optionsTex).length ? q.optionsTex : q.options
@@ -494,14 +495,14 @@ function cmdGradeExam(args) {
   console.log('|---|---|---|---|---|---|---|')
   for (const r of results) {
     const mark = r.status === 'graded' ? (r.correct ? '✅' : '❌') : (r.status === 'needs_review' ? '待判' : '未答')
-    console.log(`| ${r.index} | ${r.year}·${r.paper}·第${r.no}题 | ${r.type} | ${r.kp} | ${r.answer ?? '—'} | ${mark} | ${r.earned ?? '—'}/${r.maxScore} |`)
+    console.log(`| ${r.index} | ${citeQuestionCompact(loadBank(), questions[r.index - 1])} | ${r.type} | ${r.kp} | ${r.answer ?? '—'} | ${mark} | ${r.earned ?? '—'}/${r.maxScore} |`)
   }
   if (summary.wrong.length) {
     console.log('')
     console.log(`## 待订正（${summary.wrong.length} 题）`)
     for (const w of summary.wrong) {
       const q = questions[w.index - 1]
-      console.log(`- 第 ${w.index} 题（${w.year} 年${w.paper}第${w.no}题 · ${w.kp}）：正确答案 ${q.answerTex || q.answer}`)
+      console.log(`- 第 ${w.index} 题（${citeQuestion(loadBank(), q)} · ${w.kp}）：正确答案 ${q.answerTex || q.answer}`)
     }
   }
   console.log('')

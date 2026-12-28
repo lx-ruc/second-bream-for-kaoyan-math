@@ -65,6 +65,63 @@ export function findQuestion(bank, id) {
   return q
 }
 
+/* ---------------- 同题多卷：同一道真题可能同时出现在数一/数二/数三多套试卷 ---------------- */
+
+const occurrenceCache = new WeakMap()
+
+/**
+ * 按题目 id 聚合全部出场：id → [{ year, paper, no, type, score }]（按 数学一 → 数学二 → 数学三 排序）。
+ * 题库里同一道题在每套出了它的试卷各有一条记录（同 id、同年份、同题干，题号/分值可能不同），
+ * 引用真题时要把所有卷别·题号都写上，不能只写一条。
+ */
+export function occurrenceIndex(bank) {
+  const hit = occurrenceCache.get(bank)
+  if (hit) return hit
+  const map = new Map()
+  for (const q of bank.questions) {
+    const entry = { year: q.year, paper: q.paper, no: q.no, type: q.type, score: q.score }
+    const list = map.get(q.id)
+    if (list) list.push(entry)
+    else map.set(q.id, [entry])
+  }
+  for (const list of map.values()) {
+    list.sort((a, b) => PAPERS.indexOf(a.paper) - PAPERS.indexOf(b.paper) || a.no - b.no)
+  }
+  occurrenceCache.set(bank, map)
+  return map
+}
+
+/** 这道真题的全部出场（同 id 的所有卷别·题号）；单卷题返回只含自身的一条。 */
+export function occurrencesOf(bank, q) {
+  return occurrenceIndex(bank).get(q.id) || [{ year: q.year, paper: q.paper, no: q.no, type: q.type, score: q.score }]
+}
+
+/** 全部卷别·题号：多卷 `数学一 第 19 题 / 数学二 第 21 题 / 数学三 第 19 题`；单卷 `数学二 第 1 题`。 */
+export function papersAndNos(bank, q) {
+  return occurrencesOf(bank, q).map((o) => `${o.paper} 第 ${o.no} 题`).join(' / ')
+}
+
+/** 真题出处（年份 + 全部卷别·题号）：`2018 年 · 数学一 第 19 题 / 数学二 第 21 题 / 数学三 第 19 题`。 */
+export function citeQuestion(bank, q) {
+  return `${q.year} 年 · ${papersAndNos(bank, q)}`
+}
+
+/** 表格式紧凑出处：`2018·数学一第19题/数学二第21题/数学三第19题`（年份只写一次）。 */
+export function citeQuestionCompact(bank, q) {
+  const nos = occurrencesOf(bank, q).map((o) => `${o.paper}第${o.no}题`).join('/')
+  return `${q.year}·${nos}`
+}
+
+/** 同 id 去重：多卷重复的题只留一条；preferPaper 指定时优先保留该卷那条。 */
+export function dedupeById(bank, list, preferPaper = null) {
+  const byId = new Map()
+  for (const q of list) {
+    const cur = byId.get(q.id)
+    if (!cur || (preferPaper && q.paper === preferPaper && cur.paper !== preferPaper)) byId.set(q.id, q)
+  }
+  return [...byId.values()]
+}
+
 /** 通用参数解析：value 为需要取值的选项，flags 为布尔开关；返回 camelCase 键。 */
 export function parseArgs(argv, { value = [], flags = [] } = {}) {
   const valueSet = new Set(value)

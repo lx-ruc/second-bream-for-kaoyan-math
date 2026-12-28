@@ -12,6 +12,7 @@ import {
   loadState, saveState, nowTs, dateStr, dayDiff, gradeObjective, withAttempt,
   wrongQuestions, computeMastery, masteryLabel, chapterStats, dueQuestionIds,
   seededRandom, shuffleWithRng, normalizePaper, fail, kpKey, questionText,
+  citeQuestion, citeQuestionCompact,
 } from './lib_qbank.mjs'
 import { kpById, heatOf } from './lib_extra.mjs'
 
@@ -166,7 +167,7 @@ function cmdDiagnostic(args) {
     '',
   ]
   quiz.forEach((q, i) => {
-    lines.push(`## 第 ${i + 1} 题（id:${q.id} · ${q.year} 年${q.paper}第${q.no}题 · ${q.type} · ${defaultScore(q)} 分 · 考点：${q.kp}）`)
+    lines.push(`## 第 ${i + 1} 题（id:${q.id} · ${citeQuestion(loadBank(), q)} · ${q.type} · ${defaultScore(q)} 分 · 考点：${q.kp}）`)
     lines.push('')
     lines.push(questionText(q))
     lines.push('')
@@ -264,7 +265,7 @@ function cmdNext(args) {
   }
   const lines = [`# 今日刷题清单（${paper} · ${picked.length} 题）`, '', '> 先自己作答，再把每题作答结果用 `study.mjs grade --qid <id> --answer ... --record` 判分记录。答案与解析在每题下方折叠区。', '']
   picked.forEach(({ q, reason }, i) => {
-    lines.push(`## 第 ${i + 1} 题（id:${q.id} · ${q.year} 年${q.paper}第${q.no}题 · ${q.type} · ${defaultScore(q)} 分）`)
+    lines.push(`## 第 ${i + 1} 题（id:${q.id} · ${citeQuestion(loadBank(), q)} · ${q.type} · ${defaultScore(q)} 分）`)
     lines.push(`- 考点：${q.kp} ｜ 选题理由：${reason}`)
     lines.push('')
     lines.push(questionText(q))
@@ -316,7 +317,7 @@ function recordAttemptFromArgs(state, q, args, autoCorrect) {
 
 function printGrading(q, result, record) {
   console.log(`## 判分结果`)
-  console.log(`- 题目：id:${q.id} · ${q.year} 年${q.paper}第${q.no}题 · ${q.type} · 考点：${q.kp}`)
+  console.log(`- 题目：id:${q.id} · ${citeQuestion(loadBank(), q)} · ${q.type} · 考点：${q.kp}`)
   if (result.objective) {
     console.log(`- 自动判分：${result.correct === null ? '无法判定（答案为空或格式异常，请人工确认）' : result.correct ? '✅ 正确' : '❌ 错误'}`)
   } else {
@@ -370,7 +371,7 @@ function cmdRecord(args) {
     console.log(JSON.stringify({ qid: q.id, ...record }, null, 2))
   } else {
     const masteryText = args.mastery !== undefined ? `掌握度 ${Number(args.mastery)}（${Number(args.mastery) >= 0.6 ? '算掌握' : '未掌握'}），` : ''
-  console.log(`已记录 id:${q.id}（${q.year} 年${q.paper}第${q.no}题 · ${q.kp}）：${masteryText}${record.correct ? '正确' : '错误'}，下次复习 ${record.review.due}，连续答对 ${record.review.streak} 次。`)
+  console.log(`已记录 id:${q.id}（${citeQuestion(loadBank(), q)} · ${q.kp}）：${masteryText}${record.correct ? '正确' : '错误'}，下次复习 ${record.review.due}，连续答对 ${record.review.streak} 次。`)
   }
 }
 
@@ -401,7 +402,7 @@ function cmdDue(args) {
   console.log('| # | 题目 | 题型 | 考点 | 到期日 | 连续答对 |')
   console.log('|---|---|---|---|---|---|')
   items.forEach((i, idx) => {
-    console.log(`| ${idx + 1} | ${i.q.year}·${i.q.paper}·第${i.q.no}题 (id:${i.q.id}) | ${i.q.type} | ${i.q.kp} | ${i.due} | ${i.streak} |`)
+    console.log(`| ${idx + 1} | ${citeQuestionCompact(loadBank(), i.q)} (id:${i.q.id}) | ${i.q.type} | ${i.q.kp} | ${i.due} | ${i.streak} |`)
   })
   console.log('')
   console.log('查出题干/答案：node scripts/find_similar.mjs 或 node scripts/study.mjs grade --qid <id>（判分时输出答案与解析）。')

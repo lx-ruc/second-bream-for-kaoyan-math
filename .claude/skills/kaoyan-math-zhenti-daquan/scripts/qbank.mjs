@@ -18,6 +18,7 @@ import fs from 'node:fs'
 import {
   loadBank, validQuestions, findQuestion, parseArgs, resolveStatePath, loadState, saveState,
   normalizePaper, gradeObjective, fail, normalizeAnswer,
+  occurrencesOf, citeQuestion, dedupeById,
 } from './lib_qbank.mjs'
 import { loadData, kpById, heatOf, fullHeatOf, findKpNodes, VOL_NAME } from './lib_extra.mjs'
 
@@ -147,7 +148,7 @@ function practiceValueOf(text, paper) {
   let band
   let title
   let desc
-  const label = `${q.year} ${q.paper} 第${q.no}题`
+  const label = citeQuestion(loadBank(), q)
   if (best.sim >= PRACTICE_EXAM) {
     band = 'exam'; title = '真题级 · 值得精刷'
     desc = `与 ${label} 相似度 ${sim}%，就是这道真题（或其轻微变式）。`
@@ -164,6 +165,7 @@ function practiceValueOf(text, paper) {
   return {
     band, title, desc, sim,
     kp: q.kpId, kpName: q.kp, paper: q.paper, year: q.year, no: q.no, qid: q.id,
+    occurrences: occurrencesOf(loadBank(), q),
     label, n6: h.n6, total: h.total, likelyOriginal: best.sim >= PRACTICE_EXAM,
   }
 }
@@ -185,7 +187,7 @@ function matchStem(text, paper) {
   const conf = Math.min(1, top * 1.6 + (top - second) * 1.2)
   return list.map((x, i) => ({
     kp: x.kp, name: x.q.kp, sim: Math.round(x.sim * 100), conf: i === 0 ? Math.round(conf * 100) : 0,
-    sample: `${x.q.year} ${x.q.paper} 第${x.q.no}题`,
+    sample: citeQuestion(loadBank(), x.q),
   }))
 }
 
@@ -285,9 +287,9 @@ function assessValue(opts) {
 
 /* ---------------- 子命令 ---------------- */
 
-function fmtQuestion(q, { full = false } = {}) {
+function fmtQuestion(q, { full = false, bank = null } = {}) {
   const lines = []
-  lines.push(`**id:${q.id} · ${q.year} 年 ${q.paper} 第${q.no}题 · ${q.type}${q.score ? ' · ' + q.score + ' 分' : ''} · 考点：${q.kp}**`)
+  lines.push(`**id:${q.id} · ${citeQuestion(bank || loadBank(), q)} · ${q.type}${q.score ? ' · ' + q.score + ' 分' : ''} · 考点：${q.kp}**`)
   lines.push('')
   lines.push(q.stemTex || q.stem || '')
   if (q.options && Object.keys(q.options).length) {
@@ -368,7 +370,7 @@ function cmdShow(args) {
     console.log(JSON.stringify({ ...q, heat, fams, topicHeat: node ? fullHeatOf(node, null) : null }, null, 2))
     return
   }
-  console.log(fmtQuestion(q, { full: true }))
+  console.log(fmtQuestion(q, { full: true, bank }))
   console.log('')
   console.log(`## 考点热度（${q.paper} · ${q.kp} · kpId:${q.kpId}）`)
   if (heat) console.log(`- 近六年 2021–2026：${heat.n6} 次 ｜ 2009–2020：${heat.old} 次 ｜ 1987–2008（题面判定）：${heat.arc} 次 ｜ 40 年合计：${heat.all} 次`)
@@ -407,7 +409,7 @@ function cmdOriginal(args) {
   console.log('')
   console.log(pv.desc)
   console.log('')
-  console.log(`- 最接近真题：id:${pv.qid} · ${pv.year} 年 ${pv.paper} 第${pv.no}题 · 考点：${pv.kpName}`)
+  console.log(`- 最接近真题：id:${pv.qid} · ${pv.label} · 考点：${pv.kpName}`)
   console.log(`- 相似度：${pv.sim}%（≥55% 判为原题/轻微变式；≥34% 同考法值得刷；≥23% 考法存疑；<23% 真题不考）`)
   console.log(`- 该考点热度：近六年 ${pv.n6} 次 / 2009 年以来 ${pv.total} 次`)
   console.log('')
@@ -525,7 +527,7 @@ function cmdFav(args) {
   const q = findQuestion(bank, args.id)
   const next = toggleInMap(state, 'favs', q.paper, q.id, !!args.remove)
   saveState(statePath, next)
-  console.log(args.remove ? `已取消收藏 id:${q.id}（${q.year} ${q.paper} 第${q.no}题）` : `已收藏 id:${q.id}（${q.year} ${q.paper} 第${q.no}题）`)
+  console.log(args.remove ? `已取消收藏 id:${q.id}（${citeQuestion(bank, q)}）` : `已收藏 id:${q.id}（${citeQuestion(bank, q)}）`)
 }
 
 function cmdWrong(args) {
@@ -536,7 +538,7 @@ function cmdWrong(args) {
   const q = findQuestion(bank, args.id)
   const next = toggleInMap(state, 'wrongBook', q.paper, q.id, !!args.remove)
   saveState(statePath, next)
-  console.log(args.remove ? `已移出错题本 id:${q.id}（${q.year} ${q.paper} 第${q.no}题）` : `已加入错题本 id:${q.id}（${q.year} ${q.paper} 第${q.no}题）`)
+  console.log(args.remove ? `已移出错题本 id:${q.id}（${citeQuestion(bank, q)}）` : `已加入错题本 id:${q.id}（${citeQuestion(bank, q)}）`)
 }
 
 function cmdListBook(args, key, label) {
@@ -546,14 +548,16 @@ function cmdListBook(args, key, label) {
   const papers = paper ? [paper] : ['数学一', '数学二', '数学三']
   const rows = []
   for (const p of papers) for (const id of state[key][p] || []) {
-    const q = bank.questions.find((x) => x.id === id)
+    const q = bank.questions.find((x) => x.id === id && x.paper === p) || bank.questions.find((x) => x.id === id)
     if (q) rows.push(q)
   }
-  if (args.json) { console.log(JSON.stringify({ paper: paper || '全卷', label, count: rows.length, questions: rows.map((q) => ({ id: q.id, year: q.year, paper: q.paper, no: q.no, type: q.type, kp: q.kp, stem: q.stem })) }, null, 2)); return }
-  if (!rows.length) { console.log(`${label}为空。`); return }
-  console.log(`# ${label}（${paper || '全卷'} · ${rows.length} 题）`)
+  // 同一道题可能出现在多套试卷（同 id），按 id 去重只列一条；出处列出全部卷别·题号
+  const uniqueRows = dedupeById(bank, rows, paper || papers[0])
+  if (args.json) { console.log(JSON.stringify({ paper: paper || '全卷', label, count: uniqueRows.length, questions: uniqueRows.map((q) => ({ id: q.id, year: q.year, paper: q.paper, no: q.no, occurrences: occurrencesOf(bank, q), cite: citeQuestion(bank, q), type: q.type, kp: q.kp, stem: q.stem })) }, null, 2)); return }
+  if (!uniqueRows.length) { console.log(`${label}为空。`); return }
+  console.log(`# ${label}（${paper || '全卷'} · ${uniqueRows.length} 题）`)
   console.log('')
-  for (const q of rows) console.log(`- id:${q.id} · ${q.year} 年 ${q.paper} 第${q.no}题 · ${q.type} · ${q.kp} — ${String(q.stem || '').replace(/\s+/g, ' ').slice(0, 40)}`)
+  for (const q of uniqueRows) console.log(`- id:${q.id} · ${citeQuestion(bank, q)} · ${q.type} · ${q.kp} — ${String(q.stem || '').replace(/\s+/g, ' ').slice(0, 40)}`)
 }
 
 const COMMANDS = {
